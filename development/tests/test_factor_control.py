@@ -74,7 +74,7 @@ import sys
 import agents
 class Poison:
     def find_spec(self, fullname, *args):
-        if fullname in {"baselines.v12", "baselines.v11", "legacy.models.context_tree"}:
+        if fullname in {"baselines.v12", "baselines.v11", "models.context_tree"}:
             raise AssertionError("legacy controller dependency: " + fullname)
 sys.meta_path.insert(0,Poison())
 for name in sys.argv[1:]:

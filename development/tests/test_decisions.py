@@ -65,6 +65,12 @@ assert agent.last_decision.action == a
         self.assertEqual([call.args for call in load.call_args_list], [("current",), ("current",)])
         self.assertEqual(len(rows["canc"]["raw"]), 1)
 
+    def test_active_checkout_cannot_impersonate_the_frozen_oracle(self):
+        from eval.scripts.ar7_d65_parity import frozen_factor
+
+        with self.assertRaisesRegex(RuntimeError, "requires the frozen development tree"):
+            frozen_factor(6, 3, 5)
+
     def test_lifecycle_and_query_purity(self):
         agent = Agent(6, 3, 5, seed=7)
         x = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.5])

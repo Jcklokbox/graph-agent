@@ -191,8 +191,11 @@ def main():
         cmd = [sys.executable, __file__, "--sample", str(root)]
         return [json.loads(row) for row in subprocess.check_output(cmd, text=True).splitlines()]
 
+    current = Path(__file__).resolve().parents[1]
+    if args.previous.resolve() == current:
+        parser.error("Provide a separate previous checkout; comparing a tree to itself proves nothing")
     before = collect(args.previous)
-    after = collect(Path(__file__).resolve().parents[1])
+    after = collect(current)
     for old, new in zip(before, after, strict=True):
         if old != new:
             keys = [k for k in old if new.get(k) != old[k]]

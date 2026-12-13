@@ -20,7 +20,7 @@ from graph_agent.world import CANONICAL, make_factor
 
 class NoLegacy:
     def find_spec(self, fullname, *args):
-        if fullname in {'baselines.v11','baselines.v12','legacy.models.context_tree'}:
+        if fullname in {'baselines.v11','baselines.v12','models.context_tree'}:
             raise AssertionError(f'legacy controller dependency: {fullname}')
 
 
