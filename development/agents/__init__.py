@@ -7,7 +7,7 @@ An agent module exposes a class with the interface
     agent.learn(next_obs)
     agent.predict_next(obs, action)   # optional: per-channel P(channel > 1/2)
 
-`load("v11")` imports `agents.v11`; `load("path/to/file.py")` imports a file
+`load("v11")` imports `baselines.v11`; `load("path/to/file.py")` imports a file
 (e.g. an archived version). The class is `Agent` if defined, else
 `PosteriorGraph`.
 """
@@ -29,7 +29,11 @@ def load(name: str):
         sys.modules[mod_name] = mod
         spec.loader.exec_module(mod)
         return mod
-    return importlib.import_module(f"agents.{name}")
+    if name in {"current", "v60"}:
+        return importlib.import_module("graph_agent")
+    if name in {"v11", "v12"}:
+        return importlib.import_module(f"baselines.{name}")
+    return importlib.import_module(f"legacy.agents.{name}")
 
 
 def agent_class(mod):

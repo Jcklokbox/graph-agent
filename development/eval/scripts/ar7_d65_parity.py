@@ -5,7 +5,7 @@ only to the source tree reconstructed from the D65 freeze, plus dependencies.
 """
 import argparse
 import hashlib
-import importlib
+import agents
 import json
 from pathlib import Path
 import pickle
@@ -15,12 +15,17 @@ import numpy as np
 
 from envs.family import WORLD_SETS, WorldEnv
 from envs.tasks import VARIANTS
-from models.factor import CANONICAL, make_factor
+try:
+    from graph_agent.world import CANONICAL, make_factor
+except ModuleNotFoundError as e:
+    if e.name != 'graph_agent':
+        raise
+    from models.factor import CANONICAL, make_factor  # Original D65 source tree
 
 
 class NoLegacy:
     def find_spec(self, name, *args):
-        if name in {'agents.v11','agents.v12','models.context_tree'}:
+        if name in {'baselines.v11','baselines.v12','legacy.models.context_tree'}:
             raise AssertionError(f'legacy import: {name}')
 
 
@@ -36,7 +41,7 @@ def play(model, tape):
     x=env.reset(); agent=None
     if model=='d65':f=make_factor(CANONICAL,n,a,v,113)
     else:
-        agent=importlib.import_module('agents.'+model).Agent(n,a,v,seed=113);f=agent.factor
+        agent=agents.load(model).Agent(n,a,v,seed=113);f=agent.factor
         assert f.N==200
     tape_rng=np.random.default_rng(7671)
     out=[];inputs=hashlib.sha256();plans=0
@@ -47,7 +52,7 @@ def play(model, tape):
             u=tape_rng.random((5,f.J+4))
         else:u=None
         if agent is not None and u is not None:
-            assert f.reward_control
+            assert f.reward is not None
             before=pickle.dumps(agent);q=f.two_step_values(x,u)
             assert q.tobytes()==f.two_step_values(x,u).tobytes() and np.isfinite(q).all()
             assert before==pickle.dumps(agent);plans+=1

@@ -7,9 +7,9 @@ import json
 
 import numpy as np
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from envs.tasks import SPLITS, VARIANTS
-from models.factor_rollout import provisional_values
+from graph_agent.planning import provisional_values
 from research.cue_coupling import compare_cues
 
 
@@ -41,11 +41,12 @@ def episode(name, *, seed=SEED, contact=False, hide_first_cue=False, coverage=Fa
     agent = Agent(variant.n_inputs, variant.n_actions, 11, seed=bb + seed)
     agent.rng = ActionOverride(agent.rng)
     factor, obs = agent.factor, env.reset()
-    head, original = factor.reward, factor.two_step_values
+    head, original = factor.reward, agent.plan
     snapshots, trace, interventions = {}, [], []
 
     def capture(current, uniforms, theta=None):
-        q = original(current, uniforms, theta)
+        result = original(current, uniforms)
+        q = result.scores
         if coverage and (head.slots >= 0).any():
             origin = int(head.code(factor._bits(current)))
             visits = head.trans_total[:, origin]
@@ -58,9 +59,9 @@ def episode(name, *, seed=SEED, contact=False, hide_first_cue=False, coverage=Fa
             snapshots[t] = dict(q=q.tolist(), fixed=provisional_values(factor, current, uniforms, False).tolist(),
                                 slots=head.slots.tolist(), visits=head.trans_total[:, origin].tolist(),
                                 credited=rule[0][rule[1]].tolist(), coupling=compare_cues(factor, current, uniforms))
-        return q
+        return result
 
-    factor.two_step_values = capture
+    agent.plan = capture
     for t in range(STEPS):
         agent.rng.force = 2 if contact and t == CONTACT else None
         act = agent.step(obs)

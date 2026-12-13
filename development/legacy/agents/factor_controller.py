@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
-from models.factor import CANONICAL, make_factor
+from legacy.models.factor import CANONICAL, make_factor
 
 
 class FactorController:

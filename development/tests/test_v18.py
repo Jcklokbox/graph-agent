@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from agents.v18 import Agent as V18
+from legacy.agents.v18 import Agent as V18
 from envs.family import World, WorldEnv, constant, hidden_hmm
 
 

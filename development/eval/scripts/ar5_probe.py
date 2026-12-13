@@ -10,8 +10,8 @@ import numpy as np
 from eval.phenomena import run_group
 from eval.predictive import run_one
 from harness.journal import append
-from models.factor import CANONICAL, make_factor
-from models.kernels import copy_ancestor_rows, systematic_ancestry
+from graph_agent.world import CANONICAL, make_factor
+from graph_agent.sensory.kernels import copy_ancestor_rows, systematic_ancestry
 
 
 def warm():
@@ -21,7 +21,7 @@ def warm():
         copy_ancestor_rows(np.zeros((2, 2, 13), dtype), idx, np.array([1,2]))
     m = make_factor(CANONICAL, 5, 2, 4)
     m._reset_pos(0, 0)
-    from models.kernels import binary_dependency_scores
+    from graph_agent.sensory.kernels import binary_dependency_scores
     binary_dependency_scores(np.zeros((4, 1, 2, 1)))
     x = [0., 0., 1., 0., 0.]
     for k in range(8):

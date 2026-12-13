@@ -125,7 +125,7 @@ class KnownStructure:
     has found the decomposition; kjoint pays the product of the state spaces."""
 
     def __init__(self, world, A, seed=0, joint=False):
-        from models.online_hmm import OnlineHMM
+        from graph_agent.sensory.online_hmm import OnlineHMM
         procs = [p for p in world.processes if p.n_states > 1]
         if world.context is not None and world.context.channels:
             procs = [world.context] + procs     # a visible context counts as a process
@@ -178,7 +178,7 @@ BASELINES = {"marginal": Marginal, "markov1": Markov1, "markov4": MarkovK}
 
 def _probe(name):
     """hmm[K]-L[lag][-d[decay]] -> the online HMM probe model (models/online_hmm.py)."""
-    from models.online_hmm import make_predictor
+    from graph_agent.sensory.online_hmm import make_predictor
     kw = {}
     for part in name.split("-"):
         if part.startswith("hmm"):
@@ -192,7 +192,7 @@ def _probe(name):
 
 def make(name, n, A, v, seed, world=None):
     if name in ("decomp", "decompw", "decompf", "decompr", "decompc"):
-        from models.decompose import Decomposer
+        from graph_agent.sensory.decompose import Decomposer
         return Decomposer(n, A, v, seed, windows=name != "decomp", fast={"decompf": True, "decompr": "resid"}.get(name, False),
                             conj=name == "decompc")
     if name in ("kfact", "kjoint"):
@@ -202,7 +202,7 @@ def make(name, n, A, v, seed, world=None):
     if name.startswith("hmm"):
         return _probe(name)(n, A, v, seed)
     if name.startswith("factor"):
-        from models.factor import make_factor
+        from graph_agent.world import make_factor
         return make_factor(name, n, A, v, seed)
     return StepLearnAdapter(agents.load(name), n, A, v, seed)
 

@@ -12,9 +12,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from envs.tasks import SPLITS, VARIANTS
-from models.factor import CANONICAL, FactorModel, make_factor
+from graph_agent.world import CANONICAL, FactorModel, make_factor
 
 
 SCREEN = (
@@ -49,7 +49,7 @@ def build(variant, seed, arm):
                                own_lags=(0, 1, 2), k=5, process=False, cond=True)
         raise ValueError(arm)
 
-    with patch('agents.factor_controller.make_factor', factor):
+    with patch('graph_agent.agent.make_factor', factor):
         return Agent(variant.n_inputs, variant.n_actions, 11, seed=seed)
 
 

@@ -6,12 +6,14 @@ import os
 from pathlib import Path
 
 import numpy as np
-from agents.factor_controller import FactorController
+from legacy.agents.factor_controller import FactorController
 from envs.tasks import SPLITS,VARIANTS
 from harness.beacon import cli
 from harness.journal import append
-from models.factor_event_reward import SignedSelection
-from models.factor_rollout import provisional_values
+from legacy.models.factor_event_reward import SignedSelection
+from legacy.models.factor_rollout import provisional_values as legacy_values
+from graph_agent.planning import provisional_values as current_values
+from graph_agent.reward import RewardMemory
 
 
 def timed_env(v,seed,period):
@@ -47,6 +49,7 @@ def run(v,seed,arm,table,period=5,diagnose=None):
     agent=FactorController(v.n_inputs,v.n_actions,11,seed=bb+seed,draws=5,
                            posterior=False,event=True,event_reward_factory=SignedSelection)
     f=agent.factor;h=f.reward
+    provisional_values = current_values if isinstance(h, RewardMemory) else legacy_values
     pos,neg,probe,cal=table;wp=dict(probe);moves=dict(cal)
     for t in pos:moves.update({t:0,t+1:2})
     if arm in ('same','opposite'):
@@ -56,7 +59,7 @@ def run(v,seed,arm,table,period=5,diagnose=None):
     for t in range(probe[-1][0]+1):
         if t in wp:
             if x[1]!=1.:raise ValueError('probe at different initial position')
-            u=np.random.default_rng(np.random.SeedSequence([seed,t,9001])).random((5,f.J+3+int(f.reward_control)))
+            u=np.random.default_rng(np.random.SeedSequence([seed,t,9001])).random((5,f.J+3+int(getattr(f, 'reward_control', True))))
             rule=h.rule();b=f._bits(x);c=int(h.code(f._bits(np.eye(v.n_inputs)[0])));right=int(h.code(f._bits(np.eye(v.n_inputs)[2])))
             feat=h.input(b,f.hist)[1:];phase=h.phase(b,f.hist)
             mu,prob,*_=h.likelihood(rule,feat[None,:]);pairs=h.signed_rules(rule)

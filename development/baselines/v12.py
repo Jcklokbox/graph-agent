@@ -36,7 +36,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from math import erf, exp, log, pi, sqrt
 
-from agents.v11 import Cell, Model, PosteriorGraph, apply_lift
+from baselines.v11 import Cell, Model, PosteriorGraph, apply_lift
 
 KT = .5
 

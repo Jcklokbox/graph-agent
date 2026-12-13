@@ -9,7 +9,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent, JointReward
+from graph_agent import Agent
+from graph_agent.reward import RewardMemory as JointReward
 
 
 def episode(seed, period, *, action_split):
@@ -17,7 +18,7 @@ def episode(seed, period, *, action_split):
     x = np.array([0., 0., 0., 0., 0., .5])
     steps = 4 * period if period else 120
     rewards = np.empty(steps)
-    scope = nullcontext() if action_split else patch.object(JointReward, 'constant_context_action_values',
+    scope = nullcontext() if action_split else patch.object(JointReward, 'action_partition',
                                                             return_value=None)
     with scope:
         for t in range(steps):

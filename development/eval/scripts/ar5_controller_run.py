@@ -35,7 +35,7 @@ def run(out, model, names, seeds, start=None, stop=None, workers=1):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('out',type=Path)
-    p.add_argument('--model',default='v21'); p.add_argument('--seed',type=int,nargs='+',default=list(range(16)))
+    p.add_argument('--model',default='current'); p.add_argument('--seed',type=int,nargs='+',default=list(range(16)))
     p.add_argument('--variants',nargs='+',choices=SPLITS['dev'][0],default=SPLITS['dev'][0])
     p.add_argument('--start',type=int); p.add_argument('--stop',type=int);p.add_argument('--workers',type=int,choices=[1,2],default=1)
     a=p.parse_args(); run(a.out,a.model,a.variants,a.seed,a.start,a.stop,a.workers)

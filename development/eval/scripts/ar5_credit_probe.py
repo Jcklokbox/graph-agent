@@ -9,7 +9,7 @@ import os
 import numpy as np
 from envs.phenomena import A, B, X, Y, US, CTX1, CTX2, HOME, VALUE, N_CH_V1, Schedule
 from harness.journal import append
-from models.factor import CANONICAL, make_factor
+from graph_agent.world import CANONICAL, make_factor
 
 
 def trace(m, present, ctx):

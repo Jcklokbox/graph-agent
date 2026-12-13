@@ -261,7 +261,7 @@ def main(argv):
         print(scr.report(t, verdict, why))
         return
     settings = json.loads(opt("--kw", "{}"))
-    agent = opt("--agent", "v11")
+    agent = opt("--agent", "current")
     agents.load(agent)  # Validate before dispatch and warm the forked workers.
     budget = float(opt("--budget-min", 20)) * 60
     if "--resume" in argv:

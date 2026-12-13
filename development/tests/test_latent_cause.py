@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from models.latent_cause import LatentCauseSMC, exact_predictive
+from legacy.models.latent_cause import LatentCauseSMC, exact_predictive
 
 
 def tiny_stream(seed):

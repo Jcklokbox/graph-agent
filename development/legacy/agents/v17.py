@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from agents.v12 import PosteriorGraph12
-from models.latent_cause_lin import LatentCauseSubAdd
+from baselines.v12 import PosteriorGraph12
+from legacy.models.latent_cause_lin import LatentCauseSubAdd
 
 GAMMA, EPS, PARTICLES = .995, 1e-4, 200
 

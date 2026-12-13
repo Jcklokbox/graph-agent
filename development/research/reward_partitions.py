@@ -9,10 +9,10 @@ from math import comb, lgamma, log
 
 import numpy as np
 
-from models.factor_information import log_marginal
-from models.factor_joint_reward import JointEvidence
-from models.factor_projection import factor_current, finite_marginal
-from models.factor_reward import conditional_draws
+from graph_agent.information import log_marginal
+from graph_agent.partitions import joint_basis
+from graph_agent.sensory.projection import factor_current, finite_marginal
+from graph_agent.sensory.projection import conditional_draws
 
 
 @dataclass(frozen=True)
@@ -171,7 +171,7 @@ def _arrival_rows(head, transitions):
 
 def fit_arrivals(head, transitions=None, *, allow_change=False):
     """Use the exposed candidate basis and caller-selected same-scope rows."""
-    unary, pairs, _ = JointEvidence.joint_basis(head)
+    unary, pairs, _ = joint_basis(head)
     return [fit(*rows, unary, pairs, bins=head.B, allow_change=allow_change)
             for rows in _arrival_rows(head, transitions)]
 

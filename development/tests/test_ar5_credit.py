@@ -3,7 +3,7 @@ from itertools import product
 import unittest
 
 import numpy as np
-from models.factor import tonic_log_odds
+from graph_agent.world import tonic_log_odds
 
 
 class TestRoleMarginal(unittest.TestCase):

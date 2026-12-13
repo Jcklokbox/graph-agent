@@ -9,7 +9,7 @@ from eval.scripts.ar6_adverse import build,run
 from eval.scripts.ar6_parent_evidence import structure_scores
 from harness.beacon import cli
 from harness.journal import append
-from models.factor_rollout import provisional_values
+from legacy.models.factor_rollout import provisional_values
 
 
 def real_atoms(h,c,j,m,l):

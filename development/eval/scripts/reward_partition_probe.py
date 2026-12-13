@@ -12,7 +12,7 @@ import numpy as np
 
 from envs.tasks import VARIANTS
 from eval.scripts.ar6_adverse import build, run
-from models.factor_event_reward import SignedSelection
+from legacy.models.factor_event_reward import SignedSelection
 from research.reward_partitions import fit_arrivals, fixed_values, refit_arrivals
 
 

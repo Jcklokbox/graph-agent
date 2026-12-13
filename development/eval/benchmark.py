@@ -9,7 +9,7 @@ after the first phase (adaptation is part of the task). Run from development/:
     python -m eval.benchmark --dev --seeds 4           # screening only (first 4 seeds)
     python -m eval.benchmark --held6                   # a held-out split (used once)
     python -m eval.benchmark --dev aut dist            # selected variants
-    python -m eval.benchmark --agent v11               # agents/v11.py (default)
+    python -m eval.benchmark --agent current           # graph_agent.Agent (default)
     python -m eval.benchmark --dev --kw '{"explore": 1.5}'
     python -m eval.benchmark --dev --set NAME=json     # set an agent module attribute
     python -m eval.benchmark --dev --out results/x.json  # per-seed results (eval.stats)
@@ -112,7 +112,7 @@ def brain_run(name, env_seed, brain_seed, agent, settings=None):
 
 
 def run(split, names=None, verbose=True, n_seeds=None, out=None, *,
-        agent="v11", settings=None, module_sets=None):
+        agent="current", settings=None, module_sets=None):
     settings = {} if settings is None else settings
     module_sets = {} if module_sets is None else module_sets
     all_names, seeds, eb, bb = SPLITS[split]
@@ -153,7 +153,7 @@ def run(split, names=None, verbose=True, n_seeds=None, out=None, *,
 
 def main(argv):
     settings = json.loads(argv[argv.index("--kw") + 1]) if "--kw" in argv else {}
-    agent = argv[argv.index("--agent") + 1] if "--agent" in argv else "v11"
+    agent = argv[argv.index("--agent") + 1] if "--agent" in argv else "current"
     module_sets = {}
     for i, a in enumerate(argv):
         if a == "--set":

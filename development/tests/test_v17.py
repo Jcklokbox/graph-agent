@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from agents.v12 import PosteriorGraph12
-from agents.v17 import Agent as V17
+from baselines.v12 import PosteriorGraph12
+from legacy.agents.v17 import Agent as V17
 from envs.family import World, WorldEnv, constant, hidden_hmm
 
 

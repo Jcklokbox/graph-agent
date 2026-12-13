@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from research.cue_coupling import compare_cues, coupling_bounds, matched_one_mass, pattern_bounds
 
 
@@ -54,7 +54,7 @@ class CueCouplingTests(unittest.TestCase):
         p = np.array([[[0., .5, 0.]]])
         proj = [(np.ones((1, 1)), p, np.empty(0), p)] * 2
         with (patch.object(h, 'all_transitions', return_value=trans),
-              patch('models.factor_rollout.factor_current', return_value=proj),
+              patch('graph_agent.planning.factor_current', return_value=proj),
               patch('research.cue_coupling.factor_current', return_value=proj)):
             report = compare_cues(f, np.r_[b, .5], np.full((5, h.J + 4), .5))
         np.testing.assert_array_equal(report['fixed'], [report['fixed'][0]] * 2)

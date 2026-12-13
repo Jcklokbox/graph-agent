@@ -21,7 +21,7 @@ from envs.phenomena import SETS
 from eval.phenomena import run_group
 from eval.predictive import run_one
 from harness.journal import append, load
-from models.factor import CANONICAL
+from graph_agent.world import CANONICAL
 from research.ar5_holdout import ROWS, SEEDS, FLOOR
 
 T1 = {'v1': (2000, .80), 'd2': (4000, .89), 'd3': (4000, .95)}

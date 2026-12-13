@@ -7,11 +7,11 @@ import pickle
 
 import numpy as np
 
-from agents.v60 import JointReward
+from graph_agent.reward import RewardMemory as JointReward
 from envs.tasks import VARIANTS
 from eval.scripts.ar6_adverse import build, run
 from eval.scripts.ar6_parent_projection import projected
-from models.factor_rollout import provisional_values
+from graph_agent.planning import provisional_values
 
 
 @contextmanager

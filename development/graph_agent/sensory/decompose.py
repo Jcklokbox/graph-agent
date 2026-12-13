@@ -30,9 +30,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from models.discovery import NeighborBank
-from models.kernels import binary_dependency_scores
-from models.online_hmm import PackedHMM
+from graph_agent.sensory.discovery import NeighborBank
+from graph_agent.sensory.kernels import binary_dependency_scores
+from graph_agent.sensory.online_hmm import PackedHMM
 
 KS = (2, 3, 4, 6)
 W, MIN_AGE, LOG_BF, REJECT, M, COOL = 500, 200, 3., 10., 6, 1500

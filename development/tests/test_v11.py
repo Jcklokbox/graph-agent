@@ -5,7 +5,7 @@ from itertools import permutations
 import random
 import unittest
 
-from agents.v11 import Cell, PosteriorGraph, Window, split_log_bf
+from baselines.v11 import Cell, PosteriorGraph, Window, split_log_bf
 
 
 def _probe(*args, **kw):

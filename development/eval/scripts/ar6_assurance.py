@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib
+import agents
 import json
 import os
 from pathlib import Path
@@ -15,12 +15,12 @@ from envs.family import WORLD_SETS, WorldEnv
 from envs.tasks import VARIANTS
 from eval.scripts.ar5_control_work import measure, warm
 from harness.beacon import cli
-from models.factor import CANONICAL, make_factor
+from graph_agent.world import CANONICAL, make_factor
 
 
 class NoLegacy:
     def find_spec(self, fullname, *args):
-        if fullname in {'agents.v11','agents.v12','models.context_tree'}:
+        if fullname in {'baselines.v11','baselines.v12','legacy.models.context_tree'}:
             raise AssertionError(f'legacy controller dependency: {fullname}')
 
 
@@ -33,13 +33,13 @@ def compare(model, tape):
         v=VARIANTS[tape]; env=v.make(12713)
         n,A,V=v.n_inputs,v.n_actions,11
         def step(a):return env.step(a)[0]
-    x=env.reset(); agent=importlib.import_module('agents.'+model).Agent(n,A,V,seed=113)
+    x=env.reset(); agent=agents.load(model).Agent(n,A,V,seed=113)
     f=agent.factor; passive=make_factor(CANONICAL,n,A,V,113)
     tape_rng=np.random.default_rng(7671); digest=hashlib.sha256(); plans=0
     for k in range(320):
         a=int(tape_rng.integers(A)); y=step(a)
         if k in (0,31,97,199,319):
-            u=tape_rng.random((5,f.J+3+int(f.reward_control)))
+            u=tape_rng.random((5,f.J+3+int(getattr(f, 'reward_control', True))))
             before=pickle.dumps(agent)
             q=f.two_step_values(x,u)
             np.testing.assert_array_equal(q,f.two_step_values(x,u))

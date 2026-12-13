@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from agents.v60 import JointReward
+from graph_agent.reward import RewardMemory as JointReward
 from eval.scripts.mode_coverage_probe import OverrideBudget, RevisionGate, coverage_action
 
 

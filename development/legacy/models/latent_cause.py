@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import numpy as np
 
-H_GRID = (.0003, .001, .003, .01, .03)
+from graph_agent.world import H_GRID
 
 
 class LatentCauseSMC:

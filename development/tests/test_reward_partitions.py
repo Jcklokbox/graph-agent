@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from eval.scripts.reward_change_probe import episode
 from research.reward_partitions import POOLED, Partition, fit, fixed_values, refit_arrivals
 

@@ -1,7 +1,7 @@
 import unittest
 
 import numpy as np
-from models.factor_reward import BoundedReward, conditional_draws
+from legacy.models.factor_reward import BoundedReward, conditional_draws
 
 
 class FactorRewardTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class FactorRewardTests(unittest.TestCase):
         np.testing.assert_array_equal(prior,b.mean);np.testing.assert_array_equal(v,b.cov)
 
     def test_action_history_keeps_controllable_dwell_out_of_exogenous_scope(self):
-        from models.factor import FactorModel
+        from legacy.models.factor import FactorModel
         m=FactorModel(4,2,3,0,N=3,lags=(0,),own_lags=(0,))
         m.attach_reward(action_roles=True)
         # Draw long dwell with two possible continuation actions. A truly tonic
@@ -57,7 +57,7 @@ class FactorRewardTests(unittest.TestCase):
 
     def test_process_continuation_uses_previous_not_next_action(self):
         from types import SimpleNamespace
-        from models.factor_rollout import process_after
+        from legacy.models.factor_rollout import process_after
 
         class HMM:
             b=np.array([.8,.2])
@@ -74,6 +74,6 @@ class FactorRewardTests(unittest.TestCase):
         np.testing.assert_array_equal(h.b,old)
 
     def test_nonempty_condition_with_tiny_probabilities(self):
-        from models.factor_reward import first_success
+        from legacy.models.factor_reward import first_success
         self.assertEqual(first_success(np.array([1e-30,2e-30]),.1),0)
         self.assertEqual(first_success(np.array([1e-30,2e-30]),.5),1)

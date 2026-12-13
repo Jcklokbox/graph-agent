@@ -2,10 +2,10 @@ import unittest
 
 import numpy as np
 
-from agents.v12 import PosteriorGraph12
-from agents.v15 import Agent as V15
+from baselines.v12 import PosteriorGraph12
+from legacy.agents.v15 import Agent as V15
 from envs.family import World, WorldEnv, constant, hidden_hmm
-from models.decompose import Decomposer
+from graph_agent.sensory.decompose import Decomposer
 
 
 def _world():

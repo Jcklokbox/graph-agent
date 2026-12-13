@@ -11,7 +11,7 @@ import time
 from envs.phenomena import US, VALUE
 from eval.phenomena import make
 from harness.journal import append, load
-from models.factor import CANONICAL
+from graph_agent.world import CANONICAL
 from research.ar5_holdout import ROWS, SEEDS
 
 

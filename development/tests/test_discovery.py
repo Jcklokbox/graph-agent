@@ -1,9 +1,9 @@
 import unittest
 import numpy as np
-from models.discovery import NeighborBank
-from models.kernels import copy_ancestor_rows, copy_ancestors, systematic_ancestry
-from models.factor import FactorModel
-from models.decompose import Decomposer
+from graph_agent.sensory.discovery import NeighborBank
+from graph_agent.sensory.kernels import copy_ancestor_rows, copy_ancestors, systematic_ancestry
+from graph_agent.world import FactorModel
+from graph_agent.sensory.decompose import Decomposer
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -108,7 +108,7 @@ class DiscoveryTests(unittest.TestCase):
 
 class WholeVectorNormalization(unittest.TestCase):
     def test_normalize_once_before_group_gathers(self):
-        from models.decompose import Decomposer
+        from graph_agent.sensory.decompose import Decomposer
 
         class CountedVector:
             def __init__(self, n):

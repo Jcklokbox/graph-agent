@@ -6,8 +6,8 @@ reconstructed into local arrays. This never prepares a real learning cache.
 from __future__ import annotations
 
 import numpy as np
-from models.decompose import Window
-from models.kernels import hmm_params, hmm_forward
+from graph_agent.sensory.decompose import Window
+from graph_agent.sensory.kernels import hmm_params, hmm_forward
 
 
 def scratch_params(h):
@@ -55,7 +55,7 @@ def process_current(d,x):
         for j,cs in d.cj.items():
             if not cs:
                 continue
-            from models.decompose import CONJ_PEN
+            from graph_agent.sensory.decompose import CONJ_PEN
             lw=np.array([0.]+[c.adv-CONJ_PEN for c in cs]);w=np.exp(lw-lw.max());w/=w.sum()
             def marginal(c,a):
                 if c.ho not in beliefs or c.hg not in beliefs:
@@ -119,3 +119,43 @@ def finite_marginal(w, q, slow, slow_p, quiet, indices):
         r=np.zeros(len(slow));r[slow]=slow_p
         mass*=np.prod(np.where(patterns[:,~retained_fast],r[slow_idx],1.-r[slow_idx]),axis=1)
     return patterns,mass/mass.sum()
+
+
+def first_success(product_probs, u):
+    """Bounded-work first-on draw from an independent pattern given nonempty."""
+    with np.errstate(divide='ignore'):
+        cdf = -np.expm1(np.cumsum(np.log1p(-product_probs)))
+    if not len(cdf) or cdf[-1] <= 0.:
+        raise ValueError('nonempty condition has zero probability')
+    return min(len(cdf)-1, int(np.searchsorted(cdf,u*cdf[-1],side='right')))
+
+
+def conditional_draws(pr, probs, slow, slow_p, quiet, uniforms):
+    """Sample the factor's product mixture, including its normalized quiet clock.
+
+    Uniform array supplies component, clock, first-success, and J emissions.
+    Its rows can be reused at alternate root actions as common random numbers.
+    """
+    J = len(slow)
+    weights = np.asarray(pr,float).reshape(-1)
+    flat = np.asarray(probs).reshape(-1,J)
+    cdf = np.cumsum(weights)
+    ind = np.minimum(len(cdf)-1,np.searchsorted(cdf,uniforms[:,0]*cdf[-1],side='right'))
+    rows = flat[ind]
+    draw = (uniforms[:,3:] < rows)
+    if slow.any():
+        draw[:,slow] = uniforms[:,3:][:,slow] < slow_p
+    fast = ~slow
+    if quiet and fast.any():
+        idle_by = np.prod(1.-flat[:,fast],axis=1)
+        idle = float(weights @ idle_by/cdf[-1])
+        # A zero-mass nonempty component would have undefined conditioning.
+        # With the factor's nondegenerate emissions this cannot occur for a
+        # positive-weight component (we never select unused zero-mass rows).
+        jj=np.flatnonzero(fast)
+        for i,u in enumerate(uniforms):
+            if u[1] < idle:
+                draw[i,jj]=False
+            else:
+                first=first_success(rows[i,jj],u[2]); draw[i,jj[:first]]=False; draw[i,jj[first]]=True
+    return draw.astype(float)

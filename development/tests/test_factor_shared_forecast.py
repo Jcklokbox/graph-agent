@@ -4,9 +4,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent
-from models.factor_rollout import provisional_values
-from models.kernels import factor_read
+from graph_agent import Agent
+from graph_agent.planning import provisional_values
+from graph_agent.sensory.kernels import factor_read
 
 
 class SharedForecastTests(unittest.TestCase):
@@ -49,7 +49,7 @@ class SharedForecastTests(unittest.TestCase):
         for relevant, expected_calls in ((0, 2), (1, 2), (4, 4)):
             h.evidence_type.fill(0.)
             h.evidence_type[0, 1:1 + relevant] = 100.
-            with (patch('models.factor_rollout.factor_current', return_value=projections) as project,
+            with (patch('graph_agent.planning.factor_current', return_value=projections) as project,
                   patch.object(h, 'likelihood', wraps=h.likelihood) as likelihood):
                 result = provisional_values(f, x, u, optimistic=False)
             self.assertEqual(likelihood.call_count, expected_calls)

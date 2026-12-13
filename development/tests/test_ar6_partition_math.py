@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from models.factor_information import log_marginal
+from graph_agent.information import log_marginal
 from research.ar6_partition_math import WindowEvidence
 
 

@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from models.factor_information import posterior_option
+from graph_agent.information import posterior_option
 
 
 class InformationTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class InformationTests(unittest.TestCase):
         self.assertAlmostEqual(posterior_option(q,reach,n,n,n,atom,0.),0.)
 
     def test_mixed_law_keeps_actual_within_atom_amounts(self):
-        from models.factor_information import mixed_atoms
+        from graph_agent.information import mixed_atoms
         pp,aa=mixed_atoms(np.array([0.,1.]),np.array([0.,1.]),np.array([1.,0.]),
                            np.array([.45,0.]),np.array([.2,.8]),0.)
         self.assertAlmostEqual(pp.sum(),1.)
@@ -31,7 +31,7 @@ class InformationTests(unittest.TestCase):
 
 class SignedSelectionTests(unittest.TestCase):
     def test_sensory_favorite_does_not_override_outcome_support(self):
-        from models.factor_event_reward import SignedSelection
+        from legacy.models.factor_event_reward import SignedSelection
         h=SignedSelection(5,2,1); h.slots[0]=0; h.anchors[0]=1
         h.context_t=100; h.context_x[[2,3]]=12; h.anchor_n[0]=40
         h.pair_on[0,[2,3]]=20; h.assoc[0,[2,3]]=[20.,10.]

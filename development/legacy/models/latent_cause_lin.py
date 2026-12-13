@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from models.latent_cause import LatentCauseSMC
+from legacy.models.latent_cause import LatentCauseSMC
 
 
 class LatentCauseLin(LatentCauseSMC):
@@ -316,7 +316,7 @@ class LatentCauseSubAddP(LatentCauseSubAdd):
 
     def __init__(self, emit, cues, us, **kw):
         super().__init__([], cues, us, **kw)
-        from models.latent_cause import H_GRID
+        from graph_agent.world import H_GRID
         self.pemit = list(emit)
         N, KP, J = self.N, self.K, len(self.pemit)
         self.hp = np.asarray(H_GRID)[self.rng.integers(len(H_GRID), size=N)]

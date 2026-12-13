@@ -1,5 +1,5 @@
 """Factor-only controller using the shared successor reward hypothesis (D-68)."""
-from agents.v21 import Agent as Controller
+from legacy.agents.v21 import Agent as Controller
 
 
 class Agent(Controller):

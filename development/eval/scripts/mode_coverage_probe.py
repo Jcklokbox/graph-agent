@@ -8,7 +8,7 @@ import json
 
 import numpy as np
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from envs.tasks import SPLITS, VARIANTS
 from eval.scripts.distal_contact_probe import ActionOverride, CLEAN, SEED
 
@@ -90,7 +90,7 @@ def continuation(checkpoint, start, steps, *, policy, sham_reset=False, limit=No
     agent, env, obs = deepcopy(checkpoint)
     agent.rng = ActionOverride(agent.rng)
     factor = agent.factor
-    head, original = factor.reward, factor.two_step_values
+    head, original = factor.reward, agent.plan
     if sham_reset:
         if not (head.slots >= 0).any():
             raise AssertionError('sham reset requires a learned controlled origin')
@@ -100,11 +100,11 @@ def continuation(checkpoint, start, steps, *, policy, sham_reset=False, limit=No
     gate = RevisionGate()
     original_switch = head._switch
 
-    def capture_switch(recalled, permutation=None):
+    def capture_switch(recalled):
         switches.append(t)
         if recalled:
             recalls.append(t)
-        original_switch(recalled, permutation)
+        original_switch(recalled)
         if budget is not None:
             budget.on_switch(recalled=recalled)
 
@@ -112,11 +112,12 @@ def continuation(checkpoint, start, steps, *, policy, sham_reset=False, limit=No
 
     def capture(x, uniforms, theta=None):
         nonlocal origin
-        q = original(x, uniforms, theta)
+        result = original(x, uniforms)
+        q = result.scores
         if (head.slots >= 0).any():
             origin = int(head.code(factor._bits(x)))
             if policy == 'off' or (budget is not None and not budget.remaining):
-                return q
+                return result
             witnessed = head.recent_trans[:, origin, :].any(axis=1)
             force = coverage_action(head.trans_total[:, origin], witnessed, q,
                                     policy='active' if policy == 'revisited' else policy)
@@ -126,9 +127,9 @@ def continuation(checkpoint, start, steps, *, policy, sham_reset=False, limit=No
                 force = None
             agent.rng.force = force
             agent.rng.repeat_witness = force is not None and bool(witnessed[force])
-        return q
+        return result
 
-    factor.two_step_values = capture
+    agent.plan = capture
     for t in range(start, start + steps):
         agent.rng.force, agent.rng.repeat_witness = None, False
         slots = head.slots.copy()

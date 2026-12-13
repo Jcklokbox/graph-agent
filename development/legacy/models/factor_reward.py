@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from itertools import combinations
 import numpy as np
+from graph_agent.sensory.projection import conditional_draws, first_success
 
 
 class BoundedReward:
@@ -133,44 +134,6 @@ class BoundedReward:
         self.cov[:,reset,:]=0.; self.cov[:,:,reset]=0.; self.cov[:,reset,reset]=1.
 
 
-def first_success(product_probs, u):
-    """Bounded-work first-on draw from an independent pattern given nonempty."""
-    with np.errstate(divide='ignore'):
-        cdf = -np.expm1(np.cumsum(np.log1p(-product_probs)))
-    if not len(cdf) or cdf[-1] <= 0.:
-        raise ValueError('nonempty condition has zero probability')
-    return min(len(cdf)-1, int(np.searchsorted(cdf,u*cdf[-1],side='right')))
-
-
-def conditional_draws(pr, probs, slow, slow_p, quiet, uniforms):
-    """Sample the factor's product mixture, including its normalized quiet clock.
-
-    Uniform array supplies component, clock, first-success, and J emissions.
-    Its rows can be reused at alternate root actions as common random numbers.
-    """
-    J = len(slow)
-    weights = np.asarray(pr,float).reshape(-1)
-    flat = np.asarray(probs).reshape(-1,J)
-    cdf = np.cumsum(weights)
-    ind = np.minimum(len(cdf)-1,np.searchsorted(cdf,uniforms[:,0]*cdf[-1],side='right'))
-    rows = flat[ind]
-    draw = (uniforms[:,3:] < rows)
-    if slow.any():
-        draw[:,slow] = uniforms[:,3:][:,slow] < slow_p
-    fast = ~slow
-    if quiet and fast.any():
-        idle_by = np.prod(1.-flat[:,fast],axis=1)
-        idle = float(weights @ idle_by/cdf[-1])
-        # A zero-mass nonempty component would have undefined conditioning.
-        # With the factor's nondegenerate emissions this cannot occur for a
-        # positive-weight component (we never select unused zero-mass rows).
-        jj=np.flatnonzero(fast)
-        for i,u in enumerate(uniforms):
-            if u[1] < idle:
-                draw[i,jj]=False
-            else:
-                first=first_success(rows[i,jj],u[2]); draw[i,jj[:first]]=False; draw[i,jj[first]]=True
-    return draw.astype(float)
 
 
 class DiagonalReward(BoundedReward):

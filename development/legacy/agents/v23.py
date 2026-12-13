@@ -1,5 +1,5 @@
 """Factor-only joint outcome and contextual reward prototype (D-70)."""
-from agents.v21 import Agent as Controller
+from legacy.agents.v21 import Agent as Controller
 
 
 class Agent(Controller):

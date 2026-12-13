@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from envs.family import World, WorldEnv, constant, hidden_hmm, noise
-from models.decompose import Decomposer
+from graph_agent.sensory.decompose import Decomposer
 
 
 class TestDecomposer(unittest.TestCase):

@@ -1,5 +1,5 @@
 """Control-plan isolation, observational-law parity and exact tiny enumeration."""
-import importlib
+import agents
 import os
 import pickle
 import subprocess
@@ -9,17 +9,17 @@ from unittest.mock import patch
 
 import numpy as np
 
-from models.factor import CANONICAL, FactorModel, make_factor
-from models.factor_projection import factor_current, finite_marginal
+from legacy.models.factor import CANONICAL, FactorModel, make_factor
+from graph_agent.sensory.projection import factor_current, finite_marginal
 from research.ar5_voi_fixture import Branch, exact_q
 
 
-CONTROLLERS=('v21','v22','v23','v28','v37','v38')
+CONTROLLERS=('current','v21','v22','v23','v28','v37','v38')
 
 
 def isolation_models():
     candidate=os.environ.get('FACTOR_ISOLATION_CANDIDATE')
-    return (*CONTROLLERS,candidate) if candidate else CONTROLLERS
+    return (*CONTROLLERS,candidate) if candidate and candidate not in (*CONTROLLERS, 'v60') else CONTROLLERS
 
 
 class FactorControlTests(unittest.TestCase):
@@ -52,16 +52,16 @@ class FactorControlTests(unittest.TestCase):
         q0,evsi=exact_q((Branch(.5,.2,(.2,.7)),Branch(.5,.2,(.85,.05))),1.)
         q1,_=exact_q((Branch(1.,.7,(.2,.7)),),1.)
         self.assertGreater(evsi,0.)
-        with patch('models.factor_projection.factor_current',return_value=iter(roots)):
+        with patch('graph_agent.sensory.projection.factor_current',return_value=iter(roots)):
             np.testing.assert_allclose(f.two_step_values([1.,0.,0.],u),[q0,q1],rtol=0,atol=1e-14)
 
     def test_virtual_rollouts_preserve_live_state_and_rng(self):
         for name in isolation_models():
-            cls=importlib.import_module(f'agents.{name}').Agent
+            cls=agents.load(name).Agent
             a=cls(6,2,5,seed=48,draws=2)
             rng=np.random.default_rng(81); x=rng.integers(0,2,6).astype(float)
             for i in range(9):
-                u=rng.random((2,a.factor.J+3+int(a.factor.reward_control)))
+                u=rng.random((2,a.factor.J+3+int(getattr(a.factor, 'reward_control', True))))
                 before=pickle.dumps(a)
                 q=a.factor.two_step_values(x,u)
                 self.assertEqual(before,pickle.dumps(a),name)
@@ -71,14 +71,14 @@ class FactorControlTests(unittest.TestCase):
     def test_legacy_modules_poisoned_before_import(self):
         code='''
 import sys
-import importlib
+import agents
 class Poison:
     def find_spec(self, fullname, *args):
-        if fullname in {"agents.v12", "agents.v11", "models.context_tree"}:
+        if fullname in {"baselines.v12", "baselines.v11", "legacy.models.context_tree"}:
             raise AssertionError("legacy controller dependency: " + fullname)
 sys.meta_path.insert(0,Poison())
 for name in sys.argv[1:]:
-    agent=importlib.import_module('agents.'+name).Agent(5,2,4,seed=2,draws=2)
+    agent=agents.load(name).Agent(5,2,4,seed=2,draws=2)
     x=[1.,0.,0.,0.,.5]
     for i in range(8):
         a=agent.step(x)
@@ -109,8 +109,8 @@ for name in sys.argv[1:]:
         self.assertAlmostEqual(mass[1]/1e-30,1.,places=13)
 
     def test_projected_control_tree_matches_explicit_atom_assimilation(self):
-        from models.factor_event_reward import DwellEventReward
-        from models.factor_rollout import provisional_values
+        from legacy.models.factor_event_reward import DwellEventReward
+        from legacy.models.factor_rollout import provisional_values
         f=FactorModel(3,2,2,0,N=2,lags=(0,),own_lags=(0,))
         h=f.reward=DwellEventReward(f.J,f.A,f.D)
         h.slots[:]=[0,-1];h.trans[:,:,0]=3.;h.trans[:,:,1]=2.
@@ -137,7 +137,7 @@ for name in sys.argv[1:]:
 
 
     def test_action_correlation_alone_does_not_make_a_pulse_actuator(self):
-        from models.factor_event_reward import DwellEventReward
+        from legacy.models.factor_event_reward import DwellEventReward
         h=DwellEventReward(6,3,2)
         rng=np.random.default_rng(841)
         # The pulse predicts an action under the collected policy, but cannot
@@ -154,7 +154,7 @@ for name in sys.argv[1:]:
         self.assertEqual(selected,{0,1,2})
 
     def test_relabelled_actuation_switches_without_inheriting_value_hypothesis(self):
-        from agents.v38 import RelabelledModeReward
+        from legacy.agents.v38 import RelabelledModeReward
         h=RelabelledModeReward(3,2,1);h.slots[0]=0
         h.trans[0,:,0]=240.;h.trans[1,:,1]=240.
         h.trans_total[:]=h.trans.sum(-1);h.control_mass[:2]=240.
@@ -170,7 +170,7 @@ for name in sys.argv[1:]:
         self.assertEqual(h.archive_mode['type_count'][1,15],240.)
 
     def test_signed_context_uses_observed_real_reward_atoms(self):
-        from models.factor_event_reward import SparseSignedReward
+        from legacy.models.factor_event_reward import SparseSignedReward
         h=SparseSignedReward(4,2,1); h.slots[0]=0
         h.anchors[0]=1;h.context_t=80;h.context_x[2]=11
         h.anchor_n[0]=20;h.pair_on[0,2]=10.;h.assoc[0,2]=15.

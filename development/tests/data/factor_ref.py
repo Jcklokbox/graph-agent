@@ -29,7 +29,7 @@ from itertools import combinations
 
 import numpy as np
 
-from models.latent_cause import H_GRID
+from graph_agent.world import H_GRID
 
 C_REG = 1.           # concentration: regime cell -> pooled cell
 C_GLOB = 1.          # concentration: pooled cell -> sub-configurations
@@ -48,7 +48,7 @@ class FactorModel:
         self.view = place == "view"  # r4: context inferred by a separate pathway (two views)
         self.proc = None
         if process:                  # F3: hidden processes (Decomposer groups, windows) as a member
-            from models.decompose import Decomposer
+            from graph_agent.sensory.decompose import Decomposer
             self.proc = Decomposer(n, A, v, seed, windows=True)
         self._pp = None              # process prediction for the last learned transition
         self.N, self.K, self.KP, self.k = N, K, K, k

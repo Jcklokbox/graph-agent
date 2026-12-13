@@ -1,8 +1,8 @@
 """Factor-only mode-aware event controller (D-92)."""
 from __future__ import annotations
 import numpy as np
-from models.factor_event_reward import ModeEventReward
-from models.factor import CANONICAL, make_factor
+from legacy.models.factor_event_reward import ModeEventReward
+from legacy.models.factor import CANONICAL, make_factor
 
 
 class SparseModeReward(ModeEventReward):

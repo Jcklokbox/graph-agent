@@ -98,10 +98,10 @@ class TestIsolation(unittest.TestCase):
         p = subprocess.Popen([sys.executable, "-m", "harness.staged", *ARGS, "--journal", ja],
                              cwd=snap, env=env, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL)
-        open(os.path.join(work, "models", "factor.py"), "a").write("\nX = 1\n")  # mid-run
+        open(os.path.join(work, "graph_agent", "world.py"), "a").write("\nX = 1\n")  # mid-run
         self.assertEqual(p.wait(timeout=160), 0)
-        shutil.copy(os.path.join(snap, "models", "factor.py"), os.path.join(work, "models"))
-        os.chmod(os.path.join(work, "models", "factor.py"), 0o644)
+        shutil.copy(os.path.join(snap, "graph_agent", "world.py"), os.path.join(work, "graph_agent"))
+        os.chmod(os.path.join(work, "graph_agent", "world.py"), 0o644)
         open(f, "w").write(src)
         self.assertEqual(tree_hash(work), h)
         self.assertEqual(run_staged(jb, cwd=snap, env=env).returncode, 0)
@@ -114,7 +114,7 @@ class TestVectorizedEquivalence(unittest.TestCase):
     def test_cached_T_bitwise(self):
         import numpy as np
         from eval.phenomena import run_group
-        from models import online_hmm
+        from graph_agent.sensory import online_hmm
 
         def t_ref(self, a):
             K = self.K
@@ -135,7 +135,7 @@ class TestVectorizedEquivalence(unittest.TestCase):
 
     def test_batched_hmm_matches_scalar_updates(self):
         import numpy as np
-        from models.online_hmm import OnlineHMM, update_population
+        from graph_agent.sensory.online_hmm import OnlineHMM, update_population
 
         rng = np.random.default_rng(0)
         specs = [(2, 1, 0), (2, 1, 0), (3, 2, 4), (3, 2, 4), (4, 2, 1)]
@@ -155,7 +155,7 @@ class TestVectorizedEquivalence(unittest.TestCase):
 
     def test_packed_fixed_lag_matches_scalar(self):
         import numpy as np
-        from models.online_hmm import OnlineHMM, PackedHMM
+        from graph_agent.sensory.online_hmm import OnlineHMM, PackedHMM
 
         rng = np.random.default_rng(42)
         for m, k in ((1, 2), (3, 4), (6, 6)):

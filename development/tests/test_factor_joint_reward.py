@@ -5,22 +5,22 @@ from unittest.mock import patch
 
 import numpy as np
 
-from agents.v60 import Agent, JointReward
+from graph_agent import Agent
+from graph_agent.reward import RewardMemory as JointReward
 from eval.scripts.ar6_parent_evidence import structure_scores
 from eval.scripts.ar6_parent_projection import real_atoms
 
 
 class JointRewardTests(unittest.TestCase):
     def test_controller_attaches_only_the_final_event_reward(self):
-        with patch('models.factor_reward.EventReward') as placeholder, \
-                patch('agents.v60.JointReward', wraps=JointReward) as factory:
+        with patch('legacy.models.factor_reward.EventReward') as placeholder, \
+                patch('graph_agent.agent.RewardMemory', wraps=JointReward) as factory:
             agent = Agent(5, 2, 4, seed=7)
         factor = agent.factor
         placeholder.assert_not_called()
         factory.assert_called_once_with(factor.J, factor.A, factor.D)
         self.assertIsInstance(factor.reward, JointReward)
-        self.assertTrue(factor.reward_event and factor.reward_control)
-        self.assertIsNone(factor.action_roles)
+        self.assertIs(agent.reward, factor.reward)
 
     def test_common_support_and_real_amplitudes(self):
         h=JointReward(4,2,1)
@@ -73,7 +73,8 @@ class JointRewardTests(unittest.TestCase):
         for action, amounts in enumerate(payoffs):
             for amount in amounts:
                 h.learn_joint(b, (), action, amount, b)
-        actual = h.constant_context_action_values(b, x, o)
+        selected = h.action_partition(b, x, o)
+        actual = selected.mean + selected.future
         p, u, means = [], [], []
         for amounts in payoffs:
             n, amount = np.full(h.B, 1. / h.B), h.center / h.B
@@ -112,15 +113,15 @@ class JointRewardTests(unittest.TestCase):
             arrival = np.eye(h.J)[action]
             for _ in range(5):
                 h.replay.append((b, action, .1 + .8 * action, arrival, x, o))
-        self.assertIsNone(h.constant_context_action_values(b, x, o))
+        self.assertIsNone(h.action_partition(b, x, o))
         h.replay.clear()
         for action in range(h.A):
             for reward in (.1, .9) * 3:
                 h.replay.append((b, action, reward, b, x, o))
-        self.assertIsNone(h.constant_context_action_values(b, x, o))
+        self.assertIsNone(h.action_partition(b, x, o).mean)
         h.replay.clear()
         h.replay.extend([(b, 0, .9, b, x, o)] * 8)
-        self.assertIsNone(h.constant_context_action_values(b, x, o))
+        self.assertIsNone(h.action_partition(b, x, o))
 
     def test_never_admit_unwitnessed_partition(self):
         h=JointReward(4,2,1);h.slots[0]=0;h.anchors[0]=1

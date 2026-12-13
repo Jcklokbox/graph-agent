@@ -1,10 +1,10 @@
 """Controlled event reward with sparse signed refinements and decision information."""
 import numpy as np
 
-from models.factor_context_reward import SignedContextualOpportunities
-from models.factor_information import SoftEventInformation
-from models.factor_regime_reward import RecurrentRegimes
-from models.factor_reward import ProvisionalEventReward
+from legacy.models.factor_context_reward import SignedContextualOpportunities
+from legacy.models.factor_information import SoftEventInformation
+from legacy.models.factor_regime_reward import RecurrentRegimes
+from legacy.models.factor_reward import ProvisionalEventReward
 
 
 class DwellEventReward(ProvisionalEventReward):

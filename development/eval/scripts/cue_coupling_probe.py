@@ -6,7 +6,7 @@ Uses forced prefixes and fixed Q, not the optimistic policy or qualification.
 import json
 from unittest.mock import patch
 
-from agents.v60 import Agent
+from graph_agent import Agent
 from envs.tasks import VARIANTS
 from eval.scripts import ar6_adverse
 from eval.scripts.reward_partition_probe import CASES

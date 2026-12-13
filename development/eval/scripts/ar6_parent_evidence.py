@@ -9,7 +9,7 @@ from envs.tasks import VARIANTS
 from eval.scripts.ar6_adverse import build, run
 from harness.beacon import cli
 from harness.journal import append
-from models.factor_information import log_marginal
+from graph_agent.information import log_marginal
 
 
 def structure_scores(h,c,common_window=False):

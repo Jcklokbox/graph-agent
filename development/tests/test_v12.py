@@ -21,7 +21,7 @@ class V12Smoke(unittest.TestCase):
         self.assertTrue(any(k[0] == "zeta" for k in b.m.eta))
 
     def test_voi_vanishes_with_a_clear_gap(self):
-        from agents.v12 import _voi
+        from baselines.v12 import _voi
         self.assertGreater(_voi(0., .2), .07)
         self.assertLess(_voi(.8, .2), 1e-4)
 

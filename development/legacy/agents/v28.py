@@ -1,5 +1,5 @@
 """Factor-only controlled reward-type likelihood (D-76)."""
-from agents.v21 import Agent as Controller
+from legacy.agents.v21 import Agent as Controller
 
 
 class Agent(Controller):

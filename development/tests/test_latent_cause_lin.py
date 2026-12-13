@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from models.latent_cause_lin import LatentCauseSub, LatentCauseSubAdd
+from legacy.models.latent_cause_lin import LatentCauseSub, LatentCauseSubAdd
 
 A, B, X, Y, CTX, US = range(6)
 
@@ -69,7 +69,7 @@ class TestMarkovContext(unittest.TestCase):
 
     def test_novel_context_renews(self):
         import numpy as np
-        from models.latent_cause_lin import LatentCauseSubAdd, LatentCauseSubAddM
+        from legacy.models.latent_cause_lin import LatentCauseSubAdd, LatentCauseSubAddM
 
         def x(a, c1, c3):
             return np.array([a, c1, c3, 0.])
@@ -93,7 +93,7 @@ class TestPlaceRegime(unittest.TestCase):
 
     def test_novel_place_renews(self):
         import numpy as np
-        from models.latent_cause_lin import LatentCauseSubAdd, LatentCauseSubAddP
+        from legacy.models.latent_cause_lin import LatentCauseSubAdd, LatentCauseSubAddP
 
         def x(a, c1, c3):
             return np.array([a, c1, c3, 0.])

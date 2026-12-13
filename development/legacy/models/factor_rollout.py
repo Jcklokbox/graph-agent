@@ -2,13 +2,13 @@
 from __future__ import annotations
 import numpy as np
 
-from models.factor_projection import factor_current, finite_marginal, scratch_lik, scratch_params, window_marg
-from models.factor_reward import conditional_draws
+from graph_agent.sensory.projection import factor_current, finite_marginal, scratch_lik, scratch_params, window_marg
+from graph_agent.sensory.projection import conditional_draws
 
 
 def process_after(d, x, previous, root=None):
     """Conditional HMM/window marginals, with the previous action in likelihood."""
-    from models.decompose import Window
+    from graph_agent.sensory.decompose import Window
     arr=np.asarray(x,float);initial=None if root is None else np.asarray(root,float)
     out=np.full((d.A,d.n),.5)
     for g in d.groups:

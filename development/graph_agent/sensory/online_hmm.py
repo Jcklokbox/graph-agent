@@ -196,7 +196,7 @@ class PackedHMM(OnlineHMM):
 
     def _refresh(self):
         if self._dirty:
-            from models.kernels import hmm_params
+            from graph_agent.sensory.kernels import hmm_params
             hmm_params(self.ntr, self.non, self.ntot, self.alpha, self.sticky, self.shrink,
                        self._trans, self._emit)
             self._dirty = False
@@ -210,12 +210,12 @@ class PackedHMM(OnlineHMM):
         return self._emit
 
     def forward(self, a, read):
-        from models.kernels import hmm_forward
+        from graph_agent.sensory.kernels import hmm_forward
         self._refresh()
         return hmm_forward(self.b, self._trans[a], self._emit, read)
 
     def score_learn(self, a, y, prior):
-        from models.kernels import hmm_step
+        from graph_agent.sensory.kernels import hmm_step
         self._refresh()
         score = hmm_step(y, a, prior, self.b, self._trans, self._emit, self._hb, self._ha,
                          self._hy, self._ix, self._age, self.ntr, self.non, self.ntot)

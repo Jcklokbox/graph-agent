@@ -1,8 +1,8 @@
 """Read-only one-cue ablation for the fixed v60 forecast on exact branches."""
 import numpy as np
 
-from models.factor_projection import factor_current, finite_marginal
-from models.factor_rollout import provisional_values
+from graph_agent.sensory.projection import factor_current, finite_marginal
+from graph_agent.planning import provisional_values
 
 
 def _tail_allocation(reach, prob, rank):

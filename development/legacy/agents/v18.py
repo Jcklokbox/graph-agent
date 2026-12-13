@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from agents.v17 import Agent as V17
-from agents.v12 import PosteriorGraph12
-from models.latent_cause_lin import LatentCauseSubAdd
+from legacy.agents.v17 import Agent as V17
+from baselines.v12 import PosteriorGraph12
+from legacy.models.latent_cause_lin import LatentCauseSubAdd
 
 K_SLOTS, SWAP, PARTICLES = 4, np.log(3.), 200
 
@@ -120,4 +120,4 @@ class Agent(V17):
         PosteriorGraph12.learn(self, next_obs, **kw)
 
 
-from agents.v17 import EPS, GAMMA  # noqa: E402
+from legacy.agents.v17 import EPS, GAMMA  # noqa: E402

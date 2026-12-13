@@ -21,8 +21,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from agents.v12 import PosteriorGraph12
-from models.decompose import Decomposer
+from baselines.v12 import PosteriorGraph12
+from graph_agent.sensory.decompose import Decomposer
 
 GAMMA, EPS = .995, 1e-4
 

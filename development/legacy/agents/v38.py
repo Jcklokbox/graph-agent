@@ -1,5 +1,5 @@
 """D-93: factor-only state transition evidence for motor relabeling."""
-from agents.v37 import Agent as Controller, SparseModeReward
+from legacy.agents.v37 import Agent as Controller, SparseModeReward
 
 
 class RelabelledModeReward(SparseModeReward):

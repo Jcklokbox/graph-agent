@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from models.factor import FactorModel
+from graph_agent.world import FactorModel
 
 
 def _run(steps=120, **kw):
@@ -67,7 +67,7 @@ class TestFactor(unittest.TestCase):
             self.assertEqual(len(set(ids)), len(ids))
 
     def test_canonical_prediction_is_idempotent_and_uses_dev_n(self):
-        from models.factor import CANONICAL, make_factor
+        from graph_agent.world import CANONICAL, make_factor
         from eval.predictive import make
 
         m = make(CANONICAL + "-N25", 5, 2, 4, 0)

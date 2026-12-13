@@ -64,7 +64,7 @@ class DecompAgent:
     """T2 adapter for the slice-3 witness (models/decompose.py; a predictor, action 0)."""
 
     def __init__(self, name, seed, n):
-        from models.decompose import Decomposer
+        from graph_agent.sensory.decompose import Decomposer
         self.d = Decomposer(n, N_ACT, VALUE, seed, windows=name != "decomp",
                             fast={"decompf": True, "decompr": "resid"}.get(name, False),
                             conj=name == "decompc")
@@ -88,7 +88,7 @@ class FactorAgent:
     """Read out the canonical factor predictor at action zero."""
 
     def __init__(self, name, seed, n):
-        from models.factor import make_factor
+        from graph_agent.world import make_factor
         self.m = make_factor(name, n, N_ACT, VALUE, seed)
         self.x = None
 
@@ -138,9 +138,9 @@ def make(name, seed, n):
     if name.startswith("lc-sub"):
         # D-17: sticky-CRP causes x structure averaging over parent sets of size <= 2;
         # anonymous cues = all other channels, nothing emitted (as lc-anon).
-        from models.latent_cause_lin import LatentCauseSub, LatentCauseSubAdd
+        from legacy.models.latent_cause_lin import LatentCauseSub, LatentCauseSubAdd
         others = [c for c in range(n) if c not in (US, VALUE)]
-        from models.latent_cause_lin import LatentCauseSubAddM, LatentCauseSubAddP
+        from legacy.models.latent_cause_lin import LatentCauseSubAddM, LatentCauseSubAddP
         cls = LatentCauseSubAdd if name.startswith("lc-sub-add") else LatentCauseSub
         if name.startswith("lc-sub-add-M"):          # F-11: Markov emission of all other channels
             cls = LatentCauseSubAddM
@@ -153,7 +153,7 @@ def make(name, seed, n):
     if name.startswith("lc-lin"):
         # D-17: additive US model per latent cause; anonymous cues = all other channels;
         # lc-lin emits all other channels (each cause also models them), lc-lin-x emits none.
-        from models.latent_cause_lin import LatentCauseLin
+        from legacy.models.latent_cause_lin import LatentCauseLin
         others = [c for c in range(n) if c not in (US, VALUE)]
         return LatentCauseLin(emit=[] if name.endswith("-x") else others, cues=others, us=US,
                               hazard=None, n=1000, seed=seed)
@@ -161,13 +161,13 @@ def make(name, seed, n):
         # D-16: no role knowledge — no emitted features, no home channel; the US is predicted
         # from the configuration of ALL other channels (what an agent predicting every channel
         # would do for this one); causes are inferred from contingency changes only.
-        from models.latent_cause import LatentCauseSMC
+        from legacy.models.latent_cause import LatentCauseSMC
         others = [c for c in range(n) if c not in (US, VALUE)]
         return LatentCauseSMC(emit=[], cues=others, us=US, hazard=None, n=1000, seed=seed)
     if name.startswith("lc"):
         # lc[-f][-H][-h<hazard>]: f = home steps not emitted by the box context,
         # H = hierarchical prior over contexts (E: on the emitted features only), h = fixed hazard (default: learned on a grid)
-        from models.latent_cause import LatentCauseSMC
+        from legacy.models.latent_cause import LatentCauseSMC
         parts = name.split("-")[1:]
         h = next((float(p[1:]) for p in parts if p.startswith("h") and len(p) > 1), None)
         return LatentCauseSMC(emit=[c for c in range(n) if c not in (US, VALUE)],
