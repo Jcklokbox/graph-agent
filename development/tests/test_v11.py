@@ -510,29 +510,32 @@ class PosteriorGraphTests(unittest.TestCase):
             from envs.tasks import BlindGateEnv, Relabel
         except ImportError:
             self.skipTest("numpy not available")
+        # The reference trajectory is identical across all 36 relabellings.
+        # Generate it here, once. Each other learner still acts in its own world.
+        e0, b0 = BlindGateEnv(seed=88), PosteriorGraph(12, 3, 11, seed=19)
+        x0, rng = e0.reset(), random.Random(901)
+        reference = []
+        for _ in range(20):
+            noise = [rng.random() for _ in range(3)]
+            a0 = b0.step(x0, tie_noise=noise)
+            x0, r0, _, _ = e0.step(a0)
+            reference.append((noise, a0, x0.copy(), r0))
+            b0.learn(x0)
+
         for s3 in permutations(range(3)):
             for action_map in permutations(range(3)):
                 inverse = [action_map.index(i) for i in range(3)]
-                e0, e1 = BlindGateEnv(seed=88), BlindGateEnv(seed=88)
-                x0, x1 = e0.reset(), e1.reset()
-                b0, b1 = PosteriorGraph(12, 3, 11, seed=19), PosteriorGraph(12, 3, 11, seed=19)
-                rng, wrapper = random.Random(901), Relabel(e1, tuple(s3) + (3, 4, 5, 6, 7),
-                                                           action_map)
-                for _ in range(20):
-                    noise = [rng.random() for _ in range(3)]
-                    noise1 = [0.] * 3
-                    for a in range(3):
-                        noise1[inverse[a]] = noise[a]
-                    a0 = b0.step(x0, tie_noise=noise)
+                e1, b1 = BlindGateEnv(seed=88), PosteriorGraph(12, 3, 11, seed=19)
+                x1 = e1.reset()
+                wrapper = Relabel(e1, tuple(s3) + (3, 4, 5, 6, 7), action_map)
+                for noise, a0, x0n, r0 in reference:
+                    noise1 = [noise[a] for a in action_map]
                     a1 = b1.step(wrapper.map(x1), tie_noise=noise1)
                     self.assertEqual(a1, inverse[a0])
-                    x0n, r0, _, _ = e0.step(a0)
-                    x1n, r1, _, _ = e1.step(action_map[a1])
+                    x1, r1, _, _ = e1.step(action_map[a1])
                     self.assertEqual(r0, r1)
-                    self.assertTrue(np.array_equal(wrapper.map(x0n), wrapper.map(x1n)))
-                    b0.learn(x0n)
-                    b1.learn(wrapper.map(x1n))
-                    x0, x1 = x0n, x1n
+                    self.assertTrue(np.array_equal(wrapper.map(x0n), wrapper.map(x1)))
+                    b1.learn(wrapper.map(x1))
 
 
 if __name__ == "__main__":

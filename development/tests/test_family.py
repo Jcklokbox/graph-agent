@@ -17,12 +17,14 @@ def _brute_force_predictive(world, xs, actions):
         x = np.asarray(x) > .5
         return float(np.prod(np.where(x, emit[s], 1. - emit[s])))
 
+    # Every path uses the same emission likelihood for a given time and hidden state.
+    likelihood = [[lik(s, x) for s in range(N)] for x in xs]
     num = np.zeros(world.n_channels)
     den = 0.
     for path in itertools.product(range(N), repeat=len(xs) + 1):
-        w = init[path[0]] * lik(path[0], xs[0])
+        w = init[path[0]] * likelihood[0][path[0]]
         for t in range(1, len(xs)):
-            w *= trans[actions[t - 1], path[t - 1], path[t]] * lik(path[t], xs[t])
+            w *= trans[actions[t - 1], path[t - 1], path[t]] * likelihood[t][path[t]]
         if w == 0.:
             continue
         w *= trans[actions[len(xs) - 1], path[len(xs) - 1], path[len(xs)]]

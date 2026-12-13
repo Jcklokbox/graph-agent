@@ -132,6 +132,105 @@ The `lock` and `run` commands and AR-7-specific calibration scripts were
 retired. Restore the frozen v60 source revision above to inspect how the
 original run was executed, not to reuse its cohort as independent evidence.
 
+## Exposed question: what should one failed expectation change?
+
+Local research only. The [prototype](../development/research/revision.py)
+and [door comparison](../development/eval/scripts/door_probe.py) are not
+part of the installed controller. No blind or historical gate is used.
+[Follow-up: which experiences belong together?](DISCOVERY.md)
+
+**Prediction fixed before scoring.** A learner that combines a long-term
+estimate, a short-memory estimate and single-sensor estimates may respond
+differently to an isolated failure, a lasting reversal and a cue-dependent
+change. A table keyed by every sensor, a pooled estimator, a recent-only
+estimator, win-stay/lose-shift, two family ablations and the unmodified
+controller are competitors. All act freely and see only their chosen payoff.
+
+There are 60 blocks (seeds 0 to 59), balancing both door labels, three
+signal positions and both signal polarities. In each block, three worlds
+share stimuli, lapses and learner seeds. The winning door usually pays
+with probability .8, its rival .2. At trial 24 all three worlds deliver
+the same contrary outcome for either possible action. In one it is a
+one-off lapse; in another the good door changes permanently; in the third
+it follows a signal, which changes at trial 24. The signal first returns
+at trial 48. The last two worlds then have identical observed histories
+and require opposite actions: paired first-return accuracy is **exactly
+one half** for any policy using only that information and the same random
+stream. This is an integrity check, not an achievement.
+
+After 48 more trials with the signal balanced and interleaved, probe four
+combinations of the signal and one nuisance bit from the same pre-outcome
+snapshot. No probe receives feedback. The primary count is the number of
+blocks with **all eight** actions correct across the reversal and cue
+worlds, not a count of independent probe trials. Also report correct
+stable behavior, spurious sensitivity to nuisance, and actual payoffs
+during re-exposure. An explanation is insufficient if it needs a lucky
+time correlation or changes its mind on irrelevant cues.
+
+Keep an extra family as a hypothesis only if it improves that joint
+count over its ablation. If a simpler comparator does as well with no
+worse stable count or re-exposure return, prefer the simpler account.
+Treat a trade-off as a trade-off. These are descriptive checks on a
+single constructed scene, not model selection on fresh data.
+
+**Observed on this design.** A pass in a single world requires four
+correct choices, one per combination of signal and distractor. The joint
+column requires all four in **both** reversal and signal worlds. Counts
+are out of 60. Payoff is the mean actual binary outcome during trials
+48–95, equally weighting all three worlds.
+
+| Learner | Joint | Isolated lapse | Reversal | Signal | Payoff |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unmodified controller | 0 | 27 | 31 | 0 | .4980 |
+| Stay on success, swap on failure | 0 | 49 | 49 | 0 | .6209 |
+| Pool all history | 0 | 59 | 25 | 0 | .5668 |
+| Last eight trials | 0 | 59 | 58 | 0 | .6922 |
+| Full sensor table | 4 | 53 | 4 | 54 | .6992 |
+| Mixture without single-sensor rules | 0 | 60 | 59 | 0 | .6949 |
+| Mixture without short memory | 32 | 59 | 33 | 59 | .7297 |
+| Full mixture | **55** | 59 | 55 | 60 | **.7840** |
+
+Each rule estimates success separately per action from counts with a
+half-count prior. Only the chosen outcome is observed. Before updating
+counts, the rule earns weight according to the probability it assigned to
+that outcome. Averaging the forecasts is useful here: over the same blocks,
+the full mixture passed 24 joint cases that the no-recent variant missed,
+and lost one the latter passed. But on reversal alone, omitting cue rules
+earned **.807** rather than **.747**. Learning a signal when a change
+merely coincides with it can cost real rewards.
+
+**Why the current controller struggled (post-hoc replay).** Of 8,640 real
+choices during trials 48–95, 8,348 were exact ties. In the signal world
+all 240 final probes tied. Actions affect payoffs, not the visible bits.
+The [direct action split](../development/graph_agent/reward.py) requires
+an unchanged context; it was never eligible on those real choices or
+probes. Without a control slot or a relevant residual cue the planner
+compares identical destinations. Zero joint passes does **not** mean zero
+successful actions.
+
+This is a small contextual bandit with a preselected menu of explanations.
+It does not show discovery of new concepts, causal identification, or
+transfer to longer action sequences. The original controller has not been
+replaced. A research direction worth carrying forward is to learn about
+the payoff of an action **even when it changes no external sensor**.
+
+From `development/` with the normal dependencies:
+
+```sh
+python -m eval.scripts.door_probe --example 0
+python -m eval.scripts.door_replay
+python -m eval.scripts.door_probe --workers 4 --save /tmp/door-replication
+```
+
+The example prints actual estimates and leading rule weights, not a cause
+label. Add `--json` for all rules. Trial numbers start at zero. The [replay](../development/eval/scripts/door_replay.py)
+recomputes the [summary](../development/results/doors/summary.json) from
+the [journal](../development/results/doors/episodes.jsonl) and rechecks
+the original controller against it. A fresh local run requires a new
+output directory. The hypothesis, learner and schedule were fixed in local
+commit `eec372a389764a31d8f7250e58b63f851f9f61b2` before scoring. All
+these cases are now exposed, not a qualification cohort.
+
 ## Historical notes
 
 The following are **previous research records**, not instructions or
