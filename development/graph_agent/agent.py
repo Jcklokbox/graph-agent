@@ -5,7 +5,7 @@ import numpy as np
 from .decision import Decision, Plan
 from .planning import plan
 from .reward import RewardMemory
-from .world import CANONICAL, make_factor
+from .world import active_model
 
 
 class Agent:
@@ -16,7 +16,7 @@ class Agent:
     """
 
     def __init__(self, n_inputs, n_actions, value_index, seed=0, *, draws=5, posterior=False):
-        self.factor = make_factor(CANONICAL, n_inputs, n_actions, value_index, seed)
+        self.factor = active_model(n_inputs, n_actions, value_index, seed)
         self.factor.reward = RewardMemory(self.factor.J, n_actions, self.factor.D)
         self.rng = np.random.default_rng(np.random.SeedSequence([seed, 541]))
         self.draws = draws

@@ -6,6 +6,7 @@ publishes the selected statistics. Planning never changes them.
 """
 
 from typing import NamedTuple
+
 import numpy as np
 from numba import njit
 

@@ -39,17 +39,15 @@ def build(variant, seed, arm):
     if arm == 'reference':
         return Agent(variant.n_inputs, variant.n_actions, 11, seed=seed)
 
-    def factor(name, n, actions, value, seed):
-        if name != CANONICAL:
-            raise ValueError(name)
+    def factor(n, actions, value, seed):
         if arm == '32-particles':
-            return make_factor(f'{name}-N32', n, actions, value, seed)
+            return make_factor(f'{CANONICAL}-N32', n, actions, value, seed)
         if arm == 'no-process':
             return FactorModel(n, actions, value, seed, N=200, lags=range(5),
                                own_lags=(0, 1, 2), k=5, process=False, cond=True)
         raise ValueError(arm)
 
-    with patch('graph_agent.agent.make_factor', factor):
+    with patch('graph_agent.agent.active_model', factor):
         return Agent(variant.n_inputs, variant.n_actions, 11, seed=seed)
 
 

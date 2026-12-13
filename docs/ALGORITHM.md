@@ -1,58 +1,49 @@
-# Standalone specification of an online controller
+# How the controller works
 
-“v60” is a label for the reference algorithm defined below (five draw rows,
-no posterior parameter sampling, 200 particles). The specification is
-self-contained. No source tree, prior agent, task glossary, or external data
-is needed. Sections 1–8 define behavior; §9 supplies numerical checks.
+The controller must choose actions from anonymous observations. The only
+distinguished input is the reward coordinate in the *next* observation.
+The implementation approximates a two-step decision, not an optimal policy
+over an unbounded future. This document specifies the live default
+(200 particles, five draw rows, no posterior parameter sampling).
 
-## Review brief (not part of the algorithm)
+### Follow one transition
 
-**Problem.** At each step a learner receives a vector of anonymous sensor
-values, with one distinguished utility coordinate, and chooses one action
-from a finite set. It then observes the next vector and learns online. The
-environment may contain delayed effects, partially observed dynamics, and
-abrupt changes. The learner receives no task identifier, latent state,
-future observation, or externally supplied sensor role. The aim of a
-redesign is to maintain or improve utility over repeated interactions,
-including adaptation after a change, at lower computational or structural
-cost. Neither the two-step planning score nor a particular benchmark is the
-ultimate objective. The algorithm below is the reference, not a list of
-mechanisms a redesign must keep.
+1. **Notice what can change.** A sensor earns a control bit when the next
+   bit depends sufficiently on the action. Its bit pattern is a compact
+   destination code, not a label for a hidden state. Remaining cues can
+   predict reward without being controllable.
+2. **Ask where each action leads.** If the sensory context never changes,
+   compare pooled and action-specific reward distributions first. Otherwise
+   predict a distribution over destinations and the reward at each one.
+3. **Choose the second action after seeing the first result.** For example,
+   if two equally likely outcomes give continuation values `(.9,.1)` and
+   `(.1,.9)`, seeing the outcome before choosing is worth `.9`, not `.5`.
+   This is the difference between `E[max]` and `max E`. Imagined observations
+   never enter real memory.
+4. **Compare two routes.** One permits optimistic offers and a pull towards
+   well-scoring destinations. The other holds the reward law fixed apart
+   from the simulated atom update and can add the value of information on
+   later occasions. Keep the larger score; these are not additive bonuses.
+5. **Observe one real consequence.** First update reward and transition
+   memory with the *prior* sensory history; only then advance the sensory
+   history, update the process experts and filter the latent regimes.
 
-**Review request.** Find the smallest changes with the largest justified
-benefit. Work from the equations and operation order, not from the names of
-the components. In particular, look for repeated sufficient statistics,
-reductions that can be eliminated, decisions invariant to parts of their
-input, and dependencies discarded when one calculation feeds another.
-Separate proposals into:
+### Connect formulas to execution
 
-- **Exact simplifications:** specify the before/after calculation, the
-  assumptions under which they are identical, and whether equality is
-  algebraic, action-level with a fixed seed, or bitwise. Preserve the
-  public transition and RNG semantics if claiming identical actions.
-- **Behavioral changes:** give a concrete case where the reference and the
-  replacement differ, explain which existing rule is replaced, and give a
-  minimal case that would falsify the claimed benefit. Preserve the online
-  interface and do not add environment labels or privileged observations.
+| Question | Entry point | Specification |
+| --- | --- | --- |
+| Who owns the step, seed and pending action? | [Agent](../development/graph_agent/agent.py) | [§1](#1-conventions-and-public-transition), [§2](#2-initial-state) |
+| What might the uncontrolled channels look like? | [Decomposer](../development/graph_agent/sensory/decompose.py), [factor_current](../development/graph_agent/sensory/projection.py) | [§3](#3-process-bank), [§4](#4-sensory-law) |
+| Which real observations count? | [RewardMemory.learn_joint](../development/graph_agent/reward.py) | [§5](#5-reward-learning) |
+| Which cue or cue pair explains the payoff? | [partitions](../development/graph_agent/partitions.py), [information](../development/graph_agent/information.py) | [§6](#6-reward-readout) |
+| Why this action instead of another? | [plan](../development/graph_agent/planning.py), [Decision](../development/graph_agent/decision.py) | [§7](#7-action-values) |
+| How does the actual outcome update the predictor? | [FactorModel.learn_sensory](../development/graph_agent/world.py) | [§8](#8-real-sensory-update) |
+| How can I reproduce a choice? | [example](../development/graph_agent/__main__.py), [decision tests](../development/tests/test_decisions.py) | [§9](#9-numerical-conformance) |
 
-For each proposal state what can be deleted, effects on worst-case and
-common-case work and retained state, and the simplest meaningful check.
-The input sequences in §9 check implementation agreement, not policy
-quality. If the specification allows multiple implementations with
-different actions, report the first ambiguous step instead of guessing.
-Independent implementation parity has not been certified.
-
-## Algorithm
-
-1. [Conventions and public transition](#1-conventions-and-public-transition)
-2. [Initial state](#2-initial-state)
-3. [Process bank](#3-process-bank)
-4. [Sensory law](#4-sensory-law)
-5. [Reward learning](#5-reward-learning)
-6. [Reward readout](#6-reward-readout)
-7. [Action values](#7-action-values)
-8. [Real sensory update](#8-real-sensory-update)
-9. [Numerical conformance](#9-numerical-conformance)
+The sections below need no other documents. A change to a threshold,
+choice set, information pattern, tie convention or draw order is a change
+to the policy, even if a benchmark average stays the same. The numerical
+vectors test agreement, not optimality or independent implementation parity.
 
 ## 1. Conventions and public transition
 

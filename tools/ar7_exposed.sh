@@ -4,7 +4,7 @@ m=$2
 w=$3
 # Compile the bounded count kernel and verify the independent arithmetic and
 # actual frozen replay fixture before drawing any closed-loop conclusions.
-if [ "$m" = v60 ]; then
+if [ "$m" = current ] || [ "$m" = v60 ]; then
   python -m unittest -v tests.test_factor_joint_reward > "$root/joint-unit.log" 2>&1
   python -m eval.scripts.ar7_joint_fixture "$root/joint-fixture.json"
 fi

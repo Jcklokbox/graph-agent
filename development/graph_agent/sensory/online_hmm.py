@@ -1,5 +1,4 @@
-"""Probe model for slice 1: an online-learned hidden Markov model over binary
-channels (not an agent; a predictor for tier T1).
+"""Online hidden Markov model for binary channels, used by the process expert.
 
 Generative model (one process, K hidden states):
     z_{t+1} ~ T_a[z_t, :]                      a = the action taken at t
@@ -20,27 +19,39 @@ Action dependence: T_a = (n_a + c * Tbar) / (n_a.sum + c), where Tbar is the
 action-pooled transition estimate (shrinkage towards "the action does not
 matter"). Cost per step O(L K^2 + K m).
 """
+
 from __future__ import annotations
 
 import numpy as np
 
 
 class OnlineHMM:
-    def __init__(self, n_channels, n_actions, K=8, lag=4, decay=1., alpha=.2,
-                 sticky=2., shrink=2., seed=0, exclude=()):
+    def __init__(
+        self,
+        n_channels,
+        n_actions,
+        K=8,
+        lag=4,
+        decay=1.0,
+        alpha=0.2,
+        sticky=2.0,
+        shrink=2.0,
+        seed=0,
+        exclude=(),
+    ):
         rng = np.random.default_rng(seed)
         self.K, self.m, self.A, self.L = K, n_channels, n_actions, lag
         self.decay, self.alpha, self.sticky, self.shrink = decay, alpha, sticky, shrink
         self.ntr = np.zeros((n_actions, K, K))
         self._eye = sticky * np.eye(K)
-        self._Ec = None        # E() cache
-        self._Tc = {}          # T(a) cache; cleared whenever ntr changes (only in _learn_oldest)
-        self.non = rng.random((K, n_channels)) * .5 + .25      # symmetry breaking
+        self._Ec = None  # E() cache
+        self._Tc = {}  # T(a) cache; cleared whenever ntr changes (only in _learn_oldest)
+        self.non = rng.random((K, n_channels)) * 0.5 + 0.25  # symmetry breaking
         self.ntot = np.ones(K)
         self.b = None
-        self.buf = []          # (alpha_prev, action, y) of the last L+1 transitions
+        self.buf = []  # (alpha_prev, action, y) of the last L+1 transitions
         self.exclude = list(exclude)
-        self._lc = {}          # current-emission likelihoods for binary observations
+        self._lc = {}  # current-emission likelihoods for binary observations
 
     # ------------------------------------------------------------ parameters
     def T(self, a):
@@ -57,11 +68,11 @@ class OnlineHMM:
         """Emission matrix (read-only, cached until non/ntot change in _learn_oldest)."""
         e = self._Ec
         if e is None:
-            e = self._Ec = (self.non + .5) / (self.ntot[:, None] + 1.)
+            e = self._Ec = (self.non + 0.5) / (self.ntot[:, None] + 1.0)
         return e
 
     def _lik(self, y, E):
-        bits = np.asarray(y) > .5
+        bits = np.asarray(y) > 0.5
         key = bits.tobytes()
         cached = self._lc.get(key)
         if cached is not None and E is self._Ec:
@@ -70,9 +81,9 @@ class OnlineHMM:
 
     def _lik_many(self, bits, E):
         # Batch over observations; keep the scalar channel reduction order.
-        L = np.where(bits[:, None, :], E, 1. - E)
+        L = np.where(bits[:, None, :], E, 1.0 - E)
         if self.exclude:
-            L[:, :, self.exclude] = 1.
+            L[:, :, self.exclude] = 1.0
         ll = np.exp(np.log(np.maximum(L, 1e-300)).sum(-1))
         if E is self._Ec:
             self._lc.update((b.tobytes(), v) for b, v in zip(bits, ll))
@@ -102,7 +113,7 @@ class OnlineHMM:
         beta = np.ones(self.K)
         Ts = [self.T(a) for _, a, _ in self.buf]
         if len(self.buf) > 1:
-            bits = np.asarray([y for _, _, y in self.buf[:-1]]) > .5
+            bits = np.asarray([y for _, _, y in self.buf[:-1]]) > 0.5
             liks = self._lik_many(bits, E)
         else:
             liks = [latest]
@@ -113,7 +124,7 @@ class OnlineHMM:
         xi = prev[:, None] * Ts[0] * (liks[0] * beta)[None, :]
         xi /= xi.sum()
         g = xi.sum(0)
-        if self.decay < 1.:
+        if self.decay < 1.0:
             self.ntr *= self.decay
             self.non *= self.decay
             self.ntot *= self.decay
@@ -133,7 +144,7 @@ def update_population(entries, a):
     """
     buckets = {}
     for h, y, prior, lik in entries:
-        if len(h.buf) != h.L or h.decay != 1. or h.exclude:
+        if len(h.buf) != h.L or h.decay != 1.0 or h.exclude:
             h.update(a, y, prior=prior, lik=lik)
         else:
             buckets.setdefault((h.K, h.m, h.L), []).append((h, y, prior, lik))
@@ -150,9 +161,9 @@ def update_population(entries, a):
             h.b = b
         Ts = np.asarray([[h.T(ac) for _, ac, _ in h.buf] for h in hs])
         if L:
-            bits = np.asarray([[y for _, _, y in h.buf[:-1]] for h in hs]) > .5
+            bits = np.asarray([[y for _, _, y in h.buf[:-1]] for h in hs]) > 0.5
             E = np.asarray([h.E() for h in hs])[:, None]
-            v = np.where(bits[:, :, None], E, 1. - E)
+            v = np.where(bits[:, :, None], E, 1.0 - E)
             liks = np.exp(np.log(np.maximum(v, 1e-300)).sum(-1))
             beta = (Ts[:, L] @ np.asarray(latest)[..., None])[..., 0]
             beta /= beta.sum(-1, keepdims=True)
@@ -197,8 +208,10 @@ class PackedHMM(OnlineHMM):
     def _refresh(self):
         if self._dirty:
             from graph_agent.sensory.kernels import hmm_params
-            hmm_params(self.ntr, self.non, self.ntot, self.alpha, self.sticky, self.shrink,
-                       self._trans, self._emit)
+
+            hmm_params(
+                self.ntr, self.non, self.ntot, self.alpha, self.sticky, self.shrink, self._trans, self._emit
+            )
             self._dirty = False
 
     def T(self, a):
@@ -211,14 +224,30 @@ class PackedHMM(OnlineHMM):
 
     def forward(self, a, read):
         from graph_agent.sensory.kernels import hmm_forward
+
         self._refresh()
         return hmm_forward(self.b, self._trans[a], self._emit, read)
 
     def score_learn(self, a, y, prior):
         from graph_agent.sensory.kernels import hmm_step
+
         self._refresh()
-        score = hmm_step(y, a, prior, self.b, self._trans, self._emit, self._hb, self._ha,
-                         self._hy, self._ix, self._age, self.ntr, self.non, self.ntot)
+        score = hmm_step(
+            y,
+            a,
+            prior,
+            self.b,
+            self._trans,
+            self._emit,
+            self._hb,
+            self._ha,
+            self._hy,
+            self._ix,
+            self._age,
+            self.ntr,
+            self.non,
+            self.ntot,
+        )
         self._age = min(self._age + 1, self.L + 1)
         self._ix = (self._ix + 1) % (self.L + 1)
         self._dirty = self._age > self.L
@@ -228,25 +257,3 @@ class PackedHMM(OnlineHMM):
         if prior is None:
             prior, _ = self.forward(a, False)
         self.score_learn(a, np.asarray(y, float), prior)
-
-
-class OnlineHMMPredictor:
-    """T1 adapter: predict(x, a) / learn(x, a, y) on the shared stream."""
-    KW = {}
-
-    def __init__(self, n, A, v, seed=0):
-        self.h = OnlineHMM(n, A, seed=seed, exclude=[v], **self.KW)
-        self.started = False
-
-    def predict(self, x, a):
-        if not self.started:
-            self.h.observe(x)
-            self.started = True
-        return self.h.predict(a)
-
-    def learn(self, x, a, y):
-        self.h.update(a, y)
-
-
-def make_predictor(name, **kw):
-    return type(name, (OnlineHMMPredictor,), {"KW": kw})

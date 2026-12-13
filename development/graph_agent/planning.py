@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from .decision import Alternative, Plan
+from .decision import Alternative, Arrival, Plan
 from .information import repeated_option
 from .partitions import Split, paired_offer
 from .reward import ActionPartition, RewardMemory, Rule
@@ -29,7 +29,7 @@ def plan(model, observation, uniforms) -> Plan:
 
     root = _root(memory, bits, model.hist, features, onsets)
     branches = _continuations(model, observation, uniforms, root)
-    return _compare(memory, root, branches, split)
+    return _compare(memory, root, branches, split, model.ch)
 
 
 def _action_plan(split: ActionPartition) -> Plan:
@@ -46,12 +46,14 @@ def _action_plan(split: ActionPartition) -> Plan:
             optimistic=float(score),
             fixed=None,
             option=None,
-            arrival_probabilities=(),
         )
         for i, score in enumerate(scores)
     )
     return Plan(
-        rows, "action split", (), None, (), (), tuple(map(int, split.visits)), float(split.log_evidence)
+        alternatives=rows,
+        projection="action split",
+        action_visits=tuple(map(int, split.visits)),
+        split_log_evidence=float(split.log_evidence),
     )
 
 
@@ -131,27 +133,27 @@ def _root(memory, bits, history, features, onsets):
     moderators = np.array([s.moderator for s in splits if s.lag == 0], dtype=int)
     relevant = np.unique(np.r_[credited[credited < memory.J], moderators])
     return Root(
-        origin,
-        states,
-        trans,
-        memory.control_mass > 0.0,
-        control,
-        marks,
-        relevant,
-        features,
-        onsets,
-        lagged,
-        lagged_onsets,
-        rule,
-        splits,
-        mean,
-        prob,
-        atoms,
-        group,
-        refined,
-        upper,
-        immediate,
-        pair_next,
+        origin=origin,
+        states=states,
+        trans=trans,
+        witnessed=memory.control_mass > 0.0,
+        control=control,
+        marks=marks,
+        relevant=relevant,
+        features=features,
+        onsets=onsets,
+        lagged_features=lagged,
+        lagged_onsets=lagged_onsets,
+        rule=rule,
+        splits=splits,
+        mean=mean,
+        probability=prob,
+        atoms=atoms,
+        group=group,
+        refined=refined,
+        upper=upper,
+        immediate=immediate,
+        pair_next=pair_next,
     )
 
 
@@ -160,7 +162,7 @@ class Continuation(NamedTuple):
     fixed: np.ndarray
 
 
-def _continuation_table(memory: RewardMemory, root: Root, residual):
+def _continuation_table(memory: RewardMemory, root: Root, residual, *, standalone_fixed=False):
     """Evaluate every residual pattern × reachable arrival × first reward atom.
 
     First combine the residual bits with the controlled bits. For each
@@ -186,7 +188,7 @@ def _continuation_table(memory: RewardMemory, root: Root, residual):
         )
 
     onsets[:, : memory.J] = False  # No novelty credit for triggers not yet observed.
-    upper = np.maximum(mean, np.max(onsets[:, None, :] * root.upper, axis=-1))
+    upper = np.maximum(mean.copy(), np.max(onsets[:, None, :] * root.upper, axis=-1))
     upper = np.maximum(upper, np.where(group == 0, root.pair_next, 0.0))
 
     c = np.tile(states, len(residual))
@@ -209,14 +211,22 @@ def _continuation_table(memory: RewardMemory, root: Root, residual):
     optimistic = np.einsum("baj,bj->ba", motion, upper)
     peak = np.max(np.where(root.witnessed, upper, -np.inf), axis=1) if root.witnessed.any() else upper.max(1)
     optimistic += (peak[:, None] - optimistic) / (2.0 + memory.trans_total[:, c].T)
-    fixed = np.einsum("baj,bj->ba", motion, mean)
+    # The diagnostic historically reduced a contiguous copy, whereas the
+    # live shared forecast reduces the original (sometimes strided) view.
+    # NumPy's reduction order differs in the last bit. Preserve both contracts.
+    fixed_input = mean.copy(order="C") if standalone_fixed else mean
+    fixed = np.einsum("baj,bj->ba", motion, fixed_input)
     return Continuation(after_observing(optimistic), after_observing(fixed))
 
 
-def _continuations(model, observation, uniforms, root):
+def _continuations(model, observation, uniforms, root, *, standalone_fixed=False):
     """Exact supports share their table. Their probabilities still depend on the action."""
+
+    def evaluate(residual):
+        return _continuation_table(model.reward, root, residual, standalone_fixed=standalone_fixed)
+
     if len(root.relevant) == 0:
-        common = _continuation_table(model.reward, root, np.zeros((1, model.J)))
+        common = evaluate(np.zeros((1, model.J)))
         return [Continuation(np.ones(1) @ common.optimistic, np.ones(1) @ common.fixed)] * model.A
 
     quiet = not model._bits(observation)[~model.slow].any()
@@ -230,28 +240,38 @@ def _continuations(model, observation, uniforms, root):
             if table is None:
                 residual = np.zeros((len(patterns), model.J))
                 residual[:, root.relevant] = patterns
-                table = _continuation_table(model.reward, root, residual)
+                table = evaluate(residual)
         else:
             residual = conditional_draws(
                 weights, mixture, model.slow, slow_probability, quiet, uniforms[:, : model.J + 3]
             )
             mass = np.full(len(residual), 1.0 / len(residual))
-            table = _continuation_table(model.reward, root, residual)
+            table = evaluate(residual)
         result.append(Continuation(mass @ table.optimistic, mass @ table.fixed))
     return result
 
 
-def _law_name(memory, root, code):
+def _law_name(memory, root, code, channels):
+    """Report input coordinates, not internal ranks after removing the value channel."""
     if memory.joint_edge[code] > 0.0:
         cue, moderator, lag, _ = memory.joint_key[code]
-        return f"joint(cue={cue}, moderator={moderator}, lag={lag}, group={root.group[code]})"
+        branch = (
+            f"moderator {channels[moderator]}={root.features[lag * memory.J + moderator]}"
+            if root.onsets[lag * memory.J + cue]
+            else f"no onset; moderator {channels[moderator]} ignored"
+        )
+        return f"joint(cue={channels[cue]}, lag={lag}, {branch})"
     if root.group[code]:
-        return f"conditional(group={root.group[code]})"
+        # A nonzero ordinary group encodes the winning anchor, lag and moderator bit (§6.2).
+        index, branch = divmod(int(root.group[code]) - 1, 2)
+        slot, lag = divmod(index, memory.L)
+        split = next(s for s in root.splits if s.slot == slot and s.lag == lag and s.support[code])
+        return f"conditional(cue={channels[split.cue]}, lag={lag}, moderator {channels[split.moderator]}={branch})"
     if root.refined[code]:
         return "soft split"
     if root.rule.credited[code].any():
         lag, cue = divmod(int(root.rule.feature[code, 0]), memory.J)
-        return f"unary(cue={cue}, lag={lag})"
+        return f"unary(cue={channels[cue]}, lag={lag})"
     return "pooled"
 
 
@@ -264,7 +284,7 @@ def _fixed_values(root, branches):
     )
 
 
-def _compare(memory, root, branches, split):
+def _compare(memory, root, branches, split, channels):
     """The repeated option competes with the optimistic score, never with the next action."""
     states = root.states
     controlled = len(root.control) > 0
@@ -305,18 +325,29 @@ def _compare(memory, root, branches, split):
                 optimistic=float(optimistic),
                 fixed=float(fixed[action]) if controlled else None,
                 option=float(option[action]) if controlled else None,
+                trials_from_origin=int(memory.trans_total[action, root.origin]),
                 arrival_probabilities=tuple(map(float, reach)),
+                continuation_by_arrival=tuple(map(float, future)),
+                fixed_by_arrival=tuple(map(float, continuation.fixed)) if controlled else (),
             )
         )
     return Plan(
-        tuple(rows),
-        root.projection,
-        tuple(map(int, memory.slots)),
-        root.origin,
-        tuple(map(int, states)),
-        tuple(_law_name(memory, root, c) for c in states),
-        () if split is None else tuple(map(int, split.visits)),
-        None if split is None else float(split.log_evidence),
+        alternatives=tuple(rows),
+        projection=root.projection,
+        controlled_sensors=tuple(channels[i] if i >= 0 else None for i in memory.slots),
+        origin=root.origin,
+        arrivals=tuple(
+            Arrival(
+                code=int(c),
+                observations=int(memory.control_mass[c]),
+                law=_law_name(memory, root, c, channels),
+                mean=float(root.mean[c]),
+                offer=float(root.immediate[c]),
+            )
+            for c in states
+        ),
+        action_visits=() if split is None else tuple(map(int, split.visits)),
+        split_log_evidence=None if split is None else float(split.log_evidence),
     )
 
 
@@ -332,4 +363,4 @@ def provisional_values(model, x, uniforms, optimistic=True):
     if split is not None and split.mean is not None:
         return split.mean + split.future
     root = _root(memory, bits, model.hist, features, onsets)
-    return _fixed_values(root, _continuations(model, x, uniforms, root))
+    return _fixed_values(root, _continuations(model, x, uniforms, root, standalone_fixed=True))

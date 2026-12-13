@@ -1,4 +1,88 @@
-# Evidence replay and history
+# Evidence, known limits and history
+
+Three different questions need three different checks.
+
+| Question | Appropriate check | What it cannot establish |
+| --- | --- | --- |
+| Did the controller implement the stated decision? | [Closed-loop vectors](ALGORITHM.md#91-closed-loop-check-vector-no-external-input-data) and [mechanism tests](../development/tests/test_decisions.py) | Optimality, or agreement on unseen branches |
+| Did this refactor preserve observable behavior? | [Run both checkouts](#compare-two-implementations) on identical inputs | A proof for every state, seed or machine |
+| What did the earlier comparison against v12 find? | [Replay the saved verdicts](#replay-saved-verdicts) | Current quality or a new independent trial |
+
+## Current behavior and limits
+
+The refactor targets [the source immediately before it](https://github.com/Jcklokbox/graph-agent/tree/dc893b330976f92c97efd52fca7fa96bc458cfff).
+That code **already differed from the accepted freeze**: the action split
+in [§7](ALGORITHM.md#7-action-values) is a behavioral addition made after
+qualification. Sharing forecast calculations was a separate optimization.
+
+- **A known boundary effect:** with five zero sensor bits, two actions,
+  seed 1 and two real observations per action, payoffs `(.49,.51)` select
+  action 1. Shift both by `.02` and `(.51,.53)` leave an exact tie. The
+  evidence test sees bin membership; the value estimate also uses real
+  amounts. This witness concerns a constant context, not all rewards.
+- **Two different reasons to explore:** on the [default example](../README.md)
+  the first-action pull changes the winner. On the blinking-cue test at
+  step 69, action 0 loses on optimism alone but wins when its fixed forecast
+  receives the information option. Tests check the actual scores, not just
+  the explanation string.
+
+`graph_agent.Agent` is the runtime. In the development harness, `current`
+and `v60` select it; the default in `eval.benchmark`, `eval.screen` and
+`eval.scripts.ar5_controller_run` now points here. Specify other agents
+explicitly. [Comparators](../development/baselines/) and [legacy experiments](../development/legacy/)
+remain available to the loader, not installed or imported by the runtime.
+The historical internal `models.*` and numbered file paths are not a public
+API; use the pinned revision for old scripts or pickled objects. Passive
+prediction experiments remain separate from control.
+
+## Compare two implementations
+
+In an environment with the [numerical dependencies](../development/requirements.txt),
+run from the repository root with a local, trusted checkout of the earlier
+source. For example, with the original commit available in Git:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+old=$(mktemp -d)
+git archive dc893b330976f92c97efd52fca7fa96bc458cfff development | tar -x -C "$old"
+python tools/compare_controller.py "$old"
+```
+
+The [comparison](../tools/compare_controller.py) runs each tree in its own
+process, reading the actual scores during action selection. It compares
+binary64 scores, actions, cached sensory predictions and both decision and
+factor RNG states at every step. Checkpoints also hash selected learning
+tables, replay rows, regime and process statistics. These are **selected
+semantic fields**, not a comparison of Python object layouts.
+
+The 1,250 steps include both §9.1 examples, three constant-payoff pairs,
+non-default draws with the value channel in the middle, an information
+reversal and exposed prefixes for cancellation, serial reversal and delay.
+There are 44 state checkpoints. The input set is deterministic and neither
+samples a new cohort nor updates stored results.
+
+On a numerically compatible machine, also request the exact score hashes
+from §9.1 and bit-level checks of the standalone fixed-route diagnostic:
+
+```sh
+(cd development && GRAPH_AGENT_BINARY_CHECK=1 python -m unittest discover -s tests -p test_decisions.py)
+```
+
+The normal suite always checks exact actions. Binary comparisons depend on
+the [numerical stack](ALGORITHM.md#9-numerical-conformance); inspect the
+first divergence rather than loosening a tolerance around a tie.
+
+## Replay saved verdicts
+
+The **frozen** v60 comparison used 20 seed blocks across 15 settings
+(300 pairs, 600 episodes). Against v12, the mean normalized difference
+was **+0.049716**, two-sided 99% interval **[+0.002288, +0.097145]**;
+the registered lower-bound margin was −0.02. Six of 15 setting means were
+negative. Two settings (`aut-fooddelay3-noise1` and `dist-delay3-noise2`)
+account for 99.6% of the net normalized gain. This is not a uniform win.
+See the [episode journal](../development/results/ar7/dev20-v60/episodes.jsonl)
+and the [frozen report](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/AR7.md).
+Blind T4 was not opened.
 
 These are read-only audits, not fresh evaluations. From `development/` with
 `requirements.txt` installed:
@@ -47,3 +131,14 @@ program and recalculates the verdict without starting workers or writing files.
 The `lock` and `run` commands and AR-7-specific calibration scripts were
 retired. Restore the frozen v60 source revision above to inspect how the
 original run was executed, not to reuse its cohort as independent evidence.
+
+## Historical notes
+
+The following are **previous research records**, not instructions or
+alternative live specifications. They remain at `dc893b330976f92c97efd52fca7fa96bc458cfff`.
+A complete checkout can read any one with
+`git show dc893b330976f92c97efd52fca7fa96bc458cfff:docs/research/<file>.md`.
+
+- [Earlier architecture](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/ARCHITECTURE.md), [design hypotheses](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/LAWS.md), [roadmap](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/ROADMAP.md)
+- [AR-6 handoff](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/AR6.md), [AR-7 qualification](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/AR7.md), [experimental reward partitions](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/REWARD_PARTITIONS.md)
+- [Original standalone spec](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/V60_SPEC.md), [mathematical commentary](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/V60_MATH.md), [observations and local probes](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/V60_PATTERNS.md)

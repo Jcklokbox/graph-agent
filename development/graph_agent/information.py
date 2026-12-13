@@ -1,6 +1,7 @@
 """Decision value of a repeated observation, and soft posterior mixtures (§6.4)."""
 
 from math import lgamma
+
 import numpy as np
 
 

@@ -61,13 +61,11 @@ class ModuleAgent:
 
 
 class DecompAgent:
-    """T2 adapter for the slice-3 witness (models/decompose.py; a predictor, action 0)."""
+    """T2 adapter for the group predictors (action 0)."""
 
     def __init__(self, name, seed, n):
-        from graph_agent.sensory.decompose import Decomposer
-        self.d = Decomposer(n, N_ACT, VALUE, seed, windows=name != "decomp",
-                            fast={"decompf": True, "decompr": "resid"}.get(name, False),
-                            conj=name == "decompc")
+        from eval.hmm_adapter import make_decomposer
+        self.d = make_decomposer(name, n, N_ACT, VALUE, seed)
         self.x = None
 
     def step(self, x):

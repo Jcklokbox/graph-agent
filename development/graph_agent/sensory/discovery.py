@@ -6,6 +6,7 @@ entry per traversal. Scores are meaningful only over that entry's exposure:
 callers clear its local statistics on replacement. A fixed bank does not
 provide fixed-latency detection of arbitrarily distant or rare interactions.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -24,8 +25,11 @@ class NeighborBank:
         if self.complete:
             # Label order is only a tie break when all hypotheses have equal score.
             base = np.broadcast_to(np.arange(n), (n, n))
-            self.source = (base.copy() if include_self else
-                           base[base != np.arange(n)[:, None]].reshape(n, self.width).copy())
+            self.source = (
+                base.copy()
+                if include_self
+                else base[base != np.arange(n)[:, None]].reshape(n, self.width).copy()
+            )
         else:
             start = 0 if include_self else 1
             self.source = self.order[(self.rank[:, None] + np.arange(start, start + self.width)) % n]

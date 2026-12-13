@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-agent"
+version = "0.1.0"
+description = "An online controller for anonymous observations and bounded rewards"
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["graph_agent", "graph_agent.sensory"]
+package-dir = { graph_agent = "development/graph_agent" }
+include-package-data = false
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["development/requirements.txt"] }
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

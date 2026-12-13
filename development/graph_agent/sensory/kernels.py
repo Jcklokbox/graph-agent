@@ -3,8 +3,10 @@
 No fast-math: likelihood, posterior and sufficient-statistic computations must
 remain deterministic when the same tuple is resumed on the same snapshot.
 """
-import numpy as np
+
 from math import lgamma, log, pi
+
+import numpy as np
 from numba import njit
 
 
@@ -13,9 +15,9 @@ def hmm_params(ntr, non, ntot, alpha, sticky, shrink, tr, em):
     actions, k, _ = ntr.shape
     for i in range(k):
         pool = np.empty(k)
-        total = 0.
+        total = 0.0
         for j in range(k):
-            q = 0.
+            q = 0.0
             for a in range(actions):
                 q += ntr[a, i, j]
             q += alpha
@@ -24,13 +26,13 @@ def hmm_params(ntr, non, ntot, alpha, sticky, shrink, tr, em):
             pool[j] = q
             total += q
         for a in range(actions):
-            n = 0.
+            n = 0.0
             for j in range(k):
                 n += ntr[a, i, j]
             for j in range(k):
                 tr[a, i, j] = (ntr[a, i, j] + shrink * (pool[j] / total)) / (n + shrink)
         for d in range(non.shape[1]):
-            em[i, d] = (non[i, d] + .5) / (ntot[i] + 1.)
+            em[i, d] = (non[i, d] + 0.5) / (ntot[i] + 1.0)
 
 
 @njit(cache=True)
@@ -54,11 +56,11 @@ def hmm_step(y, a, prior, b, tr, em, h_b, h_a, h_y, ix, age, ntr, non, ntot):
     h_a[ix] = a
     h_y[ix] = y
     likelihood = np.empty(k)
-    score = 0.
+    score = 0.0
     for j in range(k):
-        prob = 1.
+        prob = 1.0
         for d in range(m):
-            prob *= em[j, d] if y[d] > .5 else 1. - em[j, d]
+            prob *= em[j, d] if y[d] > 0.5 else 1.0 - em[j, d]
         likelihood[j] = prob
         score += prior[j] * prob
     for j in range(k):
@@ -71,15 +73,15 @@ def hmm_step(y, a, prior, b, tr, em, h_b, h_a, h_y, ix, age, ntr, non, ntot):
     for offset in range(size):
         pos = (ix - offset) % size
         for j in range(k):
-            prob = 1.
+            prob = 1.0
             for d in range(m):
-                prob *= em[j, d] if h_y[pos, d] > .5 else 1. - em[j, d]
+                prob *= em[j, d] if h_y[pos, d] > 0.5 else 1.0 - em[j, d]
             msg[j] = prob * beta[j]
         action = h_a[pos]
-        norm = 0.
+        norm = 0.0
         if offset < size - 1:
             for i in range(k):
-                v = 0.
+                v = 0.0
                 for j in range(k):
                     v += tr[action, i, j] * msg[j]
                 new[i] = v
@@ -94,7 +96,7 @@ def hmm_step(y, a, prior, b, tr, em, h_b, h_a, h_y, ix, age, ntr, non, ntot):
                     xi[i, j] = v
                     norm += v
             for j in range(k):
-                g = 0.
+                g = 0.0
                 for i in range(k):
                     q = xi[i, j] / norm
                     g += q
@@ -105,7 +107,7 @@ def hmm_step(y, a, prior, b, tr, em, h_b, h_a, h_y, ix, age, ntr, non, ntot):
     return np.log(score)
 
 
-@njit(inline='always')
+@njit(inline="always")
 def _read_regime(out, q1, q0, weights, mu, v, center, cells, pg, fast, deficit):
     J, S = cells.shape
     for j in range(J):
@@ -115,19 +117,19 @@ def _read_regime(out, q1, q0, weights, mu, v, center, cells, pg, fast, deficit):
         for p in range(v.shape[1]):
             add += mu[j, p] * v[j, p]
         w = weights[j, S]
-        pa = np.float32(max(.01, min(.99, add)))
+        pa = np.float32(max(0.01, min(0.99, add)))
         num = w * pa
         den = w
         for s in range(S):
             c = cells[j, s]
             a, b = q1[j, c], q0[j, c]
-            p = (a + pg[j, s]) / (a + b + np.float32(1.))
+            p = (a + pg[j, s]) / (a + b + np.float32(1.0))
             w = weights[j, s]
             num += w * p
             den += w
         q = num / den
         rho = deficit[j]
-        out[j] = q if rho == 0. else (1. - rho) * q + rho * pa
+        out[j] = q if rho == 0.0 else (1.0 - rho) * q + rho * pa
 
 
 @njit(cache=True)
@@ -135,20 +137,22 @@ def factor_read(q1, q0, weights, mu, v, center, cells, pg, kk, fast, used, defic
     """Read live regimes separately and evaluate the common birth row once."""
     n = q1.shape[0]
     J = cells.shape[0]
-    out = np.full((n, kk, J), .5)
-    birth = np.full(J, .5)
+    out = np.full((n, kk, J), 0.5)
+    birth = np.full(J, 0.5)
     have_birth = False
     for i in range(n):
         for z in range(min(kk, used[i])):
-            _read_regime(out[i, z], q1[i, z], q0[i, z], weights[i, z], mu[i, z],
-                         v, center, cells, pg, fast, deficit)
+            _read_regime(
+                out[i, z], q1[i, z], q0[i, z], weights[i, z], mu[i, z], v, center, cells, pg, fast, deficit
+            )
         z = used[i]
         if z < kk:
             # Slot reset and resampling preserve identical prior statistics in
             # each never-used row. Particle and place effects are applied later.
             if not have_birth:
-                _read_regime(birth, q1[i, z], q0[i, z], weights[i, z], mu[i, z],
-                             v, center, cells, pg, fast, deficit)
+                _read_regime(
+                    birth, q1[i, z], q0[i, z], weights[i, z], mu[i, z], v, center, cells, pg, fast, deficit
+                )
                 have_birth = True
             out[i, z] = birth
     return out
@@ -166,25 +170,25 @@ def factor_update(q1, q0, ev, weights, mu, v, center, cells, pg, sampled, y, fas
             add = center[j]
             for p in range(v.shape[1]):
                 add += mu[i, z, j, p] * v[j, p]
-            pred = np.float32(max(.01, min(.99, add)))
+            pred = np.float32(max(0.01, min(0.99, add)))
             sign = y[j]
             bg = np.float32(base[i, j])
             wt = np.float32(credit[i, j])
-            pred = bg + (np.float32(1.) - bg) * pred
-            ev[i, z, j, S] += np.log(pred if sign else np.float32(1.) - pred)
+            pred = bg + (np.float32(1.0) - bg) * pred
+            ev[i, z, j, S] += np.log(pred if sign else np.float32(1.0) - pred)
             peak = ev[i, z, j, S]
             for s in range(S):
                 c = cells[j, s]
                 a, b = q1[i, z, j, c], q0[i, z, j, c]
-                prob = (a + pg[j, s]) / (a + b + np.float32(1.))
-                prob = bg + (np.float32(1.) - bg) * prob
-                prob = min(np.float32(1. - 1e-6), max(np.float32(1e-6), prob))
-                table_like = prob if sign else np.float32(1.) - prob
+                prob = (a + pg[j, s]) / (a + b + np.float32(1.0))
+                prob = bg + (np.float32(1.0) - bg) * prob
+                prob = min(np.float32(1.0 - 1e-6), max(np.float32(1e-6), prob))
+                table_like = prob if sign else np.float32(1.0) - prob
                 rho = np.float32(deficit[j])
-                if rho > 0.:
-                    add_like = pred if sign else np.float32(1.) - pred
-                    prob_like = (np.float32(1.) - rho) * table_like + rho * add_like
-                    count = wt * (np.float32(1.) - rho) * table_like / max(np.float32(1e-12), prob_like)
+                if rho > 0.0:
+                    add_like = pred if sign else np.float32(1.0) - pred
+                    prob_like = (np.float32(1.0) - rho) * table_like + rho * add_like
+                    count = wt * (np.float32(1.0) - rho) * table_like / max(np.float32(1e-12), prob_like)
                 else:
                     prob_like, count = table_like, wt
                 ev[i, z, j, s] += np.log(prob_like)
@@ -206,11 +210,11 @@ def factor_gaussian(mu, cov, shared, shared_cov, v, center, sampled, y, fast, no
             continue
         active = np.nonzero(v[j])[0]
         sv = np.empty(d)
-        tgt = (1. if y[j] else 0.) - center[j]
+        tgt = (1.0 if y[j] else 0.0) - center[j]
         avg = np.mean(credit[:, j])
         for i in range(len(sampled) + 1):
             wt = avg if i == len(sampled) else credit[i, j]
-            if wt <= 0.:
+            if wt <= 0.0:
                 continue
             if i == len(sampled):
                 W, V = shared[j], shared_cov[j]
@@ -220,7 +224,7 @@ def factor_gaussian(mu, cov, shared, shared_cov, v, center, sampled, y, fast, no
             var = noise / wt
             err = tgt
             for p in range(d):
-                s = 0.
+                s = 0.0
                 for r in active:
                     s += V[p, r] * v[j, r]
                 sv[p] = s
@@ -287,9 +291,9 @@ def binary_dependency_scores(moments):
                 x = moments[1, d, j, p]
                 y = moments[2, d, j, p]
                 both = moments[3, d, j, p]
-                l0 = lgamma(y + .5) + lgamma(n - y + .5) - lgamma(n + 1.)
-                l1 = lgamma(both + .5) + lgamma(x - both + .5) - lgamma(x + 1.)
-                l1 += lgamma(y - both + .5) + lgamma(n - x - y + both + .5) - lgamma(n - x + 1.)
+                l0 = lgamma(y + 0.5) + lgamma(n - y + 0.5) - lgamma(n + 1.0)
+                l1 = lgamma(both + 0.5) + lgamma(x - both + 0.5) - lgamma(x + 1.0)
+                l1 += lgamma(y - both + 0.5) + lgamma(n - x - y + both + 0.5) - lgamma(n - x + 1.0)
                 best[j, p] = max(best[j, p], l1 - l0 - norm)
     return best
 
@@ -302,13 +306,13 @@ def reset_factor_slot(q1, q0, ev, mu, cov, j, pos, off, affected, parent, live, 
             for k in range(len(affected)):
                 m, sub = affected[k], parent[k]
                 for c in range(off[m], off[m + 1]):
-                    q1[i, r, j, c] = 0.
-                    q0[i, r, j, c] = 0.
+                    q1[i, r, j, c] = 0.0
+                    q0[i, r, j, c] = 0.0
                 ev[i, r, j, m] = ev[i, r, j, sub]
-            mu[i, r, j, pos] = 0.
+            mu[i, r, j, pos] = 0.0
             for u in range(mu.shape[-1]):
-                cov[i, r, j, pos, u] = 0.
-                cov[i, r, j, u, pos] = 0.
+                cov[i, r, j, pos, u] = 0.0
+                cov[i, r, j, u, pos] = 0.0
             cov[i, r, j, pos, pos] = s0
 
 
@@ -365,7 +369,7 @@ def copy_ancestor_rows(bank, idx, used):
             for j in range(live):
                 for p in range(width):
                     bank[d, j, p] = bank[s, j, p]
-    for d in range(len(idx)-1,-1,-1):
+    for d in range(len(idx) - 1, -1, -1):
         s = idx[d]
         if s < d:
             live = max(used[d], used[s])

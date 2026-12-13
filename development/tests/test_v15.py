@@ -5,7 +5,7 @@ import numpy as np
 from baselines.v12 import PosteriorGraph12
 from legacy.agents.v15 import Agent as V15
 from envs.family import World, WorldEnv, constant, hidden_hmm
-from graph_agent.sensory.decompose import Decomposer
+from legacy.models.dense_decompose import DenseDecomposer
 
 
 def _world():
@@ -36,7 +36,7 @@ class TestV15(unittest.TestCase):
     def test_conjunctive_candidates_stay_valid(self):
         w = _world()
         env, rng = WorldEnv(w, 2), np.random.default_rng(1)
-        d = Decomposer(4, 2, 3, seed=0, windows=True, conj=True)
+        d = DenseDecomposer(4, 2, 3, seed=0, windows=True, conj=True)
         x = env.reset()
         for _ in range(600):
             a = int(rng.integers(2))

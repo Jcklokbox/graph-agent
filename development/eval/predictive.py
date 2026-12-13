@@ -119,7 +119,7 @@ class StepLearnAdapter:
 
 class KnownStructure:
     """Reference learner that is TOLD the structure of the world (an oracle, not an agent):
-    `kfact` — one online HMM (models/online_hmm.py, lag 4) per process, with the true channel
+    `kfact` — one online HMM (graph_agent/sensory/online_hmm.py, lag 4) per process, with the true channel
     partition and the true number of states; `kjoint` — one online HMM over all channels with
     K = the size of the joint state space. kfact is the learnable ceiling of a learner that
     has found the decomposition; kjoint pays the product of the state spaces."""
@@ -177,8 +177,8 @@ BASELINES = {"marginal": Marginal, "markov1": Markov1, "markov4": MarkovK}
 
 
 def _probe(name):
-    """hmm[K]-L[lag][-d[decay]] -> the online HMM probe model (models/online_hmm.py)."""
-    from graph_agent.sensory.online_hmm import make_predictor
+    """hmm[K]-L[lag][-d[decay]] -> the online HMM probe model (graph_agent/sensory/online_hmm.py)."""
+    from eval.hmm_adapter import make_predictor
     kw = {}
     for part in name.split("-"):
         if part.startswith("hmm"):
@@ -192,9 +192,8 @@ def _probe(name):
 
 def make(name, n, A, v, seed, world=None):
     if name in ("decomp", "decompw", "decompf", "decompr", "decompc"):
-        from graph_agent.sensory.decompose import Decomposer
-        return Decomposer(n, A, v, seed, windows=name != "decomp", fast={"decompf": True, "decompr": "resid"}.get(name, False),
-                            conj=name == "decompc")
+        from eval.hmm_adapter import make_decomposer
+        return make_decomposer(name, n, A, v, seed)
     if name in ("kfact", "kjoint"):
         return KnownStructure(world, A, seed, joint=name == "kjoint")
     if name in BASELINES:

@@ -8,9 +8,9 @@ No network, no staged runners, no new evidence. No saved outputs are overwritten
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -46,7 +46,23 @@ def checkpoint(agent):
     def select(obj, names):
         return digest(*(getattr(obj, name) for name in names.split()))
 
+    def group_state(group):
+        members = [
+            select(h, "ntr non ntot b") if hasattr(h, "ntr") else select(h, "hist t") for h in group.hs
+        ]
+        return digest(group.chans, group.logw, members)
+
+    process = model.proc
+    candidates = [tuple(group_state(c[part]) for part in ("merged", "sep1", "sep2")) for c in process.cand]
     return dict(
+        process=digest(
+            [group_state(g) for g in process.groups],
+            candidates,
+            process.pair_s,
+            process.merges,
+            process.discovery.source,
+            process.tested_evidence,
+        ),
         sensory=select(
             model,
             "q0 q1 ev _E g0 g1 evg mu Sg shared_mu shared_cov rate0 rate1 cue "
@@ -68,7 +84,10 @@ def checkpoint(agent):
 
 
 def sample(root):
-    sys.path.insert(0, str(root.resolve() / "development"))
+    source = root.resolve() / "development"
+    if not (source / "agents/v60.py").is_file() or not (source / "envs/tasks.py").is_file():
+        raise ValueError(f"{root} is not a graph-agent source checkout")
+    sys.path.insert(0, str(source))
     if (root / "development/graph_agent").is_dir():
         from graph_agent import Agent
     else:
@@ -108,13 +127,12 @@ def sample(root):
                 row.update(checkpoint(agent))
             print(json.dumps(row, sort_keys=True))
 
+    def tape(obs, a, t):
+        pos = (int(np.argmax(obs[:3])) + a) % 3
+        reward = 0.5 if pos == 1 else 0.45 if pos == 2 else float(obs[3] and not obs[4])
+        return np.array([pos == 0, pos == 1, pos == 2, (t + 1) % 7 < 2, (t + 1) % 11 < 3, reward])
+
     for seed in (7, 29):
-
-        def tape(obs, a, t):
-            pos = (int(np.argmax(obs[:3])) + a) % 3
-            reward = 0.5 if pos == 1 else 0.45 if pos == 2 else float(obs[3] and not obs[4])
-            return np.array([pos == 0, pos == 1, pos == 2, (t + 1) % 7 < 2, (t + 1) % 11 < 3, reward])
-
         trace(f"spec-{seed}", Agent(6, 3, 5, seed), np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.5]), 96, tape)
     for payoffs in ((0.1, 0.9), (0.49, 0.51), (0.51, 0.53)):
         trace(
@@ -124,6 +142,25 @@ def sample(root):
             80,
             lambda obs, a, t: np.array([0.0] * 5 + [payoffs[a]]),
         )
+    # Exercise the historical optional RNG draws, non-default projection sample
+    # size, and a value coordinate in the middle rather than at the end.
+    trace(
+        "posterior",
+        Agent(6, 3, 2, 7, posterior=True, draws=3),
+        np.array([1.0, 0.0, 0.5, 0.0, 0.0, 0.0]),
+        48,
+        lambda obs, a, t: tape(obs[[0, 1, 3, 4, 5, 2]], a, t)[[0, 1, 5, 2, 3, 4]],
+    )
+    # At t=69 the information option, not the optimistic forecast, selects action zero.
+    rewards = np.random.default_rng(19)
+
+    def blinking_cue(obs, a, t):
+        reward = float(a == int(obs[2])) if rewards.random() < 0.3 else 0.5
+        return np.array([a == 0, a == 1, (t + 1) % 2, 0.0, 0.0, reward])
+
+    trace(
+        "information reversal", Agent(6, 2, 5, 0), np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.5]), 70, blinking_cue
+    )
     _, _, env_seed, brain_seed = SPLITS["dev"]
     for name, seed, n in [
         ("canc-noise3", 15, 160),

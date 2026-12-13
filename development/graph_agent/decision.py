@@ -1,4 +1,4 @@
-"""An immutable record of *one* decision, not a reconstruction after learning."""
+"""Immutable record of one real decision, not a reconstruction after learning."""
 
 from dataclasses import dataclass
 
@@ -6,12 +6,23 @@ import numpy as np
 
 
 @dataclass(frozen=True, slots=True)
+class Arrival:
+    """A possible destination, encoded as a bitset over the live control slots."""
+
+    code: int
+    observations: int
+    law: str
+    mean: float
+    offer: float
+
+
+@dataclass(frozen=True, slots=True)
 class Alternative:
-    """One row of the plan. The decision score is NOT a reward probability.
+    """One action. Its two-step score is NOT a reward probability.
 
     The first two terms are expectations for display. The calculator
     contracts their sum once (before_pull), preserving the order of §9.
-    The two routes compete; the option must not be added to optimism.
+    Each per-arrival tuple is in the order of Plan.arrivals.
     """
 
     action: int
@@ -24,19 +35,28 @@ class Alternative:
     optimistic: float
     fixed: float | None
     option: float | None
-    arrival_probabilities: tuple[float, ...]
+    trials_from_origin: int | None = None
+    arrival_probabilities: tuple[float, ...] = ()
+    continuation_by_arrival: tuple[float, ...] = ()
+    fixed_by_arrival: tuple[float, ...] = ()
+
+    @property
+    def without_pull(self) -> float:
+        """Remove only the first-action pull; the competing route stays intact."""
+        if self.fixed is None:
+            return self.before_pull
+        return max(self.before_pull, self.fixed + self.option)
 
 
 @dataclass(frozen=True, slots=True)
 class Plan:
-    """Only scalars and tuples survive the query; no reference to a model or mutable arrays."""
+    """Only scalars and tuples survive the query. No references to mutable arrays."""
 
     alternatives: tuple[Alternative, ...]
     projection: str
-    controlled_sensors: tuple[int, ...]
-    origin: int | None
-    arrivals: tuple[int, ...]
-    arrival_laws: tuple[str, ...]
+    controlled_sensors: tuple[int | None, ...] = ()
+    origin: int | None = None
+    arrivals: tuple[Arrival, ...] = ()
     action_visits: tuple[int, ...] = ()
     split_log_evidence: float | None = None
 
@@ -65,32 +85,53 @@ class Decision:
     def ties(self):
         return self.plan.ties
 
-    def explain(self) -> str:
-        """Show the quantities actually compared, including ties and the losing route."""
-        plan = self.plan
+    def _reason(self):
         if self.action not in self.ties:
-            reason = f"external override; model maxima {self.ties}"
-        elif len(self.ties) > 1:
-            reason = f"seeded choice among exact ties {self.ties}"
-        elif len(self.scores) == 1:
-            reason = "only available action"
-        else:
-            runner_up = max(q for i, q in enumerate(self.scores) if i != self.action)
-            reason = f"best score by {self.scores[self.action] - runner_up:.6g}"
-        lines = [f"Action {self.action}: {reason}. Projection: {plan.projection}."]
+            return f"external override; model maxima {self.ties}"
+        if len(self.ties) > 1:
+            return f"seeded choice among exact ties {self.ties}"
+        if len(self.scores) == 1:
+            return "only available action"
+        rows = self.plan.alternatives
+        winner = rows[self.action]
+        second = max((a for a in rows if a.action != self.action), key=lambda a: a.score)
+        result = f"beat action {second.action} by {winner.score - second.score:.6g}"
+        if winner.without_pull < max(a.without_pull for a in rows):
+            best = max(a.without_pull for a in rows)
+            leaders = [str(a.action) for a in rows if a.without_pull == best]
+            result += f". Without the first-action pull, the lead goes to {', '.join(leaders)}"
+        elif winner.route == "fixed + information":
+            # Hold both forecasts fixed, removing only the information option.
+            def without_option(a):
+                return max(a.optimistic, a.fixed)
+
+            rival = max(rows, key=without_option)
+            if without_option(rival) > without_option(winner):
+                result += f". Without the information option, action {rival.action} scores higher"
+        return result
+
+    def explain(self) -> str:
+        """Give the closest alternative, mechanism, evidence and both competing scores."""
+        plan = self.plan
+        lines = [f"Action {self.action}: {self._reason()}. Projection: {plan.projection}."]
         if plan.split_log_evidence is not None:
             decision = "accepted" if plan.split_log_evidence > 0 else "rejected"
             lines.append(
                 f"Action split {decision}: visits={plan.action_visits}, "
                 f"log evidence={plan.split_log_evidence:.6g}."
             )
-        if plan.arrivals:
-            laws = ", ".join(f"{c}: {law}" for c, law in zip(plan.arrivals, plan.arrival_laws))
-            lines.append(f"Control slots {plan.controlled_sensors}, origin {plan.origin}; arrivals [{laws}].")
+        slots = [f"bit {i}=sensor {s}" for i, s in enumerate(plan.controlled_sensors) if s is not None]
+        if slots:
+            lines.append(f"Origin {plan.origin}; " + ", ".join(slots) + ".")
+        for a in plan.arrivals:
+            if a.law != "pooled" or (a.observations and a.mean != a.offer):
+                lines.append(
+                    f"  Arrival {a.code}: {a.law}; n={a.observations}, mean={a.mean:.6g}, offer={a.offer:.6g}."
+                )
         for a in plan.alternatives:
             terms = f"now {a.immediate:.6g} + next {a.continuation:.6g}"
             if plan.projection != "action split":
-                terms += f" + pull {a.pull:.6g} = {a.optimistic:.6g}"
+                terms += f" + pull {a.pull:.6g} (n={a.trials_from_origin}) = {a.optimistic:.6g}"
             if a.fixed is not None:
                 terms += f" vs fixed {a.fixed:.6g} + information {a.option:.6g} = {a.fixed + a.option:.6g}"
             lines.append(f"  {a.action}: {terms} -> {a.score:.6g} ({a.route})")

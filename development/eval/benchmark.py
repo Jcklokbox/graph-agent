@@ -7,10 +7,9 @@ after the first phase (adaptation is part of the task). Run from development/:
     python -m eval.benchmark --dev                     # 15 DEV variants x 8 seeds
     python -m eval.benchmark --dev --seeds 16          # DEV with seeds 0..15 (power)
     python -m eval.benchmark --dev --seeds 4           # screening only (first 4 seeds)
-    python -m eval.benchmark --held6                   # a held-out split (used once)
     python -m eval.benchmark --dev aut dist            # selected variants
     python -m eval.benchmark --agent current           # graph_agent.Agent (default)
-    python -m eval.benchmark --dev --kw '{"explore": 1.5}'
+    python -m eval.benchmark --dev --kw '{"draws": 3}'
     python -m eval.benchmark --dev --set NAME=json     # set an agent module attribute
     python -m eval.benchmark --dev --out results/x.json  # per-seed results (eval.stats)
 
