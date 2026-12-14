@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:50 UTC
+## Where to resume · 14 December, 21:56 UTC
 
-P42: a small two-delay account exceeds both exposed graph
-policies and the one-delay control on overlapping bills. It
-still initially misreads reversals. P43 reopens P40's delayed
-loss, separating payment timing from return timing. See below.
+Distinct causes of the same bill can be priced (P42); the
+old late-return loss disappears even with a plain longer memory
+(P43). P44 now asks whether **buying access** to a future decision
+requires a graph. Check Passive and cheaper Shortcut first.
 
 ### Evidence by question
 
@@ -237,3 +237,123 @@ late; longer memory is a fair simpler response to *these* gaps.
 The same veto applies to Clerk vs Invoice. Only test a new
 open exposure if the mechanism changes choices on the actual
 old loss. `transfer.study receipt checked`, cap 1,200 s.
+
+### P43 · a question travels; a cheaper table does it too · 21:56 UTC
+
+[Receivable](results/receipt.json): 336 lives, 1,695,372 paid
+choices; 42 repeated, 48 original Concord lives identical in full.
+A = the old rule at the receiving shop. At the first disagreement
+count **all eight** answers from one state, before payment. The two
+future laws still share this state; count each calendar once.
+
+Method | Same | Opposite | Blind | First Opposite | Opposite late K/C
+---|---:|---:|---:|---:|---:
+Concord | 0 | 0 | 0 | 75.0 | 52.08 / 52.08
+Invoice | 8 | 8 | 4 | 100 | 100 / 100
+PrivateInvoice | 4 | 4 | 4 | 62.5 | 100 / 100
+CopyInvoice | 8 | 0 | 0 | 0 | 100 / 100
+Longer | 8 | 8 | 4 | 100 | 100 / 100
+Clerk | 8 | 8 | 4 | 100 | 100 / 100
+PrivateClerk | 4 | 4 | 4 | 62.5 | 100 / 100
+
+All paid prefixes of CopyInvoice agree with Invoice up to the
+first purchase in Opposite; all 16 then choose differently. Both
+score 100% in the last 48 training visits, 93.84% elsewhere.
+This is not a generic prediction of the unseen law. On Change the
+same old A recommendations never give a complete new B table;
+Invoice recovers to 84.38% over the first eight, vs 89.06%
+private. Full-life gains over Concord +3.81 to +3.97 cents, but
+only about a hundredth either way vs private. The **large** effect
+is keeping the paid evidence, not sharing it. All 48 Longer
+tapes including probes matched Invoice. Clerk matches on full
+tables and late score, costing about .37 instead of .50 ms per
+purchase. Prefer the cheaper explanation on these exposed cases.
+No claim of identifying the literal two-word signal. Test it
+against an independently movable proxy before trusting that story.
+
+P42. Verified private evidence: `graph-agent-transfer-evidence-19.zip`
+(273,239 bytes), SHA-256
+`79d2c1dc8968ea583472061a34d2613c806c1795bd2eb6e5971c05fea90a63f8`.
+See [recovery](../docs/RECOVERY.md).
+
+P42 follow-up, exposed seeds only: the common draws for Slow 1
+and 3 were .007789 and .073000 (rounding; zero-based calendar).
+Reproduce by taking draw number 3,969 of Python Random initialized
+from the learner seed. At those draws every pair of learned
+prices, even perfect ones, selects command 1 for every input by
+design. These two seeds account for all eight failed probes over
+both layouts and laws. That is a cost of exploration, **not**
+evidence for a special problem with the slower mapping. Do not
+replace the failures retrospectively with successes.
+
+## P44 · can I buy the right to choose again?
+
+A follow-up on P42's actual omissions, not a harder set of station
+labels. The exogenous-input justification for centered delayed bids
+no longer holds. A command can buy *a chance to earn* on a later
+purchase as well as changing two later bills. Another bit can be
+controlled just as accurately but offers nothing. Does learning a
+physical connection help? Or can the same sparse account simply add
+one more payment delay?
+
+[Sluice](sluice.py), new open, independent of P42. 4,096 commands,
+fresh anonymous coding of seven shuffled and complemented bits,
+known bill position, one binary coin. Same command alphabet; two
+contributions 24 A S G and 21 A T H cents, arriving after 3 and
+11 paid choices or the other way round. Fresh independent signs
+S,T,P and flag H. G is no longer fresh. In Gate, the next G is 1
+when A=P. In Wire, this sets a middle bit M; the next G is the
+old M. A separate visible bit becomes 1 when A=T but makes
+nothing possible. No letter, delay, gap or law given.
+
+Live: keep the mechanism. Reverse: from a hidden cut buy with
+A=−P instead. Release: after that cut G (or M) is set by S, not
+by A. Empty: that alternative from the start. Match the first two
+changes to Live until the last purchase before observing the changed
+bit. A passive law can be predictable without being controllable.
+
+[Wake](wake.py) adds to exactly the same two-delay account a
+short model of actual transitions. Over 32 recent examples admit
+only an unambiguous signed copy of a preceding sensor or product
+of a sensor (or constant) and action. Trace copy links to the
+preceding purchase. To price a controllable sensor, flip just
+that bit in recent words, comparing the best available prices,
+discount .9 per edge. Empirical, not a Bellman solution; assumes
+the remaining words make sense under intervention. Mediated
+contributions may also have entered the bill estimates.
+
+* Two-lag and all-qualifying-lags accounts with no dynamics;
+  Wake; OnlyNext without following passive copies; Shortcut
+  direct products at each lag 1–16 and no graph; Voucher
+  valuing each earned price independently of competitors.
+  Same exploration, score and quote rules as P42. No exposed
+  hand-tuned threshold search; eight calendars per condition.
+* Exact grader: integrate fresh signs and flag in backward
+  induction, exclude contributions after life. Given G,M,
+  remaining incremental value is constant + u G + v M.
+  A choice changes next value by u in Gate and v in Wire,
+  hence signed price difference / 2 at that action. Check
+  against separate enumerated backward induction. Report
+  expected income (realized choices, their own hidden rates)
+  and conditional regret per action (lower better, average
+  over actual histories; not a pathwise revenue identity).
+* In 768 ticks before the terminal 13, when G=H=0 measure
+  preparation (A=P, or −P on Reverse). On Release and Empty
+  it has no value. Also measure last costly conflict, G=H=1,
+  S=−T, where the active preparatory sign opposes S. A direct
+  margin of three can be worth giving up. Check direct-only
+  accuracy separately; report first 384 opportunities in time
+  from the cut. At first natural G=0 and G=1 in the interval
+  [N−256,N−13), branch across all 16 fresh inputs with the same
+  prior payment and physical state, no subsequent outcomes.
+  Full = all non-ties right in both tables (missing is failure).
+* On each task and Live/Reverse require Wake ≥73% free,
+  ≥58% costly, ≥78% for each direct-only case, ≥3/8 full tables,
+  ≥0.8 cent less late regret than **each** bill-only rule and
+  a positive mean lifetime expected gain. No loss >0.5 in late
+  regret on either passive control. Need ≥12 points free over
+  OnlyNext on Wire. If a simpler rival matches within .5 cent
+  late and one full table do not claim graph necessity. Report
+  negative results even when total payment improves. Only test
+  broader transfer if this identifies a useful difference.
+  `transfer.study sluice checked`, cap 1,200 s.

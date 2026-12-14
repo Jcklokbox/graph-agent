@@ -100,11 +100,14 @@ class LagBook:
                 out.append(top)
         self.links=tuple(sorted(out,key=lambda z:-z.strength)[:self.max_bids])
 
+    def bid(self,bits):
+        return sum(h.quote(bits) for h in self.links)
+
     def step(self,x):
         if self.pending is not None:
             raise ValueError("Missing payment")
         bits=tuple(2*z-1 for z in (*x[:self.v],*x[self.v+1:]))
-        q=sum(h.quote(bits) for h in self.links)
+        q=self.bid(bits)
         mean=self.bonus*((q>0)-(q<0))
         a=int(2*self.rng.random()<1+mean)
         features=(*bits,*(bits[i]*bits[j] for i,j in self.pairs))
