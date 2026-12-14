@@ -154,6 +154,6 @@ def verify_pairs(root,plan,key):
             stamp,row = json.loads(gzip.decompress(path.read_bytes()))
             if stamp != [key,a,i,t,role,m]:
                 raise ValueError("Mismatched role pair")
-            pair.append(row["tapes"])
+            pair.append(row["tapes"]["paid"] if plan.get("domain")=="cross" else row["tapes"])
         lengths.append(check_twins(*pair))
     return dict(count=len(lengths),charged_prefix_ticks=sum(lengths))

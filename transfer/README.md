@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 18:49 UTC
+## Current decision · 14 December, 18:52 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -176,3 +176,38 @@ event can serve as a proxy for the first color in a fixed schedule.
 Do not assume retrieval of the intended relationship from scores
 or labels. Next: two colors × two colors × two final tags in
 copies of one prior state; stop before payment.
+
+## P12 · ask about both memories before paying for the answer
+
+Eight-way intervention on **exposed P11** tapes. Context, raw,
+paired and mixed races; same clocks and behavior. Demand literal
+agreement with the corresponding P11 actions and payments on the
+unmodified life. No use of the diagnostic answers for training.
+
+- Use the rounds at two thirds of each schedule and third from
+  last. Copy the actor **before learning the first color observation**.
+  In each copy cross both binary colors and both final source
+  tags. Preserve the intervening neutral payments. Run every
+  command independently. Stop before answering the learner's final
+  choice with any payment. The winner is still set by the original
+  rule: on recent it can ignore the final tag; on own it has to
+  know which color belonged to the queried source.
+- On two-write schedules this is an in-distribution manipulation.
+  On one-write histories insert a write for the other source just
+  before the usual one, with an independent ordinary neutral
+  payment, common to the eight branches. These actors saw two writes
+  together at initialization only. The surprise changes the
+  schedule and action clock too. The contrast between schedules
+  is descriptive, not the isolated causal effect of the extra step.
+- Score all eight correct per trial, both tags right when the
+  colors differ, and rate of actually changing command on a tag
+  change. Report branch work separately. Require ≥60% full sets
+  in **each** role for ordinary two-write schedules. Stronger
+  schedule transfer requires ≥50% in each role on the one-write
+  actors, and no more than 10 pp loss per role on unequal-color
+  accuracy. Do not equate a label match or a single flip with
+  success. A failure calls for inspecting proxy events, not a
+  new threshold. An alternate wiring is still untested.
+- [Design](cross.py). `transfer.study cross checked`, cap 1,200 s.
+  The same directional checks, per-cell hashes and repeat rotation
+  as P11. Save the changed proposals too.
