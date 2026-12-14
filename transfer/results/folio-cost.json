@@ -1,0 +1,50 @@
+[
+  {
+    "approx_ms_per_step": {
+      "book": 1.04356467667921,
+      "combined": 2.599266557808091,
+      "sketch": 0.07753152954374373,
+      "total": 0.07381234251646325
+    },
+    "cap_s": 720,
+    "elapsed_s": 143.2043264609997,
+    "end": "2026-12-14T17:13:33.091823+00:00",
+    "generated_steps": 850400,
+    "made": 384,
+    "mode": "make",
+    "probe_cpu_s": 19.271148440000047,
+    "repeated": 0,
+    "repriced_steps": 850400,
+    "revision": "52124e86834b8d07186aec2d619a262b74b66170",
+    "stage": "folio-make@52124e86834b8d07186aec2d619a262b74b66170",
+    "start": "2026-12-14T17:11:09.887536+00:00",
+    "study": "folio",
+    "summary_sha256": "497f6641fc2f86eb9ad7dcc9864fa2973eaf5a6ad93e8f4ce91e4b6590a78bdd",
+    "watch_cpu_s": 828.055453,
+    "watch_wall_s": 143.43593633499995
+  },
+  {
+    "approx_ms_per_step": {
+      "book": 0.9860407478886168,
+      "combined": 2.3820876759791925,
+      "sketch": 0.07706269782741713,
+      "total": 0.06685106906364761
+    },
+    "cap_s": 300,
+    "elapsed_s": 23.492848583000068,
+    "end": "2026-12-14T17:14:33.557300+00:00",
+    "generated_steps": 130720,
+    "made": 0,
+    "mode": "sample",
+    "probe_cpu_s": 2.793268212000006,
+    "repeated": 64,
+    "repriced_steps": 850400,
+    "revision": "52124e86834b8d07186aec2d619a262b74b66170",
+    "stage": "folio-sample@52124e86834b8d07186aec2d619a262b74b66170",
+    "start": "2026-12-14T17:14:10.064468+00:00",
+    "study": "folio",
+    "summary_sha256": "497f6641fc2f86eb9ad7dcc9864fa2973eaf5a6ad93e8f4ce91e4b6590a78bdd",
+    "watch_cpu_s": 119.522167,
+    "watch_wall_s": 23.74190869699987
+  }
+]
