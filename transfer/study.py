@@ -19,7 +19,7 @@ from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
 from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
-from transfer.binding import JoinedRace, BindingRace
+from transfer.binding import JoinedRace, BindingRace, DissentRace, TollRace
 from transfer.cross import Cross, FIELDS as CROSS_FIELDS
 from transfer.race import Race, WideRace, MixedRace
 from transfer.shelves import Shelves, AREAS, FIELDS as SHELF_FIELDS, verify_pairs
@@ -84,7 +84,9 @@ METHODS.update(joined=JoinedRace,binding=BindingRace)
 GATE = dict(SHELVES, namespace="return:open:gate-1", domain="gate", fields=GATE_FIELDS,
             tasks=("axis","woven"), laws=("LL","LF","FL","FF"),
             methods=("context","mixed","wide","joined","binding"))
-PLANS = {"gate":GATE, "cross":CROSS, "shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(dissent=DissentRace,toll=TollRace)
+DISSENT = dict(GATE,methods=("binding","wide","dissent","toll"))
+PLANS = {"dissent":DISSENT, "gate":GATE, "cross":CROSS, "shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 

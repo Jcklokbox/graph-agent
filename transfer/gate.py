@@ -191,7 +191,7 @@ def verify_gate(root,plan,key):
                     raise ValueError("Wrong comparison")
                 panel[law] = row
                 # Exact trajectory invariance required, not a new independent unit.
-                if name in ("mixed","wide","joined","binding"):
+                if name in ("mixed","wide","joined","binding","dissent","toll"):
                     sig = (a,i,law,name)
                     if sig in first:
                         if first[sig]!=row["tapes"]:

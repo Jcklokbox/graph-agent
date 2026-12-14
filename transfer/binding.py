@@ -49,10 +49,12 @@ class Binding:
 
 class BindingRace(JoinedRace):
     """Pool or separate entire current pages, not votes at each step."""
+    market = Binding
+
     def read(self,key):
         i = self.index(key)
         if i not in self.pages:
-            self.pages[i] = Binding(self.k,len(self.pairs))
+            self.pages[i] = self.market(self.k,len(self.pairs))
         def latest(group):
             return max(self.last.get(w,-1) for w in group)
         pairs = [latest(u)>latest(v) for u,v in self.pairs]
@@ -62,3 +64,45 @@ class BindingRace(JoinedRace):
         self.pages[self.index(key)].learn(key,signs,a,pay)
         self.last[key] = self.tick
         self.tick += 1
+
+
+def command_support(page,index):
+    """Prequential paid likelihood on one address, not on the wider market."""
+    if index is None:
+        return page.pooled.active
+    u,v = page.rows[index]
+    return u.active+v.active
+
+
+class Dissent(Binding):
+    """Transfer a contrast when it does not lose on the local command bills.
+
+    Each page still has to pay the ordinary search penalty to propose
+    a contrast. Compare both proposals on the SAME local history. If
+    no local contrast qualified, or the evidence there is tied, borrow
+    the common page including its prices; otherwise use local prices
+    when the local comparison wins. No votes, no guessed second bill.
+    """
+    cost = 0.
+
+    def read(self,key):
+        if key not in self.own:
+            self.own[key] = Page(self.n,self.count)
+        local = self.own[key]
+        if local.best is None:
+            return self.common
+        lead = command_support(local,local.best)-command_support(local,self.common.best)
+        return local if lead>self.cost+1e-12 else self.common
+
+
+class Toll(Dissent):
+    """Control for requiring one bit of support beyond the marker search."""
+    cost = log(2)
+
+
+class DissentRace(BindingRace):
+    market = Dissent
+
+
+class TollRace(BindingRace):
+    market = Toll

@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:06 UTC
+## Current decision · 14 December, 19:08 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -191,3 +191,30 @@ In shared worlds, late separation 0%, also 95.10% right. These
 proposals are not independent rollouts. The comparison justifies
 testing local dissent before paying again for a second search.
 Not a reason to change the release controller.
+
+## P14 · when can a narrower page disagree?
+
+**Exposed veto only**, same P13 worlds, [same notebook](binding.py),
+same memory and invitation clock. No self-selected new calendar.
+Repeat Binding and Wide as controls. Keep gate's common-prefix and
+rewiring requirements, and require those two histories to match P13.
+
+- Dissent: first qualify the local and common markers using the
+  existing search rule. Compare their active paid predictions **on
+  this full address only**. If an eligible local contrast wins
+  there, use its prices. On equal fits (within 1e-12), or if no local
+  marker was eligible, borrow the common page. This does not solve
+  a reversed action mapping under the same marker. Toll requires
+  a further log(2) lead, the same extra bit as Binding.
+- Primary: ≥60% on the **first four opposing** separators at the
+  other tag, including the first which cannot be solved both ways.
+  Protect ≥85% on the first four shared, ≥75% on first shared and
+  late per tag in both assignments, ≥85% ordinary, and no >5 pp loss
+  from Binding on late or common. Report first answers for every
+  law. Prefer simpler Dissent unless the additional toll changes
+  that decision. Wide remains a strong cheap alternative; report
+  the price in early mistakes rather than only global income.
+- If viable: require an untouched open challenge where commands can
+  disagree even with the same marker. If not, distinguish action
+  prices from marker choice before adding clocks.
+  `transfer.study dissent checked`, cap 600 s.
