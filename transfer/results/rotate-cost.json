@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "holdnext": 0.16778424902912994,
+      "holdnow": 0.1663753311812693,
+      "stamp": 0.16349832827053645,
+      "sustain": 0.16957951714703137
+    },
+    "cap_s": 1200,
+    "elapsed_s": 85.86915660200066,
+    "end": "2026-12-14T20:39:19.419404+00:00",
+    "generated_steps": 2265936,
+    "made": 768,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "holdnext": 0.16778424902912994,
+          "holdnow": 0.1663753311812693,
+          "stamp": 0.16349832827053645,
+          "sustain": 0.16957951714703137
+        },
+        "elapsed_s": 79.38738146900141,
+        "end": "2026-12-14T20:39:12.930380+00:00",
+        "generated_steps": 2130048,
+        "made": 768,
+        "mode": "make",
+        "probe_cpu_s": 111.15382077000017,
+        "repeated": 0,
+        "repriced_steps": 2130048,
+        "revision": "f3fd390a88e329af286769d7040c2e25d266940d",
+        "start": "2026-12-14T20:37:53.543110+00:00",
+        "study": "rotate",
+        "summary_sha256": "9246f148d020a364675252740ba75098859e7cf551bb684273450886a7de51d1"
+      },
+      {
+        "approx_ms_per_step": {
+          "holdnext": 0.17223342093488764,
+          "holdnow": 0.1632698211173908,
+          "stamp": 0.1730191644000943,
+          "sustain": 0.17174870166607792
+        },
+        "elapsed_s": 6.481775132999246,
+        "end": "2026-12-14T20:39:19.419404+00:00",
+        "generated_steps": 135888,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 7.275860967999998,
+        "repeated": 48,
+        "repriced_steps": 2130048,
+        "revision": "f3fd390a88e329af286769d7040c2e25d266940d",
+        "start": "2026-12-14T20:39:12.937675+00:00",
+        "study": "rotate",
+        "summary_sha256": "9246f148d020a364675252740ba75098859e7cf551bb684273450886a7de51d1"
+      }
+    ],
+    "probe_cpu_s": 118.42968173800017,
+    "repeated": 48,
+    "repriced_steps": 2130048,
+    "repricing_passes": 2,
+    "revision": "f3fd390a88e329af286769d7040c2e25d266940d",
+    "stage": "rotate-checked@f3fd390a88e329af286769d7040c2e25d266940d",
+    "start": "2026-12-14T20:37:53.543110+00:00",
+    "study": "rotate",
+    "summary_sha256": "9246f148d020a364675252740ba75098859e7cf551bb684273450886a7de51d1",
+    "watch_cpu_s": 512.917349,
+    "watch_wall_s": 86.12218232099985
+  }
+]

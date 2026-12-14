@@ -137,3 +137,113 @@ Investigate a better **pooled estimate of the current charge** at
 sparsely sampled transitions, not a change to the evaluation action.
 Informed alternatives never entered training. A wrong price can
 matter even if precisely the correct receipt was selected.
+
+## P31 · a second discount for an old transition
+
+Same 96 exposed Parcel cases per method. On the depleted visit,
+some harvest commands have mostly been bought while ripe. A rare
+paid transition to harvest, even a known bad one, gradually borrows
+the average harvest price again. A different mechanism already
+puts a bonus on trying an old arm. The overdue conditional price
+is the object of the test, not all forgetting or all exploration.
+
+[Hold](carry.py) changes one read. Keep the same pooled rate and one
+unit of that rate as a prior. Keep all observed transitions, the
+adaptive row update and the age invitation, but do not interpolate
+that shrunken transition estimate toward the pooled rate a second
+time during inactivity. Use for immediate quotes (HoldNow), future
+quotes (HoldNext), or both (Hold = sustain). Original Stamp unchanged
+in behavior; its receipt account factory is now injectable. Check
+exact old histories, same prompts, probes and quotes.
+
+Preregister HoldNow as the direct test. Require at least 12/24
+complete sets on each law, at least 12 extra sets overall and no
+loss above 2 cents on a late target or unrelated shops under any
+law. Compare the amount explained by HoldNext and the interaction
+in Hold, without choosing a new primary. A miss with strong local
+evidence can justify a different test; no further attempts on this
+threshold. If useful, ask what happens when **the transition itself
+changes**, before calling this a general repair. `transfer.study press
+checked`, cap 900 s.
+
+### P31 · immediate quotes are not enough · 20:35 UTC
+
+| Read | Full sets of 24: First now / Last now / First later / Last later | Late target (cents), same order |
+|---|---:|---|
+| Stamp | 11 / 13 / 16 / 17 | 56.15 / 56.04 / 56.32 / 56.54 |
+| HoldNow | 13 / 12 / 10 / 12 | 57.47 / 57.19 / 57.05 / 56.93 |
+| HoldNext | 17 / 14 / 19 / 14 | 56.54 / 56.51 / 56.26 / 56.02 |
+| Hold | 17 / 20 / 21 / 22 | 58.01 / 58.37 / 58.46 / 58.72 |
+
+**Reject the primary.** Even though every mean late income improved
+on the target, HoldNow solved only 47 sets vs 57. Holding both reads
+solved 80 and raised late income by 1.86 to 2.32 cents. This is more
+than the sum of the two changes in each law. In unrelated shops Hold
+lost 0.33 cents. Whole-life 52.61 vs 52.52 expected, 52.54 vs 52.41
+realized. Small and exposed. All 96 repeated Stamp histories matched
+over 277,716 steps. 384 lives, 48 repeats, 46.10 s wall, 272.18 CPU s.
+
+Private open P28/P30 tapes: owner Library
+`graph-agent-transfer-evidence-12.zip` (3,507,253 bytes, SHA-256
+`a3b1acf777086d925c0c3b584e51212c4caeb7731b0672e0feaf1046481ba08e`).
+
+## P32 · when the very same transition changes
+
+[Rotation](rotation.py) supplies new anonymous codes, draw and action
+permutations. Same physical economics as Parcel with **delayed**
+billing, but both early and late events can disagree from birth.
+Within each layout and calendar, First and Last name the relevant
+event, hidden from the learner. Four matched trajectories per task.
+Live needs the restoring action throughout. Free pays 95 on a good
+harvest regardless of restoration. Onset starts Free and changes to
+Live halfway; Release does the opposite. Keep the disjoint shop
+readings and actual bills. Each purchase until a payment distinguishes
+its law from the other must match. Do not drop calendars without
+evidence. For Free and Release only the ripe state exists at the end.
+
+Primary: Hold (sustain) vs Stamp. HoldNow and HoldNext retained as
+secondary comparisons. All four unchanged. No selecting a fresh
+best condition between laws. Average First and Last within each
+calendar, then the three regions equally. Compare target income
+over the first 32 opportunities, the entire post-change phase, last
+64, terminal probes and untouched shops. Require no loss greater
+than 2 against Stamp in any post-change phase, across the first 32
+of each change too. To call it better, require ≥2 cents in both
+Live and Onset post phases with both paired descriptive intervals
+strictly positive. If a conflict between safety and retention
+persists, use it to test a feedback rule, not to lower the hurdle.
+`transfer.study rotate checked`, cap 1,200 s.
+
+### P32 · do not keep the sharper prices unconditionally · 20:39 UTC
+
+24 paired calendars. A first/last pair on each, not 48 independent
+estimates. Post-change expected cents on the target:
+
+| Method | Live | Free | Onset | Release |
+|---|---:|---:|---:|---:|
+| Stamp | 55.59 | 93.67 | 46.87 | 90.54 |
+| Hold | 57.71 | 93.85 | 46.46 | 77.19 |
+| HoldNow | 56.83 | 93.93 | 46.77 | 85.56 |
+| HoldNext | 56.77 | 93.72 | 46.65 | 89.16 |
+
+Hold vs Stamp +2.12 [1.79,2.45] Live, −0.41 [−0.96,0.15] Onset
+and **−13.35 [−15.62,−11.08]** Release. Even the first 32 on
+Release lost 11.60 cents. Complete intervention sets of 48:
+40/47/4/34 vs Stamp 32/47/4/48. Late Release loss was concentrated
+in coin and four, not scale. Whole-life mean across all conditions
+54.01 vs 54.27, different shops −1.04.
+
+After Release the first bill distinguishing the two laws arrived at
+median index 14 with Hold vs 5.5, zero-based and censored at the
+remaining horizon (4/48 without a different bill vs zero). In 5 of
+the 19 low late incomes (<80) this first bill already arrived before
+index 8. Onset gave different bills immediately on 44/48 and within
+eight on **all** yet only 4 full probes in each method. These are
+diagnostics of available information, not a diagnosis of internal
+belief. One different coin is not a verified change. Test the price
+of obtaining another, and whether a renewed transition can be learned
+without deleting the marker or guessing a period.
+
+[Summary](results/rotate.json) · [cost](results/rotate-cost.json).
+768 lives, 2,130,048 steps, 48 action repeats, 1,152 paired-history
+checks. 86.12 s wall and 512.92 CPU s.

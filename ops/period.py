@@ -81,6 +81,11 @@ def budget(p, until, now):
 
 
 def validate_reviews(p, now):
+    if p.get("protocol")==2:
+        from ops.renew import bounds
+        return bounds(p, ROOT, now, utc, outcome)
+    if "protocol" in p:
+        raise ValueError("Unknown period protocol")
     if set(p["review"]) != set(p["blocks"]) or not p["blocks"] or len(set(p["blocks"])) != len(p["blocks"]):
         raise ValueError("Missing review state; do not infer coverage")
     for block, ticket in p["review"].items():
@@ -108,6 +113,9 @@ def validate_reviews(p, now):
 
 def check_commitments(p, head):
     """Use history as a second witness, not a substitute for the outside reviewer."""
+    if p.get("protocol")==2:
+        from ops.renew import check
+        return check(p, head, git)
     origin = p.get("review_anchor")
     if not origin and all(t["status"] == "reserved" for t in p["review"].values()):
         return
@@ -134,7 +142,7 @@ def inspect(p, check_remote):
             raise ValueError(f"Bad {k}")
     validate_reviews(p, time())
     print(f"{p['id']} • {p['state']} • {p['exposure']} • due {p['until']} • {p['record']}")
-    print("Ordinary reviews:", {b: outcome(r) for b, r in p["review"].items()})
+    print("Ordinary reviews:", {b: r["status"] for b, r in p["review"].items()})
     print(f"HEAD {head} • remote unchecked" if not check_remote else f"HEAD {head}")
     if check_remote:
         ref = f"refs/heads/{p['branch']}"
@@ -218,10 +226,13 @@ def check_attempts(folder, sealed=ZERO, pending=None):
     return tip
 
 
-def checkpoint(p):
+def checkpoint(p,study=None,head=None):
     """Call only between jobs; the manifest must still be committed and read back."""
     folder = ROOT / ".run" / p["id"]
     p["settled"] = check_attempts(folder, p.get("settled", ZERO))
+    if study is not None:
+        from ops.receipt import capture
+        capture(folder, ROOT/"transfer/results", study, head)
     tmp = MANIFEST.with_suffix(".tmp")
     tmp.write_text(json.dumps(p, indent=2)+"\n")
     tmp.replace(MANIFEST)
@@ -274,7 +285,8 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     view = sub.add_parser("status")
     view.add_argument("--remote", action="store_true", help="read the live repository, not a local tracking ref")
-    sub.add_parser("checkpoint", help="bind the known receipt prefix in the local manifest before saving")
+    save = sub.add_parser("checkpoint", help="bind the known receipt prefix in the local manifest before saving")
+    save.add_argument("--study", help="also verify and collect a new checked study before editing sources")
     loss = sub.add_parser("reconcile", help="retire an externally verified interrupted last attempt")
     loss.add_argument("--until", required=True)
     loss.add_argument("--start", required=True, help="exact checksum of that request")
@@ -300,7 +312,7 @@ def main():
                 raise ValueError("Save the intended changes before dispatch")
             return launch(p, head, a.until, a.stage, a.seconds, a.command, a.after)
         if a.action == "checkpoint":
-            checkpoint(p)
+            checkpoint(p,a.study,head)
             return 0
         print("Last saved execution prefix in this checkout:", p.get("settled", ZERO))
         if (ROOT / ".run" / p["id"]).exists():

@@ -1,0 +1,121 @@
+# Two trials of outside timing
+
+### Ordinary review trial
+
+Externally selected before the trial. A starts 17:20 UTC, B starts
+19:00 UTC on 2026-12-14. Each comprises five consecutive 20-minute
+windows. Use the first real boundary from the selected start; assess
+a crossing study only once. In B retain the first dismissal or
+deferral too, if any. Record intent independently before critique;
+the reviewer tries to predict it from the primary material, not the
+lead's verdict. Charge access, waiting and answer separately. No
+substitution for an absent case, cap 12 minutes from access. Early
+requires complete coverage before the next spend. Preserve late,
+incomplete, over-budget or missed attempts as such. History binds
+the digest, not actual access, independence or quality. Check with
+the external coordinator. Ordinary reversible work need not wait.
+
+### Review A · early
+
+Slot 3 (18:00), external attention from 18:01:37 UTC. The protected
+exploration X02 was separate. P8 had already been chosen. First real
+new branch: D10, 18:04:42.270 UTC. No job 19 despite two attempts to
+admit the second panel. Intent bound outside the checkout before the
+review (SHA-256 `14ec2663e2fffe55d9d68ca6211c46f5c8c8e35b2face157f5a3d78759d40151`).
+Question: transport, stale checkpoint or failed science? The independent
+reader distinguished transport from execution and proposed a second
+live read, a shorter discriminating timeout and preserving the first
+panel before any change of admission. This was a real engineering
+question, **not an independent validation of the science**.
+
+Public material ready at D10, delivery by 18:04:50; full response by
+18:05:06. Times in the manifest use the conservative outside bounds
+(≤23.73 s), not a claim of exact message delivery. About 3 minutes of
+parallel availability before D10 included 0.444 s network and about
+0.34 s extraction/probes. No deliberate wait for review. The next
+material charge started 2026-12-14T18:06:37.085102Z. No change to the scientific plan. The added independent branch read took 0.454 s. A suggested 8 s transport probe alone would have produced another false negative; the successful direct API and Git checks took 15.016 and 17.546 s in parallel. No time savings established.
+
+### Review B · early
+
+Slot 2 from 19:20 UTC. Signal independent of the lead; reader active
+from 19:20:06. P16 was already chosen. The first new decision and
+also the first deferral was D34 at 19:21:31.372629. Intent bound
+outside the checkout, SHA-256
+`de93aae8274f66a199d5229697c477556dc48beabe7e853b91fddf4897d8fadb`.
+The reviewer had access before D34 and received the packet by 19:21:37.
+Response sent by 19:21:45 and seen by 19:21:55 (conservative upper
+bound ≤23.63 s). The next ordinary paid charge began 2026-12-14T19:27:31.128735Z.
+
+The independent reader recovered 5/5 cases, the full transfer count,
+identical first choices with a second convention and the opposite-law
+penalty. Agreed with rejecting another tie search and any unique or
+general success claim. Suggested a passive externally driven counterpart
+to the resource mechanism. The next study was **unchanged** and already
+had no-change controls, but a stronger yoked intervention became a
+separate live alternative. No claim of measured time saved. Reader
+availability before D34 ~85 s including ~10 s reattachment. Two reads
+~0.14 s including 0.071 s for initial verification. Later checks
+0.452 s remote and 0.382 s tapes; lead's cross-check 0.7 s including
+the draw. No deliberate wait.
+
+**A second live interruption.** By 19:24:12 UTC execution context
+vanished between the P16 push and local reconciliation. GitHub had
+already advanced to 382f08d0aeb15ad6f07f758a7ac5ec4efb46c25a;
+the returning checkout was still on its parent with the expected
+files staged and no newer run. Matched the live ref, direct parent
+and exact staged tree, fast-forwarded locally and verified again
+by 19:25:14. No repeat push or second trial. This time local disk
+survived; it was not a simulation of complete machine loss.
+
+## What survived the pilot?
+
+**End of B: 20:40 UTC.** Two earlier-than-spend answers; neither
+changed the next planned charge. One was about transport. One
+reinforced a scientific refusal **and** motivated the later [P18
+contrast](../transfer/visits.md) between a worked resource and an
+external calendar. It exposed an identical history with a different
+response to intervention. It did not qualify the learner. No causal
+claim of saved time or statistically effective oversight.
+
+- The daytime archive did not implement these outside wakes. In its
+  ten observable sample-to-next-launch intervals the median margin
+  was 89 s; two were at least 12 min. Events may be unrelated. A
+  review that starts at the end of a sample is often retrospective.
+  Keep early material and a neutral handoff. The historical five
+  slots can systematically miss work: at one 20-minute grid origin
+  the 4,468 s daytime run would never be the first eligible launch.
+  Drop that grid. **One** outside timed trial in the next eligible
+  period, or record the miss. Do not create another review layer.
+- Jobs 1–20: ten separate compulsory make → sample transitions.
+  Watch gaps 27.08–40.19 s, median 35.86, sum 341.36. The next
+  25 successful combined transitions through job 48 had internal
+  phase margins 0.003–0.007 s, median 0.004. Different job sizes,
+  boundaries and admission costs, not a matched efficiency estimate.
+  Keep a single checked dispatch when both steps are mandatory.
+- 36 completely observed checkpoint spans between 18:12:11 and
+  20:27:32 UTC, including staging, tests or evidence preparation,
+  publication, verification and local fast-forward, took 58.8–169.7 s,
+  median 84.1 s, sum 3,161 s. These overlap other work. Not pure Git
+  times. Keep a single publisher; put the outcome and next frozen
+  question in one save where possible. Don't stack tiny dispatches
+  or short new checkpoints between mandatory phases. Keep actual
+  failure and receipt checks.
+- Two real interruptions, above and in [P10](../transfer/prior.md),
+  make a live ref, separate execution prefix and exclusive recovery
+  worth keeping. Replacing hardware, access and lead together has
+  **not** been tested live. A [cold reader](../transfer/first.md)
+  recovered one early decision without the preceding conversation.
+- A **synthetic** successor rehearsal used a clean local Git history
+  and local mirror, not another owner mandate or hosted session. It
+  refused the missing opening and silent clock replacement; with
+  explicit reconciliation, eight small cases ran, four repeated and
+  all 25,014 steps were repriced in each pass. Verified read-back
+  of the new prefix, idempotent capture, no conflicting overwrite
+  and rejection of a changed end. 3.67 s total after preparing the
+  snapshot, 0.20 s for receipt collection; not a GitHub speed test.
+
+Retain the existing question, veto and evidence record, not a
+duplicate plan, score or agent report. The [contract](../docs/AUTONOMY.md)
+defines the next handoff. Reconsider timed review at each closure.
+Preserve the old contract in history if optional machinery has to
+go; keep authority, deadline and recovery regardless.
