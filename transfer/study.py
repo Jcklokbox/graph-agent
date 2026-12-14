@@ -34,6 +34,8 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
+from transfer.pulse import Pulse,verify_pulse,PLAN as PULSE_FAMILY
+from transfer.lagbook import LagBook,OneLag
 from transfer.union import Union,verify_union,PLAN as QUESTIONS
 from transfer.agreement import Concord,Parallel,Totals
 from transfer.ballot import Ballot,SharedAnswer,PrivateBallot
@@ -183,7 +185,10 @@ WIDEVISIT=dict(SERVICES,methods=(*DEPENDENT,"books"),readout=("foldbear","foldca
 METHODS.update(concord=Concord,parallel=Parallel,totals=Totals,
                ballot=Ballot,copy=SharedAnswer,ownvote=PrivateBallot)
 UNION=dict(QUESTIONS,methods=("foldcart","concord","totals","ballot","copy","ownvote","foldbear","parallel","context"))
+METHODS.update(two_lags=LagBook,one_lag=OneLag)
+PULSE=dict(PULSE_FAMILY,methods=("one_lag","two_lags","foldcart","foldbear"))
 PLANS = {
+    "pulse":PULSE,
     "union":UNION,
     "widefield":WIDEFIELD,"widevisit":WIDEVISIT,
     "market":MARKET,
@@ -212,6 +217,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "pulse":Pulse,
     "union":Union,
     "market":Market,
     "branches":Branches,
@@ -452,6 +458,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="union":
         result["pairs"]=verify_union(root,plan,key)
+    if plan.get("domain")=="pulse":
+        result["pairs"]=verify_pulse(root,plan,key)
     if plan.get("domain")=="market":
         result["pairs"] = check_market(root,plan,key)
     if plan.get("domain")=="swap":

@@ -9,13 +9,14 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:42 UTC
+## Where to resume · 14 December, 21:44 UTC
 
-**A price can arrive early even if the next visit is late.**
-P40: all eight immediate cases, none delayed. The short horizon
-deleted the right evidence. First revisit the claimed P37 transfer
-by physically moving the irrelevant shop, then test two causal
-contributors to one receipt before any new station-specific patch.
+**A real transfer used a brittle proxy.** P41: after
+moving the unrelated shop, 64/64 correct deposits became 32/64,
+all four settings collapsed to one command per calendar. Even
+matching counts repaired the one-decision probe. No special patch.
+Next P42 overlapping effects, then test a short receipt surviving
+a long gap between visits in P40.
 
 ### Evidence by question
 
@@ -344,3 +345,113 @@ a viable new policy or success after an adverse receipt.
 Linux, checked-out open Market tapes in GA_OUTPUT, run
 `transfer.riddle`, 600 s. Report checks of pre-exposure and
 physical versus internal interventions separately.
+
+### P41 · a perfect local stand-in, not the cue itself · 21:44 UTC
+
+Every first disputed loan used the **last** sighting of the side
+shop vs one cue word (ten for one side, six the other). On the
+original order every calendar bought **0,0,1,1** in role order
+over (cue,display) = 00,01,10,11. Move the independent shop just
+past the cue: ten bought **1,1,1,1**, six **0,0,0,0**. 64/64
+deposits became 32/64, 16/16 complete sets became **zero**.
+The filler-order sham retained 16, but changed only three actual
+prefixes. On the physical first disagreement, changing just the
+cited loan bit changed **16** deposits; changing an unused bit,
+**zero**.
+
+Aliased donations chose both real cue words and restored 64/64
+in each of three variants: edge overlap, return-time similarity,
+**or just count matching**. No evidence a graph was needed for
+this replacement. This is one late surgery on exposed histories;
+not a new paid life and no claim that it would keep working or
+reverse on contrary evidence. Defer a separate tuned variant:
+all three explanations survived.
+
+[Exact readouts](results/riddle.json), 59,284 regenerated
+pre-transaction purchases, entire original cash flows checked,
+1,924 separate diagnostic commands. 44.07 s wall / 185.15 CPU.
+The P37 paid result stands under its original conditions only.
+
+P40. Verified private evidence: `graph-agent-transfer-evidence-18.zip`
+(1,817,773 bytes), SHA-256
+`b46b95a9cee3a2ec665fba67802e356c6a4faa8cbd8f1ba62939010669eba63e`.
+See [recovery](../docs/RECOVERY.md).
+
+## P42 · who else contributed to this same bill?
+
+An outside reading identified a stronger failure mode than another
+Market variant. The controller first finds recurring words, looks
+only for bills seen on every completed return there, then chooses
+**one** source. P38 made that exact computation cheaper. But
+several previous commands can genuinely change one and the same
+outcome. Before paying for another change of geometry, remove
+named stations, filler time and the convenient billing convention.
+Use a small vocabulary first so unfamiliar addresses cannot by
+themselves explain a failure.
+
+[Pulse](pulse.py), new open. Four binary sensors permuted and
+individually inverted, random position of one known payment,
+two commands. 4,096 ticks with a single binary receipt each.
+Purchases contribute to future probability, not separate pots.
+At issuance, hidden signs X,Y in {−1,+1}, two gates G,H in {0,1}
+and the chosen command A in {−1,+1}. A contributes 20 A X G cents
+at one lag, 14 A Y H at the other. Fast/Slow swap lags 3 and 11.
+One coin for base 50 plus **both arriving effects**. Mixed draws
+all four bits independently. Apart couples gates across time so
+the two effects cannot both arrive, with unchanged contemporary
+marginals (not unchanged temporal statistics). Include all costs;
+neither oracle nor learner collects effects after the last tick.
+In Flip, reverse just the weaker term from a random issuance
+between ticks 1,792 and 2,048 on. Hold unchanged. Match twins up
+to and including the choice earning their first different coin.
+
+[Two-lag notebook](lagbook.py). For each delay 0–15, score a
+raw sign or a sign on one side of a second bit. Update by actual
+payment relative to a pre-action mean, times the random part
+of the command (chosen ±1 minus its conditional expectation).
+Conditional mean zero; its product with chosen command has expectation
+one minus squared command expectation. This is an identification
+strategy in this setting, not a guarantee in arbitrary feedback
+systems. To prevent a short-delay reward changing another command
+within this delay search, keep each bill out of all fitting for 15
+further choices. Use decaying moments, 32-tick blocks, best qualifying
+contrast on each delay and up to two such delays. One-lag rival
+otherwise identical. Each gives up 1/8 of actions on non-ties;
+ties are fair. No supplied source, mask, likely delay or missed
+reward. Folded Bearer and Carrier unchanged; no free warm-up.
+
+Why the random part of a command? Let U=A−m, conditional mean
+m, W=1−m², and B any reference fixed before the purchase. Write a
+future binary bill as its chance plus mean-zero coin noise. At the
+right delay its true term is A β(x). On this exogenous stream the
+other term comes from an earlier purchase, or from a future purchase
+that has **not yet used this command or any resulting bill**. Thus
+E[U (bill−B) | history,x] = W β(x). At a delay with no such term
+the conditional moment is zero. The 15-choice quiet queue is what
+makes the future-purchase clause true even for a long-delay guess.
+It is *not* a property of an arbitrary physical environment, a
+deterministic policy or an agent whose next position depends on
+its movement. A large score can still select the wrong coordinate.
+
+* Report earned cents, expected income and attainable income.
+  Late channel score: 50 plus the decision's expected signed
+  contribution on the last 512 opportunities with **only** that
+  channel payable, not the observed realization of a blended bill.
+  The window is 512 ticks then select eligible ones; 50 indicates
+  an uninformative choice, ceiling 70 strong / 64 weak. Also count
+  actual change cost within the first 512 and joint opportunities.
+* At the start of the last 128 ticks, take all 16
+  possible inputs from the same state and last payment. Test the
+  complete 12 non-tied changes in the optimal command. Require
+  unchanged commands for the physical input. No future receipt
+  supplied and no diagnostic action goes back to the learner.
+* Primary Mixed, each law, average over eight calendars (four
+  per lag assignment). ≥60 strong alone and ≥57 weak alone, ≥4
+  weak cents above the one-lag rival and ≤1 lost on strong, and
+  positive lifetime expected gain over it. Expect ≥4 complete
+  probes per law. If the two-lag control fails on either channel
+  limit, distinguish measurement power from learning failure
+  before blaming the graph. Report all conditions including Apart.
+  No result here tests broad retention. No further station-specific
+  patch in place of causal assignment. `transfer.study pulse checked`,
+  cap 1,200 s.
