@@ -271,7 +271,42 @@ def values(p, loss, win):
     return committed, adaptive
 
 
-class SignalAgent:
+class BinaryLoop:
+    """Choose from an offer; learn exactly the one real consequence.
+
+    The forecast, not the environment, supplies the previous-event memory.
+    Implement offer(origin, rng) and _record(origin, action, won, destination).
+    """
+
+    def _bits(self, x):
+        if len(x) != self.sensors + 1 or any(v not in (0, 1) for v in x[:-1]):
+            raise ValueError("Expected binary sensors before a final reward")
+        return tuple(map(int, x[:-1]))
+
+    def step(self, x):
+        if self.pending is not None:
+            raise RuntimeError("Learn the previous consequence first")
+        origin = self._bits(x)
+        offer = self.offer(origin, self.rng if self.sample else None)
+        ties = offer.ties
+        a = self.rng.randrange(2) if len(ties) == 2 else ties[0]
+        self.last_decision = Decision(a, offer)
+        self.pending = origin, a
+        return a
+
+    def learn(self, y):
+        if self.pending is None:
+            raise RuntimeError("No previous action")
+        destination = self._bits(y)
+        if y[-1] not in (0, 1):
+            raise ValueError("Expected binary reward")
+        origin, a = self.pending
+        won = int(y[-1])
+        self._record(origin, a, won, destination)
+        self.pending = None
+
+
+class SignalAgent(BinaryLoop):
     """Compare acting now with paying to condition the next choice on the answer."""
 
     def __init__(
@@ -302,11 +337,6 @@ class SignalAgent:
         self.links = self.motion.shared if linked else {}
         self.previous = self.pending = self.last_decision = None
 
-    def _bits(self, x):
-        if len(x) != self.sensors + 1 or any(v not in (0, 1) for v in x[:-1]):
-            raise ValueError("Expected binary sensors before a final reward")
-        return tuple(map(int, x[:-1]))
-
     def _predict(self, origin, event, a, rng=None):
         law = self.laws.get((origin, a))
         return (law or Law()).predict(event, rng)
@@ -335,28 +365,6 @@ class SignalAgent:
     def offer(self, origin, rng=None):
         options = tuple(self.option(origin, a, rng) for a in (0, 1))
         return SignalOffer(origin, self.previous, options, rng is not None, self.anticipate)
-
-    def step(self, x):
-        if self.pending is not None:
-            raise RuntimeError("Learn the previous consequence first")
-        origin = self._bits(x)
-        offer = self.offer(origin, self.rng if self.sample else None)
-        ties = offer.ties
-        a = self.rng.randrange(2) if len(ties) == 2 else ties[0]
-        self.last_decision = Decision(a, offer)
-        self.pending = origin, a
-        return a
-
-    def learn(self, y):
-        if self.pending is None:
-            raise RuntimeError("No previous action")
-        destination = self._bits(y)
-        if y[-1] not in (0, 1):
-            raise ValueError("Expected binary reward")
-        origin, a = self.pending
-        won = int(y[-1])
-        self._record(origin, a, won, destination)
-        self.pending = None
 
     def _scope(self, key):
         if self.revision == "local":

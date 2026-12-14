@@ -28,11 +28,16 @@ class Result:
     later_alarms: int
 
 
-def episode(i, policy, world):
+def episode(i, policy, world, *, factory=None):
     rng = Random(485000 + i)
     start, good, poor, _ = FRAMES[i % 24]
     initial = i // 24
-    actor = SignalAgent(2, rng.getrandbits(64), linked=policy != "plain", revise_links=policy == "revise")
+    seed = rng.getrandbits(64)
+    actor = (
+        SignalAgent(2, seed, linked=policy != "plain", revise_links=policy == "revise")
+        if factory is None
+        else factory(seed)
+    )
     x = (*start, 0.5)
     actions, rewards, correct = [], [], []
     for t in range(2 * HALF):

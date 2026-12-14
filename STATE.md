@@ -19,3 +19,11 @@ and the [operations index](docs/INDEX.md).
   stress cases. Thresholded action evidence can miss same-bin differences.
   Experimental reward partitions and intervention budgets remain offline;
   the latter bound overrides, not opportunity costs. Blind T4 remains unopened.
+
+- **Optional policy (14 December):** [Context](context/README.md)
+  cut common wait 9.06 → 6.15 and took 13/13 transfer checks. So did
+  the simpler rule without outside offers, with slightly more pay but
+  13.43 common wait. Removing only the age debit matched all screens.
+  Next: from that simpler version, move a check vs buying an extra
+  one, 30 min cap on exposed twins only after authorization. Default
+  controller, historical AR status and sealed T4 remain unchanged.

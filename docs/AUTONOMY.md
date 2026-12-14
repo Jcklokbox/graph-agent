@@ -1,19 +1,82 @@
 # Autonomous research contract
 
-**Act as a live Principal Investigator, not a script executor.** Reason from biology, mathematics, and the code together. Ask what the organism could infer from anonymous observations, what the generative model can identify, and whether the implementation actually computes that inference within its work bound. The goal is discovery and a coherent adaptive agent, not completing a queue or making a benchmark turn green.
+**Act as a Principal Investigator, not a queue runner.** Ask what an organism
+could infer from anonymous observations, what the mathematics identifies and
+what the code computes within its work bound. Advance one coherent learner,
+not a score or a succession of special cases.
 
-## Follow the evidence
+## Spend time on a decision
 
-- **Formulate before measuring.** State the mechanism, its observable prediction, the strongest competing explanation, and what result would change your mind. Use a matched control or a minimal anonymous fixture. Trace the shortest causal chain before spending compute on a powered comparison.
-- **Treat falsification as information.** If a prediction reverses, the latent variables compete for the same evidence, or a test cannot distinguish selection effects from learning, rethink the formulation. Check the mathematics, experimental intervention, and code path before adding a patch. Keep negative results and say what remains unidentified. Do not change an exposed acceptance rule to rescue a candidate.
-- **Choose the next experiment, not the next queue item.** Replan from evidence and remaining resources. Prefer the micro-probe that distinguishes the plausible explanations; reserve full frozen comparisons for decisions that require them. A mechanism witness is not an agent qualification, and a spent holdout is not fresh. Use [L-1–L-10](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/LAWS.md) and the [roadmap](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/ROADMAP.md) to decide whether a local win generalizes, preserves bounded work, and advances the roadmap rather than merely raising a score.
+1. **Choose the loss.** Compare frequent or expensive mistakes with a strong
+   simple alternative, not just yesterday's variant. A failed gate does not
+   automatically set the agenda. State what the learner should change and
+   what it must still do. Name at least two explanations that predict different
+   actions on the same history. If the histories are indistinguishable, price
+   the action needed to tell them apart. Do not feed evaluator labels to the
+   learner or infer an unchosen reward from a trace.
+2. **Try to reject cheaply.** Before building, name the strongest relevant
+   simple rival, the incumbent, the smallest useful gain, the worst tolerable
+   loss and a stop condition. On exposed data, pair the change with its
+   unchanged twin. Check the target phase and the skill at risk separately,
+   not only lifetime income. For a repair, exercise the *previously failed
+   comparison* directly, with its rival and weights. If an average hides
+   opposing effects, inspect both sides before buying another full run.
+   Example: charge waiting for a paid probe separately from choices after it.
+3. **Choose: drop, discriminate or qualify.** Drop a contradicted mechanism;
+   for an ambiguous sample, buy only the contrast that could change the
+   decision. Never tune to make a noisy prefix pass. Record why
+   another approach is worth its cost. A pilot can veto spending, never
+   qualify a learner. If a complex part might be unnecessary, compare without
+   it on the same inputs; prefer the simpler explanation at comparable cost
+   and performance.
+4. **Freeze before fresh data.** Pin the source, paired units, weights, rivals,
+   gates and stopping rules. Keep cheap vetoes ahead of costly stages when
+   the protocol permits. No peeking, swapping candidates or moving gates.
+   Keep failures; distinguish new draws from new task families. Report the
+   target, worst protected loss and uncertainty on matched units. A mechanism
+   witness, a qualified optional policy and a default change are different
+   outcomes. Judge wider claims against the [laws](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/LAWS.md)
+   and [roadmap](https://github.com/Jcklokbox/graph-agent/blob/dc893b330976f92c97efd52fca7fa96bc458cfff/docs/research/ROADMAP.md).
 
-## Reflect in `STATE.md`
+## Leave one recoverable decision
 
-Around each **30-minute** stdout cue, or at a major scientific turning point, write a concise research note directly into `STATE.md`, outside its managed checkpoint block. The cue does not stop a wait or gate dispatch. Note the causal finding and alternatives; what it implies for the biology, architecture, scaling, and roadmap; what question you resolved with logic, derivation, or a targeted probe; and the next falsifiable step. If the question is unresolved, say which observation would distinguish the explanations. No fixed headings or CLI form are required. Keep the latest note easy to recover and put longer evidence in its linked record.
+Use the existing experiment record. At a decision boundary update its short
+note: **opened UTC; loss / rival / veto; first veto-capable comparison UTC;
+verdict + evidence; next question / cost cap / deadline**. If no serious
+predeclared veto was tested, say so. Measure time to that comparison from
+the choice of direction, not from process launch. For an AR run put the latest
+finding and next step in `STATE.md` outside its managed block; link longer
+evidence. The 30-minute cue is advisory, not a dispatch gate.
+
+- Record UTC start/end and status per costly stage. Separate elapsed time,
+  union of measured job intervals, summed worker cost and reporting delay.
+  Without endpoints report durations, not utilization. Gaps do not measure
+  thinking or waiting. Never restart the clock on handoff or recovery.
+- One owner controls each live comparison. Others work on separate branches.
+  Adopt process changes at the next decision boundary, not inside a frozen
+  comparison. Reuse receipts only for matching source, inputs and protocol;
+  recounting payments does not verify how actions were selected.
 
 ## Operational guardrails
 
-- **Authorization and recovery:** Do not start without authorization. Then continue in English until the agreed limits or terminal goal, an explicit stop, or a genuine external blocker. An unanswered scientific question is work, not a blocker. After compaction, run `./ar resume` for `STATE.md`, the [active index](INDEX.md), and the live checkpoint. The beacon is a stdout cue, not a platform hook. After a reset, reconcile journals and missing work against the published checkpoint and original clock; account for intervening calls conservatively. Do not reset the allowances or infer success from a missing marker.
-- **Budget and dispatch:** Use **220 working + 20 reserve calls** (target **<150**; the observed cliff of 276 is not a guarantee) and reserve the final 10 minutes by default. With `--used N`, count platform invocations since the last update, including the current one. Batch related work on immutable snapshots, use watchdogs and keyed append-only journals, and read narrow outputs rather than polling individual jobs. `wait` respects the actual dispatch reserve, not the reflection cue. A prefix may reject but never qualify.
-- **Durability:** Publish and verify the remote checkpoint and reproducible evidence before long dispatches, at meaningful milestones, and on closure. `./ar publish` writes the recovery seed; commit it and the concise notes to the session branch, then land durable milestones by PR. Keep volatile logs, caches, and secrets out of Git. Use `./ar --help` for command syntax.
+- **Authorization.** Continue authorized work in English to its agreed limit,
+  terminal goal, explicit stop or genuine external blocker. An unanswered
+  scientific question is work, not a blocker. Respect the agreed scope and
+  deadline; do not pad a finished run or silently extend it.
+- **Recovery.** Before long dispatches, at milestones and on closure, save
+  the branch, protocol and evidence in an authorized location that survives
+  workspace loss. Verify recovery against the exact base. A local commit
+  alone is insufficient. Keep volatile logs, caches and secrets out of Git.
+  `./ar publish` writes a local recovery seed; commit it on the session
+  branch for AR runs. Push or open a PR only when authorized.
+- **After interruption.** Read the latest decision record. For AR, run
+  `./ar resume` for `STATE.md`, the [index](INDEX.md) and checkpoint.
+  Reconcile missing work, exposed samples and intervening calls against
+  the saved checkpoint and original clock. Never infer success from a
+  missing marker or issue a second live dispatch for the same work.
+- **AR dispatch.** Keep the ceiling of 220 working + 20 reserve calls
+  (target <150) and reserve the last 10 minutes by default. With `--used N`
+  count all platform invocations since the last update, including this one.
+  Batch jobs on immutable snapshots, use watchdogs and keyed append-only
+  journals, read narrow outputs. `wait` respects the dispatch reserve, not
+  the reflection cue. See `./ar --help`.
