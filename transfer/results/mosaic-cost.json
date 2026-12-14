@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "conditional": 0.9813287950134275,
+      "counted": 0.3369514828491213,
+      "deepcounts": 0.32554574520111085,
+      "flatmap": 0.6569252743530273,
+      "fragments": 0.6794025800323485,
+      "smallmap": 0.38528031034851057
+    },
+    "cap_s": 1200,
+    "elapsed_s": 100.85784983399935,
+    "end": "2026-12-14T22:32:03.522777+00:00",
+    "generated_steps": 884736,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "conditional": 0.9813287950134275,
+          "counted": 0.3369514828491213,
+          "deepcounts": 0.32554574520111085,
+          "flatmap": 0.6569252743530273,
+          "fragments": 0.6794025800323485,
+          "smallmap": 0.38528031034851057
+        },
+        "elapsed_s": 87.27653838799961,
+        "end": "2026-12-14T22:31:49.934742+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 63.55093982200002,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "eba53ad5331ae5128fe53adf60722d0600e7c9e3",
+        "start": "2026-12-14T22:30:22.658212+00:00",
+        "study": "mosaic",
+        "summary_sha256": "05afc125217029c40a1f4643c2792a1ad115861df38cddd9bf3a0590bc635939"
+      },
+      {
+        "approx_ms_per_step": {
+          "conditional": 0.9913353915405273,
+          "counted": 0.35201532843017574,
+          "deepcounts": 0.3344381727294922,
+          "flatmap": 0.6514986072387694,
+          "fragments": 0.6537932178955078,
+          "smallmap": 0.39385342773437493
+        },
+        "elapsed_s": 13.581311445999745,
+        "end": "2026-12-14T22:32:03.522777+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 6.688005400000004,
+        "repeated": 24,
+        "repriced_steps": 786432,
+        "revision": "eba53ad5331ae5128fe53adf60722d0600e7c9e3",
+        "start": "2026-12-14T22:31:49.941486+00:00",
+        "study": "mosaic",
+        "summary_sha256": "05afc125217029c40a1f4643c2792a1ad115861df38cddd9bf3a0590bc635939"
+      }
+    ],
+    "probe_cpu_s": 70.23894522200003,
+    "repeated": 24,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "eba53ad5331ae5128fe53adf60722d0600e7c9e3",
+    "stage": "mosaic-checked@eba53ad5331ae5128fe53adf60722d0600e7c9e3",
+    "start": "2026-12-14T22:30:22.658212+00:00",
+    "study": "mosaic",
+    "summary_sha256": "05afc125217029c40a1f4643c2792a1ad115861df38cddd9bf3a0590bc635939",
+    "watch_cpu_s": 576.5711719999999,
+    "watch_wall_s": 101.16112749800232
+  }
+]

@@ -35,6 +35,8 @@ from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
+from transfer.forecast import Forecast,Average
 from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
 from transfer.fragments import Fragments,SmallFragments,FlatFragments,DeepCounts
 from transfer.spark import Spark,verify_spark,PLAN as SPARK_FAMILY
@@ -212,7 +214,10 @@ METHODS.update(counted=Counted)
 SPARK=dict(SPARK_FAMILY,methods=("conditional","circuit","counted"))
 METHODS.update(fragments=Fragments,smallmap=SmallFragments,flatmap=FlatFragments,deepcounts=DeepCounts)
 MOSAIC=dict(MOSAIC_FAMILY,methods=("conditional","counted","deepcounts","flatmap","smallmap","fragments"))
+METHODS.update(average=Average,forecast=Forecast)
+BARGAIN=dict(BARGAIN_FAMILY,methods=("conditional","counted","average","forecast"))
 PLANS = {
+    "bargain":BARGAIN,
     "mosaic":MOSAIC,
     "spark":SPARK,
     "riskretry":RISK,"stake":STAKE,
@@ -248,6 +253,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "bargain":Bargain,
     "mosaic":Mosaic,
     "spark":Spark,
     "junction":Junction,
@@ -493,6 +499,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="union":
         result["pairs"]=verify_union(root,plan,key)
+    if plan.get("domain")=="bargain":
+        result["pairs"]=verify_bargain(root,plan,key)
     if plan.get("domain")=="mosaic":
         result["pairs"]=verify_mosaic(root,plan,key)
     if plan.get("domain")=="spark":

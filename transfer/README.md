@@ -9,11 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:28 UTC
+## Where to resume · 14 December, 22:32 UTC
 
-P50: under 2% real relay errors, counting supports 5/8 full
-new combinations vs 0 under exact matching. Not a rescue of
-systematic exceptions. Next change the hidden switch law.
+P51 failed the first joint transfer on all eight Mixed worlds,
+late 85.9/88.4%. Two perfect singleton rules conflict when the
+switches first meet. Keep a two-sided explanation test pending;
+now price a real sacrifice in P52.
 
 ### Evidence by question
 
@@ -367,3 +368,108 @@ a calibrated probability on biased data.
   clean grammar. If the new rule loses, separate missing local
   evidence from conflict during composition before expanding.
   `transfer.study mosaic checked`, cap 1,200 s.
+
+### P51 · the apparent rule that blocked the real one · 22:32 UTC
+
+[Mosaic](results/mosaic.json), 192 lives, 786,432 paid actions,
+24 action repeats. All 96 paired prefixes and forks verified.
+Primary gate **failed**. Zero unnecessary flips is not enough.
+No method bought a full first Mixed table. All scored exactly
+50% on the four relevant choices, 4/6 actual useful first
+commands for Carry and 2/6 for Trick; two actual probes inactive.
+Even on Plain Carry, Fragments achieved 0/8 full tables versus 6/8
+for both signed counts. Do not claim zero-shot transfer.
+
+| Mixed | Late Carry | Late Trick | ms / command |
+|---|---:|---:|---:|
+| Direct | 47.79% | 52.54% | .981 |
+| Deep counts | 47.79% | 52.54% | .326 |
+| Four literals, one transition | 47.79% | 52.54% | .657 |
+| Three literals | 57.10% | 52.54% | .385 |
+| Four literals, through the relay | 85.91% | 88.36% | .679 |
+
+Late Mixed exceeds direct by +38.12 and +35.81 percentage points
+but lifetime gains are only .063 and .061; Plain *loses* .062
+and .056. Other single-command tests 86.8–87.7%.
+
+The first transfer hits a demonstrable **conflict**. Count the
+exogenous training rows only (0.129 CPU s). For each of 16 Carry
+histories at the cut, take the 1,024 rows ending just before
+`floor((cut−15)/128)×128+15`. There are 307–347 X-alone rows,
+333–369 Y-alone, 331–367 neither. Every X=1 predicts R′=0;
+every Y=1 predicts R′=1. Both singleton rules have zero errors,
+far above the 25-bit threshold, neither can be removed by a
+shorter part. At first joint contact the relay prediction MUST
+be unknown. Not enough evidence is not the whole story. X alone
+cannot explain R′ when X=0, whereas Y alone can explain both
+signs. Test whether preferring rules that also explain the other
+side can cure this, preserving genuine one-sided relations.
+First settle a different open issue: do accurate physical
+predictions justify a genuinely costly choice?
+
+## P52 · can the same future opening be valuable now and worthless then?
+
+P45 isolated an impressive *first* purchase with no current
+cost; its lifetime gain over direct association was tiny. P50's
+small gain does not settle whether physical prediction matters.
+Here the immediate loss is real, the opportunity is frequent,
+and even predicting every effect of both commands on the
+controllable gate would not by itself tell us when to buy it.
+
+[Bargain](bargain.py), shuffled positions and signs as usual,
+12 inputs plus one payment. Two charges 21 and 25 on independently
+enabled offers, lag 3 or 11 with order reversed. Same two-switch
+connection as P45. Add an **independent** forecast two steps out:
+the current reading of another sensor becomes an intermediate
+one step later, which determines whether the second offer is
+available after a further step. No information about these roles
+or prices reaches the learner except the stream.
+
+New joint contacts after a hidden cut are spaced 3–5 steps apart.
+At each, set *exogenous draws* so the two current offers are open
+and oppose each other. Never intervene on the trained equations
+to do it. The action that could open the first future gate is
+independent of which current offer pays more. Two cases:
+
+* If it agrees with the richer immediate offer, take both.
+* If it disagrees, surrendering the richer offer costs **8**
+  expected cents, now (even though payment itself arrives later).
+  Two steps later the signs are independent and freshly sampled.
+  If the second future offer is shut, opening the first buys 21:
+  sacrifice now. If already open, it buys **0** on average:
+  (|25+21|+|25−21|)/2−25 = 0. Walk away. There is no third
+  purchase to prepare on that settlement step.
+
+Compare [Forecast](forecast.py) to Average: **same** Counted
+transition and delayed invoice accounts, same two-command
+exploration, same valuation of the best next offer. Only Forecast
+retains predictions about *unchanged* parts of the future menu.
+Average marginalizes them. Unknown price inputs use independent
+fair signs (at most four), an explicit assumption. Counted
+prices observed gates separately. Conditional retains only direct
+lagged effects. No command look-up by environment. Carry follows
+the familiar rules. Trick reverses the first link on contact, so
+an initial sacrifice in Carry will be an error in Trick.
+
+* 12 open calendars × two orientations × two laws. At the first
+  contact, use a fixed state and random draw, vary current
+  conflict sign, purchase sign and future-competition cue.
+  Require in Carry ≥10/24 full eight-way answers, ≥6 more
+  than each rival, and ≤10% flips on a future-cue intervention
+  with no possible opening. Verify the real choice is the
+  matching probe. Log first counts and complete four pivotal
+  choices separately; no pooled first-fork claim with Trick.
+* Score real sacrifices where useful and abstentions where not.
+  Want ≥68% of each in Carry, ≥78% where the rich action also
+  opens the door. Require mean decision loss on joint purchases
+  ≥.7 cents lower than each rival and whole-life expected income
+  ≥.10 higher; no loss >.30 vs direct in Trick. Report total
+  regret: joint choice losses use the conditional expectation
+  above, all other choices pay their actual forgone direct
+  opportunity, including at settlement. The ideal cumulant uses
+  the *mean* settlement opportunity at controlled times. Thus
+  the two lines need only balance in expectation, not pathwise.
+* On failure test whether the actions reflect uncertainty in
+  current prices rather than inaccurate future states. Reprice
+  the original frozen forecasts before fitting anything richer.
+  `transfer.study bargain checked`, 1,200 s.
