@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "dictate": 0.09279874544528224,
+      "induct": 0.10774520593539842,
+      "lastreply": 0.11058269928163846,
+      "loan": 0.10601415324536376,
+      "localreply": 0.10845735788669252,
+      "reply": 0.10955104240880378
+    },
+    "cap_s": 600,
+    "elapsed_s": 26.525038923000466,
+    "end": "2026-12-14T20:22:46.934738+00:00",
+    "generated_steps": 1249800,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "dictate": 0.09279874544528224,
+          "induct": 0.10774520593539842,
+          "lastreply": 0.11058269928163846,
+          "loan": 0.10601415324536376,
+          "localreply": 0.10845735788669252,
+          "reply": 0.10955104240880378
+        },
+        "elapsed_s": 22.92089342500003,
+        "end": "2026-12-14T20:22:43.325706+00:00",
+        "generated_steps": 1177680,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 1177680,
+        "revision": "a7dbd55c3899241d489e398af6fc597199f81e75",
+        "start": "2026-12-14T20:22:20.404829+00:00",
+        "study": "reply",
+        "summary_sha256": "e18c2328071a015c08f8f8ad7ae950ac4a65f6bf932676b8994f61d898286ad7"
+      },
+      {
+        "approx_ms_per_step": {
+          "dictate": 0.1200527898502496,
+          "induct": 0.13223867787021631,
+          "lastreply": 0.13666490698835274,
+          "loan": 0.12946313860232947,
+          "localreply": 0.14491721306156405,
+          "reply": 0.14716388685524126
+        },
+        "elapsed_s": 3.6041454980004346,
+        "end": "2026-12-14T20:22:46.934738+00:00",
+        "generated_steps": 72120,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 24,
+        "repriced_steps": 1177680,
+        "revision": "a7dbd55c3899241d489e398af6fc597199f81e75",
+        "start": "2026-12-14T20:22:43.330611+00:00",
+        "study": "reply",
+        "summary_sha256": "e18c2328071a015c08f8f8ad7ae950ac4a65f6bf932676b8994f61d898286ad7"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 24,
+    "repriced_steps": 1177680,
+    "repricing_passes": 2,
+    "revision": "a7dbd55c3899241d489e398af6fc597199f81e75",
+    "stage": "reply-checked@a7dbd55c3899241d489e398af6fc597199f81e75",
+    "start": "2026-12-14T20:22:20.404829+00:00",
+    "study": "reply",
+    "summary_sha256": "e18c2328071a015c08f8f8ad7ae950ac4a65f6bf932676b8994f61d898286ad7",
+    "watch_cpu_s": 142.776154,
+    "watch_wall_s": 26.79344454800048
+  }
+]
