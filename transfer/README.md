@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:24 UTC
+## Where to resume · 14 December, 23:27 UTC
 
-P66 falls from seven passes to two after a single blinking bit.
-P67–69: separate early prices from the grouping of return visits;
-measure whether either change harms the long interactions.
+P67 compression regains 3.895 expected cents in rain, but loses
+1.421 on the constant expansion. Finish P68 and P69 unchanged.
+Examine the price of the least predictable sign in memory.
 
 ### Evidence by question
 
@@ -487,3 +487,26 @@ or budget; complete all three even after an ordinary failure.
   ≥68%, late ≥76%, ≤.2 expected cost vs Together on each law,
   .0015 CPU seconds or less per paid command. Measure actual use,
   not just the availability of an extra rule.
+
+### P67 · a smaller key helps and hurts · 23:27 UTC
+
+[Shape](results/shape.json): 252 bundles / 483,840 actions,
+63 repeats, all 36 Together tapes matched. **Reject** Formed.
+Rain expected +3.895 [3.256,4.533] vs Together, blink +1.562
+[.796,2.328], but still −1.421 [−2.201,−.640]. On rain Formed
+6/7 yet gap 72.4% <75%. Still 5/7 and gap 79.7 vs 97.9%.
+The structural rule is not cost-free even with a stable display.
+A change of key can hide the previous examples.
+
+Address without agreement gained 3.939 on rain; Lean without
+slow interactions gained 3.911. Matched without aliasing only
++.007, still 45.3% through the gap. A strong bit alone and the
+empty key both give chance gap performance, although the latter
+has higher broad income in rain than all others (63.989).
+Do not conflate recurring identity, flickering content and price.
+Proceed with unchanged P68 and P69 even after this veto.
+
+P63–66. Verified private evidence: `graph-agent-transfer-evidence-28.zip`
+(1,920,459 bytes), SHA-256
+`043a18b27ad15bbaefaaf2c6111bc2eb852c9a87c4de043beca9da15f3c40187`.
+See [recovery](../docs/RECOVERY.md).
