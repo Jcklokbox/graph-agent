@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:10 UTC
+## Current decision · 14 December, 20:12 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -79,6 +79,11 @@ This is **not** a new stable policy. On this branch:
     necessary preparation**. Weave already failed at buying the option
     when all cues agreed (94/1,024). Next: physical-time credit vs
     recurring-address credit. Fixture now exposed.
+
+14. P24–25 below: crediting the next tick bought the option but
+    erased the direct contrast. A narrower portable instruction got
+    **14/16** first conflicts vs **4/16** for the same question alone.
+    Exposed case; an unconditional rule scored as well. Next: P26.
 
 [Cost and source receipts](results/) use CPython 3.11.18. To reproduce a
 previous Mirror result offline, use the revision inside its cost receipt in a separate
@@ -285,3 +290,66 @@ Even a pass would be a convention about extrapolation, exposed to
 a counterworld that rewards the current display only for reservations.
 New maps and an opposite world are necessary before advancing.
 `transfer.study import checked`, cap 600 s.
+
+### P25 · succeeded on the exposed fixture · 20:12 UTC
+
+[Fixed-tape diagnostic](adoption.py), `dilution` on bills. For each
+of 64 direct address histories at the end of training, keep observations
+and actions fixed. Compare prequential **immediate** vs **averaged**
+price reads. Extra .50 is constant. Accepted orders 63 → **0** on
+Weave tapes (mean lead over fee +5.34 → −2.01 nats); 64 → **5**
+on TwoBills tapes (+8.63 → −1.19). This is a direct effect on the
+order selection rule; not a counterfactual measure of how much income
+it caused on an adaptive policy.
+
+Induct training same/opposed/deferred 90.6/90.6/95.5% Brook,
+88.3/87.1/95.1% March. First 8/8 and 8/8, then 7/8 and 6/8
+respectively. Cold 97.7/95.3%, +33.38 cents and 94.5/87.5%, +30.70;
+late 100/96.9%. Paired cold advantage vs supplied notebook
++29.48 cents [26.40,32.17], but it fails preparation so this is
+**not** superiority by the original rule. 15/16 aligned, **14/16**
+conflicts. All 14 successes used the borrowed instruction, the other
+two followed the display. ReuseQuestion received a proposal 14 times
+and won **4/16**; same three training scores. DirectOrder won **0/16**.
+Use `transfer.adoption direction` on the import folder for replay.
+The distinction matters for the first response, not eventual aptitude:
+ReuseQuestion reached the same late collection and its full-life gains
+were within 0.05 per 100 of Induct in either region.
+
+**Cheaper rival:** Dictate passed too, 16/16 and 14/16 first, 33.83
+and 31.43 cents cold. Blindly following a donor can solve purchase
+**and** collection where both want the same earlier action. No
+advantage to the support check demonstrated. 224 lives + 14 repeats,
+8.99 s wall, 51.95 s CPU. Identical 96 common tapes, 207,360 steps.
+
+### P26 · ambiguity, not a free skill
+
+**New open calendars.** [Swap](swap.py) changes every complete word
+by a uniformly shuffled bijection, permutes command roles, moves the
+payment index and replaces fixed travel by 1–4 steps of flicker (Drift)
+or persistent display (Buzz). No map, bit position or task ID is
+supplied. 16 calendars each. Same intervention economics and balanced
+packs as P23; 328–400 warm-up rounds and 192 more. The direct price
+still obeys the earlier announcement. Deferred prices **either** follow
+the announcement (Recall) **or** always follow the display (Display).
+These rules are indistinguishable before the first deferred disagreement.
+Check actual choices through the last identical *input*, including
+equal payments but a potentially different reservation receipt.
+
+Freeze P25 Induct vs Dictate, ReuseQuestion, DirectOrder, the supplied
+notebook and Context; no new variant. Primary: in both layouts
+independently, Induct ≥70% on each of the three trained prerequisites,
+≥12/16 collections on the **first actual conflict** and both collection
+rates ≥70% with ≥15 cents net in the first 16 deferred rounds under
+Recall. Stronger question than P25: first actual conflict for **all**
+calendars rather than just the subset with a conflict on the first
+deferred test. Report the unavoidable cost on Display. Recovery, not
+clairvoyance: on Display require at least 70% conflict collection on
+the last eight conflicts and at most 10 points below DirectOrder,
+separately in each layout. The extra support checks are justified
+here only if they lose ≤3 cents/round in cold gain on Recall vs
+Dictate but save ≥10 on Display (both layouts). A pass on one side
+does not discharge the other. No claim about closed or unrelated
+worlds. `transfer.study swap checked`, cap 1,200 s. Next, inspect
+how often this mechanism really matters in earlier multi-skill worlds;
+do not select on one mean alone.
