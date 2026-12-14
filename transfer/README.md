@@ -9,12 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:22 UTC
+## Where to resume · 14 December, 22:25 UTC
 
-P48: less random spending gives +2.68 to +2.92 over the same
-old account on exposed cases, first 30/32 when lawful vs 2/32
-on indistinguishable exceptions. Next test P45's vulnerability
-to one contrary example in its learned physical map.
+P49: a single bad training target erased 32/32 complete
+preferences; counts preserved them all. Try real misfires from
+birth before testing a new kind of law.
 
 ### Evidence by question
 
@@ -235,3 +234,52 @@ none on D. Expect the count rule to retain ≥24/32 on G error and
 ≥28/32 unmodified. Report commands separately. Only compare
 new physical noise if the frozen challenge exposes a difference.
 `transfer.fault`, cap 600 s.
+
+### P49 · support, not unanimity · 22:25 UTC
+
+[Exact frozen reruns](results/fault.json): 32 tapes × 4,096 paid
+transitions. In **all 32** refits with one bad G target the original
+method lost every preference on the eight new questions (256/256
+correct preferred directions to 256/256 ties). Actual choices
+224→128, 96 changed, full eight 24→0. The unrelated D error
+changed none. Counting on the very same 128 rows retained every
+preferred direction (256/256) and paid all the same 32 exploration
+mistakes in each of the three treatments. This isolates a bad
+training label. It does **not** show the same stability when the
+world itself occasionally fails. Next test that difference.
+
+P47–48. Verified private evidence: `graph-agent-transfer-evidence-23.zip`
+(1,061,597 bytes), SHA-256
+`94d0e93e744e3b7dfefc6d60a9ceb5fd89f37e97858c77d5a84111a55ed5e9cd`.
+See [recovery](../docs/RECOVERY.md).
+
+## P50 · does occasional physical failure erase transfer?
+
+Small independent, open diagnostic requested by the outside review;
+not a significance test. Keep the P45 controllers, prices, rules
+and ordinary exploration unchanged. Compare the same Counted
+frequency rule fixed in P49. [Spark](spark.py), two calendars per
+bill order, both hidden orientations. Compare a working connection
+and **2% chance to invert the relay-to-gate transition whenever
+used**, starting at birth. Real paid lives now; all later
+observations, learning, interventions and invoices are genuine.
+Same external disturbance draws on both future laws. Keep both
+Carry and the indistinguishable Trick.
+
+Use the first common free opportunity under both noise conditions
+after the hidden boundary. Before it the downstream gate is
+independent of every earlier purchase. Require matched exogenous
+draws and choices through the first possible noise observation.
+Score the choice that improves the *chance* of opening the gate,
+not whether it happened to open on a corrupted step.
+
+Count full first Carry tables over eight histories (four calendars
+twice), right choices, free transfer late, realized and expected
+total income. Predict ≥2 fewer complete sets for Circuit on noise
+than clean. Need Counted ≥2 more than Circuit on noise, no loss
+of more than one on clean, and no expected loss >.5 cents per
+task and law vs Circuit. Screen only. Ordinary exploration can
+conceal a good quote; this time score the actual command anyway.
+If the direct method also anticipates the unfamiliar combination,
+look at interference or changed support before drawing a lesson.
+`transfer.study spark checked`, cap 900 s.

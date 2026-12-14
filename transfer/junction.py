@@ -188,7 +188,7 @@ class Junction(Challenge):
         return dict(tapes=tapes,score=score,probes=[],extra=records)
 
 
-def verify_junction(root,plan,key):
+def verify_junction(root,plan,key,factory=Junction):
     pairs=span=commands=0
     for area,i,task,method in product(*(plan[k] for k in ("areas","calendars","tasks","methods"))):
         trials=[]
@@ -196,7 +196,7 @@ def verify_junction(root,plan,key):
             stamp,r=json.loads(gzip.decompress((root/f"{area}-{i}-{task}-{law}-{method}.json.gz").read_bytes()))
             if stamp!=[key,area,i,task,law,method]:
                 raise ValueError("Wrong label")
-            trials.append((Junction(plan["namespace"],area,i,task,law),r["tapes"],r["score"]))
+            trials.append((factory(plan["namespace"],area,i,task,law),r["tapes"],r["score"]))
         (u,a,sa),(v,b,sb)=trials
         if (u.start,u.stream,u.order,u.offset,u.seed,u.v,u.rolls,u.cut)!=(
                 v.start,v.stream,v.order,v.offset,v.seed,v.v,v.rolls,v.cut):

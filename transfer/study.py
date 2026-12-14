@@ -35,6 +35,8 @@ from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.spark import Spark,verify_spark,PLAN as SPARK_FAMILY
+from transfer.counted import Counted
 from transfer.risk import Margin,Alarm,Frugal,Greedy
 from transfer.junction import Junction,verify_junction,PLAN as JUNCTION_FAMILY
 from transfer.circuit import Circuit,Neighbor,Conditional,Reconciled
@@ -204,7 +206,10 @@ JUNCTION=dict(JUNCTION_FAMILY,methods=("all_bids","voucher","neighbor","circuit"
 METHODS.update(greedy=Greedy,frugal=Frugal,margin=Margin,alarm=Alarm)
 RISK=dict(PULSE,methods=("two_lags","reconciled","greedy","frugal","margin","alarm"))
 STAKE=dict(JUNCTION,methods=("reconciled","greedy","frugal","margin","alarm"))
+METHODS.update(counted=Counted)
+SPARK=dict(SPARK_FAMILY,methods=("conditional","circuit","counted"))
 PLANS = {
+    "spark":SPARK,
     "riskretry":RISK,"stake":STAKE,
     "junction":JUNCTION,
     "sluice":SLUICE,
@@ -238,6 +243,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "spark":Spark,
     "junction":Junction,
     "sluice":Sluice,
     "pulse":Pulse,
@@ -481,6 +487,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="union":
         result["pairs"]=verify_union(root,plan,key)
+    if plan.get("domain")=="spark":
+        result["pairs"]=verify_spark(root,plan,key)
     if plan.get("domain")=="junction":
         result["pairs"]=verify_junction(root,plan,key)
     if plan.get("domain")=="sluice":
