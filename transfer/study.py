@@ -18,6 +18,7 @@ from context.table import Notebook
 from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
+from transfer.bridge import Bridge, Veil
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
 from transfer.direct import Immediate, Pool, Tender
@@ -63,7 +64,11 @@ SERVICES = dict(YARD,namespace="open:relay-260",areas=PILOT["areas"],calendars=(
                 methods=(*REFERENCE,"books"),fields=CALENDAR)
 METHODS.update(exact=Immediate, pool=Pool, projection=Projections, tender=Tender)
 DIRECT = dict(SERVICES,methods=("context","mutualfresh","exact","pool","projection","tender"))
-PLANS = {"direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(bridge=Bridge,veil=Veil)
+BRIDGE = dict(CODES, calendars=PILOT["calendars"],
+              laws=("axis_still","axis_free","axis_here","axis_joint","woven_joint"),
+              methods=("context","mutualfresh","bridge","veil"), probes=("bridge",))
+PLANS = {"bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
