@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:16 UTC
+## Current decision · 14 December, 20:20 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -223,3 +223,76 @@ gains, evidence against the behavioral explanation and a competing
 simpler account. No grid search. `transfer.study parcel checked`,
 cap 1,800 s. Discriminate a missing edge from missing adaptation or
 wrong incentives before adding capacity.
+
+### P27 · strong receipt and order result, joint criterion missed
+
+20:20 UTC. Late target cents / complete paired interventions (out of
+24), in the four simultaneous requirements. All 24 of both states
+were reached by Stamp in each law. In First Now the count was
+**11**, not 12. No joint pass.
+
+| Method | First now | Last now | First later | Last later |
+|---|---:|---:|---:|---:|
+| Stamp | 56.15 / 11 | 56.04 / 13 | 56.32 / 16 | 56.54 / 17 |
+| Weave | 45.10 / 0 | 56.02 / 11 | 30.36 / 0 | 31.09 / 0 |
+| NoSlip | 56.46 / 10 | 55.89 / 13 | 30.96 / 0 | 31.35 / 0 |
+| NoEarly | 44.65 / 0 | 55.68 / 9 | 44.30 / 0 | 56.14 / 12 |
+| Induct | 35.66 / 0 | 43.98 / 0 | 28.59 / 0 | 29.74 / 0 |
+| Dictate | 35.45 / 0 | 43.96 / 0 | 29.08 / 0 | 29.90 / 0 |
+| Context | 33.54 / 0 | 32.87 / 0 | 28.18 / 0 | 28.19 / 0 |
+
+Paired vs Weave +11.05 [9.32,12.77], +0.02 [−0.52,0.56],
++25.96 [24.36,27.56], +25.45 [24.06,26.84]; other shops
+−0.17 [−0.64,0.30]. First Later vs NoEarly +12.01 [10.51,13.51];
+vs NoSlip +25.35. Last Later vs NoSlip +25.19. But Last Later vs
+NoEarly only +0.40 [−0.11,0.90]. Stamp selected the true bill on
+**all** late target visits, literal pair in the right order 100,
+100, 100 and 98.57%. First Now probe **22/24** available vs **13/24**
+depleted. In that law neither the missing slip nor missing cue is
+an adequate explanation. Delayed warm 51.51 vs immediate 55.36.
+First distinguishing evidence after mean 2.21 and 2.96 target
+opportunities respectively. Late conflict accuracy 83–86% in Stamp;
+all-step realized income **52.41 vs 51.41** Weave, not a 25-point
+overall gain. 672 lives, 1,944,012 paid steps, 31,512 probe calls,
+1,008 paired prefix checks, 84 repeats, wall 128.67 s CPU 734.44 s.
+Stamp 0.152 vs Weave 0.072, Context 1.335 CPU ms/step including
+bookkeeping. [Receipt](results/parcel-cost.json).
+
+Disentangle a stale price, a bad transition model and the price
+of exploration at the **same paid states** before changing the
+algorithm. Keep the following other question separate.
+
+## P28 · is negative experience itself portable?
+
+**A specific error in [P26](issuance.md)**. All 32 second conflicts
+occurred on the **other** raw display: forced by balanced packs. In
+Display, Induct's 31 first mistakes earned just 0.80–0.85 across two
+actions instead of 1.35; next time 31 mistakes again. This is a missed
+learning opportunity *after* decisive evidence. In Recall 31 wins
+earned 1.35. Not a request to debug 32 first mistakes: no learner can
+know which convention applies from the shared warm-up.
+
+On the same exposed Swap calendars [Reply](reply.py) compares the
+observed pair's value to the midpoint between the two proposed
+commands' prices on the prevalent side. It asks: did the command
+ranking appear to **reverse** here? Share this signed discrepancy
+with every recipient of the same ordering and ordered pair of
+commands. Negative balance → ordinary pooled tab; positive → allow
+the conditional offer. Carry .95 of the previous balance across
+informative observations, no clock decay, no assumed start, transfer
+or change point. Controls: LocalReply learns separately per current
+address, LastReply only last non-tie, Loan drops the local support
+requirement while retaining one-try addressing, Induct and Dictate
+repeat exactly. The last two test different simplifications.
+
+Require Display **second conflict** ≥12/16 in each area, ≥8 more
+than LocalReply in each; ≥25 cents cold mean in each, ≥5 above
+Induct, and final eight ≥90% in each. Preserve Recall first conflict
+within one calendar and cold within two cents of Induct in both
+layouts. The simpler last-outcome rule wins a tie (≤1 difference in
+first or second counts and ≤1 cent cold overall in each law).
+If a first contradiction suffices, generality is still not licensed:
+the source can mislead in only one subset of destinations, and an
+occasional noisy bad outcome is not a rule. Require both conflicts
+on different addresses, direct training skills and overlap checks.
+`transfer.study reply checked`, cap 600 s.

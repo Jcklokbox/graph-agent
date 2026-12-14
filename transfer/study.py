@@ -26,6 +26,7 @@ from transfer.grove import Grove, AREAS as GROVE_AREAS, LAWS, FIELDS as GROVE_FI
 from transfer.parts import CurrentMarker, LocalPast, BeforeReading
 from transfer.challenge import BASELINES, PLANNING, Challenge
 from transfer.twobills import TwoBills, TwoImmediate
+from transfer.reply import Loan, Reply, LocalReply, LastReply
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
 from transfer.stamp import Stamp, NoSlip, NoEarly
@@ -143,7 +144,10 @@ METHODS.update(stamp=Stamp,noslip=NoSlip,noearly=NoEarly)
 PARCEL=dict(GROVE,namespace="combine:open:parcel-1",domain="parcel",tasks=("exchange",),
             laws=PARCEL_LAWS,fields=PARCEL_FIELDS,
             methods=("weave","noslip","noearly","stamp","induct","dictate","context"))
+METHODS.update(loan=Loan,reply=Reply,localreply=LocalReply,lastreply=LastReply)
+REPLY=dict(SWAP,methods=("induct","dictate","loan","localreply","reply","lastreply"))
 PLANS = {
+    "reply":REPLY,
     "parcel":PARCEL,
     "swap":SWAP,
     "import":IMPORT,
