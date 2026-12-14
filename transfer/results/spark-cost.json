@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "circuit": 0.24846632650756836,
+      "conditional": 0.7134496754226682,
+      "counted": 0.2526458000106811
+    },
+    "cap_s": 900,
+    "elapsed_s": 42.12477533499623,
+    "end": "2026-12-14T22:27:58.070038+00:00",
+    "generated_steps": 491520,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "circuit": 0.24846632650756836,
+          "conditional": 0.7134496754226682,
+          "counted": 0.2526458000106811
+        },
+        "elapsed_s": 31.90896118099772,
+        "end": "2026-12-14T22:27:47.849822+00:00",
+        "generated_steps": 393216,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 13.280611343000007,
+        "repeated": 0,
+        "repriced_steps": 393216,
+        "revision": "0f853ba88377850706a7fe549a517ee94f5393ec",
+        "start": "2026-12-14T22:27:15.940877+00:00",
+        "study": "spark",
+        "summary_sha256": "d4417a5a414595f7cb00cf2a7a94ed5f9fbcc3826136e6b9a0da9c1bebf731b6"
+      },
+      {
+        "approx_ms_per_step": {
+          "circuit": 0.24026462069702148,
+          "conditional": 0.7120119561767577,
+          "counted": 0.2606906717529297
+        },
+        "elapsed_s": 10.215814153998508,
+        "end": "2026-12-14T22:27:58.070038+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.452797694,
+        "repeated": 24,
+        "repriced_steps": 393216,
+        "revision": "0f853ba88377850706a7fe549a517ee94f5393ec",
+        "start": "2026-12-14T22:27:47.854248+00:00",
+        "study": "spark",
+        "summary_sha256": "d4417a5a414595f7cb00cf2a7a94ed5f9fbcc3826136e6b9a0da9c1bebf731b6"
+      }
+    ],
+    "probe_cpu_s": 15.733409037000008,
+    "repeated": 24,
+    "repriced_steps": 393216,
+    "repricing_passes": 2,
+    "revision": "0f853ba88377850706a7fe549a517ee94f5393ec",
+    "stage": "spark-checked@0f853ba88377850706a7fe549a517ee94f5393ec",
+    "start": "2026-12-14T22:27:15.940877+00:00",
+    "study": "spark",
+    "summary_sha256": "d4417a5a414595f7cb00cf2a7a94ed5f9fbcc3826136e6b9a0da9c1bebf731b6",
+    "watch_cpu_s": 221.79348799999997,
+    "watch_wall_s": 42.44981756799825
+  }
+]

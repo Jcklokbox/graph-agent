@@ -35,6 +35,8 @@ from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
+from transfer.fragments import Fragments,SmallFragments,FlatFragments,DeepCounts
 from transfer.spark import Spark,verify_spark,PLAN as SPARK_FAMILY
 from transfer.counted import Counted
 from transfer.risk import Margin,Alarm,Frugal,Greedy
@@ -208,7 +210,10 @@ RISK=dict(PULSE,methods=("two_lags","reconciled","greedy","frugal","margin","ala
 STAKE=dict(JUNCTION,methods=("reconciled","greedy","frugal","margin","alarm"))
 METHODS.update(counted=Counted)
 SPARK=dict(SPARK_FAMILY,methods=("conditional","circuit","counted"))
+METHODS.update(fragments=Fragments,smallmap=SmallFragments,flatmap=FlatFragments,deepcounts=DeepCounts)
+MOSAIC=dict(MOSAIC_FAMILY,methods=("conditional","counted","deepcounts","flatmap","smallmap","fragments"))
 PLANS = {
+    "mosaic":MOSAIC,
     "spark":SPARK,
     "riskretry":RISK,"stake":STAKE,
     "junction":JUNCTION,
@@ -243,6 +248,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "mosaic":Mosaic,
     "spark":Spark,
     "junction":Junction,
     "sluice":Sluice,
@@ -487,6 +493,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="union":
         result["pairs"]=verify_union(root,plan,key)
+    if plan.get("domain")=="mosaic":
+        result["pairs"]=verify_mosaic(root,plan,key)
     if plan.get("domain")=="spark":
         result["pairs"]=verify_spark(root,plan,key)
     if plan.get("domain")=="junction":

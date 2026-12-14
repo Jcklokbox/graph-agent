@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:25 UTC
+## Where to resume · 14 December, 22:28 UTC
 
-P49: a single bad training target erased 32/32 complete
-preferences; counts preserved them all. Try real misfires from
-birth before testing a new kind of law.
+P50: under 2% real relay errors, counting supports 5/8 full
+new combinations vs 0 under exact matching. Not a rescue of
+systematic exceptions. Next change the hidden switch law.
 
 ### Evidence by question
 
@@ -283,3 +283,87 @@ conceal a good quote; this time score the actual command anyway.
 If the direct method also anticipates the unfamiliar combination,
 look at interference or changed support before drawing a lesson.
 `transfer.study spark checked`, cap 900 s.
+
+### P50 · a real occasional fault is survivable · 22:28 UTC
+
+[Spark](results/spark.json): 96 lives, 393,216 paid steps, 24
+action repeats. 48 pairs in each comparison; 48 matched first
+forks and 48 noise prefixes verified. Mean 16.25 relay failures
+per noisy life before contact, 39 total. All figures are from
+only **four calendars**, each used in both orientations.
+
+| Carry | Full clean → noisy | First command | Late free |
+|---|---:|---:|---:|
+| Direct | 0→0 /8 | 5→5 /8 | 89.4→69.1% |
+| Exact | 5→0 /8 | 6→5 /8 | 89.4→54.4% |
+| Counts | 5→5 /8 | 6→6 /8 | 89.4→88.9% |
+
+This clears the registered small screen. On noisy Carry the
+expected income gain over Exact is only .122 and .117 cents per
+step for the two orientations, ~0 otherwise. .253 vs .248 ms
+per command. The **opposite** action on joint contact remains
+hard: late noisy Trick only 50.24% vs Direct 68.97%, clean
+50.61% vs 89.35%. Occasional misfire and systematic exception
+are different problems. Next ask how much of the early success
+came from prescribing the correct physical dictionary.
+
+## P51 · an arbitrary rule inside the path
+
+The original benefit could depend on having the exact little
+language of signs, copies and one-sided switches built into the
+transition search. Change the language of the **world**, not
+just the port permutation. Keep P45's payment and exploration
+rules fixed so the result need not be credited to P47's lower
+spending. Do not supply the order, selectors, occupied switches
+or affected indicator.
+
+[Mosaic](mosaic.py): 12 anonymous binary inputs. Retain two
+separate training contacts and the first joint free purchase.
+Two additional bits are one-step copies of two fresh signs.
+At an enabled relay they select the final gate response to the
+intermediate indicator. **Mixed:** a random permutation of copy,
+inverse, always open, always shut over the four selector settings.
+**Plain:** the same copy or inverse everywhere. The previously
+useful sign P should influence the buyer in only two of the four
+selector settings in Mixed, and in none of the familiar switch
+settings. The value of an open gate in two steps is still a
+positive 13.5 cents in expectation over new signs. An open gate
+can be purchased only when the two contacts work together; hence
+no direct action evidence in the old histories. Trick again
+violates just that composition.
+
+[Fragments](fragments.py): count small observed combinations of
+literal values on the current input and command. Infer a local
+positive or negative conclusion about each next bit, leaving
+incomplete or ambiguous predictions unknown. Screen by support
+and agreement against a fair-coin reference, with a fee counting
+searched hypotheses. Do not add a rule with a sufficient shorter
+part. Explore context size up to four, 1,024 transitions, refit
+every 128 purchases. Follow the outcomes of both commands through
+predicted inputs as before. No product or switch templates in
+this transition learner. Still strong assumptions: small useful
+conjunctions, near-determinism, fully observed binary state,
+repeated opportunities, two candidate bill terms in a restricted
+dictionary. Search grows rapidly with width. The fee is **not**
+a calibrated probability on biased data.
+
+* Compare three literals (SmallMap), one-step lookahead with
+  four literals (FlatMap), conditional association, Counted,
+  and the same signed-count rule given 1,024 records on the same
+  refresh schedule (DeepCounts). Eight calendars. Both impostor
+  and lawful twins; no blanket score pooling those at entry.
+* Principal outcome: all four useful combinations correct on
+  the first joint Mixed fork **and** no flips from varying P
+  where irrelevant across any fork. Also report the plain
+  eight-way tables. Require ≥5/8 full Carry sets per task,
+  ≥3 more in Mixed than each of FlatMap, signed counts and
+  direct association, and ≤10% unnecessary P flips. A smaller
+  order within one set vetoes need for four. Report paid choices
+  on the physical first row only with an available denominator;
+  no credit when the new connection is inactive by construction.
+* Secondary: late free ≥70% in both future laws, direct-only
+  ≥78%, no expected loss >.5 vs the direct rival. Do not call
+  it practical if slow or if the result needs the particular
+  clean grammar. If the new rule loses, separate missing local
+  evidence from conflict during composition before expanding.
+  `transfer.study mosaic checked`, cap 1,200 s.
