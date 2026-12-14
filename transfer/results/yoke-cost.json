@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "flat": 0.011205754016763379,
+      "here": 0.01272409400386847,
+      "path": 0.025568498284977436,
+      "there": 0.013570561044487424
+    },
+    "cap_s": 600,
+    "elapsed_s": 1.238123770999664,
+    "end": "2026-12-14T19:32:48.420401+00:00",
+    "generated_steps": 346488,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "flat": 0.011205754016763379,
+          "here": 0.01272409400386847,
+          "path": 0.025568498284977436,
+          "there": 0.013570561044487424
+        },
+        "elapsed_s": 1.0007385709996015,
+        "end": "2026-12-14T19:32:48.179384+00:00",
+        "generated_steps": 310200,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 310200,
+        "revision": "e89c6de3a58eecbfac47009fc44dd584fbe99ea2",
+        "start": "2026-12-14T19:32:47.178663+00:00",
+        "study": "yoke",
+        "summary_sha256": "0018eb05408e1b12a7e2b72023851d7415470ad674759f6fde48230b3ccd2cb9"
+      },
+      {
+        "approx_ms_per_step": {
+          "flat": 0.011350632275132274,
+          "here": 0.010960160824514991,
+          "path": 0.024483870149911813,
+          "there": 0.01504984126984127
+        },
+        "elapsed_s": 0.23738520000006247,
+        "end": "2026-12-14T19:32:48.420401+00:00",
+        "generated_steps": 36288,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 12,
+        "repriced_steps": 310200,
+        "revision": "e89c6de3a58eecbfac47009fc44dd584fbe99ea2",
+        "start": "2026-12-14T19:32:48.183064+00:00",
+        "study": "yoke",
+        "summary_sha256": "0018eb05408e1b12a7e2b72023851d7415470ad674759f6fde48230b3ccd2cb9"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 12,
+    "repriced_steps": 310200,
+    "repricing_passes": 2,
+    "revision": "e89c6de3a58eecbfac47009fc44dd584fbe99ea2",
+    "stage": "yoke-checked@e89c6de3a58eecbfac47009fc44dd584fbe99ea2",
+    "start": "2026-12-14T19:32:47.178663+00:00",
+    "study": "yoke",
+    "summary_sha256": "0018eb05408e1b12a7e2b72023851d7415470ad674759f6fde48230b3ccd2cb9",
+    "watch_cpu_s": 6.850407000000001,
+    "watch_wall_s": 1.4699946260006982
+  }
+]
