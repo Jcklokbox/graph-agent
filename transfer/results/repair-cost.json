@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "forecast": 0.3424406447855634,
+      "horizon": 1.4970053649902335,
+      "retreat": 0.3505839726257323,
+      "revise": 0.35526658846028664,
+      "wait": 0.35813888592020676
+    },
+    "cap_s": 1200,
+    "elapsed_s": 119.35422802299945,
+    "end": "2026-12-14T22:46:01.467007+00:00",
+    "generated_steps": 1064960,
+    "made": 240,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "forecast": 0.3424406447855634,
+          "horizon": 1.4970053649902335,
+          "retreat": 0.3505839726257323,
+          "revise": 0.35526658846028664,
+          "wait": 0.35813888592020676
+        },
+        "elapsed_s": 106.18680927199966,
+        "end": "2026-12-14T22:45:48.293634+00:00",
+        "generated_steps": 983040,
+        "made": 240,
+        "mode": "make",
+        "probe_cpu_s": 29.50168178000001,
+        "repeated": 0,
+        "repriced_steps": 983040,
+        "revision": "cf8f13babfcc15ee0608a423cc58cc355909b8b3",
+        "start": "2026-12-14T22:44:02.106868+00:00",
+        "study": "repair",
+        "summary_sha256": "aa1b4b40dc4a49b03635750a4be961966cd29729665ac3e36cac45e00724e56b"
+      },
+      {
+        "approx_ms_per_step": {
+          "forecast": 0.3333179180908204,
+          "horizon": 1.4551127935180663,
+          "retreat": 0.3584154262695313,
+          "revise": 0.3383947066040039,
+          "wait": 0.34846392407226556
+        },
+        "elapsed_s": 13.167418750999786,
+        "end": "2026-12-14T22:46:01.467007+00:00",
+        "generated_steps": 81920,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.465996470999999,
+        "repeated": 20,
+        "repriced_steps": 983040,
+        "revision": "cf8f13babfcc15ee0608a423cc58cc355909b8b3",
+        "start": "2026-12-14T22:45:48.299611+00:00",
+        "study": "repair",
+        "summary_sha256": "aa1b4b40dc4a49b03635750a4be961966cd29729665ac3e36cac45e00724e56b"
+      }
+    ],
+    "probe_cpu_s": 31.96767825100001,
+    "repeated": 20,
+    "repriced_steps": 983040,
+    "repricing_passes": 2,
+    "revision": "cf8f13babfcc15ee0608a423cc58cc355909b8b3",
+    "stage": "repair-checked@cf8f13babfcc15ee0608a423cc58cc355909b8b3",
+    "start": "2026-12-14T22:44:02.106868+00:00",
+    "study": "repair",
+    "summary_sha256": "aa1b4b40dc4a49b03635750a4be961966cd29729665ac3e36cac45e00724e56b",
+    "watch_cpu_s": 662.938919,
+    "watch_wall_s": 119.68654646900177
+  }
+]

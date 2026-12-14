@@ -38,6 +38,7 @@ from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,
 from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
+from transfer.menu import Menu,Footnote,Cautious
 from transfer.forecast import Forecast,Average
 from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
 from transfer.fragments import Fragments,SmallFragments,FlatFragments,DeepCounts
@@ -222,7 +223,12 @@ METHODS.update(twosides=TwoSides,threesides=ThreeSides,onetable=OneTable,shortta
 MOSAICFIX=dict(MOSAIC,methods=("fragments","threesides","twosides","shorttable","onetable"))
 METHODS.update(revise=Revise,retreat=Retreat,wait=Wait,horizon=Horizon)
 REPAIR=dict(BARGAIN,methods=("forecast","horizon","retreat","wait","revise"))
+METHODS.update(menu=Menu,footnote=Footnote,cautious=Cautious)
+RETHINK=dict(BARGAIN,methods=("revise","menu","footnote","cautious"))
+RETELL=dict(MOSAIC,methods=("onetable","menu","footnote","cautious"))
+RELIGHT=dict(SPARK,methods=("counted","menu","footnote","cautious"))
 PLANS = {
+    "rethink":RETHINK,"retell":RETELL,"relight":RELIGHT,
     "repair":REPAIR,
     "mosaicfix":MOSAICFIX,
     "bargain":BARGAIN,

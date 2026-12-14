@@ -9,12 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:42 UTC
+## Where to resume · 14 December, 22:47 UTC
 
-A single small table per outcome beats the larger collection
-on P51. The first Mixed choice went 6/6 or 0/6 depending on the
-unseen rule. Now test whether one visible contradiction can
-repair the next consequential choice in already paid P52.
+After an actual contradiction, Revise saved 31.63 cents over the
+next four contacts, but one-off faults favor withholding. A direct
+shortcut matched total income at 4.2× CPU. P56–58 are a joint
+freeze on already used worlds: one compact prediction method,
+no choice of model by task.
 
 ### Evidence by question
 
@@ -372,3 +373,91 @@ intervention results supplied.
   or Horizon on the critical behavior vetoes the extra mechanism.
   No claim of safe trust in a single exception before a noise
   contrast. `transfer.study repair checked`, cap 1,200 s.
+
+### P55 · the first informative exception · 22:47 UTC
+
+[Study](results/repair.json) and [timing slices](results/purchase-loss.json):
+240 paid lives, 983,040 actions, 20 sample repeats. 120 verified
+pairs and all 48 original Forecast tapes matched. Reproduce the
+windowed contrasts with
+`python -B -S -m transfer.payback DIR/repair --compare revise horizon`
+from the project root with PYTHONPATH=development.
+
+On Carry Revise kept Forecast's scores. On Trick, the first bad
+convention remains: **7/24** first, no full tables. After seeing
+the first unexpected intermediate reading Revise saved 31.63 cents
+[18.38,44.87] vs Forecast over the next four opportunities and
+74.71 [52.67,96.75] over the next sixteen. Even before a regular
+refit, 28.13 [10.04,46.21] cents saved. Post-first four savings
+vs Wait 23.42, vs Retreat 10.54, vs Horizon 10.54. The first
+16 opportunities including the bad first: 81.51% vs Forecast
+58.85%, Horizon 69.53%. Late 81.35%. Useful purchases 78.85%,
+refusals 77.41%. Expected income +.214 [.146,.283] vs Forecast.
+
+**A stronger direct rival matches whole-life income.** Horizon
+uses no propagation through intermediate forecasts; it scores
+82.55% late Trick. Expected difference Revise−Horizon .000
+[−.022,.022] on Trick and .008 [−.014,.029] on Carry. Retain
+Revise for its earlier response at .355 vs 1.497 ms, not a claim
+of more money in general.
+
+[Adversarial reprice](temporary.py), 3.36 CPU s on paid tapes.
+Through the second choice in Trick all inputs also fit a **single**
+first misfire. Check this bit for bit; no claim about a later
+alternate history. The 24 second choices of each controller:
+permanent/one-off loss is 2.08/7.33 for Revise, 9.75/1.00 for
+Wait and 4.92/3.17 for Horizon or Retreat. In 14/24 a better
+offer was due regardless. One exception is a reason to reconsider,
+not proof of a permanent change. With unknown persistence, test a
+provisional withdrawal rather than keeping the old conclusion for
+four mistakes or instantly committing to the opposite one.
+
+P52 and P54. Verified private evidence: `graph-agent-transfer-evidence-25.zip`
+(757,543 bytes), SHA-256
+`80754c657184b6fd8f46bb6f5d4615244d5ed09c61e88632ffba5b434c53b30b`.
+See [recovery](../docs/RECOVERY.md).
+
+## P56–58 · one observational account, and no new world
+
+Can we retain the useful P52 behavior **without** putting the
+right signed-copy formulas into the transition search? Can we
+then retain the P54 ambiguous control and P50 noise result in
+the same implementation? All exposed. Freeze the following
+three studies together and save each outcome separately.
+
+[Menu](menu.py) combines the simple one-table learner from
+P54 with the two future offers of P52. The bill dictionary and
+exploration remain identical. For every output bit it chooses a
+small input address and predicts what follows each combination
+when it has support. **Footnote** adds the local correction from
+P55 at the level of one such table. If every contradiction and
+no supporting case has one extra literal in common, extend the
+table with that qualification. If the qualification fails, stop
+using it immediately. A qualified table can temporarily override
+a regular refit but must requalify at that refit. **Cautious**
+temporarily withholds a contradicted prediction and waits for a
+second matching exception before adopting the new sign. Neither
+knows when to use a different learner. No credit for an oracle,
+no received roles, no parameter varying by task.
+
+* P56 (`rethink`): P52, verify the 48 P55 Revise trajectories.
+  Need ≥10/24 full lawful sets; ≥68% for each warranted purchase
+  and warranted refusal, ≥76% late on each law. First four after
+  the first contradiction: save ≥12 cents over Forecast on Trick,
+  give up ≤12 vs Revise. On the second choice compare permanent
+  vs one-off exception under **the same observed history**. Prefer
+  Cautious if it clears these and reduces worse-case loss there
+  by ≥1. No more than .2 expected loss against Horizon on either
+  law and below its 1.50 ms per paid step, separately report CPU.
+* P57 (`retell`): P51 unchanged, verify all 32 OneTable tapes.
+  The same candidate must retain ≥5/8 full Carry sets on both
+  tasks, no spurious cue flips >10%, late ≥70% in every cell
+  and ≥78% on each single-offer choice.
+* P58 (`relight`): P50 unchanged, verify all 32 Counted tapes.
+  Retain ≥4/8 on both clean and noisy Carry, late ≥75% on noisy
+  Carry and ≥65% on both exceptions, first exception mistakes
+  disclosed. No loss >.3 cents in expectation vs Counted in
+  any task/law. Stop on broken accounting or unaffordable cost.
+  Otherwise complete all three even on failure to expose a
+  specialization. 1,200 s each incl. selected repeats. Do not
+  count this as broad validation or a new population.

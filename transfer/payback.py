@@ -24,7 +24,7 @@ def loss(w,i,a):
 def windows(w):
     times=sorted(w.events)
     first=times[0]
-    # Regular refit when (elapsed-15)%32==0. Local repairs can occur earlier.
+    # Price refit (not necessarily physical) when (elapsed-15)%32==0. Local repairs can occur earlier.
     refresh=15+32*((first+1-15+31)//32)
     return dict(first=times[:1],next=times[1:2],next4=times[1:5],next16=times[1:17],
                 before=[t for t in times[1:] if t<refresh],
@@ -34,7 +34,7 @@ def windows(w):
 
 def all_rows(plan,records,names,judge=Bargain):
     out={}
-    if set(names)-{"forecast","conditional","counted","average","revise","retreat","wait","horizon"}:
+    if set(names)-{"forecast","conditional","counted","average","revise","retreat","wait","horizon","menu","footnote","cautious"}:
         raise ValueError("Use the registered periodic refit schedule")
     for (a,i,t,l,m),data in records.items():
         if m not in names:
