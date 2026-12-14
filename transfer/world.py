@@ -98,6 +98,9 @@ class Mirror:
         self.details.append({"visit":j, "tick":t, "sides":sides})
         self.probe_cpu += process_time()-start
 
+    def pair(self, build=None, saved=None):
+        return self.field.pair(build=build, saved=saved)
+
     def play(self, factory, *, probe=False):
         panel = self
         class Input:
@@ -116,7 +119,7 @@ class Mirror:
                     panel.intervene(self.agent, y, self.t)
                 self.agent.learn(panel.input(y, panel.side[self.t]))
 
-        tapes, scores = self.field.pair(build=Input)
-        if self.field.pair(saved=tapes)[1] != scores:
+        tapes, scores = self.pair(build=Input)
+        if self.pair(saved=tapes)[1] != scores:
             raise RuntimeError("Payments could not be reconstructed")
         return tapes, scores

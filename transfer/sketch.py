@@ -96,6 +96,7 @@ class Sketch:
         return max((r for _, _, r in trip), key=lambda r: abs(r - .5))
 
     row = Row
+    page = Page
     slots = 1
 
     def prices(self, path):
@@ -115,7 +116,7 @@ class Sketch:
         path = suffix(self.trail, key)
         for j in range(self.slots):
             if (key,j) not in self.pages:
-                self.pages[key,j] = Page(self.k,self.row)
+                self.pages[key,j] = self.page(self.k,self.row)
             if not path:
                 self.pages[key,j].old = {READING: None} if bit else {}
         if not path:

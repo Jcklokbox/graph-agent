@@ -20,6 +20,8 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.cycle import Cycle, METRICS
+from transfer.fading import RecentRules, RecentPrices, RecentBoth
 from transfer.quotient import Fiber, Pivot, Fresh, Patient, PatientFresh
 from transfer.sketch import Sketch, Total
 from transfer.reprice import Align, Discount, Reprice, Renew, Rebuild
@@ -43,7 +45,11 @@ CODES = dict(namespace="reflect:open:codes-1", areas=PILOT["areas"], calendars=t
              methods=("reprice","rebuild","combined","pivot","fiber","fresh"), probes=("fiber",))
 METHODS.update(patient=Patient, patientfresh=PatientFresh)
 PATIENCE = dict(CODES, methods=("fiber","patient","patientfresh"), probes=("patient",))
-PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(rules=RecentRules, prices=RecentPrices, both=RecentBoth)
+CYCLE = dict(namespace="reflect:open:cycle-1", areas=PILOT["areas"], calendars=(0,1), tasks=("early","lure"),
+             domain="cycle", fields=METRICS, laws=("axis_free_joint","axis_joint_free"),
+             methods=("patient","patientfresh","combined","prices","rules","both"), probes=())
+PLANS = {"cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -111,7 +117,8 @@ def work(task):
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
-    world = Mirror(plan["namespace"], area, i, task, law)
+    world_class = {"cycle":Cycle, "mirror":Mirror}[plan.get("domain","mirror")]
+    world = world_class(plan["namespace"], area, i, task, law)
     probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
     again = mode == "repeat" or (mode == "sample" and sample)
@@ -129,13 +136,13 @@ def work(task):
             raise ValueError(f"Different actions or probes: {path.name}")
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
-    _, score = world.field.pair(saved=data["tapes"])
+    _, score = world.pair(saved=data["tapes"])
     if canonical(data["score"]) != canonical(score):
         raise ValueError(f"Changed outcome: {path.name}")
     world.details = data["probes"]
     if len(world.details) != (len(world.probes) if probe else 0):
         raise ValueError(f"Missing intervention: {path.name}")
-    observation = {**{k:score[k] for k in FIELDS}, **data["extra"], **diagnose(world)}
+    observation = {**{k:score[k] for k in plan.get('fields',FIELDS)}, **data["extra"], **diagnose(world)}
     bill = dict(made=make, repeated=again, steps=score["turns"], cpu=seconds, probe_cpu=world.probe_cpu)
     return tuple(case), observation, sha256(payload).hexdigest(), bill
 
@@ -160,7 +167,7 @@ def tally(plan, rows):
             if m == plan["methods"][0]:
                 continue
             deltas[law][m] = {f:estimate({k:v[f]-rows[(*k,law,plan["methods"][0])][f]
-                                          for k,v in source.items()}, plan) for f in FIELDS}
+                                          for k,v in source.items()}, plan) for f in plan.get('fields',FIELDS)}
     return dict(scores=scores, against_first=deltas)
 
 

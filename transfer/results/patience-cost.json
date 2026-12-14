@@ -1,0 +1,48 @@
+[
+  {
+    "approx_ms_per_step": {
+      "fiber": 0.15123552049208144,
+      "patient": 0.22511652969834084,
+      "patientfresh": 0.46436254464743604
+    },
+    "cap_s": 720,
+    "elapsed_s": 85.41822058199978,
+    "end": "2026-12-14T17:39:15.073982+00:00",
+    "generated_steps": 1591200,
+    "made": 720,
+    "mode": "make",
+    "probe_cpu_s": 55.854613021999945,
+    "repeated": 0,
+    "repriced_steps": 1591200,
+    "revision": "426ced6a982049d0327dad01118876492872ddec",
+    "stage": "patience-make@426ced6a982049d0327dad01118876492872ddec",
+    "start": "2026-12-14T17:37:49.655797+00:00",
+    "study": "patience",
+    "summary_sha256": "ba7e32598286dd3b518d1d4f242fc11b53cbaad812ca78b5276e038ea88a8a3e",
+    "watch_cpu_s": 505.69918399999995,
+    "watch_wall_s": 85.66732806599975
+  },
+  {
+    "approx_ms_per_step": {
+      "fiber": 0.1941311142944225,
+      "patient": 0.3106970515544041,
+      "patientfresh": 0.6145737214263944
+    },
+    "cap_s": 300,
+    "elapsed_s": 14.87161641100056,
+    "end": "2026-12-14T17:40:06.361725+00:00",
+    "generated_steps": 196860,
+    "made": 0,
+    "mode": "sample",
+    "probe_cpu_s": 9.381152933000006,
+    "repeated": 90,
+    "repriced_steps": 1591200,
+    "revision": "426ced6a982049d0327dad01118876492872ddec",
+    "stage": "patience-sample@426ced6a982049d0327dad01118876492872ddec",
+    "start": "2026-12-14T17:39:51.490139+00:00",
+    "study": "patience",
+    "summary_sha256": "ba7e32598286dd3b518d1d4f242fc11b53cbaad812ca78b5276e038ea88a8a3e",
+    "watch_cpu_s": 87.566034,
+    "watch_wall_s": 15.119873454999833
+  }
+]
