@@ -127,6 +127,7 @@ class Parcel(Grove):
         actions,bills,fees,rates=[],[],[],[]
         choices,prices,shop=[],[],[]
         details=[]
+        aliases=[]
         inspected=set()
         probes=[]
         last=None
@@ -143,6 +144,8 @@ class Parcel(Grove):
                 last=a
                 if hasattr(actor,"billing"):
                     details.append((actor.billing,actor.comparison,actor.selected))
+                if hasattr(actor,'role_active'):
+                    aliases.append(actor.role_active)
                 earned=self.bill(t,units)
                 quiet=self.bill(self.mail[t],50)
                 if owed is not None:
@@ -193,4 +196,6 @@ class Parcel(Grove):
                                                for _,r,s in details[-64:])
             extra["on_order"]=100*fmean(r==good for k,r,_ in details[-64:])
             extra["has_order"]=100*fmean(r is not None for k,r,_ in details[-64:])
+        if aliases:
+            extra['role_use']=100*fmean(aliases[-64:])
         return dict(tapes=tape,score=score,extra=extra,probes=[])

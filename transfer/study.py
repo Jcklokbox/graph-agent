@@ -29,6 +29,7 @@ from transfer.twobills import TwoBills, TwoImmediate
 from transfer.reply import Loan, Reply, LocalReply, LastReply
 from transfer.branches import Branches, verify_branches, LAWS as BRANCH_LAWS, FIELDS as BRANCH_FIELDS
 from transfer.vow import Vow, PrivateVow, LastVow, Neighborhood
+from transfer.crown import Crown,Ordinal,CrownHold,OrdinalHold,SingleCrown
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
@@ -158,7 +159,10 @@ METHODS.update(sustain=Hold,holdnow=HoldNow,holdnext=HoldNext)
 PRESS=dict(PARCEL,methods=("stamp","sustain","holdnow","holdnext"))
 ROTATE=dict(PRESS,namespace="combine:open:rotation-1",domain="rotation",
             fields=ROTAFIELDS,tasks=("first","last"),laws=ROTALAWS)
+METHODS.update(crown=Crown,ordinal=Ordinal,crownhold=CrownHold,ordinalhold=OrdinalHold,singlecrown=SingleCrown)
+CROWN=dict(ROTATE,methods=("stamp","sustain","crown","ordinal","crownhold","ordinalhold","singlecrown"))
 PLANS = {
+    "crown":CROWN,
     "rotate":ROTATE,
     "press":PRESS,
     "vow":VOW,"branches":BRANCHES,
