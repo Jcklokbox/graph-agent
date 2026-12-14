@@ -29,6 +29,7 @@ from transfer.twobills import TwoBills, TwoImmediate
 from transfer.reply import Loan, Reply, LocalReply, LastReply
 from transfer.branches import Branches, verify_branches, LAWS as BRANCH_LAWS, FIELDS as BRANCH_FIELDS
 from transfer.vow import Vow, PrivateVow, LastVow, Neighborhood
+from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
@@ -155,7 +156,10 @@ BRANCHES=dict(VOW,namespace="branch:transfer:two-1",calendars=tuple(range(8)),do
               tasks=("private","public"),laws=BRANCH_LAWS,fields=BRANCH_FIELDS)
 METHODS.update(sustain=Hold,holdnow=HoldNow,holdnext=HoldNext)
 PRESS=dict(PARCEL,methods=("stamp","sustain","holdnow","holdnext"))
+ROTATE=dict(PRESS,namespace="combine:open:rotation-1",domain="rotation",
+            fields=ROTAFIELDS,tasks=("first","last"),laws=ROTALAWS)
 PLANS = {
+    "rotate":ROTATE,
     "press":PRESS,
     "vow":VOW,"branches":BRANCHES,
     "reply":REPLY,
@@ -179,6 +183,7 @@ WORLDS = {
     "branches":Branches,
     "swap":Swap,
     "reservation":Challenge,
+    "rotation":Rotation,
     "parcel":Parcel,
     "grove":Grove,
     "seasons":Seasons,
@@ -384,7 +389,7 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="swap":
         result["pairs"] = verify_swap(root,plan,key)
-    if plan.get("domain") in ("grove","parcel"):
+    if plan.get("domain") in ("grove","parcel","rotation"):
         result["pairs"] = verify_grove(root,plan,key)
     if plan.get("domain")=="gate":
         result["pairs"] = verify_gate(root,plan,key)

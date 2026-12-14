@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:31 UTC
+## Current decision · 14 December, 20:35 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -206,3 +206,51 @@ evidence can justify a different test; no further attempts on this
 threshold. If useful, ask what happens when **the transition itself
 changes**, before calling this a general repair. `transfer.study press
 checked`, cap 900 s.
+
+### P31 · immediate quotes are not enough · 20:35 UTC
+
+| Read | Full sets of 24: First now / Last now / First later / Last later | Late target (cents), same order |
+|---|---:|---|
+| Stamp | 11 / 13 / 16 / 17 | 56.15 / 56.04 / 56.32 / 56.54 |
+| HoldNow | 13 / 12 / 10 / 12 | 57.47 / 57.19 / 57.05 / 56.93 |
+| HoldNext | 17 / 14 / 19 / 14 | 56.54 / 56.51 / 56.26 / 56.02 |
+| Hold | 17 / 20 / 21 / 22 | 58.01 / 58.37 / 58.46 / 58.72 |
+
+**Reject the primary.** Even though every mean late income improved
+on the target, HoldNow solved only 47 sets vs 57. Holding both reads
+solved 80 and raised late income by 1.86 to 2.32 cents. This is more
+than the sum of the two changes in each law. In unrelated shops Hold
+lost 0.33 cents. Whole-life 52.61 vs 52.52 expected, 52.54 vs 52.41
+realized. Small and exposed. All 96 repeated Stamp histories matched
+over 277,716 steps. 384 lives, 48 repeats, 46.10 s wall, 272.18 CPU s.
+
+Private open P28/P30 tapes: owner Library
+`graph-agent-transfer-evidence-12.zip` (3,507,253 bytes, SHA-256
+`a3b1acf777086d925c0c3b584e51212c4caeb7731b0672e0feaf1046481ba08e`).
+
+## P32 · when the very same transition changes
+
+[Rotation](rotation.py) supplies new anonymous codes, draw and action
+permutations. Same physical economics as Parcel with **delayed**
+billing, but both early and late events can disagree from birth.
+Within each layout and calendar, First and Last name the relevant
+event, hidden from the learner. Four matched trajectories per task.
+Live needs the restoring action throughout. Free pays 95 on a good
+harvest regardless of restoration. Onset starts Free and changes to
+Live halfway; Release does the opposite. Keep the disjoint shop
+readings and actual bills. Each purchase until a payment distinguishes
+its law from the other must match. Do not drop calendars without
+evidence. For Free and Release only the ripe state exists at the end.
+
+Primary: Hold (sustain) vs Stamp. HoldNow and HoldNext retained as
+secondary comparisons. All four unchanged. No selecting a fresh
+best condition between laws. Average First and Last within each
+calendar, then the three regions equally. Compare target income
+over the first 32 opportunities, the entire post-change phase, last
+64, terminal probes and untouched shops. Require no loss greater
+than 2 against Stamp in any post-change phase, across the first 32
+of each change too. To call it better, require ≥2 cents in both
+Live and Onset post phases with both paired descriptive intervals
+strictly positive. If a conflict between safety and retention
+persists, use it to test a feedback rule, not to lower the hurdle.
+`transfer.study rotate checked`, cap 1,200 s.

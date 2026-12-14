@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "holdnext": 0.15043439986172935,
+      "holdnow": 0.1512083562344267,
+      "stamp": 0.14832493256780296,
+      "sustain": 0.15200713925737086
+    },
+    "cap_s": 900,
+    "elapsed_s": 45.85994200599998,
+    "end": "2026-12-14T20:34:04.236570+00:00",
+    "generated_steps": 1255840,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "holdnext": 0.15043439986172935,
+          "holdnow": 0.1512083562344267,
+          "stamp": 0.14832493256780296,
+          "sustain": 0.15200713925737086
+        },
+        "elapsed_s": 40.48890115500035,
+        "end": "2026-12-14T20:33:58.861359+00:00",
+        "generated_steps": 1110864,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 69.7223501369999,
+        "repeated": 0,
+        "repriced_steps": 1110864,
+        "revision": "d9104e60b095d07966bd71100508f5b081e04fdf",
+        "start": "2026-12-14T20:33:18.372478+00:00",
+        "study": "press",
+        "summary_sha256": "e2c99ff1a668277b885aacc598358559ed50f21ec2e3c2932ed08a2b6a1f0f3a"
+      },
+      {
+        "approx_ms_per_step": {
+          "holdnext": 0.13906096471140048,
+          "holdnow": 0.135414700143472,
+          "stamp": 0.13691063522238164,
+          "sustain": 0.13730346915351507
+        },
+        "elapsed_s": 5.371040850999634,
+        "end": "2026-12-14T20:34:04.236570+00:00",
+        "generated_steps": 144976,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 8.029476825000001,
+        "repeated": 48,
+        "repriced_steps": 1110864,
+        "revision": "d9104e60b095d07966bd71100508f5b081e04fdf",
+        "start": "2026-12-14T20:33:58.865556+00:00",
+        "study": "press",
+        "summary_sha256": "e2c99ff1a668277b885aacc598358559ed50f21ec2e3c2932ed08a2b6a1f0f3a"
+      }
+    ],
+    "probe_cpu_s": 77.75182696199991,
+    "repeated": 48,
+    "repriced_steps": 1110864,
+    "repricing_passes": 2,
+    "revision": "d9104e60b095d07966bd71100508f5b081e04fdf",
+    "stage": "press-checked@d9104e60b095d07966bd71100508f5b081e04fdf",
+    "start": "2026-12-14T20:33:18.372478+00:00",
+    "study": "press",
+    "summary_sha256": "e2c99ff1a668277b885aacc598358559ed50f21ec2e3c2932ed08a2b6a1f0f3a",
+    "watch_cpu_s": 272.179779,
+    "watch_wall_s": 46.10448556499978
+  }
+]
