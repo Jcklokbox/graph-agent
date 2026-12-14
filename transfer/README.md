@@ -92,3 +92,59 @@ sometimes determine value, without any change in frame geometry.
   and all laws on one selected task/calendar per area, alternating the
   difficulty. Prior history stays spent. The local execution clock
   does not make these studies blind.
+
+### P1 decision · 16:56 UTC · no permanent deletion
+
+[Aggregate and paired differences](results/pilot.json) · [run cost](results/pilot-cost.json).
+The frozen source is `9994c4851cf8c56e43127d6216cb73284ed593f7`.
+The pilot namespace is spent. Regenerate in a clean checkout of that
+commit; `summary.json` SHA-256 must equal the receipt. An identical
+score alone is not action evidence: the evidence field is the digest
+of the ordered, uncompressed per-cell hashes, including paid tapes
+and probes. 425,408 paid ticks repriced; repeat matched 48/192 cells
+(106,112 steps plus interventions). 143.54 + 39.69 s job wall.
+
+Steady retention (% correct in the tail), matched six calendars:
+
+| Signal | Context | Single | Notebook | Geometry |
+|---|---:|---:|---:|---:|
+| still | 85.57 | 85.26 | 83.37 | 66.96 |
+| free | 45.35 | 45.35 | 44.08 | 88.11 |
+| here | 76.25 | 75.60 | **89.19** | 44.27 |
+| joint | 47.02 | 47.02 | 44.37 | 43.59 |
+
+When the extra bit was irrelevant, Geometry identified it in every
+paid life, retained +42.76 pp vs Context (descriptive ±2 SE: +40.71
+to +44.81) and earned 51.04 vs 49.34 per 100 ticks. Context's two
+copies agreed with both correct answers on only 8/36 sparse visits;
+the actual preceding fork was linked on half the sides, the cue
+quoted on 3/72. Geometry got 32/36 pairs correct, all the return
+links and 68/72 cue quotations. The superficially better wait (2.58
+vs 7.33 missed chances for Context vs Geometry) accompanied **one vs
+nine** complete chains out of twelve. Removing just the extra debit
+did not rescue this. These are diagnostics, not a mediation proof.
+
+But Geometry made the same deletion when the channel determined
+value, failed **every** paired question there and lost 31.99 pp
+retention to Context in "here". It also deleted a real dimension in
+58% of constant-bit lives. A fixed filter and an unaltered history
+table both fail the combined task. The next open bet is one ledger
+that uses a coarse return key *without losing the remaining reading*.
+Test whether command-conditional predictions justify using that
+reading alone or jointly with an earlier event. Include a simpler
+rival and the constant-channel guard. No new behavior is promoted.
+
+### Ordinary review trial
+
+Externally selected before the trial. A starts 17:20 UTC, B starts
+19:00 UTC on 2026-12-14. Each comprises five consecutive 20-minute
+windows. Use the first real boundary from the selected start; assess
+a crossing study only once. In B retain the first dismissal or
+deferral too, if any. Record intent independently before critique;
+the reviewer tries to predict it from the primary material, not the
+lead's verdict. Charge access, waiting and answer separately. No
+substitution for an absent case, cap 12 minutes from access. Early
+requires complete coverage before the next spend. Preserve late,
+incomplete, over-budget or missed attempts as such. History binds
+the digest, not actual access, independence or quality. Check with
+the external coordinator. Ordinary reversible work need not wait.

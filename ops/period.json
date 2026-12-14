@@ -10,9 +10,21 @@
   "exposure": "open-only",
   "state": "active",
   "record": "transfer/README.md",
-  "blocks": ["A", "B"],
+  "blocks": [
+    "A",
+    "B"
+  ],
   "review": {
-    "A": {"digest": "ce7580e851d84db68436ec863cf98d8cf2031317a197b0e68a8de999c7284c1a", "status": "reserved"},
-    "B": {"digest": "58caa2a03aff11faab56a7d61af8841dac7fe903d94278007410e38bd1800e5e", "status": "reserved"}
-  }
+    "A": {
+      "digest": "ce7580e851d84db68436ec863cf98d8cf2031317a197b0e68a8de999c7284c1a",
+      "status": "open",
+      "start": "2026-12-14T17:20:00Z"
+    },
+    "B": {
+      "digest": "58caa2a03aff11faab56a7d61af8841dac7fe903d94278007410e38bd1800e5e",
+      "status": "open",
+      "start": "2026-12-14T19:00:00Z"
+    }
+  },
+  "review_anchor": "60a1fac3a349f387b9c4f936144d0da7138e6fe4"
 }

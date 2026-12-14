@@ -38,6 +38,12 @@ def outcome(ticket):
     ready, answered, spent = (utc(ticket[k]) for k in ("ready", "answered", "next_spend"))
     if not ready <= min(answered, spent):
         raise ValueError("Answer/spend before the review packet")
+    if type(ticket.get("complete")) is not bool:
+        raise ValueError("Declare whether the response covered the question")
+    if not ticket["complete"]:
+        return "incomplete"
+    if answered - ready > 720:
+        return "over-budget"
     return "early" if answered < spent else "late"
 
 
@@ -54,7 +60,7 @@ def check_draw(block, ticket):
             return
     j, nonce = ticket["slot"], ticket["nonce"]
     msg = f"ga-20261214-v1/{block}/5/20/{j}/{nonce}".encode("ascii")
-    if j not in range(1, 6) or not re.fullmatch("[a-f0-9]{32}", nonce) or sha256(msg).hexdigest() != digest:
+    if type(j) is not int or j not in range(1, 6) or not re.fullmatch("[a-f0-9]{32}", nonce) or sha256(msg).hexdigest() != digest:
         raise ValueError("This is not the committed review")
     if outcome(ticket) != ticket["status"]:
         raise ValueError("Incorrect review status")
@@ -72,7 +78,7 @@ def budget(p, until, now):
 
 
 def validate_reviews(p, now):
-    if set(p["review"]) != set(p["blocks"]) or not p["blocks"]:
+    if set(p["review"]) != set(p["blocks"]) or not p["blocks"] or len(set(p["blocks"])) != len(p["blocks"]):
         raise ValueError("Missing review state; do not infer coverage")
     for block, ticket in p["review"].items():
         check_draw(block, ticket)
@@ -92,8 +98,23 @@ def validate_reviews(p, now):
         boundary = start + (ticket["slot"] - 1) * 1200
         if not boundary <= utc(ticket["ready"]) or max(utc(ticket[k]) for k in ("next_spend","answered")) > min(now, utc(p["until"])):
             raise ValueError("Review outside the authorized interval or before its selected slot")
-        if not ticket.get("evidence") or ticket["evidence"] not in (ROOT / p["record"]).read_text():
-            raise ValueError("No matching review evidence in the active record")
+        marker = f"### Review {block} · {ticket['status']}"
+        if (ROOT / p["record"]).read_text().splitlines().count(marker) != 1:
+            raise ValueError("No unique matching review entry in the active record")
+
+
+def check_commitments(p, head):
+    """Use history as a second witness, not a substitute for the outside reviewer."""
+    origin = p.get("review_anchor")
+    if not origin and all(t["status"] == "reserved" for t in p["review"].values()):
+        return
+    if not re.fullmatch("[a-f0-9]{40}", origin or "") or git("merge-base", head, origin) != origin:
+        raise ValueError("No independent copy of the review registration in history")
+    saved = json.loads(git("show", f"{origin}:ops/period.json"))
+    if saved["id"] != p["id"] or saved["blocks"] != p["blocks"] or any(
+        saved["review"][k]["digest"] != item["digest"] for k, item in p["review"].items()
+    ):
+        raise ValueError("Review selection commitments changed")
 
 
 def inspect(p, check_remote):
@@ -120,6 +141,7 @@ def inspect(p, check_remote):
     for k in ("anchor", "product"):
         if git("merge-base", head, p[k]) != p[k]:
             raise ValueError("Research or product anchor not in history; use a full checkout")
+    check_commitments(p, head)
     dirty = git("status", "--porcelain", "--untracked-files=normal")
     elapsed = time() - int(git("show", "-s", "--format=%ct", "HEAD"))
     if dirty:

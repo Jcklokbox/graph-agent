@@ -41,13 +41,37 @@ class Rehearsal(TestCase):
     def test_not_early_by_declaration(self):
         nonce = "1" * 32
         digest = sha256(f"ga-20261214-v1/A/5/20/3/{nonce}".encode("ascii")).hexdigest()
-        row = dict(status="late", slot=3, nonce=nonce, digest=digest, ready="2026-12-14T18:00:00Z",
-                   answered="2026-12-14T18:13:00Z", next_spend="2026-12-14T18:10:00Z")
+        row = dict(status="late", complete=True, slot=3, nonce=nonce, digest=digest, ready="2026-12-14T18:00:00Z",
+                   answered="2026-12-14T18:11:00Z", next_spend="2026-12-14T18:10:00Z")
         period.check_draw("A", row)
         for k, v in (("status","early"), ("slot", 2), ("nonce", "2"*32)):
             with self.assertRaises(ValueError):
                 period.check_draw("A", {**row, k:v})
         self.assertEqual(period.outcome({**row, "answered":row["next_spend"]}), "late")
+
+        self.assertEqual(period.outcome({**row,"complete":False}), "incomplete")
+        self.assertEqual(period.outcome({**row,"answered":"2026-12-14T18:12:01Z"}), "over-budget")
+
+    def test_counterfeit_ticket_and_missing_entry(self):
+        import json
+        self.p["review_anchor"] = "b"*40
+        with patch.object(period,"git") as git:
+            git.side_effect=["b"*40,json.dumps(self.p),"b"*40,json.dumps(self.p)]
+            period.check_commitments(self.p,"a"*40)
+            self.p["review"]["A"]["digest"] = "f"*64
+            with self.assertRaisesRegex(ValueError, "commitments changed"):
+                period.check_commitments(self.p,"a"*40)
+        nonce="2"*32
+        digest = sha256(f"ga-20261214-v1/A/5/20/3/{nonce}".encode("ascii")).hexdigest()
+        self.p["review"]["A"].update(digest=digest, slot=3, nonce=nonce, ready="2026-12-14T18:41:00Z",
+                    answered="2026-12-14T18:46:00Z", next_spend="2026-12-14T18:51:00Z", status="early", complete=True)
+        with tempfile.TemporaryDirectory() as d, patch.object(period, "ROOT", Path(d)):
+            record=Path(d)/"record.md"
+            record.write_text("the other article")
+            with self.assertRaisesRegex(ValueError, "matching review"):
+                period.validate_reviews(self.p, self.now)
+            record.write_text("### Review A · early\nDescription goes here.\n")
+            period.validate_reviews(self.p, self.now)
 
     def test_stale_local_head_and_broken_pointer(self):
         with tempfile.TemporaryDirectory() as d, patch.object(period,"ROOT",Path(d)), patch.object(period,"git") as git:
