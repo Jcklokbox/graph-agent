@@ -253,3 +253,34 @@ destinations. It could explain the entire result. Test before expanding
 the expensive controller. Then stress different sensor codes, reward
 timing, misleading channels and altered roles without task hints, while
 preserving related skills. No default-policy recommendation.
+
+## P3 · Does it take a map?
+
+Keep the exposed pilot coordinates (six area/calendar units × four
+signal laws), add "approach" (entry payment) and "lure" (an extreme
+sign-correlated but passive payment at departure, actual controllable
+bill later). The latter is a deliberate challenge to peak and sum
+credit, not a random draw from nature. Compare alternatives in the
+original and added conditions separately. Keep still, the improved
+twin, both payout placements, delays and the complete-chain test.
+
+[Sketch](sketch.py) has its own paid first 64 steps and the same
+coordinate selector and candidate cuts as Combined. But just use
+a table of ridge fits of centered prices, no learned links, adaptive
+alignment or sensor ensemble. On a return, try the most unusual
+receipt (Sketch), or the clipped sum of centered receipts (Total).
+Both use their own actual command streams, account for missed
+opportunities and choose a partition by fit, not a calibrated test.
+Original history Notebook and Combined are anchors. Check for exact
+tape and bill agreement with the overlapping P1/P2 cases. Intervention
+probes on the two cheap tables only.
+
+If a table over all four moving tasks is within 5 pp retention and
+0.5/100 income of Combined on **each** moving law at a third the CPU
+or less, take it forward first. If Combined beats by >10 pp where
+a passive price misleads, isolate payment alignment before attributing
+that to a graph. If neither protects a law at 75% on the easier tasks,
+investigate that before scaling. Make: `transfer.study folio make`,
+cap 720 s; sample cap 300 s, include all 4 tasks, all laws/methods
+and all regions. Equal region/calendar weights, paired descriptive
+uncertainty. Open, overlapping and deliberately engineered.

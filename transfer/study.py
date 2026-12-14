@@ -20,6 +20,7 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.sketch import Sketch, Total
 
 # The roster and generator name are fixed *before* opening a study.
 METHODS = {"context": ContextAgent, "single": ContextAgent, "book": Notebook, "shape": Geometry}
@@ -28,7 +29,10 @@ PILOT = dict(namespace="reflect:open:pilot", areas=("reed","clay","dune"), calen
              methods=("context","single","book","shape"), probes=("context","single","book","shape"))
 METHODS.update(compress=Compressed, marginal=Marginal, combined=Combined)
 SCREEN = dict(PILOT, methods=("compress","marginal","combined"), probes=("combined",))
-PLANS = {"pilot": PILOT, "screen": SCREEN}
+METHODS.update(sketch=Sketch, total=Total)
+FOLIO = dict(PILOT, methods=("combined","book","sketch","total"), probes=("sketch","total"),
+             tasks=("early","destination","approach","lure"))
+PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 
@@ -158,9 +162,9 @@ def run(study, mode, jobs, destination):
         raise ValueError("Duplicate cell")
     print(start, key, len(cases), "cells", flush=True)
     # Cover all laws/methods, all areas and both mode assignments, not just first indices.
-    selected = {area:(plan["calendars"][a%len(plan["calendars"])],plan["tasks"][a%len(plan["tasks"])])
-                for a,area in enumerate(plan["areas"])}
-    tasks = [(study,mode,root,key,c,selected[c[0]] == (c[1],c[2])) for c in cases]
+    selected = {(plan["areas"][a % len(plan["areas"])], plan["calendars"][a % len(plan["calendars"])],
+                 plan["tasks"][a % len(plan["tasks"])]) for a in range(max(len(plan["areas"]),len(plan["tasks"])))}
+    tasks = [(study,mode,root,key,c,c[:3] in selected) for c in cases]
     rows, hashes, bills = {}, [], []
     with ProcessPoolExecutor(jobs) as pool:
         for j,(case,row,digest,bill) in enumerate(pool.map(work,tasks),1):
