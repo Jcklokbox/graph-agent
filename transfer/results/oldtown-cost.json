@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "bridge": 0.6912731530969896,
+      "context": 0.6864395608809944,
+      "veil": 0.6942807169444495
+    },
+    "cap_s": 900,
+    "elapsed_s": 62.51034907399935,
+    "end": "2026-12-14T18:43:26.916076+00:00",
+    "generated_steps": 493176,
+    "made": 18,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "bridge": 0.6912731530969896,
+          "context": 0.6864395608809944,
+          "veil": 0.6942807169444495
+        },
+        "elapsed_s": 38.462071316999754,
+        "end": "2026-12-14T18:43:02.863700+00:00",
+        "generated_steps": 328674,
+        "made": 18,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 328674,
+        "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+        "start": "2026-12-14T18:42:24.401645+00:00",
+        "study": "oldtown",
+        "summary_sha256": "2e1422a2c67be5a58ac2fb8b5e6df1731753ecaa0d63b5f9528914b23edec29e"
+      },
+      {
+        "approx_ms_per_step": {
+          "bridge": 0.6799423733085311,
+          "context": 0.6848790344494291,
+          "veil": 0.6752457219061165
+        },
+        "elapsed_s": 24.048277756999596,
+        "end": "2026-12-14T18:43:26.916076+00:00",
+        "generated_steps": 164502,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 9,
+        "repriced_steps": 328674,
+        "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+        "start": "2026-12-14T18:43:02.867819+00:00",
+        "study": "oldtown",
+        "summary_sha256": "2e1422a2c67be5a58ac2fb8b5e6df1731753ecaa0d63b5f9528914b23edec29e"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 9,
+    "repriced_steps": 328674,
+    "repricing_passes": 2,
+    "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+    "stage": "oldtown-checked@438e7625a9533bbdbf3586c5997e251c78943ce5",
+    "start": "2026-12-14T18:42:24.401645+00:00",
+    "study": "oldtown",
+    "summary_sha256": "2e1422a2c67be5a58ac2fb8b5e6df1731753ecaa0d63b5f9528914b23edec29e",
+    "watch_cpu_s": 340.56204099999997,
+    "watch_wall_s": 62.75251985200066
+  }
+]

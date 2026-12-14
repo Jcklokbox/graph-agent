@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "bridge": 0.23306577864583325,
+      "context": 0.2263474703559028,
+      "veil": 0.23312160473090282
+    },
+    "cap_s": 600,
+    "elapsed_s": 4.151754043000437,
+    "end": "2026-12-14T18:41:59.763001+00:00",
+    "generated_steps": 86400,
+    "made": 36,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "bridge": 0.23306577864583325,
+          "context": 0.2263474703559028,
+          "veil": 0.23312160473090282
+        },
+        "elapsed_s": 3.0391703680006685,
+        "end": "2026-12-14T18:41:58.646484+00:00",
+        "generated_steps": 69120,
+        "made": 36,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 69120,
+        "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+        "start": "2026-12-14T18:41:55.607331+00:00",
+        "study": "oldfield",
+        "summary_sha256": "4a2c428c12dd34fe838bdbb0a1e4abb6e2e4fabcb920cb4a5db496e252e467ac"
+      },
+      {
+        "approx_ms_per_step": {
+          "bridge": 0.2307301703125,
+          "context": 0.22411678055555556,
+          "veil": 0.22246764791666665
+        },
+        "elapsed_s": 1.1125836749997688,
+        "end": "2026-12-14T18:41:59.763001+00:00",
+        "generated_steps": 17280,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 9,
+        "repriced_steps": 69120,
+        "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+        "start": "2026-12-14T18:41:58.650422+00:00",
+        "study": "oldfield",
+        "summary_sha256": "4a2c428c12dd34fe838bdbb0a1e4abb6e2e4fabcb920cb4a5db496e252e467ac"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 9,
+    "repriced_steps": 69120,
+    "repricing_passes": 2,
+    "revision": "438e7625a9533bbdbf3586c5997e251c78943ce5",
+    "stage": "oldfield-checked@438e7625a9533bbdbf3586c5997e251c78943ce5",
+    "start": "2026-12-14T18:41:55.607331+00:00",
+    "study": "oldfield",
+    "summary_sha256": "4a2c428c12dd34fe838bdbb0a1e4abb6e2e4fabcb920cb4a5db496e252e467ac",
+    "watch_cpu_s": 20.945867,
+    "watch_wall_s": 4.426950939000562
+  }
+]
