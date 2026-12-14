@@ -21,6 +21,7 @@ from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
 from transfer.sketch import Sketch, Total
+from transfer.reprice import Align, Discount, Reprice, Renew, Rebuild
 
 # The roster and generator name are fixed *before* opening a study.
 METHODS = {"context": ContextAgent, "single": ContextAgent, "book": Notebook, "shape": Geometry}
@@ -32,7 +33,9 @@ SCREEN = dict(PILOT, methods=("compress","marginal","combined"), probes=("combin
 METHODS.update(sketch=Sketch, total=Total)
 FOLIO = dict(PILOT, methods=("combined","book","sketch","total"), probes=("sketch","total"),
              tasks=("early","destination","approach","lure"))
-PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO}
+METHODS.update(align=Align, discount=Discount, reprice=Reprice, renew=Renew, rebuild=Rebuild)
+FACTOR = dict(FOLIO, methods=("sketch","discount","renew","align","reprice","rebuild"), probes=())
+PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 

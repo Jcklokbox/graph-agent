@@ -43,8 +43,9 @@ class Row:
 
 
 class Page:
-    def __init__(self, n):
-        self.all = Row(n)
+    def __init__(self, n, row):
+        self.row = row
+        self.all = row(n)
         self.groups = {}
         self.words = {}
         self.old = {}
@@ -52,6 +53,7 @@ class Page:
     def compare(self, a, reward, words, bit):
         self.all.observe(a, reward)
         score, picked = 0., self.all
+        active, passive = self.all.fit, self.all.passive
         self.words.update(dict.fromkeys(words))
         here = dict.fromkeys(words)
         if bit is not None:
@@ -62,16 +64,19 @@ class Page:
                 here.update(dict.fromkeys((word, cut) for cut in CUTS if pair in cut))
         for key in self.old:
             if key not in self.groups:
-                self.groups[key] = (Row(len(self.all.count)), Row(len(self.all.count)))
+                self.groups[key] = (self.row(len(self.all.count)), self.row(len(self.all.count)))
         for key, rows in self.groups.items():
             rows[key in self.old].observe(a, reward)
             x, y = rows
             # Does the two-way breakdown explain more than commands alone
             # or grouping without commands? No look-elsewhere correction.
             gain = x.fit + y.fit - max(self.all.fit, x.passive + y.passive)
+            passive = max(passive, x.passive + y.passive)
+            active = max(active, x.fit + y.fit)
             if gain > score + 1e-12:
                 score, picked = gain, rows[key in here]
         self.old = here
+        self.advantage = active - passive
         return picked.scores()
 
 
@@ -90,17 +95,29 @@ class Sketch:
     def price(trip):
         return max((r for _, _, r in trip), key=lambda r: abs(r - .5))
 
+    row = Row
+    slots = 1
+
+    def prices(self, path):
+        return (self.price(path),)
+
     def read(self, raw):
         k = self.drop
         key = raw if k is None else raw[:k] + raw[k + 1:]
         path = suffix(self.trail, key)
-        if key not in self.pages:
-            self.pages[key] = Page(self.k)
+        bit = raw[k] if k is not None else None
+        for j in range(self.slots):
+            if (key,j) not in self.pages:
+                self.pages[key,j] = Page(self.k,self.row)
+            if not path:
+                self.pages[key,j].old = {READING: None} if bit else {}
         if not path:
-            self.pages[key].old = {READING: None} if k is not None and raw[k] else {}
             return key, (0.,) * self.k
         words = tuple(dict.fromkeys(f for f, _, _ in path[1:]))
-        return key, self.pages[key].compare(path[0][1], self.price(path), words, raw[k] if k is not None else None)
+        quotes = [self.pages[key,j].compare(path[0][1], bill, words, bit)
+                  for j,bill in enumerate(self.prices(path))]
+        slot = max(range(self.slots), key=lambda j:self.pages[key,j].advantage)
+        return key, quotes[slot]
 
     def step(self, x):
         if self.pending is not None:

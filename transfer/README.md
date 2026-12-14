@@ -48,3 +48,40 @@ requires complete coverage before the next spend. Preserve late,
 incomplete, over-budget or missed attempts as such. History binds
 the digest, not actual access, independence or quality. Check with
 the external coordinator. Ordinary reversible work need not wait.
+
+## P4 · separate a missed check from ignoring a changed bill
+
+Before spending, [unpack the P3 loss](aftermath.py):
+`PYTHONPATH=development python -B -S -m transfer.aftermath /path/folio`.
+For every changed-world opportunity after the cut, count target bought,
+missed before the first *different payment on paired histories*, or
+missed after it. Keep even lives without such evidence. This difference
+is an evaluator's observation, not an oracle inside the controller.
+
+On "joint", Sketch: 22.08 / 25.67 / 52.26%; Combined: 68.97 / 26.00 /
+5.03%. Every one of those 24 lives per policy reached a distinguishing
+bill. The 47 pp gap is not a gap in finding the first such bill here.
+This does **not** locate the mechanism after the bill. Other laws
+also had pre-difference losses.
+
+Test a 2 × 3 open contrast [in the table](reprice.py). Same folio
+receipts and exactly the same active/passive partition criterion.
+No link map. Check the original Sketch reproduces its tape.
+
+- Timing: largest deviation in a trip vs selecting between immediate
+  and largest later receipt by active fit minus best passive fit.
+- When a dormant action is actually tried: keep all old mass, retain
+  its existing 0.95 survival weight per missed visit, or reuse only
+  the earlier RenewingRow estimator and age bonus. Only real outcomes
+  update estimates. This last control also changes shrinkage and
+  grading resolution, so it is not a pure dormancy ablation.
+- Qualitative vetoes: price revision needs ≥15 pp better post-change
+  use in "joint" while losing <5 pp steady hold there. Check losses
+  before/after the distinguishing bill, not just uptake. A timing fix
+  needs ≥10 pp better mean retention on lure across free/here/joint at
+  the matched update and <5 pp loss on early/destination. Keep a
+  simpler variant within 5 pp in both. Report remaining deficits vs
+  Combined; no unqualified "solution" from compensating averages.
+- All six old calendars, every task and signal law; no extra sparse
+  probes. `transfer.study factor make` (cap 720 s), `sample` (300 s).
+  No T4. Evidence for the ablation, not new independent confirmation.
