@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:14 UTC
+## Where to resume · 14 December, 23:18 UTC
 
-P64 preserved long behavior with the short quote nearly absent.
-P65: eight new open cohorts, P66: old tasks with anonymous added
-ports. Do not assume the single 7/7 survives.
+No 7/7 among eight repeats. Four reliable skills; less income
+than Context. Test only the predeclared display change now,
+then isolate selective transfer versus stale history.
 
 ### Evidence by question
 
@@ -389,3 +389,26 @@ loss vs the static expansion, last-visit gap behavior under 65%.
 Want ≤1.5 loss and ≤1 skill lost when only one signal blinks.
 Inspect all the conditions; if the static expansion fails too,
 do not blame blinking alone. `glass checked`, 600 seconds.
+
+### P65 · the apparent seven skills did not repeat · 23:18 UTC
+
+[Confirm](results/confirm.json): 864 bundles / 12,960 lives /
+1,658,880 real decisions, repeated 216 bundles. Together official
+counts **6,6,5,5,4,5,4,4**. Zero perfect cohorts; ShortBook and
+Context one each. Pooled diagnostic 4/7 vs both 6, TwoStep 4 and
+main 0. Do not blend this diagnostic into the official series.
+Expected returns Together 66.179 (realized 66.251), +11.603 over
+main and +2.369 [2.107,2.631] over TwoStep, but −.153
+[−.236,−.070] vs ShortBook and **−1.308 [−1.575,−1.040]**
+vs Context. The cash criterion also fails. CPU .121 ms per step.
+
+Together reliably kept cue, gap, route and noise. Pooled misses:
+swap 64.52% (no cohorts), silent 69.79% (5/8), resource null
+69.43% (2/8 passed the whole resource task). Pricing a subsequent
+visit raised resource live 23.60 → 76.50% vs NoNext, acquisition
+22.66 → 87.04%, but lost null 90.01 → 69.43%. Expected pay per
+100 actual resource decisions rose 48.15 → 55.38 on live while
+falling 65.50 → 56.25 on null. This fails the two-sided scope
+of the claim. Don't optimize a decimal boundary. Determine what
+the observed choices say about when to **stop** using memory.
+First run the frozen display-only change P66.
