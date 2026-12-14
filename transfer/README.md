@@ -9,13 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:36 UTC
+## Where to resume · 14 December, 22:39 UTC
 
-P52: the same opening can matter or be worthless. Forecast
-declined correctly in 77.6% vs 19.2% with independent prices.
-But under an unannounced exception it bought only 22.4% of the
-right trades. Now separate prices from consequences in P53;
-P51's contradictory links remain open.
+P53: erasing one properly anticipated competing offer changed
+2,190 actions. Correcting all physical forecasts changed none
+on Carry but 2,262 on Trick. Next take up the P51 conflicting
+fragments and measure the delay after new evidence in P52.
 
 ### Evidence by question
 
@@ -218,3 +217,74 @@ is **never** passed back. No new paid life or training signal.
   Predict no difference from D and a loss ≥.5 from removing J
   when given true prices. Diagnose Trick separately.
   `transfer.escrow`, cap 600 s.
+
+### P53 · right physical prediction, wrong regime · 22:39 UTC
+
+[Escrow](results/escrow.json): all 48 Forecast digests and all
+196,608 further commands matched, 12,848 purchases per law.
+Pooled in this check; 154.06 CPU s, 26.45 wall. No changed future.
+
+| Intervention | Carry right | Carry loss | Trick right | Trick loss |
+|---|---:|---:|---:|---:|
+| Paid |80.83%|2.446|63.91%|5.091|
+| Delete queue prediction |68.64%|3.716|63.92%|5.051|
+| Make price terms exact |87.16%|1.862|68.26%|4.371|
+| Make future openings exact |80.83%|2.446|81.51%|2.380|
+| Both exact |87.16%|1.862|87.16%|1.862|
+
+Deleting D never changed a purchase. Deleting J changed **2,190**
+on Carry, as many as ignoring all unchanged predictions. With
+exact prices this loss rises by 1.512 cents. With both oracles,
+100% of preferred directions were correct, not 100% of actions.
+On Carry the price-vs-forecast contrast of .584 falls short of
+my .7 threshold. Correcting the gate predictions alone changed
+no decisions there, but changed 2,262 on Trick. Retire a
+price-only repair. Neither upper bound certifies a new learner.
+
+An independent mid-session challenge found the practical issue:
+a voluntary loss of eight buys a net *thirteen* on the favorable
+law but forgoes *twenty-nine* on the opposite law. Even with
+perfect later actions, prior odds of Carry must exceed 29/42
+for that purchase to beat the richer current command on a
+direct conflict with no upcoming competitor. The prefix cannot
+supply those odds. After one observation the learner actually
+has informative evidence. Measure repayment there, not just at
+the end of life. No additional worlds before this is settled.
+First finish the registered open P51 conflict comparison.
+
+## P54 · must both true fragments be used at once?
+
+Return to the failed P51 first-touch comparison. Reuse all 16
+pairs of training histories from all eight calendars; verify the
+full Fragments trajectories against the original registration.
+Do not assign a fresh-data label.
+
+* [TwoSides](subset.py) takes the **original** set of reliable
+  literal rules. If both values of one input reliably predict
+  opposite values of the same outcome, use those two predictions
+  rather than isolated partial ones. Still abstain if several
+  such explanations conflict; retain the original rules when
+  there is no two-sided explanation.
+* [OneTable](subset.py) instead retains a **single** small
+  factored table per next bit. Same support and error thresholds,
+  all literal patterns up to four, choose the address that explains
+  the most reliable rows by total evidence. On exact ties prefer
+  shorter, then first in port order. This last choice need not be
+  invariant to relabeling. No special treatment of two sides.
+* Compare three-literal variants too. Same window, prices,
+  exploration and refresh schedule. Keep P51's actual choices,
+  all eight questions, four pivotal in Mixed, 24 off-contact
+  shams, late responses, and income checks. Need ≥5/8 complete
+  sets in **each** lawful task and ≥3 more Mixed than direct,
+  signed counts, FlatMap and original Fragments (all had zero).
+  Do not credit a simple pass on Plain, but report the old best
+  6/8 there. Require late ≥70% in both laws, direct ≥78%,
+  unnecessary flips ≤10%, loss ≤.5 vs P51 Direct. If a three-input
+  version is within one set and two late percentage points in
+  each task, do not require four. If the local table is similarly
+  successful do not claim a need for multiple fragments.
+* This is not a test on arbitrary mechanisms. Unavailable actions,
+  unknown effects and indistinguishable conventions remain real.
+  If nobody meets all gates separate composition from adaptation;
+  use only a decisive, cheap witness before any new qualification.
+  `transfer.study mosaicfix checked`, 1,200 s.

@@ -36,6 +36,7 @@ from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
 from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
+from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.forecast import Forecast,Average
 from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
 from transfer.fragments import Fragments,SmallFragments,FlatFragments,DeepCounts
@@ -216,7 +217,10 @@ METHODS.update(fragments=Fragments,smallmap=SmallFragments,flatmap=FlatFragments
 MOSAIC=dict(MOSAIC_FAMILY,methods=("conditional","counted","deepcounts","flatmap","smallmap","fragments"))
 METHODS.update(average=Average,forecast=Forecast)
 BARGAIN=dict(BARGAIN_FAMILY,methods=("conditional","counted","average","forecast"))
+METHODS.update(twosides=TwoSides,threesides=ThreeSides,onetable=OneTable,shorttable=ShortTable)
+MOSAICFIX=dict(MOSAIC,methods=("fragments","threesides","twosides","shorttable","onetable"))
 PLANS = {
+    "mosaicfix":MOSAICFIX,
     "bargain":BARGAIN,
     "mosaic":MOSAIC,
     "spark":SPARK,
