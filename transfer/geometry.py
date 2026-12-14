@@ -30,8 +30,13 @@ class Geometry:
         k = self.drop + (self.drop >= self.v)
         return x[:k]+(0,)+x[k+1:]
 
+    select = staticmethod(collapse)
+
+    def act(self, x):
+        return self.model.step(self.transform(x))
+
     def step(self, x):
-        a = self.model.step(self.transform(x))
+        a = self.act(x)
         self.pending = x, a
         return a
 
@@ -43,11 +48,11 @@ class Geometry:
             return
         self.prefix.append((x, a, y))
         if len(self.prefix) == 64:
-            self.drop = collapse([w[:self.v]+w[self.v+1:] for w, _, _ in self.prefix])
+            self.drop = self.select([w[:self.v]+w[self.v+1:] for w, _, _ in self.prefix])
             if self.drop is not None:
                 self.model = ContextAgent(*self.args)
                 for source, chosen, dest in self.prefix:
-                    self.model.step(self.transform(source))
+                    self.act(source)
                     key, _, last = self.model.pending
                     self.model.pending = key, chosen, last
                     self.model.learn(self.transform(dest))

@@ -148,3 +148,49 @@ requires complete coverage before the next spend. Preserve late,
 incomplete, over-budget or missed attempts as such. History binds
 the digest, not actual access, independence or quality. Check with
 the external coordinator. Ordinary reversible work need not wait.
+
+## P2 · Which part of a return should we keep?
+
+Open mechanism screen on **the same spent P1 histories**. No more
+settlement/age variants until the missing distinctions are recovered.
+The pilot exposed two different failures: forgetting when a detail was
+useful, and recording every detail as an entirely different place.
+
+[Candidate](facets.py). After 64 real steps, for each binary coordinate
+compare a pooled code with a separate code for each remaining word
+(Jeffreys, in nats). Use the unique largest saving only above log(number
+of coordinates), leave a winning constant alone. This is a geometric
+hypothesis about return keys, NOT evidence of irrelevance. Re-index
+only the actual purchases. From then on compare:
+
+1. **compress:** do nothing else. The improved guard controls the previous
+   fixed filter; it cannot tell which mirror pays for the chosen bit.
+2. **marginal:** put that same bit back as a contender for pricing the
+   chosen action at this place. The older landmarks still compete.
+3. **combined:** allow all remaining partitions into two groups of the
+   current reading and one previous landmark, modulo complement. Five
+   additional cuts per landmark, not a preselected truth table. Reuse
+   the existing competition against pooled, passive and sensory
+   forecasts. Which events to use, which price to credit, which
+   grouping helps, the command and its value must all be learned.
+
+Early source tests check every possible two-way partition, polarity,
+constant handling, departure/arrival timing and paid counts. This still
+assumes a distinguished scalar payoff, economical recurrence and a
+single compressible binary dimension. Codebook revision is one-off.
+These constraints may rule out whole classes of real environments.
+
+Target: +15 pp steady retention from marginal over compress in "here",
+and another +15 pp from combined over marginal in "joint" while losing
+<5 pp to compress in "free" and to Context in "still". The simpler
+model wins if indistinguishable within 5 pp across all. Inspect both
+payout placements and bill/noise regimes, not just averages. Check a
+usable retained skill against the history notebook; if it is weak or
+the gain vanishes under the joint probe, diagnose before spending on
+more calendars. Record income, full chains and time costs separately.
+Do not advance an expensive mechanism without a simpler rival.
+
+Run `transfer.study screen make` (cap 720 s) then `screen sample`
+(cap 300 s); new source lock, original calendar namespace. Same estimand
+and probes as P1, interventions only for combined. Repeat earlier claims
+at their own pinned commit, not this revised instrumentation.

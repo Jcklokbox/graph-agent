@@ -18,6 +18,7 @@ from context.table import Notebook
 from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
+from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
 
 # The roster and generator name are fixed *before* opening a study.
@@ -25,7 +26,9 @@ METHODS = {"context": ContextAgent, "single": ContextAgent, "book": Notebook, "s
 PILOT = dict(namespace="reflect:open:pilot", areas=("reed","clay","dune"), calendars=(0,1),
              tasks=("early","destination"), laws=("still","free","here","joint"),
              methods=("context","single","book","shape"), probes=("context","single","book","shape"))
-PLANS = {"pilot": PILOT}
+METHODS.update(compress=Compressed, marginal=Marginal, combined=Combined)
+SCREEN = dict(PILOT, methods=("compress","marginal","combined"), probes=("combined",))
+PLANS = {"pilot": PILOT, "screen": SCREEN}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 
@@ -63,7 +66,7 @@ def diagnose(world):
                   choice_flips=fmean(x["action"] != y["action"] for x,y in a))
     if "gap" in a[0][0]:
         rows = [r for pair in a for r in pair]
-        for k in ("correct_return","marked","cue"):
+        for k in ("correct_return","marked","cue","residual","combined","paired_cue"):
             result[k] = fmean(r[k] for r in rows)
         result["matching_mark"] = fmean(
             x["mark"] is not None and x["mark"] == y["mark"] and x["slot"] == y["slot"] for x,y in a)
@@ -74,7 +77,7 @@ def generate(world, method, probing):
     with intervention("single" if method == "single" else "keep"):
         tapes, row = world.play(METHODS[method], probe=probing)
     extra = {}
-    if method == "shape":
+    if hasattr(world.trials[0], "drop"):
         extra["drop_extra"] = fmean(a.drop == world.extra for a in world.trials)
         extra["drop_any"] = fmean(a.drop is not None for a in world.trials)
     return dict(tapes=tapes, score=row, probes=world.details, extra=extra)

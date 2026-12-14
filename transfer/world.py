@@ -82,10 +82,14 @@ class Mirror:
                 quote = agent.last_decision.marked
                 cue = {self.encode(self.field.frames[k], b) for k in (0,1) for b in (0,1)}
                 gap = len(trip) if trip else None
+                tag = quote.mark if quote else None
+                paired = bool(tag and tag[0] == "pair")
+                event = tag[1] if paired else tag
                 case.update(gap=gap, correct_return=gap == t-self.when[j-1],
-                            marked=quote is not None, cue=bool(quote and quote.mark in cue),
-                            mark=quote.mark if quote else None,
-                            slot=quote.slot if quote else None)
+                            marked=quote is not None, cue=event in cue, mark=tag,
+                            slot=quote.slot if quote else None,
+                            residual=tag == ("reading",) or paired, combined=paired,
+                            paired_cue=paired and event in cue)
             sides.append(case)
         self.details.append({"visit":j, "tick":t, "sides":sides})
         self.probe_cpu += process_time()-start
