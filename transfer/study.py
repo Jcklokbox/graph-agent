@@ -22,6 +22,8 @@ from transfer.flip import Flip, verify_flip
 from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
 from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
+from transfer.grove import Grove, AREAS as GROVE_AREAS, LAWS, FIELDS as GROVE_FIELDS, verify_grove
+from transfer.weave import Weave, SeparateVisits, NoFuture
 from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
 from transfer.weather import PlainAge, WeatherArm, WeatherEdge
 from transfer.yoke import Yoke, FIELDS as YOKE_FIELDS
@@ -114,7 +116,12 @@ SEASONS = dict(ORCHARD, namespace="visit:open:seasons-1", calendars=tuple(range(
                tasks=("live_fast","passive_fast","live_odd","passive_odd"),
                domain="seasons", fields=SEASON_FIELDS,
                methods=("edgeage","armage","plainage","there","context","weatherarm","weatheredge"))
+METHODS.update(weave=Weave, separatevisits=SeparateVisits, nofuture=NoFuture)
+GROVE = dict(ORCHARD, namespace="combine:open:grove-1",areas=tuple(GROVE_AREAS),
+             tasks=("stream",),laws=LAWS,domain="grove",fields=GROVE_FIELDS,
+             methods=("armage","plainage","weatherarm","mixed","context","nofuture","separatevisits","weave"))
 PLANS = {
+    "grove":GROVE,
     "seasons":SEASONS,
     "age":AGE,
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
@@ -125,6 +132,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "grove":Grove,
     "seasons":Seasons,
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
     "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip, "orchard":Orchard, "yoke":Yoke,
@@ -324,6 +332,8 @@ def run(study, mode, jobs, destination):
         result["release"] = full_release(root,plan,key)
     if plan.get("domain") in ("shelves","cross"):
         result["pairs"] = verify_pairs(root,plan,key)
+    if plan.get("domain")=="grove":
+        result["pairs"] = verify_grove(root,plan,key)
     if plan.get("domain")=="gate":
         result["pairs"] = verify_gate(root,plan,key)
     if plan.get("domain")=="flip":
