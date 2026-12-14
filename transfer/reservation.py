@@ -58,9 +58,50 @@ def report(path,primary="weave",reference="notebook"):
           "advantage under the registered rule:",advantage)
 
 
+def purchases(path):
+    """Buy, obtain access, collect. At the first conflict, separate
+    choosing the earlier signal from choosing the local display."""
+    from collections import Counter
+    from transfer.challenge import Challenge, WAIT
+    p,rows=panel(path)
+    for m in p["methods"]:
+        pattern,offer,window=Counter(),Counter(),Counter()
+        for (area,i,t,l,n),row in rows.items():
+            if m!=n:
+                continue
+            w=Challenge(p["namespace"],area,i,t,l)
+            if w.external(n,{},saved=row["tapes"])["score"]!=row["score"]:
+                raise ValueError("Different payoff")
+            actions=row["tapes"]["actions"]
+            start=cold=0
+            for j,z in enumerate(w._trials):
+                fork=start+1+len(z.transit)
+                a,b=actions[fork:fork+2]
+                start=fork+2
+                if not z.deferred or j<w._cutoff-64:
+                    continue
+                phase="tail" if j<w._cutoff else "cold"
+                if phase=="cold":
+                    cold+=1
+                    if cold>16:
+                        break
+                result="wait" if a==WAIT else "bad" if a!=z.target else "open" if b!=a else "claim"
+                level="same" if z.target==z.echo else "conflict"
+                window[phase,level,result]+=1
+                if j==w._cutoff:
+                    pattern[level,result]+=1
+                    if level=="conflict":
+                        offer["wait" if a==WAIT else "cue" if a==z.target else "display"]+=1
+        print(m,"first conflict",dict(offer),"breakdown: wait/wrong/valid-not-collected/collected")
+        for title,level in (("tail","same"),("cold","same"),("cold","conflict")):
+            print(" ",title,level,*[window[title,level,k] for k in ("wait","bad","open","claim")])
+
+
 if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("path",type=Path)
     cli.add_argument("--primary",default="weave")
     cli.add_argument("--reference",default="notebook")
-    report(**vars(cli.parse_args()))
+    args=cli.parse_args()
+    report(**vars(args))
+    purchases(args.path)

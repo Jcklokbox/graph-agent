@@ -25,6 +25,7 @@ from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
 from transfer.grove import Grove, AREAS as GROVE_AREAS, LAWS, FIELDS as GROVE_FIELDS, verify_grove
 from transfer.parts import CurrentMarker, LocalPast, BeforeReading
 from transfer.challenge import BASELINES, PLANNING, Challenge
+from transfer.twobills import TwoBills, TwoImmediate
 from transfer.weave import Weave, SeparateVisits, NoFuture
 from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
 from transfer.weather import PlainAge, WeatherArm, WeatherEdge
@@ -127,7 +128,10 @@ PARTS = dict(GROVE,methods=("weave","separatevisits","currentmarker","localpast"
 METHODS.update(BASELINES)
 COLD = dict(PLANNING,domain="reservation",probes=(),
             methods=("notebook","weave","currentmarker","context","mutualfresh","mixed","armage"))
+METHODS.update(twobills=TwoBills,twoimmediate=TwoImmediate)
+BILLS = dict(COLD,methods=("notebook","weave","twobills","twoimmediate"))
 PLANS = {
+    "bills":BILLS,
     "cold":COLD,
     "parts":PARTS,
     "grove":GROVE,

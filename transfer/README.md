@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:02 UTC
+## Current decision · 14 December, 20:06 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -74,6 +74,11 @@ This is **not** a new stable policy. On this branch:
     matters, not which past event defined the page. A simpler horizon
     later matched the mean at 55.85. These tests cannot tell "latest
     signal" apart from "one signal since returning".
+
+13. [P23](reservation.md): the outside challenge **falsified the
+    necessary preparation**. Weave already failed at buying the option
+    when all cues agreed (94/1,024). Next: physical-time credit vs
+    recurring-address credit. Fixture now exposed.
 
 [Cost and source receipts](results/) use CPython 3.11.18. To reproduce a
 previous Mirror result offline, use the revision inside its cost receipt in a separate
@@ -153,7 +158,7 @@ survived; it was not a simulation of complete machine loss.
 
 ## P23 · independent transfer challenge
 
-20:02 UTC. [P21–22](combine.md) raw tapes: owner Library
+20:06 UTC. [P21–22](combine.md) raw tapes: owner Library
 `graph-agent-transfer-evidence-09.zip`, 1923876 bytes, SHA-256
 `8e14e55a702321bb244c18793f38eeae538ad89c3317a25a485202004645aa92`.
 
@@ -185,3 +190,58 @@ early combination and later adaptation. The next action depends on
 that distinction, not on the grand mean. Do not select a new primary
 after seeing these calendars. `transfer.study cold checked`, cap
 1,200 s; mandatory repetition and all-bill check.
+
+### P23 · independent result · 20:06 UTC
+
+**Reject**. Preparation, first combination and cold behavior **all fail**
+for both Weave and the supplied notebook. No superiority claim. The
+stages, in order: direct same/opposed and deferred aligned in training
+tail (%); first collection same/opposed (each /8); first 16 deferred
+collection same/opposed (%) and net gain in cents per such round.
+
+| Actor | Layout | Training | First | Cold | Gain |
+|---|---|---:|---:|---:|---:|
+| Weave | Brook | 95.3/95.7/9.0 | 2/0 | 9.4/8.6 | −0.45 |
+| Weave | March | 99.2/99.6/9.4 | 0/2 | 10.9/8.6 | −0.12 |
+| Notebook | Brook | 78.9/88.7/22.1 | 1/2 | 24.2/14.1 | +3.96 |
+| Notebook | March | 80.1/82.8/27.5 | 4/1 | 25.8/4.7 | +1.15 |
+
+Totals 2/16 in each stratum vs 5/16 and 3/16. Paired cold gain
+−4.41 and −1.27 cents, mean **−2.84 [−4.94,−0.91]** vs that
+notebook. Neither an isolated transfer failure nor evidence of a
+superior reference by the registered criterion. Late deferred
+collection still 7.8/8.6 vs 21.9/18.0%. Reprice and summarize via
+`python -B -S -m transfer.reservation PATH` on the saved tapes.
+
+Post hoc split: 828 waits, 102 wrong, **94 right and all 94 claimed**
+on 1,024 training-tail options. The prerequisite missing in Weave
+is the purchase, not the collection move. The action that enables
+the next one hurts on its own. Context's different error: 993/1,024
+collected, but **followed the display 16/16 times** at the first
+deferred conflict. Its training direct conflict accuracy in Brook
+was 48.4%. None of seven methods pass. 224 lives, 483,840 paid
+turns, 14 repeated, 24.50 s wall, 127.01 s CPU. Do not use this set
+as fresh evidence again.
+
+### P24 · which payment belongs to the purchase?
+
+Pay for the *next physical command* as well as this one. No mode,
+address identity, cut, phase or fixed terminal bonus; unchanged
+recency and actual order. [TwoBills](twobills.py) averages consecutive
+payments, not consecutive visits. A last unpaired charge earns no
+credit. Forecast as in Weave; also try omitting that forecast
+(TwoImmediate) to test its necessity. The bill after a direct choice
+is constant here. This cannot tell whether summing it on arbitrary
+unrelated tasks would be safe.
+
+Prediction for TwoBills: in **each** layout all three preparation
+rates at least 70%; still fail the registered combination and cold
+criteria because no address transfers its order cue to a display
+it has never seen contradicted in deferred mode. Reject this
+explanation if either part flips. Check counts bought vs collected,
+cold price, both old methods' tapes and all other original criteria;
+no superiority claim from reuse. No sweep. `transfer.study bills
+checked`, cap 600 s. If prepared but unable to combine, ask whether
+an address can borrow a **relation**, rather than past prices,
+and expose the loss on an observationally identical prefix where
+the other rule wins.

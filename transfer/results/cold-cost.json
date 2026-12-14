@@ -1,0 +1,78 @@
+[
+  {
+    "approx_ms_per_step": {
+      "armage": 0.02499287540509265,
+      "context": 1.2401702466435183,
+      "currentmarker": 0.10565602896412032,
+      "mixed": 0.10796685847800923,
+      "mutualfresh": 0.1159531566840276,
+      "notebook": 0.014463417997685203,
+      "weave": 0.10430862763310184
+    },
+    "cap_s": 1200,
+    "elapsed_s": 24.256841305001217,
+    "end": "2026-12-14T20:04:13.563270+00:00",
+    "generated_steps": 514080,
+    "made": 224,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "armage": 0.02499287540509265,
+          "context": 1.2401702466435183,
+          "currentmarker": 0.10565602896412032,
+          "mixed": 0.10796685847800923,
+          "mutualfresh": 0.1159531566840276,
+          "notebook": 0.014463417997685203,
+          "weave": 0.10430862763310184
+        },
+        "elapsed_s": 21.36543426300159,
+        "end": "2026-12-14T20:04:10.668129+00:00",
+        "generated_steps": 483840,
+        "made": 224,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 483840,
+        "revision": "7a4a2fd9408da385c7b3db0a32dd03e85c9ac432",
+        "start": "2026-12-14T20:03:49.302709+00:00",
+        "study": "cold",
+        "summary_sha256": "b7736a68e09337697227c67c09e2655e065649cf7f1e98fb1c3ef38c914f1853"
+      },
+      {
+        "approx_ms_per_step": {
+          "armage": 0.02306711666666668,
+          "context": 1.1394175405092595,
+          "currentmarker": 0.10835934652777778,
+          "mixed": 0.10962272731481482,
+          "mutualfresh": 0.1163329289351852,
+          "notebook": 0.01207231388888888,
+          "weave": 0.09783790185185187
+        },
+        "elapsed_s": 2.891407041999628,
+        "end": "2026-12-14T20:04:13.563270+00:00",
+        "generated_steps": 30240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 14,
+        "repriced_steps": 483840,
+        "revision": "7a4a2fd9408da385c7b3db0a32dd03e85c9ac432",
+        "start": "2026-12-14T20:04:10.671892+00:00",
+        "study": "cold",
+        "summary_sha256": "b7736a68e09337697227c67c09e2655e065649cf7f1e98fb1c3ef38c914f1853"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 14,
+    "repriced_steps": 483840,
+    "repricing_passes": 2,
+    "revision": "7a4a2fd9408da385c7b3db0a32dd03e85c9ac432",
+    "stage": "cold-checked@7a4a2fd9408da385c7b3db0a32dd03e85c9ac432",
+    "start": "2026-12-14T20:03:49.302709+00:00",
+    "study": "cold",
+    "summary_sha256": "b7736a68e09337697227c67c09e2655e065649cf7f1e98fb1c3ef38c914f1853",
+    "watch_cpu_s": 127.014623,
+    "watch_wall_s": 24.497284850998767
+  }
+]
