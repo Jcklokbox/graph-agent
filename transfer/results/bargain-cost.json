@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "average": 0.33753261027526854,
+      "conditional": 0.9680784457600913,
+      "counted": 0.33978948119099955,
+      "forecast": 0.33707591952006016
+    },
+    "cap_s": 1200,
+    "elapsed_s": 82.60635687799731,
+    "end": "2026-12-14T22:36:27.025013+00:00",
+    "generated_steps": 851968,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "average": 0.33753261027526854,
+          "conditional": 0.9680784457600913,
+          "counted": 0.33978948119099955,
+          "forecast": 0.33707591952006016
+        },
+        "elapsed_s": 72.58893200999955,
+        "end": "2026-12-14T22:36:17.002805+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 23.701282207999956,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "914472d8b522d046a9b1625ec7e5353106036f14",
+        "start": "2026-12-14T22:35:04.413888+00:00",
+        "study": "bargain",
+        "summary_sha256": "c02a8de2558461d4a0be781b04326801d22dfa5119be332b8967a0fa0c354808"
+      },
+      {
+        "approx_ms_per_step": {
+          "average": 0.355185186340332,
+          "conditional": 1.0031371520385743,
+          "counted": 0.37112588281250003,
+          "forecast": 0.3537037554321289
+        },
+        "elapsed_s": 10.01742486799776,
+        "end": "2026-12-14T22:36:27.025013+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.060894772000001,
+        "repeated": 16,
+        "repriced_steps": 786432,
+        "revision": "914472d8b522d046a9b1625ec7e5353106036f14",
+        "start": "2026-12-14T22:36:17.007662+00:00",
+        "study": "bargain",
+        "summary_sha256": "c02a8de2558461d4a0be781b04326801d22dfa5119be332b8967a0fa0c354808"
+      }
+    ],
+    "probe_cpu_s": 25.762176979999957,
+    "repeated": 16,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "914472d8b522d046a9b1625ec7e5353106036f14",
+    "stage": "bargain-checked@914472d8b522d046a9b1625ec7e5353106036f14",
+    "start": "2026-12-14T22:35:04.413888+00:00",
+    "study": "bargain",
+    "summary_sha256": "c02a8de2558461d4a0be781b04326801d22dfa5119be332b8967a0fa0c354808",
+    "watch_cpu_s": 460.93572600000005,
+    "watch_wall_s": 82.91116913399674
+  }
+]
