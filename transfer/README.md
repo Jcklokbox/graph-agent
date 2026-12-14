@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:03 UTC
+## Where to resume · 14 December, 22:07 UTC
 
-P44: following an acquired path helped; a direct product with a
-remembered action matched 63/64 full records. Strong bill-only
-rival beat the proposed margin. P45 asks for the **first** action
-joining links that have always been observed separately. See below.
+Circuit selected the right purchase on first combination 27/32
+when two learned links held, 5/32 on the indistinguishable trick.
+A direct conditional rule recovers late but scored 0/32 complete
+Carry tables at entry. Check **which** links actually mattered.
 
 ### Evidence by question
 
@@ -462,3 +462,70 @@ record and conditional search are not free.
   failure before interpreting recombination. If a simple direct
   solution matches, decline the graph claim.
   `transfer.study junction checked`, cap 1,500 s.
+
+### P45 · two links before the first joined purchase · 22:07 UTC
+
+[Junction](results/junction.json): 384 lives, 1,572,864 commands,
+all receipts checked, 24 full behaviors repeated. Every pair
+matched through the first joint command, including 6,144 shadow
+choices on each side. Each task has 16 calendars, not 128
+independent shadow samples.
+
+Method / orientation | First Carry | Full Carry | First Trick | Late Carry/Trick %
+---|---:|---:|---:|---:
+Circuit Straight | 12 | 11 | 4 | 86.00 / 48.47
+Circuit Inverted | 15 | 13 | 1 | 87.26 / 50.74
+Conditional Straight | 8 | 0 | 8 | 86.00 / 87.56
+Conditional Inverted | 8 | 0 | 8 | 87.26 / 86.19
+Reconciled Straight | 12 | 11 | 4 | 86.00 / 87.56
+Reconciled Inverted | 15 | 12 | 1 | 87.26 / 86.19
+
+Both primary targets passed. AllBids, Voucher, Neighbor also zero
+complete Carry tables. Circuit 4/8 and 7/8 in Straight, 7/8 and
+6/8 in Inverted by lag. No flips from changing P in unconnected
+settings. Pre-transfer direct >88%, post-transfer direct >87%.
+Joint first behavior improves before any direct training evidence
+when the links compose; it loses exactly the same number of
+purchases when the links betray the same prefix. Trick full tables
+zero. No difference in what it could know at that first choice.
+
+On Trick, Reconciled recovers +39.10/+35.44 points late vs
+Circuit. Early, only 54.69/46.09% for the first eight free joint
+opportunities vs 57.81/58.59% for the direct rival. Reconciled
+expected lifetime income minus Conditional: +.015/+.008 Carry,
+−.001/−.002 Trick. Measured CPU per command about .257 ms
+Circuit, .699 Conditional, .740 Reconciled. The behavioral transfer
+is much larger than the monetary saving. A useful prepayment
+hypothesis with a costly scope condition, not overall superiority.
+
+P44. Verified private evidence: `graph-agent-transfer-evidence-21.zip`
+(817,557 bytes), SHA-256
+`e90f4ad2cca42b10eee3876b9e9fcc3ddaf51b9790c86bd92bdef4556b946c5e`.
+See [recovery](../docs/RECOVERY.md).
+
+## P46 · did the first joint choice actually use both links?
+
+A cheap causal audit of every Circuit history in P45, not a new
+trial. [One command replay](contact.py) verifies the public vector
+against the summary, regenerates an entire paid life and checks its
+SHA-256. Ask all eight joint questions before any further action or
+payment. For each fixed prefix, fixed fresh input and fixed draw,
+alter only the rules for one predicted sensor *after* learning from
+the current observation and before the bid. No costless decision is
+written back into the original. Repeat over the 32 unique Carry
+histories. Trick has the same first decisions; do not count twice.
+
+* Delete learned predictors into the actuator M, relay R or gate
+  G one at a time, and the unrelated controllable D as a sham.
+  Also reverse each output sign for M, G or D, or zero just the
+  prices assigned to interventions. Distinguish actual commands
+  from the direction of the pre-exploration quote and from ties.
+* Expect ≥24 histories with all eight quotes right; removing any
+  of M,R,G or all intervention prices should leave ≤2 such sets.
+  Reversing M or G should invert ≥80% of the previously complete
+  quotations as sets. Require no changed **commands** on D in
+  either operation. Even success isolates a reliance in this
+  controller, not a proof against all simpler causal notebooks.
+* `transfer.contact --all`, 600 s. A single example with only
+  Git: `PYTHONPATH=development python -B -S -m transfer.contact`.
+  Use CPython 3.11.18. No owner-held tape needed.

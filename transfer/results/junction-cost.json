@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "all_bids": 0.21399609037780765,
+      "circuit": 0.2573240471496582,
+      "conditional": 0.6990070687408451,
+      "neighbor": 0.25157463473892205,
+      "reconciled": 0.7401435722694395,
+      "voucher": 0.21717810678100585
+    },
+    "cap_s": 1500,
+    "elapsed_s": 126.56249724999725,
+    "end": "2026-12-14T22:07:06.788847+00:00",
+    "generated_steps": 1671168,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "all_bids": 0.21399609037780765,
+          "circuit": 0.2573240471496582,
+          "conditional": 0.6990070687408451,
+          "neighbor": 0.25157463473892205,
+          "reconciled": 0.7401435722694395,
+          "voucher": 0.21717810678100585
+        },
+        "elapsed_s": 115.32112429699919,
+        "end": "2026-12-14T22:06:55.542010+00:00",
+        "generated_steps": 1572864,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 35.96596118499998,
+        "repeated": 0,
+        "repriced_steps": 1572864,
+        "revision": "b932f2eff5c7cda07fafa9b14a0556a5a0722b80",
+        "start": "2026-12-14T22:05:00.220903+00:00",
+        "study": "junction",
+        "summary_sha256": "d2b34f2c1a963f0f8bc05f36e5db797d102f4bbc611caccc4237cc45ab43c5c0"
+      },
+      {
+        "approx_ms_per_step": {
+          "all_bids": 0.20096449249267576,
+          "circuit": 0.23486339013671872,
+          "conditional": 0.6730458475952149,
+          "neighbor": 0.24338146069335947,
+          "reconciled": 0.713199704223633,
+          "voucher": 0.21491800592041008
+        },
+        "elapsed_s": 11.241372952998063,
+        "end": "2026-12-14T22:07:06.788847+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.1372951020000013,
+        "repeated": 24,
+        "repriced_steps": 1572864,
+        "revision": "b932f2eff5c7cda07fafa9b14a0556a5a0722b80",
+        "start": "2026-12-14T22:06:55.547489+00:00",
+        "study": "junction",
+        "summary_sha256": "d2b34f2c1a963f0f8bc05f36e5db797d102f4bbc611caccc4237cc45ab43c5c0"
+      }
+    ],
+    "probe_cpu_s": 38.10325628699999,
+    "repeated": 24,
+    "repriced_steps": 1572864,
+    "repricing_passes": 2,
+    "revision": "b932f2eff5c7cda07fafa9b14a0556a5a0722b80",
+    "stage": "junction-checked@b932f2eff5c7cda07fafa9b14a0556a5a0722b80",
+    "start": "2026-12-14T22:05:00.220903+00:00",
+    "study": "junction",
+    "summary_sha256": "d2b34f2c1a963f0f8bc05f36e5db797d102f4bbc611caccc4237cc45ab43c5c0",
+    "watch_cpu_s": 717.222829,
+    "watch_wall_s": 126.87601446600092
+  }
+]
