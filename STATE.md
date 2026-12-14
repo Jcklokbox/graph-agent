@@ -1,9 +1,16 @@
 # Research state
 
-This is a recovery record for authorized experiments. For normal use,
-start with the [controller](README.md), not the experiment history.
-Do not start a new run without authorization. For recovery: `./ar resume`
-and the [operations index](docs/INDEX.md).
+[Normal use](README.md) · [Research contract](docs/AUTONOMY.md)
+
+**Research line: transfer.** Read the [period](ops/period.json) and
+[active record](transfer/README.md). Check `python -B -m ops.period status`
+and, if authorized, `--remote`. A stale checkout, expired clock or missing
+exposure status is not permission. The old AR run below is **not** this
+experiment. For its separate history, see [index](docs/INDEX.md).
+An external coordinator owns selection and authorization, not the Git
+record. No product, closed-test or wider publication rights follow from it.
+
+## Historical AR record
 
 <!-- managed-next -->
 - **Run AR-7 (closed):** AR-7 PASS: v60 accepts 3b-2 on the fresh 300-pair gate plus exact parity, isolation and scaling. T4 not opened.
@@ -20,10 +27,10 @@ and the [operations index](docs/INDEX.md).
   Experimental reward partitions and intervention budgets remain offline;
   the latter bound overrides, not opportunity costs. Blind T4 remains unopened.
 
-- **Optional policy (14 December):** [Context](context/README.md)
+- **Pre-period optional policy (14 December):** [Context](context/README.md)
   cut common wait 9.06 → 6.15 and took 13/13 transfer checks. So did
   the simpler rule without outside offers, with slightly more pay but
   13.43 common wait. Removing only the age debit matched all screens.
-  Next: from that simpler version, move a check vs buying an extra
+  Deferred, not a current instruction: from that simpler version, move a check vs buying an extra
   one, 30 min cap on exposed twins only after authorization. Default
   controller, historical AR status and sealed T4 remain unchanged.

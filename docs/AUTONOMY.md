@@ -80,3 +80,35 @@ evidence. The 30-minute cue is advisory, not a dispatch gate.
   Batch jobs on immutable snapshots, use watchdogs and keyed append-only
   journals, read narrow outputs. `wait` respects the dispatch reserve, not
   the reflection cue. See `./ar --help`.
+
+## Open research on this branch
+
+1. Read [STATE](../STATE.md) and its **one** current decision record.
+   The coordinator checks the owner's original UTC limit, rights, live
+   branch, active attempts, exposed material and externally reserved
+   review positions. Never recreate the mandate from a stale checkout.
+   Check the branch with `python -B -m ops.period status --remote`.
+2. On planned open work, commit the informative choice and rejection
+   condition before costly execution. Save and read back a fast-forward
+   research checkpoint at each milestone, before risk or a large run,
+   and roughly every 35 minutes of meaningful unsaved work. Use a single
+   publisher. Never force or upload private traces, credentials, raw
+   archives or closed tests. If the branch is unavailable, preserve the
+   work privately, label the last verified tip and reconcile first.
+3. For registered studies use a **trusted foreground module** from the
+   verified commit: `python -B -m ops.period run --until UTC_FROM_OWNER
+   --stage NAME --seconds CAP -- transfer.MODULE ARGS`. It checks the
+   live tip and clean tree, snapshots sources and uses the existing
+   [lab clock](../field_panel/LAB.md) with a fixed closure reserve.
+   The module can write atomic receipts under `GA_OUTPUT`; the launch
+   log is local in `.run/<period-id>`. Keep the logical outcome separate
+   from its execution cost. A zero exit or hash alone proves no claim.
+   This is not a sandbox, an automatic scheduler or an automatic push.
+4. Only public, exposed or newly generated open studies here. A missing
+   exposure record after rollback never grants freshness. No independent
+   closure of a strong claim without a separate check. An unavailable
+   reviewer does not block ordinary reversible exploration. For an
+   interruption: verify the original clock and live jobs, reconcile any
+   missing receipt, isolate retries and repeat only matching units.
+   A wrong boot or active writer blocks reuse of a lab clock. Keep
+   previous files; do not make a new period to restore spent time.

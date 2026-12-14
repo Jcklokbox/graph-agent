@@ -1,0 +1,18 @@
+{
+  "id": "transfer-20261214",
+  "branch": "research/transfer",
+  "anchor": "e80921baa23bb3f6bbfb26b4867af09e88e0af83",
+  "product": "e79d3f2b7fa5059840c8089a6fb5a20ace7890f6",
+  "start": "2026-12-14T16:30:48Z",
+  "until": "2026-12-15T05:30:00Z",
+  "reserve_seconds": 1800,
+  "save_seconds": 2100,
+  "exposure": "open-only",
+  "state": "active",
+  "record": "transfer/README.md",
+  "blocks": ["A", "B"],
+  "review": {
+    "A": {"digest": "ce7580e851d84db68436ec863cf98d8cf2031317a197b0e68a8de999c7284c1a", "status": "reserved"},
+    "B": {"digest": "58caa2a03aff11faab56a7d61af8841dac7fe903d94278007410e38bd1800e5e", "status": "reserved"}
+  }
+}

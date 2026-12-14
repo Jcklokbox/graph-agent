@@ -1,0 +1,45 @@
+{
+  "action_actor_bundles": 21,
+  "action_cpu_s": 201.62620164999998,
+  "action_steps": 382956,
+  "code": 0,
+  "cpu_s": 222.902182,
+  "elapsed_s": 46.329371406000064,
+  "end_utc": "2026-12-14T16:41:21.270673+00:00",
+  "original": {
+    "0": [
+      "reed",
+      "shared"
+    ],
+    "20": [
+      "clay",
+      "shared"
+    ],
+    "40": [
+      "dune",
+      "shared"
+    ]
+  },
+  "reprice_actor_bundles": 420,
+  "reprice_cpu_s": 19.93741109400005,
+  "reprice_steps": 7672924,
+  "sample": {
+    "33": [
+      "clay",
+      "third"
+    ],
+    "48": [
+      "dune",
+      "shared"
+    ],
+    "6": [
+      "reed",
+      "shared"
+    ]
+  },
+  "seed": "e80921baa23bb3f6bbfb26b4867af09e88e0af83",
+  "start_utc": "2026-12-14T16:40:34.941252+00:00",
+  "status": "ok",
+  "unchanged_sha256": "742aa9e1f4487551800d3bf2bd9b704f14e39063515ca6d1ba53a1d56bdfa636",
+  "wall_s": 46.53720057500004
+}
