@@ -39,6 +39,7 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.closure import AllRows,SomeRows
 from transfer.forecast import Forecast,Average
 from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
 from transfer.fragments import Fragments,SmallFragments,FlatFragments,DeepCounts
@@ -228,7 +229,12 @@ RETHINK=dict(BARGAIN,methods=("revise","menu","footnote","cautious"))
 RETELL=dict(MOSAIC,methods=("onetable","menu","footnote","cautious"))
 RELIGHT=dict(SPARK,methods=("counted","menu","footnote","cautious"))
 BREADTH=dict(YARD,methods=("context","two","two_lags","margin","revise","menu","footnote","cautious"))
+METHODS.update(allrows=AllRows,somerows=SomeRows)
+CONSENSUS=dict(BARGAIN,methods=("cautious","somerows","allrows"))
+SYNAPSE=dict(SPARK,methods=("cautious","somerows","allrows"))
+STITCH=dict(MOSAIC,methods=("cautious","allrows"))
 PLANS = {
+    "consensus":CONSENSUS,"synapse":SYNAPSE,"stitch":STITCH,
     "breadth":BREADTH,
     "rethink":RETHINK,"retell":RETELL,"relight":RELIGHT,
     "repair":REPAIR,

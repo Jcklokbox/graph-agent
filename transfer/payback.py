@@ -34,7 +34,7 @@ def windows(w):
 
 def all_rows(plan,records,names,judge=Bargain):
     out={}
-    if set(names)-{"forecast","conditional","counted","average","revise","retreat","wait","horizon","menu","footnote","cautious"}:
+    if set(names)-{"forecast","conditional","counted","average","revise","retreat","wait","horizon","menu","footnote","cautious","somerows","allrows"}:
         raise ValueError("Use the registered periodic refit schedule")
     for (a,i,t,l,m),data in records.items():
         if m not in names:
