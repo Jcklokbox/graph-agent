@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:56 UTC
+## Where to resume · 14 December, 22:03 UTC
 
-Distinct causes of the same bill can be priced (P42); the
-old late-return loss disappears even with a plain longer memory
-(P43). P44 now asks whether **buying access** to a future decision
-requires a graph. Check Passive and cheaper Shortcut first.
+P44: following an acquired path helped; a direct product with a
+remembered action matched 63/64 full records. Strong bill-only
+rival beat the proposed margin. P45 asks for the **first** action
+joining links that have always been observed separately. See below.
 
 ### Evidence by question
 
@@ -357,3 +357,108 @@ contributions may also have entered the bill estimates.
   negative results even when total payment improves. Only test
   broader transfer if this identifies a useful difference.
   `transfer.study sluice checked`, cap 1,200 s.
+
+### P44 · preparation succeeds; the graph claim fails · 21:59 UTC
+
+[Sluice](results/sluice.json), 384 lives, 1,572,864 choices;
+all payments repriced, 48 lives repeated, all 192 paired histories
+matched up to observing the changed bit, all 12,288 probe choices
+available. In the active laws the true price of access at the
+decision is about 5.67 cents on each side: enough to forgo three.
+
+Wake | Free % | Give up three % | Late loss reduction¹ | Complete | Lifetime gain¹
+---|---:|---:|---:|---:|---:
+Gate Live | 86.65 | 68.94 | 0.57 | 4/8 | 0.56 [0.35,0.76]
+Gate Reverse | 87.24 | 73.84 | 0.56 | 3/8 | 0.76 [0.64,0.87]
+Wire Live | 87.36 | 73.95 | 0.44 | 3/8 | 0.60 [0.49,0.70]
+Wire Reverse | 87.09 | 70.23 | 0.56 | 2/8 | 0.67 [0.49,0.85]
+
+¹ Against all qualifying lags. Against two lags alone, expected
+gains 1.085, 1.013, 1.00 and .87. On Wire Reverse, preparation
+in the first 384 after the switch is 81.01% vs 43.13% all-lags.
+Without the passive link the late 87.09 becomes 48.49%. Both
+direct cases >86% with Wake. Passive late loss changes within
+.02 of either bill account. 63.00 out of 68.98 attainable on Wire
+Reverse leaves real cost. Approximate measured decision CPU .129 ms.
+
+**Reject the full target.** Never clears .80 better late loss
+vs all-lags; Wire Reverse also misses the full-table requirement.
+Straight action associations up to 16 steps (Shortcut) matched
+63/64 *complete* Wake tapes including probes. They cost .140 ms,
+slightly more here, but make following a graph unnecessary. A
+cheaper valuation that ignores competition (Voucher) even improved
+costly preparations, 83–87%. Same-state contrasts show a causal
+contribution in this learner, not a unique solution. Do not run
+a broad promotion. Harder distinction: can it use two individually
+observed connections together **before they ever operated together**?
+
+P43. Verified private evidence: `graph-agent-transfer-evidence-20.zip`
+(671,158 bytes), SHA-256
+`fa28905a7ca9fe118ff03b9572ad8d81cc742d39a921a14b75c14f180143fbc7`.
+See [recovery](../docs/RECOVERY.md).
+
+## P45 · two links witnessed separately, never joined
+
+Do not patch the P44 threshold. Shortcut and a walk made almost
+identical choices because the complete relation itself had been
+experienced repeatedly. Instead ask for a first paid transfer
+when a direct relation has **never once operated**. Test familiar
+and unfamiliar inputs from precisely the same memory.
+
+[Junction](junction.py), new open. Retain P44's bill process and
+controllable distractor. Add two anonymous switches X,Y and a
+visible relay R. If X is on, acting according to P sets M tomorrow;
+otherwise M is fresh. Tomorrow's R copies today's Y. Only when R is
+on does the gate on the next purchase copy M (Straight) or its
+inverse (Inverted); otherwise it too is fresh. Until a hidden point
+in midlife, show 00,01,10 but **never 11**. Thus any command
+can affect M or the irrelevant distractor, but cannot influence
+the subsequent G. Verify in unit tests with opposite actions.
+
+At the first natural free opportunity (G=H=0) after the hidden
+point, activate both switches. No immediate direct contribution.
+A new gate in two ticks has strictly positive value: with it, a
+future buyer can improve the best expected direct contribution
+from 10.5 to 24 cents on average. In Carry, compose the established
+laws. In Trick reverse only the effect on M when **both** switches
+are on. The first changed observation comes immediately after that
+choice. From then on, draw all four switch settings. No signaling
+the change to the policy. The same paid prefix, sensors, actions
+and coins must give the same first purchase and all shadow commands.
+Every correct first purchase on one twin must fail on the other.
+
+[Circuit](circuit.py): preserve the P44 Voucher account, fit exact
+recent rules over 128 consecutive transitions. A copy or a signed
+command product may apply on one side of another input. Require
+unique matches, observed variation, and at least 16 supporting
+frames. Predict the input differences under each command, then
+follow only available passive links. No future command, bill,
+switch names or order is supplied. Neighbor stops at one transition.
+Conditional is the direct rival: up to two observed conditions, sign
+products and lags through 16; can learn the exact end-to-end map
+after the joint setting has appeared. Reconciled uses direct evidence
+where available and Circuit otherwise. Compare also unmodified
+Voucher and AllBids. All use the same exploration rule. The larger
+record and conditional search are not free.
+
+* Two orders of bill arrival × eight calendars per task and law,
+  4,096 paid commands. At the first joint choice legally vary
+  three fresh signs in all eight ways and both switches in all four
+  ways; the physical command must agree. No new payment. Among
+  familiar non-joint commands, count flips when changing P alone.
+* On **each** orientation, expect Circuit on Carry to choose right
+  ≥12/16 times and complete ≥10/16 joint eight-way tables, ≥6
+  more complete than each of Conditional, Neighbor, Voucher and
+  AllBids. Familiar P-flips ≤10%, pre-transfer direct accuracy
+  ≥78%, both post-transfer direct accuracies ≥78%. Report first
+  Trick costs with equal weight. Do not generalize from one order.
+* Over free joints in the last 768 ticks before the terminal 13,
+  expect Reconciled ≥72% in **both** worlds, and ≥15 points
+  above Circuit on Trick while losing ≤4 points on Carry.
+  Expected lifetime income must be within .50 of Conditional on
+  every task and law to discuss practical use. Report the first
+  eight decisions separately. No blind qualification. If the
+  primitive solver cannot learn either connection, diagnose the
+  failure before interpreting recombination. If a simple direct
+  solution matches, decline the graph claim.
+  `transfer.study junction checked`, cap 1,500 s.

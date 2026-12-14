@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "all_bids": 0.12229788721466049,
+      "only_next": 0.12794720261383052,
+      "shortcut": 0.1400357863426208,
+      "two_lags": 0.1243713297615051,
+      "voucher": 0.12573500645828245,
+      "wake": 0.129439803752899
+    },
+    "cap_s": 1200,
+    "elapsed_s": 46.27913429399996,
+    "end": "2026-12-14T21:59:06.617271+00:00",
+    "generated_steps": 1769472,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "all_bids": 0.12229788721466049,
+          "only_next": 0.12794720261383052,
+          "shortcut": 0.1400357863426208,
+          "two_lags": 0.1243713297615051,
+          "voucher": 0.12573500645828245,
+          "wake": 0.129439803752899
+        },
+        "elapsed_s": 39.46460088399908,
+        "end": "2026-12-14T21:58:59.797772+00:00",
+        "generated_steps": 1572864,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 18.08834514300011,
+        "repeated": 0,
+        "repriced_steps": 1572864,
+        "revision": "9101eb9fbcb25a8d900fa1b2f8f5fb49bcd66dbc",
+        "start": "2026-12-14T21:58:20.333193+00:00",
+        "study": "sluice",
+        "summary_sha256": "965254c86266d9bf14ec722a0c29653e4d4b9d5d1b6ebb0604d89db4743c6e7c"
+      },
+      {
+        "approx_ms_per_step": {
+          "all_bids": 0.11486232498168948,
+          "only_next": 0.12117006427001957,
+          "shortcut": 0.1424207934570312,
+          "two_lags": 0.11487928454589846,
+          "voucher": 0.11917795379638672,
+          "wake": 0.130300654083252
+        },
+        "elapsed_s": 6.814533410000877,
+        "end": "2026-12-14T21:59:06.617271+00:00",
+        "generated_steps": 196608,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.2496310549999996,
+        "repeated": 48,
+        "repriced_steps": 1572864,
+        "revision": "9101eb9fbcb25a8d900fa1b2f8f5fb49bcd66dbc",
+        "start": "2026-12-14T21:58:59.802767+00:00",
+        "study": "sluice",
+        "summary_sha256": "965254c86266d9bf14ec722a0c29653e4d4b9d5d1b6ebb0604d89db4743c6e7c"
+      }
+    ],
+    "probe_cpu_s": 20.33797619800011,
+    "repeated": 48,
+    "repriced_steps": 1572864,
+    "repricing_passes": 2,
+    "revision": "9101eb9fbcb25a8d900fa1b2f8f5fb49bcd66dbc",
+    "stage": "sluice-checked@9101eb9fbcb25a8d900fa1b2f8f5fb49bcd66dbc",
+    "start": "2026-12-14T21:58:20.333193+00:00",
+    "study": "sluice",
+    "summary_sha256": "965254c86266d9bf14ec722a0c29653e4d4b9d5d1b6ebb0604d89db4743c6e7c",
+    "watch_cpu_s": 261.32577000000003,
+    "watch_wall_s": 46.56240940000134
+  }
+]

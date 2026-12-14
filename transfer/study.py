@@ -35,6 +35,8 @@ from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.junction import Junction,verify_junction,PLAN as JUNCTION_FAMILY
+from transfer.circuit import Circuit,Neighbor,Conditional,Reconciled
 from transfer.sluice import Sluice,verify_sluice,PLAN as SLUICE_FAMILY
 from transfer.wake import AllBids,Wake,Shortcut,OnlyNext,Voucher
 from transfer.pulse import Pulse,verify_pulse,PLAN as PULSE_FAMILY
@@ -196,7 +198,10 @@ RECEIPT=dict(UNION,areas=("later",),
              methods=("concord","receipt","invoice","pooled","longer","clerk","privateclerk"))
 METHODS.update(all_bids=AllBids,wake=Wake,shortcut=Shortcut,only_next=OnlyNext,voucher=Voucher)
 SLUICE=dict(SLUICE_FAMILY,methods=("two_lags","all_bids","wake","shortcut","only_next","voucher"))
+METHODS.update(circuit=Circuit,neighbor=Neighbor,conditional=Conditional,reconciled=Reconciled)
+JUNCTION=dict(JUNCTION_FAMILY,methods=("all_bids","voucher","neighbor","circuit","conditional","reconciled"))
 PLANS = {
+    "junction":JUNCTION,
     "sluice":SLUICE,
     "receipt":RECEIPT,
     "pulse":PULSE,
@@ -228,6 +233,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "junction":Junction,
     "sluice":Sluice,
     "pulse":Pulse,
     "union":Union,
@@ -470,6 +476,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="union":
         result["pairs"]=verify_union(root,plan,key)
+    if plan.get("domain")=="junction":
+        result["pairs"]=verify_junction(root,plan,key)
     if plan.get("domain")=="sluice":
         result["pairs"]=verify_sluice(root,plan,key)
     if plan.get("domain")=="pulse":
