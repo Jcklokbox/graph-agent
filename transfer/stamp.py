@@ -89,12 +89,15 @@ class Stamp:
         self.pages={}
         self.last={}
 
+    def interval(self,key):
+        d=self.now-self.last.get(key,-self.horizon-1)
+        return list(self.trail)[1-d:] if 1<d<=self.horizon else []
+
     def open(self,key):
         if key not in self.pages:
             self.pages[key]=self.letter(self.k,(1+self.earliest)*len(self.pairs),self.factory)
         page=self.pages[key]
-        d=self.now-self.last.get(key,-self.horizon-1)
-        middle=list(self.trail)[1-d:] if 1<d<=self.horizon else []
+        middle=self.interval(key)
         page.close(middle,self.delayed)
         def latest(u):
             return self.last.get(u,-1 if u==key else -2)

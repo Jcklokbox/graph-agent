@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "foldbear": 1.6370013809738153,
+      "foldcart": 0.6656147174835203,
+      "one_lag": 0.062348783508300726,
+      "two_lags": 0.062329037948608425
+    },
+    "cap_s": 1200,
+    "elapsed_s": 121.32069611300176,
+    "end": "2026-12-14T21:49:13.924707+00:00",
+    "generated_steps": 589824,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "foldbear": 1.6370013809738153,
+          "foldcart": 0.6656147174835203,
+          "one_lag": 0.062348783508300726,
+          "two_lags": 0.062329037948608425
+        },
+        "elapsed_s": 102.79176949100292,
+        "end": "2026-12-14T21:48:55.389616+00:00",
+        "generated_steps": 524288,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 248.60684968199996,
+        "repeated": 0,
+        "repriced_steps": 524288,
+        "revision": "fec3b789c47372bf4dad73061668bb80d5078964",
+        "start": "2026-12-14T21:47:12.597912+00:00",
+        "study": "pulse",
+        "summary_sha256": "179275c7671586436bb6d19b86415a418d39cb1bb042ea9bbe5984815f612a0b"
+      },
+      {
+        "approx_ms_per_step": {
+          "foldbear": 1.546384461608887,
+          "foldcart": 0.6796436302490235,
+          "one_lag": 0.07544729571533203,
+          "two_lags": 0.07395828552246095
+        },
+        "elapsed_s": 18.528926621998835,
+        "end": "2026-12-14T21:49:13.924707+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 27.043111762,
+        "repeated": 16,
+        "repriced_steps": 524288,
+        "revision": "fec3b789c47372bf4dad73061668bb80d5078964",
+        "start": "2026-12-14T21:48:55.395805+00:00",
+        "study": "pulse",
+        "summary_sha256": "179275c7671586436bb6d19b86415a418d39cb1bb042ea9bbe5984815f612a0b"
+      }
+    ],
+    "probe_cpu_s": 275.649961444,
+    "repeated": 16,
+    "repriced_steps": 524288,
+    "repricing_passes": 2,
+    "revision": "fec3b789c47372bf4dad73061668bb80d5078964",
+    "stage": "pulse-checked@fec3b789c47372bf4dad73061668bb80d5078964",
+    "start": "2026-12-14T21:47:12.597912+00:00",
+    "study": "pulse",
+    "summary_sha256": "179275c7671586436bb6d19b86415a418d39cb1bb042ea9bbe5984815f612a0b",
+    "watch_cpu_s": 642.404514,
+    "watch_wall_s": 121.63577640800213
+  }
+]
