@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 18:58 UTC
+## Current decision · 14 December, 19:02 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -88,3 +88,61 @@ Public material ready at D10, delivery by 18:04:50; full response by
 parallel availability before D10 included 0.444 s network and about
 0.34 s extraction/probes. No deliberate wait for review. The next
 material charge started 2026-12-14T18:06:37.085102Z. No change to the scientific plan. The added independent branch read took 0.454 s. A suggested 8 s transport probe alone would have produced another false negative; the successful direct API and Git checks took 15.016 and 17.546 s in parallel. No time savings established.
+
+## P13 · can one address teach another, then give way?
+
+[P12](memory.md) offered an apparent shortcut. Instead of banning it,
+make both readings legitimate. [Generator](gate.py): **L** pays for the
+last color, **F** for whether a particular color occurred since the
+last question. A lone write gives exactly the same correct command in
+both. Among two writes only focal then other separates them. Which
+color is focal, which tag teaches, how they look, and which commands
+pay are randomized. The learner sees none of those labels or periods.
+
+Each open life:
+
+1. 100–116 single writes and questions. Ordinary paid distractors
+   between events. The two query tags occur throughout.
+2. Eight separating examples on **one** query tag, each after three
+   common cases. A lesson may not give a different payment: charge
+   what was bought. The three-action task has an off-pair
+   command which earns the same price under either rule.
+3. First separating example at the **other** tag; then continue to
+   24 separating questions on each. Vary query order after that first
+   pair and interleave 0–2 ordinary rounds per test question. Keep
+   earned payment on all ticks. Check identical inputs, draws and
+   actions up to and including the first different bill for all six
+   pairs of worlds.
+
+Rules LL and FF share an answer across tags. In LF and FL the
+interaction is reversed. Up to the first untrained paid separator,
+LL and LF are indistinguishable, as are FF and FL. Across each such
+pair the first answer can earn **at most one** success. A desirable
+bias on shared tags has to cost something on opposite tags. No
+difference can prove prior knowledge of sharing.
+
+[Binding](binding.py) lets two full readings proposed as partners by
+the geometry test use a common query page or two distinct ones.
+Compare the price support of the current contrasts after one marker
+search fee per active contrast; splitting additionally costs log(2).
+**Joined** always shares at a supported pairing. **Wide** never shares
+the current page. All three use the same paired vocabulary of earlier
+events, tie uniforms and exploration invitations. Retain Mixed and
+Context as controls. No separate wager to tune the fees.
+
+- On the first unfamiliar separator, demand ≥75% averaged over the
+  two shared laws. Report the opposite laws too. On the final
+  12 separators **per tag** demand ≥75% both on shared and opposite
+  assignments; report each law. Demand ≥85% on common questions after
+  the initial prefix in both assignments. Do not infer a mechanism
+  merely from income. A fixed table within 5 pp on all primary
+  measures is preferred. If unsuccessful separate vocabulary
+  abstentions, timing and actual evidence before extra complexity.
+- Six fresh calendars in each of the same three areas. For each life
+  repeat the entire timeline under a bijective binary shear, shift
+  and permutation. Insist on identical race histories. This second
+  encoding is **not** a new independent replicate. Report area-
+  stratified paired ±2SE over 18 matched units, descriptive only.
+- `transfer.study gate checked`, 1,200 s cap including the standard
+  aligned repetition sample. Do not reinterpret the unobserved answer
+  as earned. No change to the product or closed tests.

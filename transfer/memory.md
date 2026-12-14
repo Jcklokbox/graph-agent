@@ -175,3 +175,10 @@ already have given one contrary example. The new diagnostic must
 make equality exact until a designed disagreement, **then** ask
 how many actual bills it takes to discriminate. Do not prefer
 recency by fiat: presence since the question can also be the truth.
+
+Owner evidence for both studies: Library
+`graph-agent-transfer-evidence-05.zip`, 760,788 bytes, SHA-256
+`2cad5a1384237b73aa81dabbb419bf4405ba70a23aa59fba4e73a59ccffd271d`.
+Use the pinned versions above to regenerate; the source lock covers
+the complete Python research surface. No private archive is needed
+to run the open generators.

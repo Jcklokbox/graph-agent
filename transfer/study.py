@@ -18,6 +18,8 @@ from context.table import Notebook
 from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
+from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
+from transfer.binding import JoinedRace, BindingRace
 from transfer.cross import Cross, FIELDS as CROSS_FIELDS
 from transfer.race import Race, WideRace, MixedRace
 from transfer.shelves import Shelves, AREAS, FIELDS as SHELF_FIELDS, verify_pairs
@@ -78,7 +80,11 @@ SHELVES = dict(namespace="return:open:shelves-1", areas=tuple(AREAS), calendars=
                tasks=("one","two"), laws=("recent","own"), probes=(), domain="shelves", fields=SHELF_FIELDS,
                methods=("context","mutualfresh","bridge","race","wide","mixed"))
 CROSS = dict(SHELVES, domain="cross", fields=CROSS_FIELDS, methods=("context","race","wide","mixed"))
-PLANS = {"cross":CROSS, "shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(joined=JoinedRace,binding=BindingRace)
+GATE = dict(SHELVES, namespace="return:open:gate-1", domain="gate", fields=GATE_FIELDS,
+            tasks=("axis","woven"), laws=("LL","LF","FL","FF"),
+            methods=("context","mixed","wide","joined","binding"))
+PLANS = {"gate":GATE, "cross":CROSS, "shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -151,7 +157,7 @@ def work(task):
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
-    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard, "shelves":Shelves, "cross":Cross}[plan.get("domain","mirror")]
+    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard, "shelves":Shelves, "cross":Cross, "gate":Gate}[plan.get("domain","mirror")]
     world = world_class(plan["namespace"], area, i, task, law)
     probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
@@ -275,6 +281,8 @@ def run(study, mode, jobs, destination):
         result["release"] = full_release(root,plan,key)
     if plan.get("domain") in ("shelves","cross"):
         result["pairs"] = verify_pairs(root,plan,key)
+    if plan.get("domain")=="gate":
+        result["pairs"] = verify_gate(root,plan,key)
     payload = canonical(result)
     if mode == "make":
         install(root/"summary.json",payload)
