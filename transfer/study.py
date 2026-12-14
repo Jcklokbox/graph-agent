@@ -24,6 +24,7 @@ from transfer.notation import MarkRace, RewriteRace
 from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
 from transfer.grove import Grove, AREAS as GROVE_AREAS, LAWS, FIELDS as GROVE_FIELDS, verify_grove
 from transfer.parts import CurrentMarker, LocalPast, BeforeReading
+from transfer.challenge import BASELINES, PLANNING, Challenge
 from transfer.weave import Weave, SeparateVisits, NoFuture
 from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
 from transfer.weather import PlainAge, WeatherArm, WeatherEdge
@@ -123,7 +124,11 @@ GROVE = dict(ORCHARD, namespace="combine:open:grove-1",areas=tuple(GROVE_AREAS),
              methods=("armage","plainage","weatherarm","mixed","context","nofuture","separatevisits","weave"))
 METHODS.update(currentmarker=CurrentMarker,localpast=LocalPast,beforereading=BeforeReading)
 PARTS = dict(GROVE,methods=("weave","separatevisits","currentmarker","localpast","beforereading"))
+METHODS.update(BASELINES)
+COLD = dict(PLANNING,domain="reservation",probes=(),
+            methods=("notebook","weave","currentmarker","context","mutualfresh","mixed","armage"))
 PLANS = {
+    "cold":COLD,
     "parts":PARTS,
     "grove":GROVE,
     "seasons":SEASONS,
@@ -136,6 +141,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "reservation":Challenge,
     "grove":Grove,
     "seasons":Seasons,
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
@@ -219,7 +225,7 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
-        if isinstance(world,(Shelves,Orchard)):
+        if isinstance(world,(Shelves,Orchard,Challenge)):
             return world.external(method,METHODS)
         if isinstance(world,Yard):
             if method not in ("bridge","veil"):
@@ -255,7 +261,7 @@ def work(task):
             raise ValueError(f"Different actions or probes: {path.name}")
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
-    if isinstance(world,(Yard,Shelves,Orchard)):
+    if isinstance(world,(Yard,Shelves,Orchard,Challenge)):
         score = world.external(method,METHODS,saved=data["tapes"])["score"]
     else:
         _, score = world.pair(saved=data["tapes"])
