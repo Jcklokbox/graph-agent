@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:43 UTC
+## Where to resume · 14 December, 23:45 UTC
 
-P71: strong memory failed four protections on every display.
-P72–73: when is a command-sign contrast informative enough to
-override the old quote? Check use, not a guessed task.
+P72: the message improves Stamp by +28.91 vs Together,
+yet a simpler unchecked rule does better. Run all the frozen
+P73 protections; check whether the new rule interferes.
 
 ### Evidence by question
 
@@ -401,3 +401,54 @@ already exposed. Freeze both tests, even on performance failure.
   ≤.5 expected below the better incumbent on each. Require
   ≤1.5 CPU ms per step. Prefer a simpler account within 2 points
   and .25 income. No long run on the strength of gap alone.
+
+### P72 · content returns, no win over the small rival · 23:45 UTC
+
+[Letters](results/letters.json): 864 lives, 110,592 actions,
+216 repeats, all 288 overlaps exact. 216 matched prefixes.
+
+| Rule | Known | Stamp | Recent | Idle | Earlier / 48 |
+|---|---:|---:|---:|---:|---:|
+| Together | 48.18 | 52.60 | 53.91 | 48.96 | 26 |
+| Formed | 75.52 | 51.30 | 52.86 | 51.56 | 25 |
+| LastMark | 89.06 | 86.20 | 88.28 | 49.74 | 15 |
+| Read | 88.54 | 81.51 | 87.50 | 48.96 | 12 |
+| Sift | 87.24 | 78.39 | 88.54 | 51.04 | 12 |
+| Timed | 51.56 | 51.04 | 92.45 | 48.44 | 3 |
+| Cheerful | 90.62 | 79.43 | 87.24 | 47.40 | 12 |
+| Untaxed | 86.98 | 83.85 | 90.10 | 48.44 | 12 |
+| Brief | 89.58 | 82.81 | 88.28 | 49.22 | 11 |
+
+Test %; last column counts Stamp answers on all 48 contradictory
+first-fork probes, the complement counts Recent answers.
+Read passes the local guard with 88.54% late training on the
+unstructured sign. Stamp +28.91 [20.30,37.51] vs Together, but
+−4.69 [−9.01,−.37] vs LastMark. The latter also earns 2.51
+more per 100 here and costs .44 vs 1.12 ms per step.
+
+The new quote entered 55–58% on the three visible conditions,
+13.35% under hidden prices. Without the charge, 94.63% even
+under hidden prices. P73 is needed: doing the simpler thing on
+one exposed test can hide severe collateral effects.
+
+### P70 descriptive follow-up · 23:44 UTC
+
+No new generated lives in this calculation. [Read the two
+actual tapes](read_letter.py) per calendar/display. At the first
+differing *bill* the commands were still identical. At the next
+offer where the two desired commands disagreed, was each correct?
+LastMark 13/24 vs 0/24 for Formed and 0/24 fixed lag. Among the
+13, **ten** had no other unequal command or reward until that
+decision. The other sensory readings agree by construction.
+These are 12 calendars on two displays, not 24 independent units.
+Do not conclude that a single noisy observation usually suffices.
+
+From repository root, PYTHONPATH=development, Python 3.11.18:
+`python -B -S -m transfer.read_letter` regenerates one Stamp/Recent
+pair, checks both complete records against the P70 digest vector
+and shows the first four hypothetical and all 16 paid test answers.
+For example, on rain calendar 0 the 86th command was 1 in both,
+but it paid 0 vs 1. The 89th was 1 vs 0 (both right), the 92nd
+1 vs 1 (one wrong). The whole paid trajectory matters.
+Use `--from-open DIR/postmark` on the checked histories for the
+paired follow-up. 0.50 s wall, .42 CPU s on these tapes.
