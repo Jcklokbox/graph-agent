@@ -35,6 +35,7 @@ from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.risk import Margin,Alarm,Frugal,Greedy
 from transfer.junction import Junction,verify_junction,PLAN as JUNCTION_FAMILY
 from transfer.circuit import Circuit,Neighbor,Conditional,Reconciled
 from transfer.sluice import Sluice,verify_sluice,PLAN as SLUICE_FAMILY
@@ -200,7 +201,11 @@ METHODS.update(all_bids=AllBids,wake=Wake,shortcut=Shortcut,only_next=OnlyNext,v
 SLUICE=dict(SLUICE_FAMILY,methods=("two_lags","all_bids","wake","shortcut","only_next","voucher"))
 METHODS.update(circuit=Circuit,neighbor=Neighbor,conditional=Conditional,reconciled=Reconciled)
 JUNCTION=dict(JUNCTION_FAMILY,methods=("all_bids","voucher","neighbor","circuit","conditional","reconciled"))
+METHODS.update(greedy=Greedy,frugal=Frugal,margin=Margin,alarm=Alarm)
+RISK=dict(PULSE,methods=("two_lags","reconciled","greedy","frugal","margin","alarm"))
+STAKE=dict(JUNCTION,methods=("reconciled","greedy","frugal","margin","alarm"))
 PLANS = {
+    "risk":RISK,"stake":STAKE,
     "junction":JUNCTION,
     "sluice":SLUICE,
     "receipt":RECEIPT,

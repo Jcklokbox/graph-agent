@@ -182,7 +182,10 @@ class Junction(Challenge):
                    first=100*ready[0],table=100*all(answers),correct=pct(answers),sham=pct(sham),
                    early=pct(ready[:8]),late=pct(tail),strong=pct(strong),weak=pct(weak),
                    trained=pct(training),gate=pct(open_flags),free=len(ready),probe_moves=len(probes))
-        return dict(tapes=tapes,score=score,probes=[],extra={})
+        records={}
+        if hasattr(model,"repairs"):
+            records.update(resets=len(model.repairs),before=sum(k<self.cut for k,_ in model.repairs))
+        return dict(tapes=tapes,score=score,probes=[],extra=records)
 
 
 def verify_junction(root,plan,key):
