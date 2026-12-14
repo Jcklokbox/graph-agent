@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 17:15 UTC
+## Current decision · 17:21 UTC
 
 The open rehearsal, pilot and independent cold recovery are complete.
 This is **not** a new stable policy. [First line and receipts](first.md)
@@ -19,9 +19,10 @@ that retains and earns just as well across four payout timings but fails
 to adapt after an improvement (P3). All those materials are spent. An
 exploratory symmetry argument X01 opens a later representation test.
 
-- Next: explain Sketch's loss after changes. Try revising old prices upon
-  a paid check and isolate passive payment assignment **before** paying
-  for a broader screen. No inherited claim of a graph advantage.
+- [P4](#p4--separate-a-missed-check-from-ignoring-a-changed-bill)
+  separates two sources of loss in the table. Preserve both cheap
+  challengers; next test new codes on new open histories. No inherited
+  claim of a graph advantage.
 - Recheck P3 on Python 3.11.18 at the source specified in the [receipt](results/folio-cost.json):
   `PYTHONPATH=development python -B -S -m transfer.study folio make`.
   Follow with `sample` for selected actions or `repeat` for all.
@@ -85,3 +86,52 @@ No link map. Check the original Sketch reproduces its tape.
 - All six old calendars, every task and signal law; no extra sparse
   probes. `transfer.study factor make` (cap 720 s), `sample` (300 s).
   No T4. Evidence for the ablation, not new independent confirmation.
+
+### P4 decision · 17:20:59 UTC (conditional), repeat confirmed 17:21:08
+
+[Factor summary](results/factor.json) · [cost and revision](results/factor-cost.json)
+· `bc5c83e82f7abdb2b83c2c8f144c7250f7003ccb`. The control repeated
+96 cases / 212,600 actions and bills from P3. Repriced all 1,275,600
+ticks; regenerated 196,080 with exact actions on 96 selected cases.
+No further tuning on these six calendars.
+
+| Timing / estimate | Joint hold | Joint target use | Joint post-evidence misses | Lure hold* | Early + destination hold* | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|
+| Peak / all | 86.52 | 22.08 | 52.26 | 68.88 | 92.92 | 0.090 |
+| Peak / discount | 86.07 | 59.61 | 16.58 | 68.20 | 91.83 | 0.107 |
+| Peak / renewable | 85.62 | 59.20 | 12.59 | 68.20 | 91.48 | 0.227 |
+| Two / all | 90.86 | 18.63 | 47.92 | 91.41 | 92.31 | 0.169 |
+| Two / discount (Reprice) | 90.64 | 56.88 | 12.66 | 91.03 | 91.35 | 0.205 |
+| Two / renewable (Rebuild) | 90.59 | 64.06 | 4.81 | 91.59 | 90.68 | 0.463 |
+
+All behavioral columns are percentages. *Average free, here and joint
+equally. Not all prices cast new light on a possible change. The
+post-evidence losses use all chances as denominator. **One** joint
+Reprice life never reached a differing payment. Comparing sketch and
+discount alone, the use gain was +37.54 pp [20.97,54.11] without any
+new payment-alignment logic. Comparing Sketch with Align, early task
+retention hardly changed, while lure retention rose by 22.53 pp with
+no improvement to uptake. Two separate interventions, not a proof of
+the internal cause of each mistake.
+
+Keep both two-slot challengers. Reprice is cheap, but Rebuild had
+7.18 pp more joint uptake [−4.39,18.74] and 11.41 pp more on "here"
+[6.78,16.05]. Across all moving laws, Reprice/Rebuild/Combined earned
+51.25/51.29/50.71, bought the improved option on 55.45/60.76/68.63%
+and completed 37/33/41 of 72 chains. The cheaper method did not erase
+the tradeoff. These comparisons do not settle whether a graph buys
+transfer beyond this task design.
+
+Next: change the encoding itself on new open calendars while preserving
+paired observations, improve the return key without prescribing which
+distinctions should affect the choice, and keep the previous controller
+as a benchmark. Role changes **within** a life are a separate question.
+
+### Evidence bundle 01
+
+Optional owner-held folder archive `graph-agent-transfer-evidence-01.zip`,
+SHA-256 `426a9d387858ff369367b2d7176c132531a6a1754d73606265ff181d8c89397f`.
+Contains the four spent studies and checksums, **not** an execution clock.
+Verify after unpacking with `sha256sum -c SHA256SUMS`; exact source
+revisions and commands are in its README. Regeneration remains possible
+from the repository alone.
