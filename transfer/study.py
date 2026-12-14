@@ -34,6 +34,7 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
+from transfer.compact import FoldedCarrier,FoldedBearer
 from transfer.market import Market, check_market, CONFIG as TRADE
 from transfer.bearer import Bearer, Carrier
 from transfer.current import Current,Resident,PersistentLoan,Adjacent,CurrentRaw
@@ -172,7 +173,12 @@ CURRENT=dict(SWAP,methods=("context","lastvow","resident","loanonly","current"))
 DRILL=dict(ROTATE, methods=("stamp","sustain","crown","lastvow","context","current","currentraw"))
 METHODS.update(bearer=Bearer,carrier=Carrier)
 MARKET=dict(TRADE,methods=("context","lastvow","crown","current","carrier","bearer"))
+METHODS.update(foldbear=FoldedBearer,foldcart=FoldedCarrier)
+DEPENDENT=("context","lastvow","foldcart","foldbear")
+WIDEFIELD=dict(YARD,methods=(*DEPENDENT,"two"),readout=("foldbear","foldcart"))
+WIDEVISIT=dict(SERVICES,methods=(*DEPENDENT,"books"),readout=("foldbear","foldcart"))
 PLANS = {
+    "widefield":WIDEFIELD,"widevisit":WIDEVISIT,
     "market":MARKET,
     "drill":DRILL,
     "current":CURRENT,
@@ -292,6 +298,34 @@ def work(task):
         if isinstance(world,(Shelves,Orchard,Challenge)):
             return world.external(method,METHODS)
         if isinstance(world,Yard):
+            if method in plan.get("readout",()):
+                from collections import Counter
+                usage=Counter()
+                class Track(METHODS[method]):
+                    def __init__(self,*args,**kw):
+                        super().__init__(*args,**kw)
+                        self.changes=0
+                        usage["lives"]+=1
+
+                    def step(self,x):
+                        a=super().step(x)
+                        d=self.resolution
+                        if d.action!=a:
+                            raise ValueError("Wrong reported purchase")
+                        usage[d.basis]+=1
+                        if d.action!=d.otherwise:
+                            self.changes+=1
+                            usage["changed"]+=1
+                            usage["affected"]+=self.changes==1
+                        return a
+                output=world.external(method,{method:Track})
+                reasons=("order","ordinary","borrow","paid","retracted")
+                if usage["lives"]!=(15 if world.task=="field" else 42):
+                    raise ValueError("Unknown life count")
+                if sum(usage[k] for k in reasons)!=output["score"]["turns"]:
+                    raise ValueError("Missing movement")
+                output["extra"]={k:usage[k] for k in (*reasons,"changed","affected","lives")}
+                return output
             if method not in ("bridge","veil"):
                 return world.external(method,METHODS)
             activated = []

@@ -9,13 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:20 UTC
+## Where to resume · 14 December, 21:26 UTC
 
-**A narrow transfer, not a general winner.** P37 learned a delayed
-purchase rule and used it in a different family, correcting its
-mistake on the next door. But it cited **zero** literal cue pairs.
-Next P38: measure allocation, then P8 regression and a direct
-intervention on the suspected proxy. Keep the simpler controls.
+**Keep the exact factoring, not the unconstrained allocation.**
+P37 succeeded on delayed transfer with a suspected proxy. P38
+reproduced it while admitting much larger repeated vocabularies.
+Next: Field and Services vetoes on unchanged policies, then
+ambiguity of the marker and a direct intervention on the old hit.
 
 ### Evidence by question
 
@@ -108,3 +108,54 @@ exposure. Any disagreement bars use.
 transfer.footprint`; DIR holds the open Market subdirectory
 from the preceding revision in its original state. This diagnostic
 is separate from ordinary checks, cap 600 s.
+
+### P38 · keep exact factoring · 21:26 UTC
+
+All 24 matched completions agreed on every action **and resolution**
+(10,256 ticks across both pairs). Original Bearer and Carrier failed
+both 48-word runs inside the address-space limit. All 28 factored
+runs completed. At 24 varied, peak RSS fell from 188 to 38 MiB
+(Bearer) and from 175 to 27 MiB (Carrier). At 48 steady, 552,960
+nominal comparisons required just 96 sign classes over 48 distinct
+accounts. At 48 varied, 1,792 over 896. These are unusually regular
+inputs. Distinct histories can still force every split. At 65,
+only 65 immediate accounts survived, no delayed separation that long.
+
+Median CPU per tick across the 12 completed conditions each,
+2.33 to 1.74 ms and 0.625 to 0.165 ms. Not universal speedups:
+even LastVow used only 0.171 ms at 48 varied vs 2.44 for factored
+Bearer. Exact payloads on 8 + 8 previously played Market lives,
+86,168 actions including all their prices. [Measurements](results/turnover.json),
+150.64 s wall, 150.42 CPU. Use the factored versions in further
+tests with those limits explicit.
+
+P37. Verified private evidence: `graph-agent-transfer-evidence-16.zip`
+(1,218,727 bytes), SHA-256
+`43b787e75873619583bbab1b2cc2b1fdee56a2520c392fcd5af0e9c9d2047d6d`.
+See [recovery](../docs/RECOVERY.md).
+
+## P39 · does the same policy actually keep earlier behavior?
+
+Old [Field and Services](prior.md), **exposed controls**, no
+requalification. Same meters, calendars, weights, samples and
+external release checks. TwoStep and the panel-informed book
+relay, Context and LastVow. Test folded Bearer and folded Carrier,
+unmodified across the panels. Count uses of order, answer and
+retraction separately from purchases changed relative to the
+policy's own fallback. Report every life, even silent ones.
+Field lives end at the 128-step vocabulary fit: no further bids
+there. Predict no changes to the Context commands in Field; an
+exact match would establish noninterference **only**. Carrier's
+fallback differs. On Services predict the simple fallback trades
+breadth for speed, and Bearer may falsely split a purchased route.
+
+Keep the P8 veto: no loss above 1 per 100 vs Context in overall
+earnings, each of the five service families, either all-life
+earnings or post-change score, and no prior Field capability lost.
+Require exact overlap on all old common tapes; stop on a release
+or accounting disagreement. If the graph fails, isolate the
+largest realized loss against its better simple rival. If it only
+preserves earlier actions, demand a true joint skill on new data
+before making any recommendation. Caps `transfer.study widefield
+checked` 600 s then `widevisit checked` 1,200 s; both mandatory
+except integrity or runtime failure.
