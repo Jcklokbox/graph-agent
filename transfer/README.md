@@ -9,13 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:47 UTC
+## Where to resume · 14 December, 22:51 UTC
 
-After an actual contradiction, Revise saved 31.63 cents over the
-next four contacts, but one-off faults favor withholding. A direct
-shortcut matched total income at 4.2× CPU. P56–58 are a joint
-freeze on already used worlds: one compact prediction method,
-no choice of model by task.
+P56 fails late despite a useful quick correction. Keep the
+same code for P57 and P58, then assess the loss in the old
+Bargain traces; no new worlds.
 
 ### Evidence by question
 
@@ -461,3 +459,23 @@ no received roles, no parameter varying by task.
   Otherwise complete all three even on failure to expose a
   specialization. 1,200 s each incl. selected repeats. Do not
   count this as broad validation or a new population.
+
+### P56 · early repair, later loss · 22:51 UTC
+
+[Rethink](results/rethink.json): 192 lives, 786,432 actions, 16
+sample repeats, 96 paired prefixes; all 48 Revise tapes matched.
+All four methods retain 13/24 complete first sets on lawful
+Bargain, zero on the opposite convention. Cautious saves 28.79
+[17.55,40.03] cents vs Forecast over the next four on Trick,
+only 2.83 [−.78,6.45] worse than Revise. On the second choice,
+permanent / one-off losses: 4.92 / 3.17 vs Footnote 2.08 / 7.33
+and Menu 9.75 / 1.00. The worst of the two improves.
+
+But all three generic learners **fail** later, even in Carry.
+Cautious justified purchases 56.27% / 54.83%, late overall
+69.56% / 70.35%. Refusals remain 77.87% / 77.92%. Lifetime
+expected −.081 vs Horizon in each, but .646 ms/step. The point
+of failure is not simply how fast it should believe an error;
+even Menu loses the identical amount on Carry. Compare late
+table addresses, support and missing forecasts after completing
+the registered P57–58 controls unchanged.

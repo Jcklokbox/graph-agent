@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cautious": 0.646283377400716,
+      "footnote": 0.6470297386271161,
+      "menu": 0.609539597427368,
+      "revise": 0.3473135892893473
+    },
+    "cap_s": 1200,
+    "elapsed_s": 96.9931027829989,
+    "end": "2026-12-14T22:51:09.916356+00:00",
+    "generated_steps": 851968,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.646283377400716,
+          "footnote": 0.6470297386271161,
+          "menu": 0.609539597427368,
+          "revise": 0.3473135892893473
+        },
+        "elapsed_s": 86.56235851100064,
+        "end": "2026-12-14T22:50:59.479916+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 54.230413731000034,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "f9bb7627f73b11e877b480b14a64c6c19b3e6aab",
+        "start": "2026-12-14T22:49:32.917602+00:00",
+        "study": "rethink",
+        "summary_sha256": "9be6ba9605d2f8aae452a139cb855e68ef5a2fff45ece4a8c8af9e48995b2635"
+      },
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.6152249640502929,
+          "footnote": 0.6335627496337891,
+          "menu": 0.6009924779663087,
+          "revise": 0.34335984106445316
+        },
+        "elapsed_s": 10.430744271998265,
+        "end": "2026-12-14T22:51:09.916356+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 4.6310038449999995,
+        "repeated": 16,
+        "repriced_steps": 786432,
+        "revision": "f9bb7627f73b11e877b480b14a64c6c19b3e6aab",
+        "start": "2026-12-14T22:50:59.485636+00:00",
+        "study": "rethink",
+        "summary_sha256": "9be6ba9605d2f8aae452a139cb855e68ef5a2fff45ece4a8c8af9e48995b2635"
+      }
+    ],
+    "probe_cpu_s": 58.861417576000036,
+    "repeated": 16,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "f9bb7627f73b11e877b480b14a64c6c19b3e6aab",
+    "stage": "rethink-checked@f9bb7627f73b11e877b480b14a64c6c19b3e6aab",
+    "start": "2026-12-14T22:49:32.917602+00:00",
+    "study": "rethink",
+    "summary_sha256": "9be6ba9605d2f8aae452a139cb855e68ef5a2fff45ece4a8c8af9e48995b2635",
+    "watch_cpu_s": 548.011876,
+    "watch_wall_s": 97.29972069499854
+  }
+]
