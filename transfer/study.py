@@ -34,6 +34,8 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
+from transfer.market import Market, check_market, CONFIG as TRADE
+from transfer.bearer import Bearer, Carrier
 from transfer.current import Current,Resident,PersistentLoan,Adjacent,CurrentRaw
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
 from transfer.stamp import Stamp, NoSlip, NoEarly
@@ -168,7 +170,10 @@ STOCK=dict(ROTATE,namespace="combine:open:stock-1",domain="stock",laws=STKLAWS,f
 METHODS.update(current=Current,resident=Resident,loanonly=PersistentLoan,adjacent=Adjacent,currentraw=CurrentRaw)
 CURRENT=dict(SWAP,methods=("context","lastvow","resident","loanonly","current"))
 DRILL=dict(ROTATE, methods=("stamp","sustain","crown","lastvow","context","current","currentraw"))
+METHODS.update(bearer=Bearer,carrier=Carrier)
+MARKET=dict(TRADE,methods=("context","lastvow","crown","current","carrier","bearer"))
 PLANS = {
+    "market":MARKET,
     "drill":DRILL,
     "current":CURRENT,
     "stock":STOCK,
@@ -194,6 +199,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "market":Market,
     "branches":Branches,
     "swap":Swap,
     "reservation":Challenge,
@@ -402,6 +408,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_pairs(root,plan,key)
     if plan.get("domain")=="branches":
         result["pairs"] = verify_branches(root,plan,key)
+    if plan.get("domain")=="market":
+        result["pairs"] = check_market(root,plan,key)
     if plan.get("domain")=="swap":
         result["pairs"] = verify_swap(root,plan,key)
     if plan.get("domain") in ("grove","parcel","rotation","stock"):

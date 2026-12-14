@@ -47,11 +47,16 @@ class Extension(Stamp):
         self.previous=key,a,x,packed
         super().record(key,a,x,signs)
 
+    def donors(self,key):
+        for loc,site in self.prices.items():
+            if loc!=key:
+                yield site
+
     def borrow(self,key,bits):
         here=self.prices.get(key)
         if here is None or here.test.best is not None:
             return None
-        bids=[x for site in self.prices.values() if site is not here and (x:=site.proposal())]
+        bids=[x for site in self.donors(key) if (x:=site.proposal())]
         if not bids:
             return None
         _,j,arms=max(bids,key=lambda r:r[0])
@@ -74,7 +79,7 @@ class Resolution:
     basis:str
     marker:tuple|None
     bill:tuple|None
-    receipt_odds:float
+    receipt_odds:float|None
     quote:tuple
 
 
@@ -84,10 +89,14 @@ class Current(ContextAgent):
     import_order=True
     transfer=True
     scope="common"
+    guide_type=Extension
 
     def __init__(self,n_inputs,n_actions,value_index,seed=0):
         super().__init__(n_inputs,n_actions,value_index,seed)
-        self.guide=Extension(n_inputs,n_actions,value_index,seed)
+        self.setup(n_inputs,n_actions,value_index,seed)
+
+    def setup(self,n_inputs,n_actions,value_index,seed):
+        self.guide=self.guide_type(n_inputs,n_actions,value_index,seed)
         self.guide.factory=self.factory
         self.lottery=Random(seed)
         self.replies={}
@@ -104,8 +113,18 @@ class Current(ContextAgent):
         here=edges(key)
         return sum(x for (i,p,z),x in self.replies.items() if i==j and p==arms and (key==z or here & edges(z)))
 
+    def local(self,x):
+        return super().step(x)
+
+    def motion(self,key):
+        odds=self.sites[key].log_odds
+        return odds,odds>log(9)
+
+    def settle(self,y):
+        super().learn(y)
+
     def step(self,x):
-        original=super().step(x)
+        original=self.local(x)
         key,_,readings=self.pending
         g=self.guide
         page,bits=g.open(key)
@@ -113,13 +132,13 @@ class Current(ContextAgent):
         idx=live.trial.best
         self.billing=page.origin
         self.role_active=getattr(live,"mapping",None) is not None
-        odds=self.sites[key].log_odds
+        odds,allowed=self.motion(key)
         self.ask=None
         a,basis,price=original,"ordinary",()
         if idx is not None:
             basis="order"
             price=tuple(live.quote(bits,True,True))
-        elif self.import_order and odds>log(9):
+        elif self.import_order and allowed:
             link=g.borrow(key,bits)
             if link:
                 idx,arms,old,(values,ages,counts),new=link
@@ -149,7 +168,7 @@ class Current(ContextAgent):
         if self.pending is None or self.pending[:2]!=self.guide.pending[:2]:
             raise RuntimeError("No common purchase")
         _,chosen,_=self.pending
-        super().learn(y)
+        self.settle(y)
         self.guide.learn(y)
         bill=y[self.index]
         if self.owed is not None:

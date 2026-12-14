@@ -1,0 +1,78 @@
+[
+  {
+    "approx_ms_per_step": {
+      "context": 1.3079748193467946,
+      "crown": 0.15209512267329,
+      "current": 1.553192079816042,
+      "currentraw": 1.5485164842407315,
+      "lastvow": 0.06632308792477867,
+      "stamp": 0.1502197952496851,
+      "sustain": 0.1526206111843489
+    },
+    "cap_s": 1800,
+    "elapsed_s": 535.2083856829977,
+    "end": "2026-12-14T21:12:14.855125+00:00",
+    "generated_steps": 3965388,
+    "made": 1344,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "context": 1.3079748193467946,
+          "crown": 0.15209512267329,
+          "current": 1.553192079816042,
+          "currentraw": 1.5485164842407315,
+          "lastvow": 0.06632308792477867,
+          "stamp": 0.1502197952496851,
+          "sustain": 0.1526206111843489
+        },
+        "elapsed_s": 501.96673882600044,
+        "end": "2026-12-14T21:11:41.601566+00:00",
+        "generated_steps": 3727584,
+        "made": 1344,
+        "mode": "make",
+        "probe_cpu_s": 366.24139077600057,
+        "repeated": 0,
+        "repriced_steps": 3727584,
+        "revision": "2b7f85b6051382940430f87acafb01bf2e68c017",
+        "start": "2026-12-14T21:03:19.635276+00:00",
+        "study": "drill",
+        "summary_sha256": "04b213dd7653be8e804acae16d6e9cbb9a6b77bd54828918ed69f9a46a892ca9"
+      },
+      {
+        "approx_ms_per_step": {
+          "context": 1.2398549405687038,
+          "crown": 0.14865793247380185,
+          "current": 1.462916173701872,
+          "currentraw": 1.4870814134581423,
+          "lastvow": 0.06141326309902274,
+          "stamp": 0.14795719121629605,
+          "sustain": 0.144765614859296
+        },
+        "elapsed_s": 33.24164685699725,
+        "end": "2026-12-14T21:12:14.855125+00:00",
+        "generated_steps": 237804,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 22.301092753999978,
+        "repeated": 84,
+        "repriced_steps": 3727584,
+        "revision": "2b7f85b6051382940430f87acafb01bf2e68c017",
+        "start": "2026-12-14T21:11:41.613509+00:00",
+        "study": "drill",
+        "summary_sha256": "04b213dd7653be8e804acae16d6e9cbb9a6b77bd54828918ed69f9a46a892ca9"
+      }
+    ],
+    "probe_cpu_s": 388.54248353000054,
+    "repeated": 84,
+    "repriced_steps": 3727584,
+    "repricing_passes": 2,
+    "revision": "2b7f85b6051382940430f87acafb01bf2e68c017",
+    "stage": "drill-checked@2b7f85b6051382940430f87acafb01bf2e68c017",
+    "start": "2026-12-14T21:03:19.635276+00:00",
+    "study": "drill",
+    "summary_sha256": "04b213dd7653be8e804acae16d6e9cbb9a6b77bd54828918ed69f9a46a892ca9",
+    "watch_cpu_s": 3199.1567800000003,
+    "watch_wall_s": 535.5371802850004
+  }
+]

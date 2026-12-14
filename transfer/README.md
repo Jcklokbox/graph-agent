@@ -9,13 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:01 UTC
+## Where to resume · 14 December, 21:12 UTC
 
-**No general winner.** P35 changed a first choice using experience
-at another address, and changed the next one after one paid mistake.
-But on other agreements it lost to the cheap two-bill notebook.
-P36: test the same learner where the bill travels. Do not generalize
-from old cases; the marker and the answer must both transfer.
+**No general winner.** Current answered a cold conflict and
+recognized a delayed bill. Yet the strong simple alternatives
+still beat it on agreements and on a joint restoration probe.
+P37 asks if a lesson paid for in one family can travel into
+another without a separate easy example, within one lifetime.
 
 ### Evidence by question
 
@@ -157,3 +157,90 @@ Hold and Crown with previous paid histories must be exact. If
 underperforming, inspect activation before introducing another
 rule. No qualification from old cases. `transfer.study drill
 checked`, cap 1,800 s.
+
+### P36 · the skill travelled; a probe did not · 21:12 UTC
+
+| Method | Live | Free | Onset | Release | Complete on Onset /48 |
+|---|---:|---:|---:|---:|---:|
+| LastVow | 28.08 | 36.12 | 28.07 | 36.89 | 0 |
+| Context | 27.42 | 42.84 | 28.65 | 41.12 | 0 |
+| Stamp | 55.59 | 93.67 | 46.87 | 90.54 | 4 |
+| Hold | 57.71 | 93.85 | 46.46 | 77.19 | 4 |
+| Crown | 55.14 | 93.60 | 51.93 | 93.13 | 24 |
+| Current | 55.01 | 93.61 | 51.98 | 92.69 | 19 |
+| CurrentRaw | 55.75 | 93.74 | 47.02 | 90.36 | 2 |
+
+Post-phase expected target cents. Current vs Context **+27.59**
+[26.47,28.70] on Live, **+23.33** [22.46,24.21] on Onset.
+Role contribution vs CurrentRaw on Onset +4.96 [4.40,5.53],
+but Live −0.74. Current lost 2.71 to Hold on Live. Early Onset
+44.93, late 54.85. Unrelated shops within 0.63 of the best.
+Whole-life expected 54.43 vs 54.35 Crown, 51.15 Context.
+
+**Reject**: five fewer sets than Crown on Onset; only four allowed.
+All 48 reached both probe states. Literal order and delayed address
+100% late. All 48 got all four restored-state challenges but **29**
+missed at least one depleted challenge. No excuse of a missing
+cue or inadequate coverage. A complex learner can join these two
+skills across lives, at ~1.55 vs Crown ~0.15 ms/step, but the
+separate tables are still formidable within their own families.
+
+[Drill](results/drill.json), 1,344 lives / 3,727,584 paid ticks,
+2,016 matched prefixes, 84 regenerated. All 576 old P33 overlapping
+tapes identical, as were the 384 shared with P32. 535.54 s wall,
+3,199.16 CPU s. Do not tune the threshold. Require a transfer
+**between** the skills in a single life, and try taking out Context
+itself.
+
+## P37 · does information travel **between** the two skills?
+
+[Market](market.py), new open data. A cue precedes interleaved
+visits. A successful harvest pays 95 after restoration and 45
+otherwise. Restoration pays 25, a wrong harvest 5. Its bill arrives
+here or at a later anonymous word. A contract at
+another departure needs a deposit and correct collection. There
+is **no** easy cash donor as in Swap. The contract sign agrees with
+the cue until they suddenly differ. Which reading matters? The
+answer learned from the orchard could transfer on the very first
+disagreement. Alternatively this door just follows its displayed
+sign. Both histories are identical until an actual deposit can
+reveal the rule. The second disagreement addresses the other
+door. Unrelated purchases between trips still count.
+
+Contracts pay 35 for a deposit, 50 for waiting. Collect on
+an unlocked branch for 100 or collect wrongly for 45; waiting
+still gives 50. The early contract score is the sum of both paid
+receipts minus 100 over each of the first 16 contracts after the
+change, averaged in cents. All payments count, even neutral ones.
+Three commands, 12
+arbitrary five-bit words, value at a randomized coordinate. Eight
+matched calendars per meter (graded price or three coins at the
+orchard), two timings using **the same** coin realizations for a
+given purchase sequence. Both contract rules in each. Shuffle
+opportunities; do not tell the policy any labels, laws or cutovers.
+Equal weights across calendars and meters. Check identity through
+the first informative purchase and every tape's cash flow.
+
+[Bearer](bearer.py) changes **one** question in Current: allow the
+billing event already chosen by the donor to determine its
+instruction instead of always using the immediate bill. No new
+ledger. Carrier keeps the same comparison, quote and answer but
+**replaces Context and its motion gate** with a two-bill table.
+Also test LastVow, Crown and Context unchanged.
+
+Primary prediction in Later, before inspecting it: ≥12/16 first
+collections on Recall and second on Display, ≥8 more first on
+Recall than Current; same two levels in Now. A paired set (both laws
+in one calendar) must
+have ≥52 cents per donor over the last 96 training opportunities,
+≥80% of restored opportunities right with both cue sides observed,
+≥85% pre-conflict collection (last 64), collect the first conflict
+in Recall and the second in Display, and get ≥10/12 last conflicts
+**in both**. Require ≥8/16 complete sets at both timings, no >2
+cents loss vs Crown on donor price (warm or late) or vs Context
+on unrelated purchases and whole-life expected income. Compare
+early net gain, not just switch counts. A cheaper account within
+two sets, two claims and two cents at both timings argues against
+a need for the graph here. No general recommendation before broad
+regression and cost. Stop on any integrity failure. `transfer.study
+market checked`, cap 1,800 s.
