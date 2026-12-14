@@ -9,13 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:26 UTC
+## Where to resume · 14 December, 21:31 UTC
 
-**Keep the exact factoring, not the unconstrained allocation.**
-P37 succeeded on delayed transfer with a suspected proxy. P38
-reproduced it while admitting much larger repeated vocabularies.
-Next: Field and Services vetoes on unchanged policies, then
-ambiguity of the marker and a direct intervention on the old hit.
+**A local intervention with costs, not a new default.** P39
+kept broad group losses small but lost on lure. P40 next:
+can an ambiguous sign be identified before its copies disagree?
+Then move an irrelevant purchase through the old P37 cue.
 
 ### Evidence by question
 
@@ -159,3 +158,99 @@ preserves earlier actions, demand a true joint skill on new data
 before making any recommendation. Caps `transfer.study widefield
 checked` 600 s then `widevisit checked` 1,200 s; both mandatory
 except integrity or runtime failure.
+
+### P39 · passed the group veto, lost on most measures · 21:31 UTC
+
+| Policy | Field pay | Field skills | Services pay | After change | Cash after change |
+|---|---:|---:|---:|---:|---:|
+| Context | 68.12 | 6/7 | 56.80 | 65.51 | 89.35 |
+| LastVow | 64.75 | 3/7 | 53.11 | 59.01 | 67.56 |
+| Folded Carrier | 65.14 | 3/7 | 53.66 | 59.14 | 67.94 |
+| Folded Bearer | 68.12 | 6/7 | 56.66 | 65.24 | 89.08 |
+| TwoStep / books | 64.38 | 4/7 | 55.88 | 64.15 | 89.17 |
+
+**No added ability here.** On Field all 23,040 of Bearer's
+actions equalled Context's. Zero activations of the extension in
+180 lives. Carrier's fallback differed 5,549 times. Carrier also made
+no new bids. Field still missed resource.
+On Services Bearer changed its own ordinary bid 1,193 times in
+63 of 252 lives. Of 109,558 ticks, 2,693 local order bids, nine
+paid instructions, one first loan, zero revocations. Carrier
+changed 836 bids (37 lives, 25 first loans, 40 revocations).
+
+Bearer vs Context, earnings **−0.144 [−0.168,−0.120]**,
+post-change −0.275 [−0.394,−0.157], stable −0.125. All five
+groups within tolerance. Worst Lamp −0.373 and −0.482
+post-change. Within it one task, **lure**, lost 1.34
+[0.87,1.81] to Context and 0.19 to books on mean income.
+The family threshold concealed this. Carrier vs Context
+−21.41 on cash after change. Keep the whole comparison as
+a veto on recommending the cheaper policy. Pay for the
+ambiguity test next, not another tuning pass on old cases.
+
+[Field](results/widefield.json) and [Services](results/widevisit.json),
+115,200 + 547,790 paid ticks. The 36 common cells with P8 matched
+exactly across all 265,196 steps. 30 cells regenerated (302,970 ticks).
+97.02 s wall / 412.76 CPU. On Services 1.02 vs 0.79 ms per
+step and 0.21 for Carrier, including evaluator overhead.
+
+## P40 · a question can travel even when the answer reverses
+
+Exact factoring exposed a scientific ambiguity. Every locally
+identical ordering of paid past events shares a computation. When
+those words **first disagree**, selecting the first representative
+is a convention rather than evidence about which reading will matter.
+Can the agent tell a stable regularity from a perfect local copy?
+
+[Union](union.py), fresh open. Three signs A, B and C are announced
+in random order before a purchase at one of three words. Twelve raw
+four-bit words, hidden assignment, two actuators, randomized meter
+coordinate. Every action paid, including neutral time and an
+unrelated shop that pays 75 vs 25. Correct purchase pays 90 vs 10,
+direct or on a distinct anonymous word after 1–3 paid fillers.
+No signal names, law, timing, station or other free information.
+
+In training each receiving visit has **A=B=C**. At site one A=B
+but C varies; at site two A=C but B varies. No one site identifies
+A alone. Same uses the same conventions throughout. Opposite
+**reverses the meaning** of the receiver actuator. Blind also
+reverses it, but gives no distinguishing evidence anywhere
+(all sites see A=B=C before the test). Then the receiver gets
+all eight combinations per block. At the very first novel purchase
+A and B disagree; C sides with each half the time. Keep rewards
+A; Change rewards B. Verify common histories through the choice
+that first earns a different bill. No success on both is possible.
+
+Before seeing the first novel signal, fork **eight** isolated
+readouts on one state through that purchase. Same neutral prices,
+order and draws. The first branch matching the original must
+return its identical commands. Demand the complete truth table for
+A, not just one correct guess. Also report full B, raw accuracy,
+first eight actual purchases, final 24, and paid gain. Controls:
+immediate and delayed, eight calendars each; paired comparisons at
+fixed condition, equal meter weights. No adaptation reaches a
+branch after its decisive purchase.
+
+[Concord](agreement.py) chooses among the winning question's exact
+local equivalents (including complements) by how often the same
+column also survived at another site. Quote **local** prices with
+the chosen column's orientation. Keep original signs at settlement;
+the very first separating sale can split the class. Totals uses
+all positive likelihood gains. Parallel repeats the contrast on
+Bearer. Compare to both unchanged folded policies and Context.
+[Simple rivals](ballot.py) keep only order-conditioned prices:
+a private marker, a common marker picked by summed positive gains,
+or a shared answer pooling the very commands as well.
+
+Primary: Concord on Opposite. Need ≥12 of 16 complete A sets and
+≥5 more than its unaltered Carrier, ≥8 more than sharing the
+answer, and ≥5 more than its Blind control. Expect ≥12/16 on
+Same. Limit losses vs Carrier to two points of other and training
+correctness and one cent overall per condition. On Change require
+≥85% late and ≤5 points below Carrier. Losing the first change
+is predicted, not exempted from the total price. A simpler ballot
+within two complete sets on each informed task and two points
+late defeats claims of necessity. Neither the familiar policy's
+broader skills nor action-dependent transfer are implied by this
+test. No qualification from a narrow contrast. `transfer.study
+union checked`, cap 1,800 s.

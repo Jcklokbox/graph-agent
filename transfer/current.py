@@ -123,7 +123,11 @@ class Current(ContextAgent):
     def settle(self,y):
         super().learn(y)
 
+    def resolve_order(self,key,entry,signs):
+        return entry.trial.best,tuple(entry.quote(signs,True,True))
+
     def step(self,x):
+        self.alias=None
         original=self.local(x)
         key,_,readings=self.pending
         g=self.guide
@@ -137,7 +141,7 @@ class Current(ContextAgent):
         a,basis,price=original,"ordinary",()
         if idx is not None:
             basis="order"
-            price=tuple(live.quote(bits,True,True))
+            idx,price=self.resolve_order(key,live,bits)
         elif self.import_order and allowed:
             link=g.borrow(key,bits)
             if link:

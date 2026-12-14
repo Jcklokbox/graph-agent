@@ -34,6 +34,9 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
+from transfer.union import Union,verify_union,PLAN as QUESTIONS
+from transfer.agreement import Concord,Parallel,Totals
+from transfer.ballot import Ballot,SharedAnswer,PrivateBallot
 from transfer.compact import FoldedCarrier,FoldedBearer
 from transfer.market import Market, check_market, CONFIG as TRADE
 from transfer.bearer import Bearer, Carrier
@@ -177,7 +180,11 @@ METHODS.update(foldbear=FoldedBearer,foldcart=FoldedCarrier)
 DEPENDENT=("context","lastvow","foldcart","foldbear")
 WIDEFIELD=dict(YARD,methods=(*DEPENDENT,"two"),readout=("foldbear","foldcart"))
 WIDEVISIT=dict(SERVICES,methods=(*DEPENDENT,"books"),readout=("foldbear","foldcart"))
+METHODS.update(concord=Concord,parallel=Parallel,totals=Totals,
+               ballot=Ballot,copy=SharedAnswer,ownvote=PrivateBallot)
+UNION=dict(QUESTIONS,methods=("foldcart","concord","totals","ballot","copy","ownvote","foldbear","parallel","context"))
 PLANS = {
+    "union":UNION,
     "widefield":WIDEFIELD,"widevisit":WIDEVISIT,
     "market":MARKET,
     "drill":DRILL,
@@ -205,6 +212,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "union":Union,
     "market":Market,
     "branches":Branches,
     "swap":Swap,
@@ -442,6 +450,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_pairs(root,plan,key)
     if plan.get("domain")=="branches":
         result["pairs"] = verify_branches(root,plan,key)
+    if plan.get("domain")=="union":
+        result["pairs"]=verify_union(root,plan,key)
     if plan.get("domain")=="market":
         result["pairs"] = check_market(root,plan,key)
     if plan.get("domain")=="swap":

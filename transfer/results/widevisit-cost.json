@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "books": 0.2096969663100824,
+      "context": 0.7926000718797351,
+      "foldbear": 1.0215445090180544,
+      "foldcart": 0.20651972696653823,
+      "lastvow": 0.06627061037076253
+    },
+    "cap_s": 1200,
+    "elapsed_s": 92.14221232599812,
+    "end": "2026-12-14T21:30:52.429319+00:00",
+    "generated_steps": 821960,
+    "made": 30,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "books": 0.2096969663100824,
+          "context": 0.7926000718797351,
+          "foldbear": 1.0215445090180544,
+          "foldcart": 0.20651972696653823,
+          "lastvow": 0.06627061037076253
+        },
+        "elapsed_s": 54.59969956599889,
+        "end": "2026-12-14T21:30:14.880374+00:00",
+        "generated_steps": 547790,
+        "made": 30,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 547790,
+        "revision": "5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+        "start": "2026-12-14T21:29:20.280707+00:00",
+        "study": "widevisit",
+        "summary_sha256": "1143df2597333c084fc6e9e6a84b24cfd6b2b41f1198a5d99a69e0dd51ec670f"
+      },
+      {
+        "approx_ms_per_step": {
+          "books": 0.23849996487580702,
+          "context": 0.8826434953860741,
+          "foldbear": 1.0940056882591092,
+          "foldcart": 0.23320882031221507,
+          "lastvow": 0.07649383521172994
+        },
+        "elapsed_s": 37.54251275999923,
+        "end": "2026-12-14T21:30:52.429319+00:00",
+        "generated_steps": 274170,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 15,
+        "repriced_steps": 547790,
+        "revision": "5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+        "start": "2026-12-14T21:30:14.886852+00:00",
+        "study": "widevisit",
+        "summary_sha256": "1143df2597333c084fc6e9e6a84b24cfd6b2b41f1198a5d99a69e0dd51ec670f"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 15,
+    "repriced_steps": 547790,
+    "repricing_passes": 2,
+    "revision": "5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+    "stage": "widevisit-checked@5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+    "start": "2026-12-14T21:29:20.280707+00:00",
+    "study": "widevisit",
+    "summary_sha256": "1143df2597333c084fc6e9e6a84b24cfd6b2b41f1198a5d99a69e0dd51ec670f",
+    "watch_cpu_s": 393.37444400000004,
+    "watch_wall_s": 92.44166053000299
+  }
+]
