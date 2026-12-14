@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:32 UTC
+## Where to resume · 14 December, 23:36 UTC
 
-P68: reject. Acquisition −11.26 points despite an extra pooled pass.
-Complete P69 before changing any controller. Then distinguish
-content from address when useful and useless histories look alike.
+P69 passed largely without using the proposed grouping.
+P70: is an apparent nuisance a letter, a clock or neither?
+Compare the same raw stream and distinguish an unseen price.
 
 ### Evidence by question
 
@@ -212,3 +212,74 @@ crosses 70%, so the pooled diagnostic **rises** 4→5. Live gap
 94.60→78.84 and route 95.44→80.66 still count as passes.
 Strength of the representation is not the number of checks it
 just clears. Finish the delayed protection unchanged.
+
+### P69 · still two almost disjoint skills · 23:36 UTC
+
+[Span](results/span.json), 192 lives, 786,432 steps, 16 repeats.
+All 48 Together tapes matched. Long guard passes for Formed:
+13/24 full opening sets on Carry, no full opening on Trick;
+buy 76.27 / 76.75%, refuse 77.96 / 77.09%, late 81.45 / 80.70%.
+Expected 61.28 / 61.27, +.005 [−.004,.015] and −.003 [−.008,.002]
+vs Together. .813 ms/step. Lean at 49.98 both.
+
+Again the new short quotes seldom enter: 29 / 91 active
+steps of 98,304 on each law. The subset from projection is
+nonempty on 48 / 56 steps respectively. **Empty**, though
+good on short noisy income, activates on more than 99.9% of
+steps here and costs 6.86 / 7.23 cents vs Formed. A broad
+short rule can be worse than no short prediction. No broad
+improvement from P67–69. Test useful high-entropy memory
+before any further comparison of the two scales.
+
+## P70 · is an apparent nuisance a letter or a clock?
+
+Keep the Glass gap sensor stream fixed, including the 40 familiar
+offers and 16 that follow the new delay. Change only the intended
+command at the paid offers. This is an open diagnostic, not another
+official panel. The point is to try to **break** the argument for
+compression on the actual display that supported it. Do not give
+the learner an address or a message label.
+
+* **Known** is exactly the old visible cue, Blink and Rain, with
+  its original price. Require exact Actions + Bills agreement with
+  every overlapping P67 live gap tape.
+* **Stamp** uses the first extra coin when the old cue arrived.
+  **Recent** uses the same coin immediately before the paid offer.
+  Only after a neutral pause is inserted can those differ. Every
+  earlier price, sensor and action, and the first answer, must agree.
+* **Idle** uses a separate invisible fair coin. Absolute deviations
+  beyond ten points from chance in the test part call for inspection
+  before use. The four laws share every sensor except the resulting
+  bill, given the same calendar and screen. Neutral steps pay with
+  probability 1/2. There is no flag for the transition.
+
+Intervene at the first delayed offer on **copies**: start before
+receiving the source frame, try all four pairings of old and recent
+coin, hold the two intervening neutral bills and all other signs
+fixed, allow real choices, stop before the informative bill. Record
+changes for each coordinate, and a complete correct table of four
+answers for each hypothesis. On the two disagreements it is
+impossible to be right in both laws. A preference on that prior
+is not itself a discovery. Compare the last 16 training offers,
+the first four delayed, last eight and all 16; use all 128 paid
+steps for income. Pair at calendar level, average Blink/Rain within
+a calendar. Repeat one quarter of all cells.
+
+[Simple rivals](lagmark.py) assume complementary binary prices:
+the paid command on success, or its opposite on failure, is a noisy
+training label under that assumption. This works here, not on
+general payoffs. Keep the strongest agreement score (count gap
+squared over count + 1), globally or within one current literal.
+LagMark uses fixed lags 0–16, LastMark uses the last occurrence
+of either value of a single sign, then the current word. Both
+explore at 2% and retain 128 decisions. No roles, delay or correct
+orientation given. Compare Formed, Address, Together and Lean.
+
+Decision: stop claiming the grouping can retain useful flicker
+if it loses ≥10 points vs Known on Stamp or Recent or falls
+below 70% through the original 40 offers on either, while a
+simple account meets 70% on the last 16 training examples.
+If no account does, test the estimator before pursuing transfer.
+A cheaper rival within 3 points of the best on all three visible
+laws wins the diagnostic. No new qualification. `postmark checked`,
+600 s. [Generator and conditions](postmark.py).

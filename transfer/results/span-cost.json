@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "empty": 0.869056461690267,
+      "formed": 0.8131689116465255,
+      "lean": 0.11183756752522785,
+      "together": 0.7537000295664465
+    },
+    "cap_s": 1200,
+    "elapsed_s": 109.54255579899836,
+    "end": "2026-12-14T23:36:37.969462+00:00",
+    "generated_steps": 851968,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "empty": 0.869056461690267,
+          "formed": 0.8131689116465255,
+          "lean": 0.11183756752522785,
+          "together": 0.7537000295664465
+        },
+        "elapsed_s": 98.59796938699947,
+        "end": "2026-12-14T23:36:27.019252+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 64.63551647199998,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "47aa3b153525aa51e7262145911f7cfc2960b484",
+        "start": "2026-12-14T23:34:48.421296+00:00",
+        "study": "span",
+        "summary_sha256": "ee49e69a33e8abcc00c02a12443ebeaeb51bc96c471c13e2902594babfeeed8b"
+      },
+      {
+        "approx_ms_per_step": {
+          "empty": 0.868591328186035,
+          "formed": 0.8250989000854492,
+          "lean": 0.105833047668457,
+          "together": 0.8092470898437502
+        },
+        "elapsed_s": 10.944586411998898,
+        "end": "2026-12-14T23:36:37.969462+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 5.7414669179999995,
+        "repeated": 16,
+        "repriced_steps": 786432,
+        "revision": "47aa3b153525aa51e7262145911f7cfc2960b484",
+        "start": "2026-12-14T23:36:27.024891+00:00",
+        "study": "span",
+        "summary_sha256": "ee49e69a33e8abcc00c02a12443ebeaeb51bc96c471c13e2902594babfeeed8b"
+      }
+    ],
+    "probe_cpu_s": 70.37698338999998,
+    "repeated": 16,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "47aa3b153525aa51e7262145911f7cfc2960b484",
+    "stage": "span-checked@47aa3b153525aa51e7262145911f7cfc2960b484",
+    "start": "2026-12-14T23:34:48.421296+00:00",
+    "study": "span",
+    "summary_sha256": "ee49e69a33e8abcc00c02a12443ebeaeb51bc96c471c13e2902594babfeeed8b",
+    "watch_cpu_s": 625.4009169999999,
+    "watch_wall_s": 109.82595123300052
+  }
+]

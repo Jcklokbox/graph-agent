@@ -39,6 +39,8 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.lagmark import LagMark,LastMark
+from transfer.postmark import Postmark,PLAN as POSTMARK_FAMILY,verify_postmark
 from transfer.form import Formed,Lean,Address,Matched,Hard,FlatKey
 from transfer.repeat import Repeat,release as repeat_release
 from transfer.screened import Screened,release as screened_release
@@ -250,7 +252,10 @@ KEYS=("together","matched","address","hardkey","empty","formed")
 SHAPE=dict(GLASS,methods=(*KEYS,"lean"),meters=KEYS)
 PROJECT=dict(CONFIRM,methods=("context","shortbook",*KEYS,"lean"),meters=KEYS)
 SPAN=dict(DUAL,methods=("together","formed","empty","lean"),meters=("together","formed","empty"))
+METHODS.update(lagmark=LagMark,lastmark=LastMark)
+POSTMARK=dict(POSTMARK_FAMILY,methods=("together","formed","address","lean","lagmark","lastmark"))
 PLANS = {
+    "postmark":POSTMARK,
     "shape":SHAPE,"project":PROJECT,"projectretry":PROJECT,"span":SPAN,
     "confirm":CONFIRM,"glass":GLASS,
     "return":RETURN,"dual":DUAL,
@@ -295,6 +300,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "postmark":Postmark,
     "repeat":Repeat, "screened":Screened,
     "bargain":Bargain,
     "mosaic":Mosaic,
@@ -326,7 +332,7 @@ def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
     folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
-    if plan.get("domain") in ("yard","repeat","screened"):
+    if plan.get("domain") in ("yard","repeat","screened","postmark"):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
@@ -516,8 +522,11 @@ def run(study, mode, jobs, destination):
     # Cover all laws/methods, all areas and both mode assignments, not just first indices.
     selected = {(plan["areas"][a % len(plan["areas"])], plan["calendars"][a % len(plan["calendars"])],
                  plan["tasks"][a % len(plan["tasks"])]) for a in range(max(len(plan["areas"]),len(plan["tasks"])))}
-    if plan.get("domain") in ("yard","repeat","screened") and plan["tasks"]==("field",):
+    if plan.get("domain") in ("yard","repeat","screened","postmark") and plan["tasks"]==("field",):
         selected = {(a,j,"field") for a in plan["areas"] for j in (0,5,10)}
+    if plan.get("domain")=="postmark":
+        selected={(a,j,t) for a,t in product(plan["areas"],plan["tasks"])
+                  for j in plan["calendars"][::4]}
     tasks = [(study,mode,root,key,c,c[:3] in selected) for c in cases]
     rows, hashes, bills = {}, [], []
     with ProcessPoolExecutor(jobs) as pool:
@@ -551,6 +560,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_union(root,plan,key)
     if plan.get("domain")=="bargain":
         result["pairs"]=verify_bargain(root,plan,key)
+    if plan.get("domain")=="postmark":
+        result["pairs"]=verify_postmark(root,plan,key)
     if plan.get("domain")=="mosaic":
         result["pairs"]=verify_mosaic(root,plan,key)
     if plan.get("domain")=="spark":
