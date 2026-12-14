@@ -18,6 +18,8 @@ from context.table import Notebook
 from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
+from transfer.flip import Flip, verify_flip
+from transfer.notation import MarkRace, RewriteRace
 from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
 from transfer.binding import JoinedRace, BindingRace, DissentRace, TollRace
 from transfer.cross import Cross, FIELDS as CROSS_FIELDS
@@ -86,8 +88,20 @@ GATE = dict(SHELVES, namespace="return:open:gate-1", domain="gate", fields=GATE_
             methods=("context","mixed","wide","joined","binding"))
 METHODS.update(dissent=DissentRace,toll=TollRace)
 DISSENT = dict(GATE,methods=("binding","wide","dissent","toll"))
-PLANS = {"dissent":DISSENT, "gate":GATE, "cross":CROSS, "shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
-         "patience": PATIENCE}
+METHODS.update(mark=MarkRace,rewrite=RewriteRace)
+FLIP = dict(GATE,namespace="return:open:flip-1",domain="flip",tasks=("straight","reverse"),
+            methods=("context","wide","binding","dissent","mark","rewrite"))
+PLANS = {
+    "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
+    "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
+    "yard":YARD, "services":SERVICES, "direct":DIRECT,
+    "bridge":BRIDGE, "oldfield":OLDFIELD, "oldtown":OLDTOWN,
+    "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP,
+}
+WORLDS = {
+    "mirror":Mirror, "cycle":Cycle, "yard":Yard,
+    "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip,
+}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 
@@ -159,7 +173,7 @@ def work(task):
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
-    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard, "shelves":Shelves, "cross":Cross, "gate":Gate}[plan.get("domain","mirror")]
+    world_class = WORLDS[plan.get("domain","mirror")]
     world = world_class(plan["namespace"], area, i, task, law)
     probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
@@ -285,6 +299,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_pairs(root,plan,key)
     if plan.get("domain")=="gate":
         result["pairs"] = verify_gate(root,plan,key)
+    if plan.get("domain")=="flip":
+        result["pairs"] = verify_flip(root,plan,key)
     payload = canonical(result)
     if mode == "make":
         install(root/"summary.json",payload)

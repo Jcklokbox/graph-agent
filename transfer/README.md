@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:11 UTC
+## Current decision · 14 December, 19:13 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -248,3 +248,44 @@ and +0.97 [0.59,1.35] vs Wide. Keep the simpler Dissent comparator
 over Toll per plan. New question: does the notebook transfer the
 relevant past distinction, or just the winning command? Make the
 receiving address pay for the opposite command from the beginning.
+
+## P15 · transfer a question, not its answer
+
+[New open calendars](flip.py). Same L/F distinction and teaching order as
+P13, six fresh calendars per area. Keep a binary shear throughout.
+Cross the law at the second address with the **output** mapping:
+
+- Straight: both use the same two color commands.
+- Reverse: **from the first ordinary example**, the second address
+  pays for the opposite command. It is possible to learn this relation
+  long before the first separating example. Swapping the command map
+  is not a surprise reversal at that example. Check identical sensory
+  and noise histories, and identical choices through the first
+  different bill, including over changes of mapping. As before,
+  require the exact first-decision constraint for the paired laws.
+
+[Mark](notation.py) sums local marker support to choose a common
+temporal contrast, but never pools a single command price. **Rewrite**
+also lets the locally qualified contrast overrule the common one when
+it fits local purchases better. Both use the same geometry as P13,
+not a role flag. Retain Wide, Binding, Dissent and Context. In
+particular compare with independent Wide: a simple table at each
+address can be effective without carrying over anything.
+
+- Primary: first separating decision at the second address, under
+  **shared laws**, ≥75% correct on each output map and ≥20 pp over
+  Wide on reverse. Also require ≥65% of shared sets to be right
+  on **both** versions (necessarily different actions). Report
+  opposite laws too: first success cannot come free.
+- Protect early and steady decisions. First four ≥80% shared and
+  ≥60% opposite per output mapping; last 12 ≥75% per address and
+  assignment; ≥85% on ordinary questions after initial prefix in
+  all four cells. Stay within 1 paid point per 100 of Wide or better
+  in each. Prefer Mark if it passes within 5 pp of Rewrite on all
+  primary measures. If both fail, do not search penalties here;
+  locate the exposed limitation before changing direction.
+- 18 independent-by-design area/calendars. Keep both maps and laws
+  in the same matched unit. Descriptive stratified ±2SE on contrasts;
+  shared laws LL+FF and opposite LF+FL have equal weight within a
+  calendar. No use of probes to train. `transfer.study flip checked`,
+  cap 1,200 s; no release or holdout claim.
