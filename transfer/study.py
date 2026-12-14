@@ -254,7 +254,9 @@ PROJECT=dict(CONFIRM,methods=("context","shortbook",*KEYS,"lean"),meters=KEYS)
 SPAN=dict(DUAL,methods=("together","formed","empty","lean"),meters=("together","formed","empty"))
 METHODS.update(lagmark=LagMark,lastmark=LastMark)
 POSTMARK=dict(POSTMARK_FAMILY,methods=("together","formed","address","lean","lagmark","lastmark"))
+FLAGS=dict(GLASS,methods=("together","formed","two","lagmark","lastmark"),meters=())
 PLANS = {
+    "flags":FLAGS,
     "postmark":POSTMARK,
     "shape":SHAPE,"project":PROJECT,"projectretry":PROJECT,"span":SPAN,
     "confirm":CONFIRM,"glass":GLASS,

@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "address": 0.32958342041015615,
+      "formed": 0.37393657242838557,
+      "lagmark": 0.3327725782877606,
+      "lastmark": 0.4696583059082026,
+      "lean": 0.15037345402018218,
+      "together": 0.3016866006673177
+    },
+    "cap_s": 600,
+    "elapsed_s": 7.802103128000454,
+    "end": "2026-12-14T23:39:09.355921+00:00",
+    "generated_steps": 92160,
+    "made": 576,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "address": 0.32958342041015615,
+          "formed": 0.37393657242838557,
+          "lagmark": 0.3327725782877606,
+          "lastmark": 0.4696583059082026,
+          "lean": 0.15037345402018218,
+          "together": 0.3016866006673177
+        },
+        "elapsed_s": 6.029131925999536,
+        "end": "2026-12-14T23:39:07.576351+00:00",
+        "generated_steps": 73728,
+        "made": 576,
+        "mode": "make",
+        "probe_cpu_s": 10.351835864999998,
+        "repeated": 0,
+        "repriced_steps": 73728,
+        "revision": "bb7dbc08ab0212342f7f72c1fec23b2e13da0ee3",
+        "start": "2026-12-14T23:39:01.547241+00:00",
+        "study": "postmark",
+        "summary_sha256": "cf954339caebf46083a82992bb9063a809a5ebdbab46191d4ad90e3459cbea86"
+      },
+      {
+        "approx_ms_per_step": {
+          "address": 0.3315823925781251,
+          "formed": 0.3860635260416667,
+          "lagmark": 0.3528781412760415,
+          "lastmark": 0.47173149251302066,
+          "lean": 0.16805265690104165,
+          "together": 0.3126514150390625
+        },
+        "elapsed_s": 1.7729712020009174,
+        "end": "2026-12-14T23:39:09.355921+00:00",
+        "generated_steps": 18432,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.7495915410000014,
+        "repeated": 144,
+        "repriced_steps": 73728,
+        "revision": "bb7dbc08ab0212342f7f72c1fec23b2e13da0ee3",
+        "start": "2026-12-14T23:39:07.582976+00:00",
+        "study": "postmark",
+        "summary_sha256": "cf954339caebf46083a82992bb9063a809a5ebdbab46191d4ad90e3459cbea86"
+      }
+    ],
+    "probe_cpu_s": 13.101427405999999,
+    "repeated": 144,
+    "repriced_steps": 73728,
+    "repricing_passes": 2,
+    "revision": "bb7dbc08ab0212342f7f72c1fec23b2e13da0ee3",
+    "stage": "postmark-checked@bb7dbc08ab0212342f7f72c1fec23b2e13da0ee3",
+    "start": "2026-12-14T23:39:01.547241+00:00",
+    "study": "postmark",
+    "summary_sha256": "cf954339caebf46083a82992bb9063a809a5ebdbab46191d4ad90e3459cbea86",
+    "watch_cpu_s": 45.57611,
+    "watch_wall_s": 8.137171725000371
+  }
+]

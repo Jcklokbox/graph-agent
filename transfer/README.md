@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:36 UTC
+## Where to resume · 14 December, 23:40 UTC
 
-P69 passed largely without using the proposed grouping.
-P70: is an apparent nuisance a letter, a clock or neither?
-Compare the same raw stream and distinguish an unseen price.
+P70: the last matching sign beats both grouping and fixed lags on
+the previously discarded bit under delay. Try to use that small
+notebook alone. Stick to the observed payoffs, not a task label.
 
 ### Evidence by question
 
@@ -283,3 +283,59 @@ If no account does, test the estimator before pursuing transfer.
 A cheaper rival within 3 points of the best on all three visible
 laws wins the diagnostic. No new qualification. `postmark checked`,
 600 s. [Generator and conditions](postmark.py).
+
+### P70 · the small latch beats the policy · 23:39 UTC
+
+[Postmark](results/postmark.json) 576 lives, 73,728 decisions,
+6,912 branch commands; 144 repeats. All 96 overlapping original
+gap tapes and 144 paired prefixes including the first new answer
+matched. Idle test 48.44–53.39%. Means over the two displays,
+after first seeing a pause:
+
+| Account | Known | Stamp | Recent | Last 16 training on either new law |
+|---|---:|---:|---:|---:|
+| Together | 48.18 | 52.60 | 53.91 | 54.69 |
+| Formed | 75.52 | 51.30 | 52.86 | 52.08 |
+| Fixed lag | 45.83 | 50.52 | 95.31 | 86.98 |
+| Last matching literal | 89.06 | 86.20 | 88.28 | 91.67 |
+
+Reject the grouping as a memory for arbitrary meaningful content.
+**Even before the change**, Formed was at 51.25% over all 40
+training offers on the previously unstructured sign. LastMark:
+80.73%. Through the gap the latter beats Formed by +34.90
+[30.10,39.69] on Stamp and +35.42 [25.59,45.25] on Recent.
+
+Fixed time excels on Recent, not Stamp. At the first fork the
+latch chose the whole Stamp table on 7/24, Recent on 16/24,
+neither on one. On Stamp it reached 72.92% in the first four and
+88.54% on the final eight. On Recent, 82.29 and 93.23%.
+This is not evidence it knew which law would continue. It made
+**identical** first predictions on these two laws. No single
+simpler account came within 3 points of the best on all three
+visible targets. LastMark costs .470 ms/step, fixed lag .333,
+Formed .374, including generation without shadow queries.
+
+P67–69. Verified private evidence: `graph-agent-transfer-evidence-29.zip`
+(2,056,915 bytes), SHA-256
+`2c6a320d7ada4d6f8a4829a56d1a533f58ccc6d1ee1bc97792191e765a81b026`.
+See [recovery](../docs/RECOVERY.md).
+
+## P71 · can we just keep the latch?
+
+Before grafting anything onto the larger learner, test the cheap
+alternative independently on all the earlier short lives.
+Its complementary-label estimate can be badly wrong outside
+the Gap case. It also does not price the effect of preparing
+a later offer. Possibly no attachment is warranted.
+
+Repeat the three P66 displays and old generator exactly, require
+all 108 overlapping tapes, not just income. Compare Together,
+Formed, TwoStep, LagMark and LastMark. For the simple replacement
+seek at least 75% late cue, gap, resource and route in each display
+and no more than one expected cent per 100 below the better of
+Together and Formed on any display. Check early acquisition and
+both changes of price. Otherwise do not pick by aggregate. If
+there is a ≥10 point gain on a memory contrast and also a ≥10
+point loss on a control, try **evidence for a particular quote**,
+not a selector trained to identify which screen it faces.
+Open `flags checked`, 600 s cap; no qualification.
