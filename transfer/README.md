@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:02 UTC
+## Current decision · 14 December, 19:06 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -146,3 +146,48 @@ Context as controls. No separate wager to tune the fees.
 - `transfer.study gate checked`, 1,200 s cap including the standard
   aligned repetition sample. Do not reinterpret the unobserved answer
   as earned. No change to the product or closed tests.
+
+### P13 decision · 19:05:15 UTC
+
+**Passed the stated tests, with a major early loss not charged by
+them.** [Results](results/gate.json), [cost](results/gate-cost.json),
+revision `5128cd0d1001473cb3fb179feed27085f437cf5b`.
+720 lives, 999,040 actual commands. Through the first different bill
+all 1,080 matched comparisons had the same actions. All 288 required
+pairs under affine rewiring had identical histories. The paired
+units below remain the 18 area/calendars, not their copies.
+60 lives (87,120 commands) regenerated; 67.23 s wall in all.
+
+| Address policy | First, shared / opposite | First 4, shared / opposite | Last 12, shared / opposite | Late teacher, S / O | Common, S / O | Paid, S / O | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Context | 50 / 50 | 58.0 / 55.2 | 84.8 / 86.2 | 86.7 / 85.5 | 59.1 / 59.0 | 51.38 / 51.32 | 1.223 |
+| Mixed | 50 / 50 | 75.0 / 75.0 | 91.2 / 91.2 | 89.6 / 89.6 | 84.4 / 84.4 | 53.05 / 53.05 | .307 |
+| Wide | 50 / 50 | 75.7 / 75.7 | 93.5 / 93.5 | 90.5 / 90.5 | 87.4 / 87.4 | 53.80 / 53.80 | .063 |
+| Joined | 94.4 / 5.6 | 93.8 / 6.3 | 94.0 / 22.9 | 93.3 / 59.5 | 90.7 / 90.7 | 54.83 / 53.45 | .063 |
+| Binding | 94.4 / 5.6 | 93.8 / **8.3** | 94.0 / **94.0** | 93.3 / 93.3 | 90.7 / 90.6 | 54.83 / 54.55 | .096 |
+
+First, first 4 and last 12 are *separating questions at the initially
+untaught address*. Common includes only non-separating questions
+after the initial prefix. All rates are %, paid is per 100 steps
+including startup and intervening actions. Binding's first answers
+by LL/LF/FL/FF: 16/18, 2/18, 0/18, 18/18; late rates at that address
+94.44/93.52/94.44/93.52%. Versus Wide first shared +44.44 pp
+[36.59,52.30], exactly −44.44 opposite. Late opposite vs Joined
++71.06 [60.69,81.44], vs Wide +0.46 [−0.46,1.39]. Lifetime income
+vs Wide +1.03 [0.66,1.40] shared, +0.76 [0.40,1.11] opposite.
+The first answer by itself just records a bias. Across the equal
+mixture the first four were **worse** (51.04 vs Wide 75.69).
+The benefit is in pooling *and later undoing* it, not in knowing
+in advance when sharing is safe.
+
+[Query replay](bindtrace.py), 1.66 CPU s. The geometric match held on
+17/18 calendars. Only on those, reconstruct the choices on every
+separating question from recorded bills and check the selected
+commands. In opposite worlds, on questions 2–4 at the untaught
+address, the separate quote would have been right in **90.20%**
+of the 102 decisions, selected action 6.86%; only 3.92% used
+separate pages. By the last 12, all were separate, 95.10% right.
+In shared worlds, late separation 0%, also 95.10% right. These
+proposals are not independent rollouts. The comparison justifies
+testing local dissent before paying again for a second search.
+Not a reason to change the release controller.
