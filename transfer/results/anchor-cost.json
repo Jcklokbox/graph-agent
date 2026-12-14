@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "anchor": 0.07449244080701188,
+      "ground": 0.08922330385128042,
+      "rewrite": 0.07402025649285081,
+      "wide": 0.060853358565918114
+    },
+    "cap_s": 600,
+    "elapsed_s": 13.390113359999305,
+    "end": "2026-12-14T19:21:13.204101+00:00",
+    "generated_steps": 857504,
+    "made": 576,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "anchor": 0.07449244080701188,
+          "ground": 0.08922330385128042,
+          "rewrite": 0.07402025649285081,
+          "wide": 0.060853358565918114
+        },
+        "elapsed_s": 11.13617440499911,
+        "end": "2026-12-14T19:21:10.945168+00:00",
+        "generated_steps": 792256,
+        "made": 576,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 792256,
+        "revision": "5229be2ff25575ccb3bb260f04174e061f3ba2fd",
+        "start": "2026-12-14T19:20:59.809013+00:00",
+        "study": "anchor",
+        "summary_sha256": "0ef8f7c70f10612950d8d3e9865fd5bf04c4e4de83a44d44fd2f20ef3fa629fc"
+      },
+      {
+        "approx_ms_per_step": {
+          "anchor": 0.09586837524521825,
+          "ground": 0.11174340546836684,
+          "rewrite": 0.09532751422265817,
+          "wide": 0.07916758319028934
+        },
+        "elapsed_s": 2.2539389550001943,
+        "end": "2026-12-14T19:21:13.204101+00:00",
+        "generated_steps": 65248,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 48,
+        "repriced_steps": 792256,
+        "revision": "5229be2ff25575ccb3bb260f04174e061f3ba2fd",
+        "start": "2026-12-14T19:21:10.950178+00:00",
+        "study": "anchor",
+        "summary_sha256": "0ef8f7c70f10612950d8d3e9865fd5bf04c4e4de83a44d44fd2f20ef3fa629fc"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 48,
+    "repriced_steps": 792256,
+    "repricing_passes": 2,
+    "revision": "5229be2ff25575ccb3bb260f04174e061f3ba2fd",
+    "stage": "anchor-checked@5229be2ff25575ccb3bb260f04174e061f3ba2fd",
+    "start": "2026-12-14T19:20:59.809013+00:00",
+    "study": "anchor",
+    "summary_sha256": "0ef8f7c70f10612950d8d3e9865fd5bf04c4e4de83a44d44fd2f20ef3fa629fc",
+    "watch_cpu_s": 73.902249,
+    "watch_wall_s": 13.669016144000125
+  }
+]
