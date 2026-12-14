@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:52 UTC
+## Current decision · 14 December, 19:56 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -210,3 +210,58 @@ recheck the prefix of every pair through the first separating charge.
   marker in the scored learner. If positive, require novel interacting
   or delayed demands and old-panel cost checks before generalization.
   `transfer.study grove checked`, cap 1,200 s and mandatory rotation.
+
+### P21 decision · 19:55 UTC
+
+**Advance Weave as an open immediate-bill prototype. Do not promote
+it to the product.** [Results](results/grove.json), [cost](results/grove-cost.json),
+source `8442bec2b02183957b0b43897af25801aa3c3dd3`. 768 lives, 1,226,912
+paid commands, 10,060 extra probe steps; 1,152 common-prefix tests;
+96 complete repeated lives (149,408 steps), 59.58 wall / 339.49 child
+CPU seconds. Expected cents/visit on the final 64 target visits;
+counts require both cue answers and, when required, both preparation
+answers. All four questions matter; absence counts as failure.
+
+| Learner | Plain | Signal | Prepare | Joint | Full probes / 24 in the same order | Other shops | All paid | ms/step |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| PlainAge | 92.99 | 44.52 | 44.26 | 28.13 | 22, 0, 3, 0 | **77.35** | 55.39 | .010 |
+| ArmAge | 93.22 | 47.90 | 56.33 | 33.15 | 23, 0, 18, 0 | 76.21 | 55.86 | .032 |
+| WeatherArm | 93.12 | 49.21 | 56.23 | 33.57 | 23, 0, 16, 0 | 75.92 | 55.85 | .060 |
+| MixedRace | 88.61 | 89.02 | 44.10 | 41.25 | 20, 19, 1, 1 | 75.58 | 56.94 | .058 |
+| Context | **94.14** | 88.98 | 53.68 | 42.17 | 24, 23, 12, 0 | 77.21 | 58.20 | 1.402 |
+| NoFuture | 92.19 | 91.25 | 45.64 | 45.05 | 24, 23, 0, 0 | 77.14 | 58.07 | .066 |
+| SeparateVisits | 93.17 | 91.91 | 56.33 | 48.97 | 23, 22, 18, 0 | 76.15 | 58.41 | .067 |
+| Weave | 93.02 | **92.07** | **56.33** | **55.92** | **23, 22, 18, 14** | 76.15 | **58.69** | .067 |
+
+Joint vs SeparateVisits **+6.95 [6.31,7.59]**, vs Context
++13.75 [12.83,14.67], vs NoFuture +10.88 [10.38,11.38].
+All 24 calendars positive vs every fixed rival, smallest vs the
+strongest +3.91 (coin 4). But all paid vs Context only **+0.48**
+[0.33,0.63]. Other shops −1.06 [−1.66,−0.47] vs Context; point
+floor met. There is no general dominance. At the probe Weave got
+the needed harvest alternatives 23/24 but the two preparation
+commands only 14/24. Full 7/8 on exact readings, 4/8 binary,
+3/8 four-command. The latter is not a noise-only contrast.
+
+[Role replay](roles_used.py) verified every Joint Weave action
+(2.26 further CPU seconds). In all 1,536 late choices, its winning
+marker was **one signal since the preceding visit**. Never one
+signal against the other. One signal per cycle makes these equivalent.
+636/643 ready and 634/893 depleted actions matched the stationary
+rule. Do not infer a general ability to select the latest event.
+And SeparateVisits removes both the cross-marker predecessor and
+the averaging of future markers: isolate the two effects next.
+
+[Size probe](retained.py) on four 0 Joint, traced at six instants,
+1,416 paid commands per learner repeated, 2.95 additional CPU seconds.
+Final reachable Python object bytes: PlainAge 11,880; ArmAge 48,712;
+MixedRace 250,660; SeparateVisits 443,172; Weave 443,056;
+Context 1,548,469. Not peak process memory. Weave jumps 80,808 →
+290,972 bytes on indexing step 128. Marker pairs grow quadratically
+to 120; the number of current addresses is not capped. Check larger
+streams before accepting this cost.
+
+**Freeze this version** before an independently specified open
+challenge. Test a real change of cue grammar and a delayed consequence,
+not just more of the single-signal worlds. Keep a simpler alternative
+if one part of the mechanism accounts for the same result.
