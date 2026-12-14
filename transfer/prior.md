@@ -338,3 +338,12 @@ in between. Disagree on the required action while paying on exactly
 the same timetable. Test a simple last-event notebook against both
 the old controller and the new indexing rule. Keep the separate
 hidden-payoff question about a sequence, not just a single command.
+
+### P10–P10b retained evidence
+
+Owner Library: `graph-agent-transfer-evidence-04.zip`, 477,056 bytes,
+SHA-256 `43cf41fa4960328e8e627e5c5f90b41deec5439d9c9689fc58574809b1debb8f`.
+301 hashed entries. The bridge lock and summary were identical on
+registration and recovery. Use the complete repeat's source in the
+manifest to regenerate bridge, and the indicated source for the
+two older panels.

@@ -18,6 +18,8 @@ from context.table import Notebook
 from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
+from transfer.race import Race, WideRace, MixedRace
+from transfer.shelves import Shelves, AREAS, FIELDS as SHELF_FIELDS, verify_pairs
 from transfer.bridge import Bridge, Veil
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
@@ -70,7 +72,11 @@ BRIDGE = dict(CODES, calendars=PILOT["calendars"],
               methods=("context","mutualfresh","bridge","veil"), probes=("bridge",))
 OLDFIELD = dict(YARD,methods=("context","bridge","veil"))
 OLDTOWN = dict(SERVICES,methods=OLDFIELD["methods"])
-PLANS = {"oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(race=Race,wide=WideRace,mixed=MixedRace)
+SHELVES = dict(namespace="return:open:shelves-1", areas=tuple(AREAS), calendars=tuple(range(6)),
+               tasks=("one","two"), laws=("recent","own"), probes=(), domain="shelves", fields=SHELF_FIELDS,
+               methods=("context","mutualfresh","bridge","race","wide","mixed"))
+PLANS = {"shelves":SHELVES, "oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -143,13 +149,15 @@ def work(task):
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
-    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard}[plan.get("domain","mirror")]
+    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard, "shelves":Shelves}[plan.get("domain","mirror")]
     world = world_class(plan["namespace"], area, i, task, law)
     probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if isinstance(world,Shelves):
+            return world.external(method,METHODS)
         if isinstance(world,Yard):
             if method not in ("bridge","veil"):
                 return world.external(method,METHODS)
@@ -184,7 +192,7 @@ def work(task):
             raise ValueError(f"Different actions or probes: {path.name}")
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
-    if isinstance(world,Yard):
+    if isinstance(world,(Yard,Shelves)):
         score = world.external(method,METHODS,saved=data["tapes"])["score"]
     else:
         _, score = world.pair(saved=data["tapes"])
@@ -263,6 +271,8 @@ def run(study, mode, jobs, destination):
                   steps=sum(x["steps"] for x in bills), **tally(plan,rows))
     if plan.get("domain")=="yard" and plan["tasks"]==("field",):
         result["release"] = full_release(root,plan,key)
+    if plan.get("domain")=="shelves":
+        result["pairs"] = verify_pairs(root,plan,key)
     payload = canonical(result)
     if mode == "make":
         install(root/"summary.json",payload)

@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 18:43 UTC
+## Current decision · 14 December, 18:46 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -82,10 +82,54 @@ parallel availability before D10 included 0.444 s network and about
 0.34 s extraction/probes. No deliberate wait for review. The next
 material charge started 2026-12-14T18:06:37.085102Z. No change to the scientific plan. The added independent branch read took 0.454 s. A suggested 8 s transport probe alone would have produced another false negative; the successful direct API and Git checks took 15.016 and 17.546 s in parallel. No time savings established.
 
-## Next decision
+## P11 · which past observation belongs to this question?
 
-Can two identical-looking physical streams require opposite uses
-of the same detail? Test whether a second reading selects *whose
-history to retrieve*, not just which price to assign. Compare a
-simple race between the latest occurrences of two events. Start
-on visible examples only, with a new fixed protocol before paying.
+[P10](prior.md) preserved older behavior mostly where the new
+mechanism could not fire. Now **the same stream** can require it
+to group visible variants, or remember them separately.
+
+[Open generator](shelves.py). Two independent sources keep their
+latest binary color. On each round one random source, or both in
+random order, show a fresh color. A later query bears a source
+mark; unrelated readings and paid commands intervene. On **recent**
+use the latest color anywhere. On **own** use the latest from the
+marked source, even across earlier rounds. Different laws share every
+non-reward input, date, command assignment and coin; require equal
+actions through the first actual different payment. No later forced
+continuation. There is no landmark instruction. The binary word is
+arbitrarily coded except for a shared toggle. Three exposed areas:
+two actions and a graded meter, two and a coin, three and three coins.
+Six new calendars each; two schedules (one or two writes). No midlife
+role change yet. One continuous life per case, 160–200 rounds.
+
+[Cheap challengers](race.py) to Context, MutualFresh and Bridge:
+on each full current reading try **which of two earlier events was
+more recent?** Compete using paid command forecasts against both
+a pooled command account and a marker-only account. Require a search
+fee log(number of pairs). The 128-step vocabulary reindexes actual
+paid actions once. Race uses raw events. WideRace uses only the
+paired classes from the same geometric rule or abstains. MixedRace
+selects a single split from both. All three use identical external
+random invitations (10% chance to randomize, not 10% different
+actions). Commands on all other ticks, including setup, count.
+No claim of computational optimality: quadratic marker count per
+address, and the vocabulary is not independent of the fitted prefix.
+
+- Primary: **late conflicts**, i.e. the last half when the two
+  answers disagree. An aggregate can be high simply by getting the
+  ~75% agreements right. Report agreements separately, expected and
+  paid income, coverage and exact marker matches; no internal claim
+  from the latter. Use area/calendar as matched units, stratified
+  ±2SE descriptive only.
+- Predict coarse-only will fail on own and raw-only may fail on
+  recent. Mixed must reach ≥65% conflict and ≥80% agreement on
+  **each** role × schedule and gain ≥15 pp mean conflict over the
+  best single P10 comparator. Prefer a simpler rival within 5 pp in
+  every cell. Even success is a new diagnostic, not a replacement
+  policy or proof of object concepts. Demand a causal perturbation,
+  unfamiliar recoding and a within-life switch before stronger claims.
+- If all fail, distinguish lack of an event in the representation
+  from failure to use an available predictor before adding anything.
+  Do not tune the fee here. `transfer.study shelves checked`,
+  cap 1,200 s. The sample covers every role and learner on one
+  schedule/calendar per area in the study's standard rotation.
