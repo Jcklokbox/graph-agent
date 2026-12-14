@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:39 UTC
+## Where to resume · 14 December, 22:42 UTC
 
-P53: erasing one properly anticipated competing offer changed
-2,190 actions. Correcting all physical forecasts changed none
-on Carry but 2,262 on Trick. Next take up the P51 conflicting
-fragments and measure the delay after new evidence in P52.
+A single small table per outcome beats the larger collection
+on P51. The first Mixed choice went 6/6 or 0/6 depending on the
+unseen rule. Now test whether one visible contradiction can
+repair the next consequential choice in already paid P52.
 
 ### Evidence by question
 
@@ -288,3 +288,87 @@ Do not assign a fresh-data label.
   If nobody meets all gates separate composition from adaptation;
   use only a decisive, cheap witness before any new qualification.
   `transfer.study mosaicfix checked`, 1,200 s.
+
+### P54 · prefer one small table per sensor · 22:42 UTC
+
+[Replay](results/mosaicfix.json): 160 lives, 655,360 paid actions,
+20 sample repeats, all 32 original Fragments tapes matched. 80
+verified pairs. Shams and idle flips zero throughout. Full
+first tables in Carry; late useful free choices in both laws.
+Two of eight physical Mixed contacts were inactive.
+
+| Predictor | Plain full | Mixed full | Mixed Carry | Mixed Trick | ms |
+|---|---:|---:|---:|---:|---:|
+| Fragments |0/8|0/8|85.91|88.36|.657|
+| Two sides up to three |6/8|2/8|57.10|52.54|.378|
+| Two sides up to four |6/8|4/8|86.61|88.82|.642|
+| One table up to three |6/8|0/8|47.79|52.54|.367|
+| One table up to four |6/8|5/8|90.29|90.85|.622|
+
+TwoSides failed by one full Mixed set; OneTable clears this
+exposed screen. On Plain it matches rather than improves the old
+6/8, late 88.41% / 92.03%. Mixed first useful 6/6 on Carry
+and **0/6** on Trick. No hidden rule was identified before seeing
+the effect. On single offers 86.9–87.6%. Expected gains over P51
+Direct were +.121/+.071 cents on Mixed but −.008/−.056 on Plain.
+A local tabulation is enough. Walking across several learned tables
+is still computation; it need not be a large collection of
+competing explanations. Do not add another selector world.
+
+## P55 · how much does a first wrong transfer cost *after* the evidence?
+
+Mid-session external check: 22:37:35–22:38:11 UTC to recommendation,
+read-only open source, .072 s for a separate public arithmetic check.
+No more new worlds for now. A guessed convention is not the same as
+adapting to new evidence.
+
+Read all old P52 Bargain tapes, no new decisions (1.19 CPU s,
+[calculation](payback.py)). Every first joint command determines
+an intermediate result visible one step later, opposite under the
+other convention. All histories are included irrespective of whether
+a bad bet was made. For the first, then the following N joint
+opportunities, sum the conditional losses. Positive = more cents
+lost by Forecast than Conditional, per life. The N windows overlap.
+
+| Law | First | Next 1 | Next 4 | Next 16 | Last 128 | Whole |
+|---|---:|---:|---:|---:|---:|---:|
+| Carry | −2.71 | −2.17 | −10.42 | −31.67 | −138.96 | −550.08 |
+| Trick | +6.04 | +4.83 | +21.08 | +39.00 | +213.96 | +839.50 |
+
+In Trick, the 88 post-first contacts **before** the next regular
+refit cost 448 extra cents over all lives, all when the future
+competitor was absent. Over all 12,848 Trick contacts, absence
+cost 32,620 extra; presence saved 12,472. This cannot be fixed
+just by making one scheduled refit earlier.
+
+[Revise](correction.py), keep Forecast's bills and behavior.
+When an observed transition violates a learned conditional rule,
+ask if **one unique extra input value** separates all mistakes
+from all successes in the same physical window, with at least
+16 old supporting examples. Use the newly observed opposite
+binary response only there. Keep the correction across normal
+refits only while that contrast is still supported. A second
+use may support it or disprove it. This is deliberately vulnerable
+to a coincident glitch on a rare crossing. Compare suppressing
+the old prediction there (Retreat), requiring four exceptions
+(Wait), and a stronger direct shortcut: Horizon prices the
+forecast menu too, with passive copying and direct switched
+effects across lags but **no composition**. No labels or
+intervention results supplied.
+
+* Exposed P52 worlds, all four conditions and original charges.
+  Require 48 exact Forecast repetitions. In Trick need Revise
+  to save ≥12 cents over Forecast in the following four joint
+  contacts per life and ≥16 in the next sixteen. If no earlier
+  benefit of ≥5 on the next four versus Wait, prefer waiting.
+  In Carry no >3 loss in the next four vs Forecast; check both
+  directions and first choice costs. First preference cannot
+  magically repair the undisclosed rule.
+* After the first, late joint accuracy ≥76% on each law, each
+  of justified buys and refusals ≥68% over all contacts,
+  no loss >.2 whole-life expected cents per step against either
+  direct approach. Report matched uncertainty and what would
+  change choosing the direct rival. Near-equivalence of Retreat
+  or Horizon on the critical behavior vetoes the extra mechanism.
+  No claim of safe trust in a single exception before a noise
+  contrast. `transfer.study repair checked`, cap 1,200 s.

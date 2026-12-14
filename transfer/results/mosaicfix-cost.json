@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "fragments": 0.6566756535491942,
+      "onetable": 0.6215670948410035,
+      "shorttable": 0.3669025367431645,
+      "threesides": 0.3778339968032837,
+      "twosides": 0.6419573905487062
+    },
+    "cap_s": 1200,
+    "elapsed_s": 83.22932192399821,
+    "end": "2026-12-14T22:42:12.976659+00:00",
+    "generated_steps": 737280,
+    "made": 160,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "fragments": 0.6566756535491942,
+          "onetable": 0.6215670948410035,
+          "shorttable": 0.3669025367431645,
+          "threesides": 0.3778339968032837,
+          "twosides": 0.6419573905487062
+        },
+        "elapsed_s": 71.91658887299855,
+        "end": "2026-12-14T22:42:01.659228+00:00",
+        "generated_steps": 655360,
+        "made": 160,
+        "mode": "make",
+        "probe_cpu_s": 62.01123893399993,
+        "repeated": 0,
+        "repriced_steps": 655360,
+        "revision": "70f93d450d0824892c7c46d4cdb37cbaa740fce2",
+        "start": "2026-12-14T22:40:49.742653+00:00",
+        "study": "mosaicfix",
+        "summary_sha256": "b0ee6367251867ba7f221287e27dafd90cd7f7e35d945e0147e4a3dacb16abf8"
+      },
+      {
+        "approx_ms_per_step": {
+          "fragments": 0.6718736264648439,
+          "onetable": 0.6240274805297851,
+          "shorttable": 0.39197379864501947,
+          "threesides": 0.3982442845458985,
+          "twosides": 0.65136565826416
+        },
+        "elapsed_s": 11.312733050999668,
+        "end": "2026-12-14T22:42:12.976659+00:00",
+        "generated_steps": 81920,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 7.406167300000002,
+        "repeated": 20,
+        "repriced_steps": 655360,
+        "revision": "70f93d450d0824892c7c46d4cdb37cbaa740fce2",
+        "start": "2026-12-14T22:42:01.664053+00:00",
+        "study": "mosaicfix",
+        "summary_sha256": "b0ee6367251867ba7f221287e27dafd90cd7f7e35d945e0147e4a3dacb16abf8"
+      }
+    ],
+    "probe_cpu_s": 69.41740623399993,
+    "repeated": 20,
+    "repriced_steps": 655360,
+    "repricing_passes": 2,
+    "revision": "70f93d450d0824892c7c46d4cdb37cbaa740fce2",
+    "stage": "mosaicfix-checked@70f93d450d0824892c7c46d4cdb37cbaa740fce2",
+    "start": "2026-12-14T22:40:49.742653+00:00",
+    "study": "mosaicfix",
+    "summary_sha256": "b0ee6367251867ba7f221287e27dafd90cd7f7e35d945e0147e4a3dacb16abf8",
+    "watch_cpu_s": 472.21011300000004,
+    "watch_wall_s": 83.55925619700065
+  }
+]
