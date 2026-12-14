@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:28 UTC
+## Current decision · 14 December, 19:31 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -193,7 +193,7 @@ only in the fixed-invitation set; report all incomes and timing.
 - `transfer.study orchard checked`, cap 1,200 s; standard mandatory
   rotation. New open exercise only; not a product candidate.
 
-### P17 decision · 19:28 UTC
+### P17 decision · 19:31 UTC
 
 **Do not accept There. It misses the release guard.** [Results](results/orchard.json),
 [cost](results/orchard-cost.json), revision
@@ -244,3 +244,49 @@ Corresponding Flat: 6.62 / 8.79, 0.25 / 0.42, 23.96 / 35.58.
 Charging uncertainty should depend on what the learner's **own policy**
 cannot reveal. First check the stronger passive-copy alternative raised
 in Review B; a learned transition need not prove causal attribution.
+
+## P18 · does my rest restore the resource, or is it just the calendar?
+
+Follow-up to **Review B**. A completely passive clock can reproduce
+the whole history of an opportunity that actually depends on a choice.
+An ordinary replay is incapable of telling which world paid the bill.
+[Intervention](yoke.py) on P17's **exposed** unchanged release calendars,
+using Flat, Here, There, Path, all with the same actuator interface.
+
+- One reference life per calendar and method. The live site always
+  rewards H more if the subject bought C on its preceding visit.
+  The passive copy has a fixed availability schedule indexed by visit:
+  H pays more if the **reference** bought C on its preceding visit.
+  The copy never sees or influences the reference. The schedule is
+  therefore policy-specific. Use only within-method contrasts for
+  comparing money; not a common passive world for ranking policies.
+- Recompute both unperturbed lives. Demand identical actions and bills
+  for their entire duration and exact matching of the live reference
+  to P17. In the remaining four lives run both legal interventions on
+  both worlds. At the midpoint cut (plus one if needed for an even
+  remaining horizon), replace the proposed command **before purchase**
+  at two visits with C,H or H,H. Charge both, remember the command
+  actually used, keep the original proposals too. All input, coins
+  and own choices must agree up to the first actual different bill
+  between live and passive under the same intervention.
+- On the second forced visit, the **expected** H-price contrast between
+  interventions is +50 cents live and zero passive. Actual payments
+  can still coincide. Both branches matter: if the reference rested
+  on the first pulse visit, H,H is diagnostic; otherwise C,H is.
+  The other pulse is a control for the second bill, **not** guaranteed
+  to reproduce the entire future. Never require matching histories
+  downstream of a change. The grader sees these labels, not the actor.
+- First free return after the diagnostic pulse: only C is optimal
+  live (even horizon, previous H), only H on the passive copy.
+  Require both answers right on ≥25% of all 24 matched units;
+  report the ceiling given an actual different bill. Late: both
+  final 16 mean regrets ≤5 cents on ≥50% of units and live mean
+  regret ≤6 cents per free visit. Compare passive regret before
+  and after the pulse on matching suffixes. Keep **all** experiments
+  including coincidences, cost including both forced commands, and
+  report models separately. Forecast: There can alternate but fails
+  at least one of the separation tests. Correct answers do not prove
+  a causal model; a bad result rules out those specific behaviors.
+- If this fails, first locate the opportunity to get information.
+  Do not train on the diagnostic label. `transfer.study yoke checked`,
+  cap 600 s, 96 sets × 6 lives, standard repetition rotation.

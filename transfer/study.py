@@ -21,6 +21,7 @@ from transfer.geometry import Geometry
 from transfer.flip import Flip, verify_flip
 from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
+from transfer.yoke import Yoke, FIELDS as YOKE_FIELDS
 from transfer.orchard import Orchard, FIELDS as ORCHARD_FIELDS, verify_orchard
 from transfer.sequence import Flat, Here, There, Path as PathTable, Options
 from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
@@ -101,17 +102,19 @@ ORCHARD = dict(namespace="visit:open:orchard-1", areas=tuple(AREAS), calendars=t
                tasks=("onset","release","lure"), laws=("same","new"), probes=(),
                domain="orchard", fields=ORCHARD_FIELDS,
                methods=("context","mutualfresh","flat","here","there","path","options"))
+YOKE = dict(ORCHARD, domain="yoke", tasks=("pulse",), laws=("paired",), fields=YOKE_FIELDS,
+            methods=("flat","here","there","path"))
 PLANS = {
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
     "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
     "yard":YARD, "services":SERVICES, "direct":DIRECT,
     "bridge":BRIDGE, "oldfield":OLDFIELD, "oldtown":OLDTOWN,
     "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP,
-    "orchard":ORCHARD, "anchor":ANCHOR,
+    "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
-    "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip, "orchard":Orchard,
+    "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip, "orchard":Orchard, "yoke":Yoke,
 }
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
