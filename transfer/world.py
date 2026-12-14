@@ -5,6 +5,7 @@ from random import Random
 from time import process_time
 
 from occasion.field import Field
+from transfer.recoding import code, pack
 from graph_agent.routes import suffix
 
 
@@ -17,13 +18,15 @@ class Mirror:
     """
     def __init__(self, namespace, area, i, task, law):
         world = self.field = Field(area, i, task, namespace=namespace)
-        self.law = law
+        layout, _, law = law.rpartition("_")
+        self.layout, self.law = layout or "axis", law
         prefix = f"{namespace}:{area}:{i}:{task}:"
         rng = Random(prefix + "appearance")
         self.order = rng.sample(range(5), 5)
         self.flip = [rng.randrange(2) for _ in self.order]
         self.extra = self.order.index(4)
         self.v = rng.randrange(6)
+        self.table, self.direction = code(self.layout, len(self.order), self.extra, prefix + "optics")
         rng = Random(prefix + "uncontrolled")
         self.side = [rng.randrange(2) for _ in range(world.total+1)]
         if law == "still":
@@ -56,7 +59,8 @@ class Mirror:
 
     def encode(self, raw, bit):
         data = (*raw, bit)
-        return tuple(data[k] ^ b for k, b in zip(self.order, self.flip, strict=True))
+        bits = tuple(data[k] ^ b for k, b in zip(self.order, self.flip, strict=True))
+        return self.table[pack(bits)] if self.table is not None else bits
 
     def input(self, x, bit):
         i = self.field.index

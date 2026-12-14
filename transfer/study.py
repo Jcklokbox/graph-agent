@@ -20,6 +20,7 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.quotient import Fiber, Pivot, Fresh
 from transfer.sketch import Sketch, Total
 from transfer.reprice import Align, Discount, Reprice, Renew, Rebuild
 
@@ -35,7 +36,12 @@ FOLIO = dict(PILOT, methods=("combined","book","sketch","total"), probes=("sketc
              tasks=("early","destination","approach","lure"))
 METHODS.update(align=Align, discount=Discount, reprice=Reprice, renew=Renew, rebuild=Rebuild)
 FACTOR = dict(FOLIO, methods=("sketch","discount","renew","align","reprice","rebuild"), probes=())
-PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR}
+METHODS.update(fiber=Fiber, fresh=Fresh, pivot=Pivot)
+CODES = dict(namespace="reflect:open:codes-1", areas=PILOT["areas"], calendars=tuple(range(4)),
+             tasks=("early","lure"),
+             laws=tuple(f"{c}_{r}" for c in ("axis","woven") for r in PILOT["laws"])+("twist_free","twist_joint"),
+             methods=("reprice","rebuild","combined","pivot","fiber","fresh"), probes=("fiber",))
+PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 
@@ -85,7 +91,11 @@ def generate(world, method, probing):
         tapes, row = world.play(METHODS[method], probe=probing)
     extra = {}
     if hasattr(world.trials[0], "drop"):
-        extra["drop_extra"] = fmean(a.drop == world.extra for a in world.trials)
+        def inferred(actor):
+            return getattr(actor, "mask", 1 << actor.drop) if actor.drop is not None else None
+
+        if world.direction is not None:
+            extra["drop_extra"] = fmean(inferred(a) == world.direction for a in world.trials)
         extra["drop_any"] = fmean(a.drop is not None for a in world.trials)
     return dict(tapes=tapes, score=row, probes=world.details, extra=extra)
 
@@ -97,7 +107,7 @@ def work(task):
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
     world = Mirror(plan["namespace"], area, i, task, law)
-    probe = law != "still" and method in plan["probes"]
+    probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()

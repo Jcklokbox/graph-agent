@@ -135,3 +135,50 @@ Contains the four spent studies and checksums, **not** an execution clock.
 Verify after unpacking with `sha256sum -c SHA256SUMS`; exact source
 revisions and commands are in its README. Regeneration remains possible
 from the repository alone.
+
+## P5 · change the wiring, not the underlying choice
+
+Open, new namespace `reflect:open:codes-1` (3 areas × indices 0–3,
+early and lure payments; 12 matched calendars). Preserve prior
+controllers and all earlier exposed records. Compare [codes](recoding.py)
+for the same latent histories. Conditional on the same commands, the
+net payments and feedback opportunities are unchanged.
+
+- Axis: the old randomized layout. Woven: a further invertible binary
+  linear transformation whose image of the extra coordinate flips at
+  least two wires. Still, free, here and joint on **both**. Twist: a
+  random bijection without one common displacement (free/joint only);
+  expected failure. No controller receives the code type, true mask,
+  calendar, relevant price, phase, role or event labels.
+- Reprice, Rebuild and Combined unchanged in policy. [Fiber](quotient.py)
+  changes only the return key in Reprice. Fresh does so for Rebuild
+  (the name means renewed estimator, **not** fresh data). Pivot removes
+  Fiber's local orientation convention. Only Fiber receives the extra
+  *evaluation*, three paired pre-bill probes; these copies do not teach
+  the paid learner.
+- At step 64, vote for a single translation carrying the largest number
+  of distinct words into the observed support. Reject ties, require
+  ≤0.1 expected comparable directions in an idealized fixed-size subset
+  of the observed affine span; a heuristic, not a significance claim.
+  This detector followed inspection of the old P1 support and its
+  missing pairs. Never retune it on this namespace. Within a pair use
+  the first observed member as the local reference. Preserve the other
+  bit for price contrasts. Modest extra startup work, quadratic in at
+  most 64 distinct words. [Derivation and counterexample](first.md).
+- Prediction: Fiber/Fresh will preserve the **entire** paid command
+  and bill histories from axis to woven, not just mean income. The
+  support score is unchanged; first-encounter orientation removes the
+  coordinate dependence of split registration. A failure is a veto
+  on exact invariance. But even a table that *never* compresses could
+  pass this check. Separately require ≥15 pp higher woven hold vs the
+  respective raw-key benchmark in both free and joint, within 5 pp of
+  axis Reprice on each moving law (no protection claim if substantially
+  worse). Compare still and "here", paired correctness, mean income,
+  complete chains, post-change use, assignment coverage, differences
+  ±2 stratified SE, and cost. Expose ambiguous and missed masks rather
+  than reporting only the successfully decoded cases.
+- If support is the limiting factor, separate missing observations from
+  genuine ambiguity before increasing storage. Reject a claim of general
+  recoding ability on twist failure. No T4 or default-policy promotion.
+  `transfer.study codes make`: 1,440 cells, 1,500 s cap; `sample` cap
+  480 s for all 6 policies × 10 laws on three task/area representatives.

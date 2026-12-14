@@ -101,11 +101,17 @@ class Sketch:
     def prices(self, path):
         return (self.price(path),)
 
-    def read(self, raw):
+    select = staticmethod(independent)
+
+    def key(self, raw):
         k = self.drop
-        key = raw if k is None else raw[:k] + raw[k + 1:]
+        if k is None:
+            return raw, None
+        return raw[:k] + raw[k + 1:], raw[k]
+
+    def read(self, raw):
+        key, bit = self.key(raw)
         path = suffix(self.trail, key)
-        bit = raw[k] if k is not None else None
         for j in range(self.slots):
             if (key,j) not in self.pages:
                 self.pages[key,j] = Page(self.k,self.row)
@@ -138,7 +144,7 @@ class Sketch:
             return
         self.prefix.append((raw, a, y[self.v]))
         if len(self.prefix) == 64:
-            self.drop = independent([w for w, _, _ in self.prefix])
+            self.drop = self.select([w for w, _, _ in self.prefix])
             if self.drop is not None:
                 self.trail.clear()
                 self.pages.clear()
