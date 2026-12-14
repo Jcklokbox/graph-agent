@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:06 UTC
+## Current decision · 14 December, 20:10 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -158,7 +158,7 @@ survived; it was not a simulation of complete machine loss.
 
 ## P23 · independent transfer challenge
 
-20:06 UTC. [P21–22](combine.md) raw tapes: owner Library
+20:02 UTC. [P21–22](combine.md) raw tapes: owner Library
 `graph-agent-transfer-evidence-09.zip`, 1923876 bytes, SHA-256
 `8e14e55a702321bb244c18793f38eeae538ad89c3317a25a485202004645aa92`.
 
@@ -245,3 +245,43 @@ checked`, cap 600 s. If prepared but unable to combine, ask whether
 an address can borrow a **relation**, rather than past prices,
 and expose the loss on an observationally identical prefix where
 the other rule wins.
+
+### P24 · the preparation prediction failed · 20:09 UTC
+
+TwoBills paid for the prerequisite: 878 collected, 46 more bought
+correctly but missed, 47 wrong, 53 waited. Brook/March 85.2/86.3%
+tail collection. Yet **direct** same/opposed collapsed to 30.9/31.3%
+and 27.7/34.4%. First 16/16 aligned vs **0/16** conflict; 15 followed
+the display, one waited. Cold collection 65.6/3.1 and 57.0/3.9%,
+net +2.29 and +0.20 cents. Late 32.0 and 37.5%. Against the supplied
+notebook −1.32 [−3.70,+1.04] cents cold. No stage passed. Omitting
+the next visit forecast collected 881 on the training tail but still
+≤36% on every direct slice. Same 64 overlapping paid histories
+(138,240 steps). 128 lives + eight repeats, wall 4.58 s, CPU 25.03 s.
+A constant extra bill cannot change the ranking of a direct pair,
+but halving payment differences also weakens a prequential contrast.
+This is **a candidate** explanation, not a mechanism proof.
+
+### P25 · transfer a temporal question or a conditional command?
+
+[One small ledger](induct.py) at each raw address. Compare orders
+using **actual immediate bills**; compare action prices over the
+last 128 consecutive payment pairs for that address. No Weave
+forecast or previous-action condition here. DirectOrder never asks
+a different address. Induct borrows the strongest supported
+two-sided ranking if the prevalent sign here already agrees with
+that donor and all actions have local support on that side. Only a
+rare sign can borrow and only until the proposed action is bought
+under it. ReuseQuestion sees the same donor question but not which
+new action to try. Dictate applies any strongest proposal regardless
+of local support; it can overwrite the payoff-collecting move itself.
+
+**Exposed fixture**. Predict Induct passes all three behavioral stages
+in the independent protocol and beats DirectOrder and ReuseQuestion by
+at least four first conflict completions each. Any miss blocks that
+interpretation; check actual directed choices, not merely counts.
+No superiority claim (the supplied notebook failed preparation).
+Even a pass would be a convention about extrapolation, exposed to
+a counterworld that rewards the current display only for reservations.
+New maps and an opposite world are necessary before advancing.
+`transfer.study import checked`, cap 600 s.

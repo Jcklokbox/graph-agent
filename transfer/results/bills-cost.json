@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "notebook": 0.013375492418981496,
+      "twobills": 0.108835973046875,
+      "twoimmediate": 0.1012077086082176,
+      "weave": 0.10484390328414354
+    },
+    "cap_s": 600,
+    "elapsed_s": 4.2915336420010135,
+    "end": "2026-12-14T20:08:40.029135+00:00",
+    "generated_steps": 293760,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "notebook": 0.013375492418981496,
+          "twobills": 0.108835973046875,
+          "twoimmediate": 0.1012077086082176,
+          "weave": 0.10484390328414354
+        },
+        "elapsed_s": 3.9527791020009317,
+        "end": "2026-12-14T20:08:39.686961+00:00",
+        "generated_steps": 276480,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 276480,
+        "revision": "8f173c2f2c361fc3faca2c95fcc16319f1a238c0",
+        "start": "2026-12-14T20:08:35.734194+00:00",
+        "study": "bills",
+        "summary_sha256": "2775e48952a2c04c077f4d543485c00f58d3105e12e11afd5e6117a53d1e92bf"
+      },
+      {
+        "approx_ms_per_step": {
+          "notebook": 0.01248853587962963,
+          "twobills": 0.09976881851851852,
+          "twoimmediate": 0.09639189560185187,
+          "weave": 0.09691460277777776
+        },
+        "elapsed_s": 0.33875454000008176,
+        "end": "2026-12-14T20:08:40.029135+00:00",
+        "generated_steps": 17280,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 8,
+        "repriced_steps": 276480,
+        "revision": "8f173c2f2c361fc3faca2c95fcc16319f1a238c0",
+        "start": "2026-12-14T20:08:39.690401+00:00",
+        "study": "bills",
+        "summary_sha256": "2775e48952a2c04c077f4d543485c00f58d3105e12e11afd5e6117a53d1e92bf"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 8,
+    "repriced_steps": 276480,
+    "repricing_passes": 2,
+    "revision": "8f173c2f2c361fc3faca2c95fcc16319f1a238c0",
+    "stage": "bills-checked@8f173c2f2c361fc3faca2c95fcc16319f1a238c0",
+    "start": "2026-12-14T20:08:35.734194+00:00",
+    "study": "bills",
+    "summary_sha256": "2775e48952a2c04c077f4d543485c00f58d3105e12e11afd5e6117a53d1e92bf",
+    "watch_cpu_s": 25.031826,
+    "watch_wall_s": 4.576721288000044
+  }
+]
