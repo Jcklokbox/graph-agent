@@ -108,10 +108,29 @@ class Rehearsal(TestCase):
             with self.assertRaises(ValueError):
                 period.check_attempts(folder)
             watch.save(job/"end.json", {"status":"ok","code":0,"wall_s":1.0,"end_s":1.0})
-            period.check_attempts(folder)
+            tip = period.check_attempts(folder)
+            self.assertEqual(tip["number"],1)
+            period.check_attempts(folder, tip)
             job.rename(folder/"job-0002")
             with self.assertRaisesRegex(ValueError, "Missing"):
                 period.check_attempts(folder)
+            (folder/"job-0002").rename(folder/"lost")
+            with self.assertRaisesRegex(ValueError, "saved receipt"):
+                period.check_attempts(folder, tip)
+            # If it was never saved, only an external witness can know.
+            self.assertEqual(period.check_attempts(folder), period.ZERO)
+
+    def test_missing_machine_needs_explicit_reconciliation(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(period,"time",return_value=self.now):
+            folder=Path(d)/"new-clock"
+            self.p["settled"]={"number":8,"sha":"b"*64}
+            for previous in (None, 0, 7):
+                with self.assertRaisesRegex(ValueError, "reconcile externally"):
+                    period.resume(folder,self.p,self.p["until"],previous)
+            self.assertEqual(period.resume(folder,self.p,self.p["until"],8), self.p["settled"])
+            self.assertEqual(period.resume(folder,self.p,self.p["until"],None), self.p["settled"])
+            with self.assertRaisesRegex(ValueError, "reinitialize"):
+                period.resume(folder,self.p,self.p["until"],8)
 
     def test_missing_review_and_spurious_miss(self):
         with self.assertRaises(ValueError):

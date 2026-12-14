@@ -95,6 +95,11 @@ evidence. The 30-minute cue is advisory, not a dispatch gate.
    publisher. Never force or upload private traces, credentials, raw
    archives or closed tests. If the branch is unavailable, preserve the
    work privately, label the last verified tip and reconcile first.
+   Between jobs run `python -B -m ops.period checkpoint` and include
+   the updated manifest with the scientific receipt. This binds the
+   prefix of known attempts (including failures), not the raw data,
+   exposed ideas or outcomes. Read back the live commit. A missing
+   *unsaved* suffix still requires an outside witness.
 3. For registered studies use a **trusted foreground module** from the
    verified commit: `python -B -m ops.period run --until UTC_FROM_OWNER
    --stage NAME --seconds CAP -- transfer.MODULE ARGS`. It checks the
@@ -103,6 +108,11 @@ evidence. The 30-minute cue is advisory, not a dispatch gate.
    The module can write atomic receipts under `GA_OUTPUT`; the launch
    log is local in `.run/<period-id>`. Keep the logical outcome separate
    from its execution cost. A zero exit or hash alone proves no claim.
+   On a new machine the command refuses to create a clock silently.
+   Only after reconciling active attempts, spend and the actual
+   deadline with an outside source, add `--after N` before the module;
+   N is the period's settled number (0 for a genuinely new period).
+   This is a deliberate assertion, not a way to prove a negative.
    This is not a sandbox, an automatic scheduler or an automatic push.
 4. Only public, exposed or newly generated open studies here. A missing
    exposure record after rollback never grants freshness. No independent

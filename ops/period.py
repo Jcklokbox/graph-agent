@@ -149,9 +149,15 @@ def inspect(p, check_remote):
     return head, dirty
 
 
-def check_attempts(folder):
+ZERO = {"number": 0, "sha": "0"*64}
+
+
+def check_attempts(folder, sealed=ZERO):
     """Check execution records independently of the scientific outputs."""
     plan = watch.read(folder / "plan.json")
+    prior = folder / "after.json"
+    tip = watch.read(prior) if prior.exists() else ZERO
+    found = tip == sealed
     for n, place in enumerate(sorted(folder.glob("job-*")), 1):
         if place.name != f"job-{n:04d}":
             raise ValueError("Missing earlier attempt")
@@ -163,9 +169,36 @@ def check_attempts(folder):
             raise ValueError("Unresolved earlier attempt")
         if abs(end["end_s"] - request["start_s"] - end["wall_s"]) > 1e-6 or end["wall_s"] < 0:
             raise ValueError("Impossible timing")
+        tip = dict(number=tip["number"]+1, sha=watch.digest([tip, request, end]))
+        found |= tip == sealed
+    if not found:
+        raise ValueError("Local attempts do not extend the saved receipt; reconcile before dispatch")
+    return tip
 
 
-def launch(p, head, until, stage, seconds, command):
+def checkpoint(p):
+    """Call only between jobs; the manifest must still be committed and read back."""
+    folder = ROOT / ".run" / p["id"]
+    p["settled"] = check_attempts(folder, p.get("settled", ZERO))
+    tmp = MANIFEST.with_suffix(".tmp")
+    tmp.write_text(json.dumps(p, indent=2)+"\n")
+    tmp.replace(MANIFEST)
+    print("Local only; include ops/period.json in the next verified checkpoint:", p["settled"])
+
+
+def resume(folder, p, until, after):
+    sealed = p.get("settled", ZERO)
+    if not folder.exists():
+        if after != sealed["number"]:
+            raise ValueError("No machine clock: reconcile externally; only then use --after with last settled number")
+        watch.begin(folder, budget(p, until, time()), None)
+        watch.save(folder / "after.json", sealed)
+    elif after is not None:
+        raise ValueError("Machine clock exists; never reinitialize it")
+    return check_attempts(folder, sealed)
+
+
+def launch(p, head, until, stage, seconds, command, after=None):
     """Only for trusted Python studies. Snapshot protects against edits elsewhere."""
     budget(p, until, time())
     if not re.fullmatch("[a-z][a-z0-9-]{0,60}", stage) or seconds <= 0:
@@ -177,9 +210,7 @@ def launch(p, head, until, stage, seconds, command):
     if git("show", f"{head}:ops/period.json") != MANIFEST.read_text().strip():
         raise ValueError("Manifest drift")
     folder = ROOT / ".run" / p["id"]
-    if not folder.exists():
-        watch.begin(folder, budget(p, until, time()), None)
-    check_attempts(folder)
+    resume(folder, p, until, after)
     with tempfile.TemporaryDirectory(prefix="ga-study-") as target:
         raw = subprocess.check_output(["git", "-C", ROOT, "archive", head])
         with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
@@ -201,7 +232,9 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     view = sub.add_parser("status")
     view.add_argument("--remote", action="store_true", help="read the live repository, not a local tracking ref")
+    sub.add_parser("checkpoint", help="bind the known receipt prefix in the local manifest before saving")
     run = sub.add_parser("run")
+    run.add_argument("--after", type=int, help="first launch on this machine only; confirm outside this checkout")
     run.add_argument("--until", required=True, help="authoritative deadline from outside the checkout")
     run.add_argument("--stage", required=True)
     run.add_argument("--seconds", type=int, required=True)
@@ -209,14 +242,18 @@ def main():
     a = cli.parse_args()
     try:
         p = json.loads(MANIFEST.read_bytes())
-        head, dirty = inspect(p, a.action == "run" or a.remote)
+        head, dirty = inspect(p, a.action == "run" or getattr(a,"remote",False))
         if a.action == "run":
             if dirty:
                 raise ValueError("Save the intended changes before dispatch")
-            return launch(p, head, a.until, a.stage, a.seconds, a.command)
+            return launch(p, head, a.until, a.stage, a.seconds, a.command, a.after)
+        if a.action == "checkpoint":
+            checkpoint(p)
+            return 0
+        print("Last saved execution prefix in this checkout:", p.get("settled", ZERO))
         if (ROOT / ".run" / p["id"]).exists():
             watch.status(ROOT / ".run" / p["id"])
-            check_attempts(ROOT / ".run" / p["id"])
+            print("Local:", check_attempts(ROOT / ".run" / p["id"], p.get("settled", ZERO)))
         else:
             print("No clock on this machine; prior work is not erased")
         if p["state"] == "closed":

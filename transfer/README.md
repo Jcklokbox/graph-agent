@@ -194,3 +194,62 @@ Run `transfer.study screen make` (cap 720 s) then `screen sample`
 (cap 300 s); new source lock, original calendar namespace. Same estimand
 and probes as P1, interventions only for combined. Repeat earlier claims
 at their own pinned commit, not this revised instrumentation.
+
+### Cold handoff · 17:03 UTC
+
+An uninvolved reader started from the branch name and 6b0aa93 without
+our session history. Clone 16.5 s, live-tip check 17.1 s, Python setup
+7.2 s, 13 checks. A clean replay at 9994c48 reproduced all 192 P1 cells,
+payments and evidence digest in 145 s (about 846 CPU s, including 232 s of
+probes); it recovered the same refusal, next comparison and constraints.
+Total audit 4 min 41 s, not time charged to this branch's local clock.
+The reader was assigned a specific public branch and a concrete audit;
+this does not test discovery from the default branch alone.
+
+A machine without the lab clock could previously start a replacement
+without acknowledging a potentially missing attempt. The caller must
+now acknowledge the saved number on first launch. A saved chain also
+detects a vanished final receipt from a surviving local clock. A rollback
+to *unsaved* time remains unknowable from that machine. See the [launch
+contract](../docs/AUTONOMY.md#open-research-on-this-branch).
+
+### P2 decision · keep the distinction, challenge the machinery
+
+[Screen](results/screen.json) · [cost](results/screen-cost.json) ·
+source `b7077fb1ef035b7450ea9f1c618593f935eef445`. The point targets
+passed on spent examples. Neither a qualification nor a new population.
+
+| Hold (%) | Compress | Marginal | Combined | Context (P1) | Notebook (P1) |
+|---|---:|---:|---:|---:|---:|
+| still | 85.57 | 85.57 | 85.57 | 85.57 | 83.37 |
+| free | 88.11 | 87.51 | 85.25 | 45.35 | 44.08 |
+| here | 44.27 | **88.03** | 85.57 | 76.25 | **89.19** |
+| joint | 43.59 | 43.59 | **86.43** | 47.02 | 44.37 |
+
+Marginal vs compress on "here": +43.76 pp [38.03,49.49]; combined vs
+marginal on "joint": +42.84 [37.74,47.94]. Descriptive ±2 stratified
+SE, **six** calendar units. In "joint", combined earned 50.92 vs 49.39
+for marginal, completed 7/12 chains vs 0, yet used the improved command
+on 71.36% vs 73.23%. Across reed/clay/dune, mean combined joint hold
+for early and destination bills respectively: 92.4/92.8, 87.2/84.7,
+72.6/88.9. Cost about 2.88 vs 1.43 ms per paid tick (simulation and
+in-generation checks included; intervention time removed). It lost
+2.46 pp on "here" to marginal, including 66.6 vs 77.4 on dune/destination.
+This isn't a universal replacement.
+
+Three paired probes per case: in "free", combined did not change action
+for a bit-only intervention, got both right 32/36; "here" 29/36;
+"joint" 26/36 vs 9/36 for Context. In "joint" 33/36 quoted a joint rule
+using the cue, but seven of those still missed one or both answers.
+For example, reed/0/early at zero-based visit 55, bit 0 then 1: the
+three **separately paid histories** produced (1,1), (0,1), (1,0) in free,
+here, joint. At visit 117 the joint choice was (0,0), wrong on the
+first side despite citing the same split. Holding an appropriate
+representation does not force the right exploration or value estimate.
+
+Next: make a **cheap table** with the same opportunity to discover
+return keys and combined readings but no graph of commands and
+destinations. It could explain the entire result. Test before expanding
+the expensive controller. Then stress different sensor codes, reward
+timing, misleading channels and altered roles without task hints, while
+preserving related skills. No default-policy recommendation.
