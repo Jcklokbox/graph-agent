@@ -172,7 +172,9 @@ the optional review explicitly; do not multiply roles. Repeated
 misses restrict expensive claims, not ordinary inquiry. No major
 qualification without a separate check. [Trial evidence](../ops/TRIAL.md).
 
-**Interrupted tail on the same host.** If the last request has no
+**Interrupted tail on the same host.** Settlement is permitted
+during the closure reserve, not at or past the original deadline. A
+new run is not permitted during that reserve. If the last request has no
 end, stop. Check the actual writer, original boot, live branch and
 external coordinator. Preserve the original times, quota and exposures.
 Only after an outside record confirms reconciliation, use

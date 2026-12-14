@@ -122,6 +122,9 @@ class Parcel(Grove):
                     absent=100*(delay==len(choices)-self.cut),seen=len(correct),
                     conflict=100*fmean(correct))
 
+    def probe_state(self,last):
+        return self.available(last)
+
     def external(self,name,roster,saved=None):
         actor=None if saved is not None else roster[name](6,self.k,self.v,self.seed)
         actions,bills,fees,rates=[],[],[],[]
@@ -166,9 +169,9 @@ class Parcel(Grove):
             bills.append(receipt)
             fees.append(y)
             x=self.frame(self.inputs[t+1],y)
-            if t+1 in self.inspect and self.available(last) not in inspected:
+            if t+1 in self.inspect and self.probe_state(last) not in inspected:
                 j=self.inspect[t+1]
-                inspected.add(self.available(last))
+                inspected.add(self.probe_state(last))
                 if saved is None:
                     start=process_time()
                     probes.append([j,[self.fork(actor,j,y,pair) for pair in product(range(2),repeat=2)]])

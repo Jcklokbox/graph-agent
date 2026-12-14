@@ -119,3 +119,23 @@ duplicate plan, score or agent report. The [contract](../docs/AUTONOMY.md)
 defines the next handoff. Reconsider timed review at each closure.
 Preserve the old contract in history if optional machinery has to
 go; keep authority, deadline and recovery regardless.
+
+### A second cold read at 2bb4b80
+
+A different reader, no prior conversation and no private tapes,
+followed the remote branch and the actual opening and recovery
+constraints. About 2 min 15 s, 30 public files fetched, including
+13 Python files read selectively. They reconstructed the **late**
+Release gap of −13.01, not the whole post-switch gap of −13.35:
+12.19 cents lost to additional preparation and 0.82 to the other
+wrong commands. That uses the 70 and 90 cent penalties in this
+world. They did not independently verify the paired interval or
+the low-income diagnosis from tapes.
+
+They also found that reconciliation had been blocked in the final
+reserve along with new launches. Split those checks. Settlement is
+allowed until the original deadline, dispatch still stops earlier.
+The archive pointer now distinguishes the historical anchor from
+current decisions. For new important comparisons save the paired
+open calendar **aggregates** needed to check the interval without
+raw purchases. This is not proof of blind outside validation.

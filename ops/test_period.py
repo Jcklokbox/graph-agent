@@ -30,6 +30,17 @@ class Rehearsal(TestCase):
             with self.assertRaises(ValueError):
                 period.budget({**self.p, "reserve_seconds":value}, self.p["until"], self.now)
 
+    def test_reserve_allows_reconciliation_but_not_new_work(self):
+        end = period.utc(self.p["until"])
+        for now in (end-self.p["reserve_seconds"], end-1):
+            self.assertEqual(period.time_left(self.p, self.p["until"], now), end-now)
+            with self.assertRaisesRegex(ValueError, "reserve"):
+                period.budget(self.p, self.p["until"], now)
+        with self.assertRaisesRegex(ValueError, "expired"):
+            period.time_left(self.p, self.p["until"], end)
+        with self.assertRaises(ValueError):
+            period.time_left(self.p, "2026-12-15T05:31:00Z", end-1)
+
     def test_missing_exposure_or_closed_record(self):
         for k, v in (("exposure", None), ("exposure", "unknown"), ("state", "closed")):
             with self.assertRaises(ValueError):

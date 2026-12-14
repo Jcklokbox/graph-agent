@@ -2,8 +2,8 @@
 
 This recovery branch imports the research sources (not the original local
 Git history) on top of `e79d3f2b7fa5059840c8089a6fb5a20ace7890f6`.
-No default-controller change. For the last decision and limitations, see
-[Context](../context/README.md) and [State](../STATE.md). Revisit, Journey,
+No default-controller change. For the live decision and limits read
+[State](../STATE.md). [Context](../context/README.md) is historical. Revisit, Journey,
 Occasion, Context and the Field Panel are research only. T4 has not been
 opened. All prior comparisons, including files labelled holdout or blind,
 are **spent** synthetic experiments, not new evidence. The test scripts use

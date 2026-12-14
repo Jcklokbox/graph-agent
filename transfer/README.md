@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 20:44 UTC
+## Where to resume · 14 December, 20:48 UTC
 
 **No general winner.** The reading that predicts payment need not
 be the reading at which an action was chosen. Nor is it a free
-license to share every lesson. Next: P33, the role of a paid command. Then test whether one actor,
+license to share every lesson. P33 improved both switches; static Live failed. Next: P34, the rival role of physical identity. Then test whether one actor,
 without a scenario switch, can keep both the prepared action and
 the right scope for transfer. Compare with simple clocks, the former
 Context, and especially the strongest small notebook on each claim.
@@ -41,6 +41,21 @@ Check dependencies in the study record, in particular for Field.
 The external evidence packs are indexed in the corresponding notes.
 [Historical archives](../docs/RECOVERY.md) are separate. Replay
 does not reset exposure, permissions or time. [Launch contract](../docs/AUTONOMY.md#open-research-on-this-branch).
+
+For selected recent reports, verify public per-calendar means
+without obtaining tapes. For example:
+
+```sh
+python -B -S -m transfer.matched transfer/results/rotate.json --compare sustain stamp
+```
+
+The `-matched.json` companion contains only means over each calendar's
+matched tasks, in the area and calendar order of the hashed summary
+receipt. This reproduces the arithmetic and pairing implied by the
+report. It does not independently rerun the generator. For a new
+open result, use `--from-open DIRECTORY --fields METRIC ...` against
+its already collected public summary before sharing selected fields.
+Do not publish closed cases, tapes or private paths.
 
 ### Review A · early
 
@@ -101,3 +116,71 @@ or motivate a new contrast. A different prediction is that **the
 same raw command**, not the same role, affects future availability;
 require that control before endorsing any useful role mechanism.
 `transfer.study crown checked`, 1,200 s cap.
+
+### P33 · both changes improved, but static Live fails · 20:48 UTC
+
+| Method | Live | Free | Onset | Release | Full sets on Onset, of 48 |
+|---|---:|---:|---:|---:|---:|
+| Stamp | 55.59 | 93.67 | 46.87 | 90.54 | 4 |
+| Hold | 57.71 | 93.85 | 46.46 | 77.19 | 4 |
+| Crown | 55.14 | 93.60 | 51.93 | 93.13 | 24 |
+| Ordinal | 55.61 | 93.75 | 52.02 | 93.67 | 26 |
+| CrownHold | 58.27 | 94.51 | 53.07 | 72.67 | 35 |
+| OrdinalHold | 58.69 | 94.79 | 52.55 | 73.22 | 33 |
+| SingleCrown | 42.17 | 93.46 | 42.38 | 94.24 | 3 |
+
+Post-phase target price in cents. Crown improved Onset by **5.06
+[4.54,5.59]** and Release by **2.60 [1.30,3.90]** vs Stamp. First
+32: +0.85 and +7.75. Late Onset 54.67 vs 49.22. Gain over the
+simpler SingleCrown +9.55 on Onset but −1.11 on Release. Yet **Live
+lost 2.57 [1.85,3.29]** to Hold. Reject universal promotion. Holding
+the role estimates made Release worse still. Do not choose another
+ranking. Role use 100% on last 64 queries in all laws. Unrelated
+shops unchanged vs Stamp, whole life 54.35 vs 54.27 expected,
+54.28 vs 54.22 received. Not a broad gain.
+
+384 overlapping histories matched over 1,065,024 steps. 1,344 lives,
+84 repeats, 2,016 paired prefixes, 134.38 s wall / 800.95 CPU s.
+Crown ~0.149 vs Stamp ~0.145 ms per paid tick, excluding scorer
+probes but not bookkeeping. [Record](results/crown.json).
+
+## P34 · identity or role?
+
+[Stock](stock.py): a fresh purchase test of the *reason* for
+sharing. Continue the two cue orders, delayed bills, command and
+word permutations and three meters. No store, command, price or
+timing labels. In Shared both harvests deplete one resource. In
+Raw a different physical command gives the next harvest time to
+ripen. Split starts Shared and switches to Raw halfway. Merge the
+reverse. Each world played from birth. Paired sensory histories
+must match until an actual bill changes. Count missed opportunities
+to obtain information rather than throwing them out.
+
+The informative situation: the last purchase was a harvest but
+today's cue calls for the other one. In Shared restore, in Raw
+collect. This is the stationary long-run choice under independent
+equiprobable cues. Write d for the continuation value difference
+between a restored and a harvested starting state. If the chance of
+depletion is p = 1 or 1/2, d = p(95−25−d), so **35 or 23⅓**.
+In either case 45 < 25+d < 95. A fourth command pays only 5
+and cannot offer better readiness than restoration. No promise of
+optimality at the finite horizon. Near the end, replay from before
+the first cue with all four pairs of earlier/later signals, at the
+first opportunity after each physical predecessor in the last 32
+visits. Require both earlier harvest states and the restored state
+in a full set. Report absences as misses. The `switched` probe
+asks only about the informative other harvest, after **each** of the
+two possible previous harvests.
+
+Same weights as Rotation, 24 calendars × two tasks per law. Compare
+Crown to Stamp without selecting from fresh outcomes. Keep both
+held variants and SingleCrown. Predict that collapsing the two main
+commands masks their different effects on the next visit: Crown
+loses ≥5 cents in post-Raw and Split against Stamp and misses ≥8
+more switched probes on each. On Shared or Merge a positive effect
+of ≥1 cent in the reverse direction would show a genuine tension.
+Check opposite cues explicitly, not only average earnings. No
+qualification if losses exceed two cents vs Stamp on any post
+phase or either early switch. Reject another compression if the
+failure is in the cue, missing interventions, or a cheap one-step
+table already ties. `transfer.study stock checked`, cap 1,200 s.

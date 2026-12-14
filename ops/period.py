@@ -69,12 +69,19 @@ def check_draw(block, ticket):
         raise ValueError("Incorrect review status")
 
 
-def budget(p, until, now):
+def time_left(p, until, now):
     if p["state"] != "active" or p["exposure"] != "open-only" or until != p["until"]:
         raise ValueError("Stop: closed, changed deadline or missing open-only permission")
     if any(type(p[k]) is not int or p[k] < 1 for k in ("reserve_seconds", "save_seconds")) or now < utc(p["start"]):
         raise ValueError("Invalid clock, reserve or checkpoint interval")
-    left = utc(until) - p["reserve_seconds"] - now
+    left = utc(until) - now
+    if left <= 0:
+        raise ValueError("The external mandate has expired")
+    return left
+
+
+def budget(p, until, now):
+    left = time_left(p, until, now) - p["reserve_seconds"]
     if left <= 0:
         raise ValueError("Closure reserve or deadline reached; no new run")
     return left
@@ -304,7 +311,7 @@ def main():
         if a.action == "reconcile":
             if dirty:
                 raise ValueError("Save the intended changes before reconciliation")
-            budget(p,a.until,time())
+            time_left(p,a.until,time())
             reconcile(ROOT / ".run" / p["id"], p.get("settled",ZERO), a.start, a.witness)
             return 0
         if a.action == "run":
@@ -329,7 +336,11 @@ def main():
         if p["state"] == "closed":
             print("Closed period. New work requires a new external mandate.")
             return 0
-        print(f"Dispatch remaining by wall clock: {budget(p, p['until'], time()):.0f}s (subject to mandate)")
+        left = time_left(p, p["until"], time()) - p["reserve_seconds"]
+        if left <= 0:
+            print("Closure reserve: no new run. Reconcile outstanding attempts before expiry.")
+        else:
+            print(f"Dispatch remaining by wall clock: {left:.0f}s (subject to mandate)")
     except (OSError, KeyError, ValueError, TypeError, subprocess.SubprocessError) as err:
         cli.error(str(err))
 

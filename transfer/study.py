@@ -30,6 +30,7 @@ from transfer.reply import Loan, Reply, LocalReply, LastReply
 from transfer.branches import Branches, verify_branches, LAWS as BRANCH_LAWS, FIELDS as BRANCH_FIELDS
 from transfer.vow import Vow, PrivateVow, LastVow, Neighborhood
 from transfer.crown import Crown,Ordinal,CrownHold,OrdinalHold,SingleCrown
+from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
@@ -161,7 +162,10 @@ ROTATE=dict(PRESS,namespace="combine:open:rotation-1",domain="rotation",
             fields=ROTAFIELDS,tasks=("first","last"),laws=ROTALAWS)
 METHODS.update(crown=Crown,ordinal=Ordinal,crownhold=CrownHold,ordinalhold=OrdinalHold,singlecrown=SingleCrown)
 CROWN=dict(ROTATE,methods=("stamp","sustain","crown","ordinal","crownhold","ordinalhold","singlecrown"))
+STOCK=dict(ROTATE,namespace="combine:open:stock-1",domain="stock",laws=STKLAWS,fields=STKFIELDS,
+           methods=("stamp","sustain","crown","crownhold","singlecrown"))
 PLANS = {
+    "stock":STOCK,
     "crown":CROWN,
     "rotate":ROTATE,
     "press":PRESS,
@@ -187,6 +191,7 @@ WORLDS = {
     "branches":Branches,
     "swap":Swap,
     "reservation":Challenge,
+    "stock":Stock,
     "rotation":Rotation,
     "parcel":Parcel,
     "grove":Grove,
@@ -393,7 +398,7 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="swap":
         result["pairs"] = verify_swap(root,plan,key)
-    if plan.get("domain") in ("grove","parcel","rotation"):
+    if plan.get("domain") in ("grove","parcel","rotation","stock"):
         result["pairs"] = verify_grove(root,plan,key)
     if plan.get("domain")=="gate":
         result["pairs"] = verify_gate(root,plan,key)
