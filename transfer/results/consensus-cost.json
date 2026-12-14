@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "allrows": 0.6795408173675538,
+      "cautious": 0.6604164817047119,
+      "somerows": 0.6787236367645262
+    },
+    "cap_s": 1200,
+    "elapsed_s": 85.34845295299965,
+    "end": "2026-12-14T23:03:34.249944+00:00",
+    "generated_steps": 638976,
+    "made": 144,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.6795408173675538,
+          "cautious": 0.6604164817047119,
+          "somerows": 0.6787236367645262
+        },
+        "elapsed_s": 77.65225532900149,
+        "end": "2026-12-14T23:03:26.546979+00:00",
+        "generated_steps": 589824,
+        "made": 144,
+        "mode": "make",
+        "probe_cpu_s": 50.828172956,
+        "repeated": 0,
+        "repriced_steps": 589824,
+        "revision": "d7225104a0c7745f9468b7cab4aaced7c334cf83",
+        "start": "2026-12-14T23:02:08.894741+00:00",
+        "study": "consensus",
+        "summary_sha256": "55bb1026e297f6c8be0e53544b9a9aed4649ab224124c2694e7b6423f280dd9e"
+      },
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.6431526243896484,
+          "cautious": 0.6478257287597656,
+          "somerows": 0.6570704243774415
+        },
+        "elapsed_s": 7.6961976239981595,
+        "end": "2026-12-14T23:03:34.249944+00:00",
+        "generated_steps": 49152,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 4.0972935040000005,
+        "repeated": 12,
+        "repriced_steps": 589824,
+        "revision": "d7225104a0c7745f9468b7cab4aaced7c334cf83",
+        "start": "2026-12-14T23:03:26.553764+00:00",
+        "study": "consensus",
+        "summary_sha256": "55bb1026e297f6c8be0e53544b9a9aed4649ab224124c2694e7b6423f280dd9e"
+      }
+    ],
+    "probe_cpu_s": 54.92546646,
+    "repeated": 12,
+    "repriced_steps": 589824,
+    "repricing_passes": 2,
+    "revision": "d7225104a0c7745f9468b7cab4aaced7c334cf83",
+    "stage": "consensus-checked@d7225104a0c7745f9468b7cab4aaced7c334cf83",
+    "start": "2026-12-14T23:02:08.894741+00:00",
+    "study": "consensus",
+    "summary_sha256": "55bb1026e297f6c8be0e53544b9a9aed4649ab224124c2694e7b6423f280dd9e",
+    "watch_cpu_s": 492.376265,
+    "watch_wall_s": 85.6351022020026
+  }
+]

@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:00 UTC
+## Where to resume · 14 December, 23:04 UTC
 
-P59: 2/7 and 54.95 expected vs Context 6/7 and 67.66. No replacement.
-P60–62: recover determinate predictions on the same long histories.
-Then address short-life response without routing by task.
+P60 restores the two late purchase rates. The less conservative
+rule is slightly better on this exposed study. P61: test the same
+rule on noisy physical gates, P62 on mixed contexts.
 
 ### Evidence by question
 
@@ -206,3 +206,22 @@ about monetary estimates or revised actions later.
   if over budget (1,200 s each). No claim of independent selection
   or superiority to signed formulas from this exposed comparison.
   Do not start a fourth narrow search to repair a missed threshold.
+
+### P60 · acknowledging an unknown is not the same as refusing · 23:04 UTC
+
+[Consensus](results/consensus.json): 144 lives, 589,824 actions,
+12 repeats, 72 verified pairs; all 48 Cautious tapes matched.
+AllRows keeps 13/24 full lawful sets (19/24 first) vs zero in
+Trick (7/24 first). Warranted purchases 76.27% / 76.87%;
+refusals 78.03% / 77.09%; late 81.45% / 80.83%. Saves .861
+[.581,1.142] / .823 [.630,1.017] per joint contact vs Cautious.
+These **point estimates** clear .7; the lower endpoints do not.
+Lifetime gains .067 / .059; vs Horizon −.014 / −.021. AllRows
+.680 ms. Next four on Trick still save 28.79 cents vs Forecast;
+second purchase permanent/temporary unchanged at 4.92 / 3.17.
+
+The weaker rule is **better here**: 80.03 / 80.13% warranted
+purchases, less joint loss by .202 / .207, lifetime income
+higher by .018 / .016. Evidence for a benefit of predicting
+through an incomplete address, not for the strict rule's necessity.
+The next two exposed controls are as frozen above.
