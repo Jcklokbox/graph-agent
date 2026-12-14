@@ -34,6 +34,7 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
+from transfer.current import Current,Resident,PersistentLoan,Adjacent,CurrentRaw
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
 from transfer.stamp import Stamp, NoSlip, NoEarly
 from transfer.parcel import Parcel, LAWS as PARCEL_LAWS, FIELDS as PARCEL_FIELDS
@@ -164,7 +165,10 @@ METHODS.update(crown=Crown,ordinal=Ordinal,crownhold=CrownHold,ordinalhold=Ordin
 CROWN=dict(ROTATE,methods=("stamp","sustain","crown","ordinal","crownhold","ordinalhold","singlecrown"))
 STOCK=dict(ROTATE,namespace="combine:open:stock-1",domain="stock",laws=STKLAWS,fields=STKFIELDS,
            methods=("stamp","sustain","crown","crownhold","singlecrown"))
+METHODS.update(current=Current,resident=Resident,loanonly=PersistentLoan,adjacent=Adjacent,currentraw=CurrentRaw)
+CURRENT=dict(SWAP,methods=("context","lastvow","resident","loanonly","current"))
 PLANS = {
+    "current":CURRENT,
     "stock":STOCK,
     "crown":CROWN,
     "rotate":ROTATE,

@@ -247,3 +247,7 @@ without deleting the marker or guessing a period.
 [Summary](results/rotate.json) · [cost](results/rotate-cost.json).
 768 lives, 2,130,048 steps, 48 action repeats, 1,152 paired-history
 checks. 86.12 s wall and 512.92 CPU s.
+
+Private P31–32 open tapes: owner Library
+`graph-agent-transfer-evidence-13.zip`, 2,621,350 bytes, SHA-256
+`f4486e524aba2631d8e5cf81379e63b48143f5ce8f3bf98cd5c43241a48f3edd`.

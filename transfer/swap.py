@@ -75,11 +75,14 @@ class Swap(Challenge):
         actor=None if saved is not None else roster[name](6,self.k,self.vi,self._seed)
         world=_World(self.actual)
         actions,payments=[],[]
+        decisions=[]
         x=self.frame(world.start(),world)
         for step in range(self._turns):
             a=saved[0][step] if saved is not None else actor.step(x)
             if type(a) is not int or not 0<=a<self.k:
                 raise ValueError("Bad action")
+            if hasattr(actor,'resolution'):
+                decisions.append(actor.resolution)
             actions.append(a)
             x=self.frame(world.step(self.commands[a]),world)
             payments.append(x[self.vi])
@@ -100,7 +103,21 @@ class Swap(Challenge):
                      switch_claim=int(clash[0].collected),second_claim=int(clash[1].collected),
                      back_eight=fmean(o.collected for o in clash[-8:]),lag=lag,unseen=int(lag==n),
                      wrong_after=fmean(not o.correct for o in clash[1:9]))
-        return dict(tapes=tape,score=score,extra={},probes=[])
+        info={}
+        if decisions:
+            if len(decisions)!=self._turns:
+                raise ValueError("One decision per payment")
+            next_two=[v for v,t in enumerate(self._trials)
+                      if t.deferred and t.echo!=t.target][:2]
+            for k,j in zip(("first","second"),next_two,strict=True):
+                step=sum(3+len(u.transit) for u in self._trials[:j])+len(self._trials[j].transit)+1
+                v=decisions[step]
+                for reason in ("ordinary","order","borrow","paid","retracted"):
+                    info[k+"_"+reason]=int(v.basis==reason)
+                info[k+"_change"]=int(v.action!=v.otherwise)
+            info["new_actions"]=sum(v.action!=v.otherwise for v in decisions)
+            info["used_orders"]=sum(v.basis=="order" for v in decisions)
+        return dict(tapes=tape,score=score,extra=info,probes=[])
 
 
 def verify_swap(root,plan,key):

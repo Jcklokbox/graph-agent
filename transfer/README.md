@@ -9,13 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 20:48 UTC
+## Where to resume · 14 December, 20:52 UTC
 
 **No general winner.** The reading that predicts payment need not
 be the reading at which an action was chosen. Nor is it a free
-license to share every lesson. P33 improved both switches; static Live failed. Next: P34, the rival role of physical identity. Then test whether one actor,
-without a scenario switch, can keep both the prepared action and
-the right scope for transfer. Compare with simple clocks, the former
+license to share every lesson. P33 improved both switches but P34
+erased a physical distinction. Next: P35, one continuous learner.
+Compare with simple clocks, the former
 Context, and especially the strongest small notebook on each claim.
 Do not tune the exposed scores or raise a qualification from them.
 
@@ -31,6 +31,7 @@ Do not tune the exposed scores or raise a qualification from them.
 | [P23–26](issuance.md) | The outside challenge caught missing preparation. 31/32 first transfers on Recall vs 1/32 on Display. First choice alone cannot distinguish them. |
 | [P28, P30](unlearning.md) | One paid contradiction travelled: 30/32 next vs 1. A common successor localized it in mixed shops; uniform Display lost five sets. Shared receipts abolished the gain. |
 | [P27, P29, P31–32](delivery.md) | A different recurring word can carry the bill. Better immediate quotes alone failed. Holding both reads improved Live but broke adaptation on Release. |
+| [P33–34](roleshare.md) | A common role helps after adding a restoration requirement. Both new raw-stock conditions: zero complete sets. Keep physical identity. |
 
 [Cost and source receipts](results/) pin CPython 3.11.18 and the
 revision for each open study. Replay in a clean separate directory at
@@ -66,121 +67,42 @@ Real transport question. No change of charge. [Trial](../ops/TRIAL.md).
 A scientific choice and a deferral. Same next study, different later
 control. [Timing, interruptions and retention](../ops/TRIAL.md).
 
-Private P31–32 open tapes: owner Library
-`graph-agent-transfer-evidence-13.zip`, 2,621,350 bytes, SHA-256
-`f4486e524aba2631d8e5cf81379e63b48143f5ce8f3bf98cd5c43241a48f3edd`.
+## P35 · one extension, one actual purchase
 
-## P33 · can different paid actions count as the same event?
+The aim is a single policy, not a menu specialized by world. Take
+Context as-is for sensory and route bids. On the **same** stream,
+offer a better address for a purchase with prequential evidence
+of an order. Where there is no winning order and existing motion
+odds exceed 9:1, allow one new conditional instruction from an
+already successful donor. The resident's most frequent side must
+support the same command, against local experience with **every**
+alternative. Charge it for both physical bills. The first visit
+to the new side can overturn the answer elsewhere (last non-tie).
+Once tried, use locally paid pair prices. No mode names or supplied
+transition identities. Context's fallback and the added ledger
+learn from the **one returned action**, not two hypothetical lives.
+[Code](current.py), [synthetic checks](test_current.py).
 
-First, [count purchased evidence](pressure.py) on P32, not just
-whether a paired world's coin could differ. Give an informed grader
-the change point, valid marker and the two candidate rates. On each
-actual good harvest without restoration, multiply likelihoods under
-.95 and .45 for the actual meter. A direct grade separates them
-exactly. No outcomes from another world. Ask where the cumulative
-odds first reach 9:1 for the new price. This is a privileged reference,
-**not** the agent's certainty or an independent statistical test.
+[Price availability](credit.py) on the first 64,739 paid ticks of
+the 32 exposed Recall histories in Swap at P26 (20.48 CPU s).
+The ordinary controller already bought the evidence: motion gate
+open 32/32, no local order, matching loan with an untried sign and
+correct proposed purchase **32/32**. No alternative outcomes, no
+new chosen actions, no receipt after the separator. The extension
+may yet lose its own support when it actually steers the agent.
 
-For Hold on Release, none of these purchases in **4/48** cases.
-In 39/48 the grader already had 9:1 within 32 visits; **12** of
-those still earned less than 80 cents late. On Onset the grader
-knew by 32 in **all 48** and 47 nonetheless finished below 55.
-The median first restoration was at index 24 and first restored
-harvest at 26.5. Stamp did no better there (47 low late). Hold
-cited the right payment event throughout the last 64 and the
-literal marker on 99.9% or more. Diagnostics on the exposed result,
-0.82 CPU s, no new actor calls. A correct address is not enough.
-
-Hypothesis: two different commands can enact the **same** best
-purchase on opposite sides of a cue. Credit its effect on the next
-visit in one role table, not four weakly populated transitions.
-[Crown](crown.py) joins different current winners only when each has
-a unique observed lead. All other commands keep their own identities.
-When a map changes, reindex the last ≤128 real purchases. Keep the
-old age invitation per physical action and cue. Keep the marker
-selection and payment competition unchanged. Ordinal uses relative
-rank for all commands. Held variants omit the second discount only
-with the role address active. SingleCrown removes both predecessor
-and forecast conditional on an active role. Count active use. No
-knowledge of command names, change point, meter or target.
-
-P32 calendars and weights unchanged; use Stamp and Hold as controls.
-Primary Crown. Require ≥2 cents Onset post-phase improvement over
-Stamp with positive paired lower endpoint, ≥52 late and ≥12 full
-interventions there. Require no loss >2 cents vs Stamp on any post
-phase, either first 32 after a switch, or unrelated shops; also
-worse than Hold by at most 1.5 cents on Live. Need one cent on
-Onset vs SingleCrown to argue for a role transition. No selecting
-the best variant as primary after reading. This can only reject
-or motivate a new contrast. A different prediction is that **the
-same raw command**, not the same role, affects future availability;
-require that control before endorsing any useful role mechanism.
-`transfer.study crown checked`, 1,200 s cap.
-
-### P33 · both changes improved, but static Live fails · 20:48 UTC
-
-| Method | Live | Free | Onset | Release | Full sets on Onset, of 48 |
-|---|---:|---:|---:|---:|---:|
-| Stamp | 55.59 | 93.67 | 46.87 | 90.54 | 4 |
-| Hold | 57.71 | 93.85 | 46.46 | 77.19 | 4 |
-| Crown | 55.14 | 93.60 | 51.93 | 93.13 | 24 |
-| Ordinal | 55.61 | 93.75 | 52.02 | 93.67 | 26 |
-| CrownHold | 58.27 | 94.51 | 53.07 | 72.67 | 35 |
-| OrdinalHold | 58.69 | 94.79 | 52.55 | 73.22 | 33 |
-| SingleCrown | 42.17 | 93.46 | 42.38 | 94.24 | 3 |
-
-Post-phase target price in cents. Crown improved Onset by **5.06
-[4.54,5.59]** and Release by **2.60 [1.30,3.90]** vs Stamp. First
-32: +0.85 and +7.75. Late Onset 54.67 vs 49.22. Gain over the
-simpler SingleCrown +9.55 on Onset but −1.11 on Release. Yet **Live
-lost 2.57 [1.85,3.29]** to Hold. Reject universal promotion. Holding
-the role estimates made Release worse still. Do not choose another
-ranking. Role use 100% on last 64 queries in all laws. Unrelated
-shops unchanged vs Stamp, whole life 54.35 vs 54.27 expected,
-54.28 vs 54.22 received. Not a broad gain.
-
-384 overlapping histories matched over 1,065,024 steps. 1,344 lives,
-84 repeats, 2,016 paired prefixes, 134.38 s wall / 800.95 CPU s.
-Crown ~0.149 vs Stamp ~0.145 ms per paid tick, excluding scorer
-probes but not bookkeeping. [Record](results/crown.json).
-
-## P34 · identity or role?
-
-[Stock](stock.py): a fresh purchase test of the *reason* for
-sharing. Continue the two cue orders, delayed bills, command and
-word permutations and three meters. No store, command, price or
-timing labels. In Shared both harvests deplete one resource. In
-Raw a different physical command gives the next harvest time to
-ripen. Split starts Shared and switches to Raw halfway. Merge the
-reverse. Each world played from birth. Paired sensory histories
-must match until an actual bill changes. Count missed opportunities
-to obtain information rather than throwing them out.
-
-The informative situation: the last purchase was a harvest but
-today's cue calls for the other one. In Shared restore, in Raw
-collect. This is the stationary long-run choice under independent
-equiprobable cues. Write d for the continuation value difference
-between a restored and a harvested starting state. If the chance of
-depletion is p = 1 or 1/2, d = p(95−25−d), so **35 or 23⅓**.
-In either case 45 < 25+d < 95. A fourth command pays only 5
-and cannot offer better readiness than restoration. No promise of
-optimality at the finite horizon. Near the end, replay from before
-the first cue with all four pairs of earlier/later signals, at the
-first opportunity after each physical predecessor in the last 32
-visits. Require both earlier harvest states and the restored state
-in a full set. Report absences as misses. The `switched` probe
-asks only about the informative other harvest, after **each** of the
-two possible previous harvests.
-
-Same weights as Rotation, 24 calendars × two tasks per law. Compare
-Crown to Stamp without selecting from fresh outcomes. Keep both
-held variants and SingleCrown. Predict that collapsing the two main
-commands masks their different effects on the next visit: Crown
-loses ≥5 cents in post-Raw and Split against Stamp and misses ≥8
-more switched probes on each. On Shared or Merge a positive effect
-of ≥1 cent in the reverse direction would show a genuine tension.
-Check opposite cues explicitly, not only average earnings. No
-qualification if losses exceed two cents vs Stamp on any post
-phase or either early switch. Reject another compression if the
-failure is in the cue, missing interventions, or a cheap one-step
-table already ties. `transfer.study stock checked`, cap 1,200 s.
+Exposed comparison: Swap unchanged. Current, Resident (no borrowing),
+PersistentLoan (no answer retraction), Context, LastVow. Preserve
+all three preparation rates ≥70% **in each layout**, get ≥12/16
+on the first Recall conflict and second Display conflict in each,
+cold gain no worse than three cents below LastVow anywhere and late
+last-eight collection ≥90%. Require ≥8 more first Recall collections
+than Resident and ≥8 more second Display than PersistentLoan in
+total to support the mechanisms. Count changes to the baseline bid.
+Check unavoidable first Display loss and exact common tapes. A tie
+with LastVow is not a new skill unless the **very same** learner
+also preserves a different one in which LastVow fails. Require
+delayed restoration, a fresh within-life mixture, broader vetoes and
+measured complexity before considering a recommendation. If ineffective,
+identify missing support vs an active but wrong bid. `transfer.study
+current checked`, cap 1,800 s.
