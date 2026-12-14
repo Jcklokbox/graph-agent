@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "allrows": 0.6558525285390218,
+      "shortbook": 0.054067965235392236,
+      "together": 0.7183958697509766
+    },
+    "cap_s": 1200,
+    "elapsed_s": 64.205455790001,
+    "end": "2026-12-14T23:13:46.949789+00:00",
+    "generated_steps": 638976,
+    "made": 144,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.6558525285390218,
+          "shortbook": 0.054067965235392236,
+          "together": 0.7183958697509766
+        },
+        "elapsed_s": 56.13771567200092,
+        "end": "2026-12-14T23:13:38.877094+00:00",
+        "generated_steps": 589824,
+        "made": 144,
+        "mode": "make",
+        "probe_cpu_s": 38.24090365099998,
+        "repeated": 0,
+        "repriced_steps": 589824,
+        "revision": "1f0774bb89a8a56bb98137bd34597c15543cc2b7",
+        "start": "2026-12-14T23:12:42.739386+00:00",
+        "study": "dual",
+        "summary_sha256": "4b58b444ac295cfe09a91236ba1821bf3f19f63a0d84fa5cc6d415d568b8b7f2"
+      },
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.6860833876953124,
+          "shortbook": 0.051367139221191425,
+          "together": 0.7387992220458984
+        },
+        "elapsed_s": 8.067740118000074,
+        "end": "2026-12-14T23:13:46.949789+00:00",
+        "generated_steps": 49152,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 3.3423290710000004,
+        "repeated": 12,
+        "repriced_steps": 589824,
+        "revision": "1f0774bb89a8a56bb98137bd34597c15543cc2b7",
+        "start": "2026-12-14T23:13:38.882068+00:00",
+        "study": "dual",
+        "summary_sha256": "4b58b444ac295cfe09a91236ba1821bf3f19f63a0d84fa5cc6d415d568b8b7f2"
+      }
+    ],
+    "probe_cpu_s": 41.583232721999984,
+    "repeated": 12,
+    "repriced_steps": 589824,
+    "repricing_passes": 2,
+    "revision": "1f0774bb89a8a56bb98137bd34597c15543cc2b7",
+    "stage": "dual-checked@1f0774bb89a8a56bb98137bd34597c15543cc2b7",
+    "start": "2026-12-14T23:12:42.739386+00:00",
+    "study": "dual",
+    "summary_sha256": "4b58b444ac295cfe09a91236ba1821bf3f19f63a0d84fa5cc6d415d568b8b7f2",
+    "watch_cpu_s": 355.37142800000004,
+    "watch_wall_s": 64.54115018099765
+  }
+]

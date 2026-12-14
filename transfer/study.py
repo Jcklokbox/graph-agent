@@ -39,6 +39,8 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.repeat import Repeat,release as repeat_release
+from transfer.screened import Screened,release as screened_release
 from transfer.together import Together,ShortBook,NoNext,OldCoin,JustNow
 from transfer.closure import AllRows,SomeRows
 from transfer.forecast import Forecast,Average
@@ -238,7 +240,12 @@ METHODS.update(together=Together,shortbook=ShortBook,nonext=NoNext,oldcoin=OldCo
 RETURN=dict(YARD,methods=("context","two","allrows","shortbook","justnow","nonext","oldcoin","together"),
             meters=("justnow","nonext","oldcoin","together"))
 DUAL=dict(BARGAIN,methods=("allrows","shortbook","together"),meters=("together",))
+CONFIRM=dict(RETURN,namespace="field:open:repeat:f8d45f5e7adaf5df",areas=tuple(f"east{i}" for i in range(8)),
+             domain="repeat",methods=(*RETURN["methods"],"main"))
+GLASS=dict(RETURN,domain="screened",laws=("still","blink","rain"),
+           methods=("two","shortbook","justnow","together"),meters=("justnow","together"))
 PLANS = {
+    "confirm":CONFIRM,"glass":GLASS,
     "return":RETURN,"dual":DUAL,
     "consensus":CONSENSUS,"synapse":SYNAPSE,"stitch":STITCH,
     "breadth":BREADTH,
@@ -281,6 +288,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "repeat":Repeat, "screened":Screened,
     "bargain":Bargain,
     "mosaic":Mosaic,
     "spark":Spark,
@@ -311,7 +319,7 @@ def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
     folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
-    if plan.get("domain") == "yard":
+    if plan.get("domain") in ("yard","repeat","screened"):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
@@ -501,8 +509,8 @@ def run(study, mode, jobs, destination):
     # Cover all laws/methods, all areas and both mode assignments, not just first indices.
     selected = {(plan["areas"][a % len(plan["areas"])], plan["calendars"][a % len(plan["calendars"])],
                  plan["tasks"][a % len(plan["tasks"])]) for a in range(max(len(plan["areas"]),len(plan["tasks"])))}
-    if plan.get("domain")=="yard" and plan["tasks"]==("field",):
-        selected = {("set",j,"field") for j in (0,5,10)}
+    if plan.get("domain") in ("yard","repeat","screened") and plan["tasks"]==("field",):
+        selected = {(a,j,"field") for a in plan["areas"] for j in (0,5,10)}
     tasks = [(study,mode,root,key,c,c[:3] in selected) for c in cases]
     rows, hashes, bills = {}, [], []
     with ProcessPoolExecutor(jobs) as pool:
@@ -524,6 +532,10 @@ def run(study, mode, jobs, destination):
                   steps=sum(x["steps"] for x in bills), **tally(plan,rows))
     if plan.get("domain")=="yard" and plan["tasks"]==("field",):
         result["release"] = full_release(root,plan,key)
+    if plan.get("domain")=="repeat":
+        result["pooled"]=repeat_release(root,plan,key)
+    if plan.get("domain")=="screened":
+        result["screens"]=screened_release(root,plan,key)
     if plan.get("domain") in ("shelves","cross"):
         result["pairs"] = verify_pairs(root,plan,key)
     if plan.get("domain")=="branches":

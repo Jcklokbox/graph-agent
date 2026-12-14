@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:11 UTC
+## Where to resume · 14 December, 23:14 UTC
 
-P63 Together and short notebook 7/7 exposed; −1.97 expected vs
-Context fails the guard. P64 fixed long-life comparison, then
-independent open replication and sensitivity to sensory changes.
+P64 preserved long behavior with the short quote nearly absent.
+P65: eight new open cohorts, P66: old tasks with anonymous added
+ports. Do not assume the single 7/7 survives.
 
 ### Evidence by question
 
@@ -331,3 +331,61 @@ P59–62. Verified private evidence: `graph-agent-transfer-evidence-27.zip`
 (818,134 bytes), SHA-256
 `5bcc4882400a6a72f0f5b6956b252e17403514f7a4d7634e88c0ba3c1bdc4c06`.
 See [recovery](../docs/RECOVERY.md).
+
+### P64 · both behaviors coexist but don't need each other · 23:14 UTC
+
+[Dual](results/dual.json) 144 lives, 589,824 actions, 12 repeats;
+all 48 P60 AllRows tapes matched. Together 13/24 complete lawful
+sets, none opposite. Buy 76.36% / 76.94%, decline 77.65 / 77.20%;
+late 80.96 / 80.83%. Expected 61.27 on both vs ShortBook 49.98;
+<.001 absolute / +.008 vs AllRows, intervals span zero. .718
+vs .656 vs .054 ms/step for Together / AllRows / ShortBook.
+
+39/48 full Together tapes match AllRows. The fast quote entered
+only 13 and 57 times out of 98,304, with no marker, own command
+or delayed bill involvement. Conditional variation against
+slow-only .0037% / .0126%. P64 passes; one implementation kept
+the long behavior at little cost. The large discrepancy in use
+between P63 and P64 could be driven by the recurrence of exact
+raw words rather than the true difference between the tasks.
+
+## P65–66 · repeat before drawing conclusions
+
+Freeze both readouts. No controller changes, same binary decisions,
+same chosen payment, and no contact with closed cases.
+
+**P65.** Exactly reproduce P63 on **eight fresh open cohorts** of
+12 bundles each, including all paired nulls and static lives.
+No cherry-picking: namespace `field:open:repeat:` + the first
+16 hex digits of the P63 public summary SHA-256, followed by
+`:east0` through `:east7`. Every P63 method and the product
+implementation for scale. Do not pool away failed cohorts. Report
+the [official seven-check decision](../field_panel/metrics.py) for
+each, and show the [same thresholds over all 96](repeat.py) as
+a separate diagnostic. This is an exposed generator with new
+draws; neither an independent benchmark design nor blind evidence.
+
+A repeatable seven passes would require 7/7 on at least 6/8
+cohorts and all seven pooled thresholds. Check the P63 cash guard
+(≤1 expected cent behind Context), show gaps vs ShortBook and
+TwoStep and report individual rates even if the conjunction fails.
+To claim a benefit of pricing the next visit given our previous
+command, compare resource to NoNext: ≥20 points late on live and retain ≥70% on null **and**
+during acquisition. No unique causal attribution to Together if
+the simpler notebook matches it. If the score doesn't survive,
+do not pursue that single number. Verify every charge and replay
+3 bundles per cohort. `confirm checked`, 1,200 seconds.
+
+**P66.** Return to the original exposed Field worlds. [Permute
+and invert](screened.py) all positions, append nine inputs, all
+constant / one blinking independently / nine independent flickers
+from birth. Fixed total of twelve unknown binary signs like
+Bargain, no change to any payoff, horizon or hidden state rule.
+Check that the simple TwoStep tapes exactly reproduce under a
+one-to-one constant expansion. Same original seeds. Predict
+Together and ShortBook will both lose on wide changes: less than
+one third active local quotes for Together, ≥4 cents expected
+loss vs the static expansion, last-visit gap behavior under 65%.
+Want ≤1.5 loss and ≤1 skill lost when only one signal blinks.
+Inspect all the conditions; if the static expansion fails too,
+do not blame blinking alone. `glass checked`, 600 seconds.
