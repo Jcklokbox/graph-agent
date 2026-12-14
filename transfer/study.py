@@ -39,6 +39,7 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.form import Formed,Lean,Address,Matched,Hard,FlatKey
 from transfer.repeat import Repeat,release as repeat_release
 from transfer.screened import Screened,release as screened_release
 from transfer.together import Together,ShortBook,NoNext,OldCoin,JustNow
@@ -244,7 +245,13 @@ CONFIRM=dict(RETURN,namespace="field:open:repeat:f8d45f5e7adaf5df",areas=tuple(f
              domain="repeat",methods=(*RETURN["methods"],"main"))
 GLASS=dict(RETURN,domain="screened",laws=("still","blink","rain"),
            methods=("two","shortbook","justnow","together"),meters=("justnow","together"))
+METHODS.update(formed=Formed,lean=Lean,address=Address,matched=Matched,hardkey=Hard,empty=FlatKey)
+KEYS=("together","matched","address","hardkey","empty","formed")
+SHAPE=dict(GLASS,methods=(*KEYS,"lean"),meters=KEYS)
+PROJECT=dict(CONFIRM,methods=("context","shortbook",*KEYS,"lean"),meters=KEYS)
+SPAN=dict(DUAL,methods=("together","formed","empty","lean"),meters=("together","formed","empty"))
 PLANS = {
+    "shape":SHAPE,"project":PROJECT,"span":SPAN,
     "confirm":CONFIRM,"glass":GLASS,
     "return":RETURN,"dual":DUAL,
     "consensus":CONSENSUS,"synapse":SYNAPSE,"stitch":STITCH,

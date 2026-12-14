@@ -17,6 +17,7 @@ def metered(world,name,cls):
             self.usage["tv_fast"]+=.5*abs(self.used-self.fast_mean)
             self.usage["both"]+=bool(self.slow_mean and self.fast_mean)
             self.usage["disagree"]+=self.slow_mean*self.fast_mean<0
+            self.usage["grouped"]+=getattr(self.book,"subset",None) is not None
             return a
     row=world.external(name,{name:Audit})
     life=sum(bills,Counter())
@@ -25,5 +26,5 @@ def metered(world,name,cls):
         raise ValueError("Missing or duplicated real decision")
     if life["disagree"]>life["both"]:
         raise ValueError("Unpaired bids")
-    row["extra"].update({k:life[k] for k in (*reasons,"tv_slow","tv_fast","both","disagree")})
+    row["extra"].update({k:life[k] for k in (*reasons,"tv_slow","tv_fast","both","disagree","grouped")})
     return row

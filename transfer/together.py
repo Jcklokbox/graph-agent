@@ -13,8 +13,10 @@ from transfer.returnbook import ReturnBook
 
 class ShortBook:
     """Matched small rival without the slow accounts."""
+    book_type=ReturnBook
+
     def __init__(self,n_inputs,n_actions,value_index,seed=0):
-        self.book=ReturnBook(n_inputs-1,n_actions)
+        self.book=self.book_type(n_inputs-1,n_actions)
         self.v=value_index
         self.rng=Random(seed)
         self.pending=None
@@ -36,9 +38,11 @@ class Together(AllRows):
     endpoint=True
     local_bonus=.96
 
+    book_type=ReturnBook
+
     def __init__(self,n_inputs,n_actions,value_index,seed=0):
         super().__init__(n_inputs,n_actions,value_index,seed)
-        self.book=ReturnBook(self.d,n_actions)
+        self.book=self.book_type(self.d,n_actions)
         self.book.history=self.fast_history
         self.book.future=self.future
         self.book.endpoint=self.endpoint

@@ -129,14 +129,21 @@ class ReturnBook:
             values.append((p,sqrt(disagreement+self.age**2*missed)))
         return tuple(x[0] for x in values),tuple(sum(x) for x in values)
 
+    def identity(self,word):
+        return word
+
+    def views(self,site,word):
+        return (self.root,site.direct,
+                *(r[int(x>0)] for x,r in zip(word,self.singles,strict=True)))
+
     def quote(self,word):
         if self.pending is not None:
             raise ValueError("Pay for the previous offer")
-        site,prev,marks,n=self.settle(word)
-        self.rows=(self.root,site.direct,
-                   *(r[int(x>0)] for x,r in zip(word,self.singles,strict=True)))
+        key=self.identity(word)
+        site,prev,marks,n=self.settle(key)
+        self.rows=self.views(site,word)
         rates,regular=self.ordinary_bid()
-        self.pending=(site,word,prev,marks,rates)
+        self.pending=(site,key,prev,marks,rates)
         # Even two prior opportunities can support an early recheck.
         # Do not transfer across new words without a paid advantage
         # over a command-blind forecast.

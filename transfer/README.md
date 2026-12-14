@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:18 UTC
+## Where to resume · 14 December, 23:24 UTC
 
-No 7/7 among eight repeats. Four reliable skills; less income
-than Context. Test only the predeclared display change now,
-then isolate selective transfer versus stale history.
+P66 falls from seven passes to two after a single blinking bit.
+P67–69: separate early prices from the grouping of return visits;
+measure whether either change harms the long interactions.
 
 ### Evidence by question
 
@@ -412,3 +412,78 @@ falling 65.50 → 56.25 on null. This fails the two-sided scope
 of the claim. Don't optimize a decimal boundary. Determine what
 the observed choices say about when to **stop** using memory.
 First run the frozen display-only change P66.
+
+### P66 · one more bit breaks the seven · 23:22 UTC
+
+[Glass](results/glass.json) 144 bundles / 276,480 actions,
+36 repeats. All twelve TwoStep constant-expansion tapes matched
+the old records. With nine constant extra bits Together 7/7,
+65.67 expected. **Change just one constant to a fresh independent
+coin**: 2/7, 62.74 (−2.93 [−4.04,−1.83]). All nine: 2/7, 59.44
+(−6.24 [−7.22,−5.25]). Gap 97.9 → 51.0 → 45.3%; cue remains
+92.9–94.8%. Active short quote 94.58 → 85.75 → 32.94%. On
+rain no prior-command, marker or return quote enters even once.
+Even one flicker defeats the guard. Not merely an off switch:
+85.75% activation can still reference the wrong visit.
+
+The short-only book shows a similar loss. No return/history
+account retains four checks with one flicker but misses route,
+gap and resource on all three. TwoStep falls from 4 to 0/7, −12.16
+expected cents with nine extra flickers. A discovery about shared
+identity must be tested on the costly useful bits, too.
+
+## P67–69 · which bits deserve separate visits?
+
+Two different costs point to a practical next decision. In P66,
+a changed irrelevant reading changes the address of the last visit.
+But in the broad P65 repeat the **passed** cue task accounts for
+more than half the expected gap to Context: −5.34 live and −5.03
+null, equally weighted among 15 lives. Resource, despite failing,
+contributes +1.42 / +.57 overall (including the common first part)
+but loses 3.84 per hundred late decision sites on the null.
+[Reproduce](field_slices.py): with PYTHONPATH=development,
+`python -B -S -m transfer.field_slices DIR/confirm`, optionally
+`--compare together nonext`. Direct reading only, 1.41 CPU s.
+Improving early use of a **useful** sign and ignoring a different,
+**useless** sign are separate demands. Do not solve the second by
+deleting the first, or by recognizing a panel.
+
+[Change two things](form.py) and cross them. First, compare the
+price of choosing in agreement vs disagreement with each raw sign.
+Let this forecast compete directly with the previous immediate
+accounts, rather than assume a mirror. Based on the older Revisit
+relational representation, this may learn from both sides sooner.
+Second, try a smaller key ONLY for return addresses. A sign that
+is very predictable from its bias or tendency to switch may help
+identify places (more than a third of bits saved vs a fair coin,
+plus an address charge). Also retain weaker signs with support
+on their own or jointly with that anchor. Recompute from up to
+64 prior observations every eight steps. Without an anchor keep
+the raw address. All signs still enter immediate estimates,
+long-delay accounts and physical predictions. This is a structural
+prior, not proof that a coordinate is irrelevant to payment.
+
+Formed uses both changes. Matched omits aliasing. Address omits
+agreement. HardKey omits the weaker conditions; Empty uses a
+single address for every visit. Lean omits the entire slow book
+and keeps both short changes. Keep Together as the same-history
+baseline. Freeze all three open comparisons. Check the matched
+baseline tapes before interpretation. Stop on broken evidence
+or budget; complete all three even after an ordinary failure.
+
+* P67 `shape checked`, 600 s. Same P66 screens. Need Formed to
+  gain ≥3 expected cents on rain vs Together, ≥1.5 on blink, lose
+  ≤1 on still and exceed 75% live on each of cue, route and gap
+  in every display. No claim if a simpler account does as well.
+* P68 `project checked`, 900 s. All eight P65 cohorts, spent.
+  Seek ≥.4 expected overall gain vs Together, ≥2 on the live
+  **and** null cue from existing paid prices, and ≤1 cost vs
+  Context. Disclose acquisition, live and null on resource, swap
+  and silent; a marked loss (>5 points from Together on any one)
+  vetoes an unqualified improvement. No optimization of 7/7.
+* P69 `span checked`, 1,200 s. Does this retention of structure
+  corrupt the P64 long life? Repeat with Formed, Together, Empty
+  and Lean. Need ≥10 lawful first sets, purchases and refusals
+  ≥68%, late ≥76%, ≤.2 expected cost vs Together on each law,
+  .0015 CPU seconds or less per paid command. Measure actual use,
+  not just the availability of an extra rule.

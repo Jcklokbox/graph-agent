@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "justnow": 0.29599868505497684,
+      "shortbook": 0.10332162407407411,
+      "together": 0.3374241208912035,
+      "two": 0.01334776378761576
+    },
+    "cap_s": 600,
+    "elapsed_s": 12.7114468999971,
+    "end": "2026-12-14T23:20:20.426351+00:00",
+    "generated_steps": 345600,
+    "made": 144,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "justnow": 0.29599868505497684,
+          "shortbook": 0.10332162407407411,
+          "together": 0.3374241208912035,
+          "two": 0.01334776378761576
+        },
+        "elapsed_s": 9.73060065199752,
+        "end": "2026-12-14T23:20:17.439319+00:00",
+        "generated_steps": 276480,
+        "made": 144,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 276480,
+        "revision": "df490c01dc9c7d45f17ac4f554ffa3959340fa12",
+        "start": "2026-12-14T23:20:07.708769+00:00",
+        "study": "glass",
+        "summary_sha256": "9300e9692054ca8743bcacd4e31898002eeb154844dfa207ee5272883fdbac7d"
+      },
+      {
+        "approx_ms_per_step": {
+          "justnow": 0.2662501785300926,
+          "shortbook": 0.09225640839120368,
+          "together": 0.3023498065972222,
+          "two": 0.01225460787037036
+        },
+        "elapsed_s": 2.9808462479995796,
+        "end": "2026-12-14T23:20:20.426351+00:00",
+        "generated_steps": 69120,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 36,
+        "repriced_steps": 276480,
+        "revision": "df490c01dc9c7d45f17ac4f554ffa3959340fa12",
+        "start": "2026-12-14T23:20:17.445761+00:00",
+        "study": "glass",
+        "summary_sha256": "9300e9692054ca8743bcacd4e31898002eeb154844dfa207ee5272883fdbac7d"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 36,
+    "repriced_steps": 276480,
+    "repricing_passes": 2,
+    "revision": "df490c01dc9c7d45f17ac4f554ffa3959340fa12",
+    "stage": "glass-checked@df490c01dc9c7d45f17ac4f554ffa3959340fa12",
+    "start": "2026-12-14T23:20:07.708769+00:00",
+    "study": "glass",
+    "summary_sha256": "9300e9692054ca8743bcacd4e31898002eeb154844dfa207ee5272883fdbac7d",
+    "watch_cpu_s": 67.007939,
+    "watch_wall_s": 13.060975123997196
+  }
+]
