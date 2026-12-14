@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:22 UTC
+## Current decision · 14 December, 20:25 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -248,3 +248,67 @@ choice, without accepting new evidence, compare six choices:
   and cannot show that learning without exploration would work.
   `transfer.auditparcel` reads the P27 folder, not a new test.
   Cap 300 s. Escalate only on a distinction with a concrete next use.
+
+### P29 · answer at 20:25 UTC
+
+Using [the same 96 paid states and all switches](results/dissection.json)
+as P27 (277,716 paid and 4,568 extra probe calls, wall 15.41 s CPU
+59.45 s): actual 57/96 full sets. Quiet **50**, greedy **0**,
+true current price with estimated future **94**, same with age **95**,
+estimated price with true next best **81**. On First Now: 11 → 10,
+0, 23, 24, 17 respectively. Quiet repaired 10 branch choices but
+broke 12. Accurate immediate prices with the age term repaired all
+32 and broke zero in First Now. Greedy without age obtained every
+available set on every law, but **zero** depleted sets. Forecast is
+needed, but removing exploration right now is not the leading repair.
+Investigate a better **pooled estimate of the current charge** at
+sparsely sampled transitions, not a change to the evaluation action.
+Informed alternatives never entered training. A wrong price can
+matter even if precisely the correct receipt was selected.
+
+## P30 · which bad news can travel?
+
+[P28 vote provenance](veto.py) at the first actual Recall conflict on
+the 32 reply histories. Reproduced the first 64,771 choices across
+these histories (7.50 CPU s). 12/32 blocked an available offer, 19/32
+accepted correctly, one no offer. In **the 12** there were 750 earlier
+votes from neutral travel and 91 from direct purchases, none from an
+unseen sign. Even a tiny numerical difference on random incidental
+future bills can vote. This is not evidence about the first untried
+combination.
+
+Freeze [Vow](vow.py): only the first visit to that side of the
+question at the receiving address can vote, previous agreement
+required as in Induct. PrivateVow keeps the vote only here. LastVow
+uses the last vote. Neighborhood shares only with addresses with
+at least one common successor word in actual experience, and sums
+their separate balances. Induct and Reply unchanged. Two studies,
+both required because the weakness of global voting can exist even
+if the first result is good:
+
+1. On the exposed P26 fixture repeat P28's behavioral criteria for
+   Vow, vs PrivateVow rather than LocalReply. In both layouts require
+   12/16 second Display, eight above PrivateVow, cold ≥25 cents and
+   ≥5 above Induct, late ≥90%. Preserve first Recall within one and
+   cold within two cents. Prefer LastVow when equivalent as before.
+2. [Two anonymous shops](branches.py), fresh open layouts: each
+   inventory has its own raw addresses, not a visible ID. Both ask
+   the same question and use the same two action identities. 16
+   calendars (8 drift, 8 buzz). Earlier direct disagreements and
+   deferred alignments. Deferred law per shop R = remember or D =
+   current display; all four combinations. First contradictions in
+   order A, B, opposite side A, opposite side B. After each shop has
+   paid for its own evidence, count BOTH next collections under those
+   opposite addresses. Keep the diagnostic with disjoint receipt
+   vocabularies (private), and its control where **all receipt words
+   are shared** (public). Both are synthetic open data. Predict
+   Neighborhood wins ≥10/16 paired sets on each mixed private law
+   and ≥4 more than Vow on average across those two, ≤2 lost on
+   either uniform law. The advantage should fall below four under
+   shared receipts. Also show preparation and gain, not just count;
+   a failure of preparation (<70% per layout) disqualifies transfer.
+   Check all identical observable prefixes; no claim true general
+   groups are inferable if no distinction is supplied.
+
+`transfer.study vow checked` (600 s), then `transfer.study branches
+checked` (1,200 s). No tuning or advancing on a partial result.

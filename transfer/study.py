@@ -27,6 +27,8 @@ from transfer.parts import CurrentMarker, LocalPast, BeforeReading
 from transfer.challenge import BASELINES, PLANNING, Challenge
 from transfer.twobills import TwoBills, TwoImmediate
 from transfer.reply import Loan, Reply, LocalReply, LastReply
+from transfer.branches import Branches, verify_branches, LAWS as BRANCH_LAWS, FIELDS as BRANCH_FIELDS
+from transfer.vow import Vow, PrivateVow, LastVow, Neighborhood
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
 from transfer.stamp import Stamp, NoSlip, NoEarly
@@ -146,7 +148,12 @@ PARCEL=dict(GROVE,namespace="combine:open:parcel-1",domain="parcel",tasks=("exch
             methods=("weave","noslip","noearly","stamp","induct","dictate","context"))
 METHODS.update(loan=Loan,reply=Reply,localreply=LocalReply,lastreply=LastReply)
 REPLY=dict(SWAP,methods=("induct","dictate","loan","localreply","reply","lastreply"))
+METHODS.update(vow=Vow,lastvow=LastVow,privatevow=PrivateVow,neighborhood=Neighborhood)
+VOW=dict(SWAP,methods=("induct","reply","vow","lastvow","privatevow","neighborhood"))
+BRANCHES=dict(VOW,namespace="branch:transfer:two-1",calendars=tuple(range(8)),domain="branches",
+              tasks=("private","public"),laws=BRANCH_LAWS,fields=BRANCH_FIELDS)
 PLANS = {
+    "vow":VOW,"branches":BRANCHES,
     "reply":REPLY,
     "parcel":PARCEL,
     "swap":SWAP,
@@ -165,6 +172,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "branches":Branches,
     "swap":Swap,
     "reservation":Challenge,
     "parcel":Parcel,
@@ -368,6 +376,8 @@ def run(study, mode, jobs, destination):
         result["release"] = full_release(root,plan,key)
     if plan.get("domain") in ("shelves","cross"):
         result["pairs"] = verify_pairs(root,plan,key)
+    if plan.get("domain")=="branches":
+        result["pairs"] = verify_branches(root,plan,key)
     if plan.get("domain")=="swap":
         result["pairs"] = verify_swap(root,plan,key)
     if plan.get("domain") in ("grove","parcel"):
