@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 18:46 UTC
+## Current decision · 14 December, 18:49 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -133,3 +133,46 @@ address, and the vocabulary is not independent of the fitted prefix.
   Do not tune the fee here. `transfer.study shelves checked`,
   cap 1,200 s. The sample covers every role and learner on one
   schedule/calendar per area in the study's standard rotation.
+
+### P11 decision · 18:49:31 UTC
+
+The **simpler notebook** passes the conflict screen. [Results](results/shelves.json),
+[cost](results/shelves-cost.json), immutable version
+`d1853643daad7aef1cf55cc6b3795526c38e11be`. 469,176 paid ticks across
+432 lives; 34,788 regenerated; 216 cross-role pairs agreed in their
+actions through the first different bill. The 402 (one) and 406
+(two) late conflicts occur on identical schedules across the two
+roles and every controller, not independent observations. Equal
+weight to areas and calendars, not each conflict.
+
+| Policy | Recent, one | Recent, two | Own, one | Own, two | Mean | Paid/100 | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Context | 66.00 | 57.75 | 63.21 | 79.34 | 66.58 | 51.71 | 1.094 |
+| MutualFresh | 98.07 | 48.98 | 11.20 | 46.52 | 51.19 | **53.31** | .106 |
+| Bridge | 92.96 | 50.33 | 33.88 | 51.43 | 57.15 | 52.66 | 1.974 |
+| Raw race | 50.82 | 58.43 | 83.07 | 91.33 | 70.91 | 51.93 | .212 |
+| Paired race | 89.46 | 89.23 | 41.16 | 45.25 | 66.28 | 52.12 | .054 |
+| Mixed race | 83.21 | 85.43 | 80.89 | 90.32 | **84.96** | 52.88 | .256 |
+
+First five columns of numbers: % right when the latest globally and
+latest for this source call for **different** paid choices. Mixed
+agreement accuracy 83.76/85.90/81.59/87.80%. Grand conflict lead
+over Context +18.39 pp [14.31,22.46], over Raw +14.05 [10.58,17.52].
+The point rule cleared +15 vs prior controllers; these 18 matched
+units do **not** pin the former gap above 15. Income includes
+learning and all unrelated steps. MutualFresh earned more despite
+making the wrong choice in 88.80% of own-one conflicts (it got
+91.73% of its agreements right). Mixed was slower than MutualFresh,
+and fast only on these small alphabets. The early accuracy of Mixed
+was just 58.82% vs 68.88% for MutualFresh. No broad superiority.
+
+[Privileged check](readrace.py) on the same paid histories:
+handing the diagnostic the correct past distinction before the
+actual query gives ≥97.92% late conflict accuracy in each area
+and role. That is **not** a competing policy. The matching
+contrast was actually selected on just 34.35% of late recent-one
+queries, 74.00/71.96/82.26% in the other three cells. An intervening
+event can serve as a proxy for the first color in a fixed schedule.
+Do not assume retrieval of the intended relationship from scores
+or labels. Next: two colors × two colors × two final tags in
+copies of one prior state; stop before payment.

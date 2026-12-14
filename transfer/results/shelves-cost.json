@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "bridge": 1.9735262883011913,
+      "context": 1.094091760537623,
+      "mixed": 0.25638046869405073,
+      "mutualfresh": 0.10593573777431073,
+      "race": 0.21187819099442426,
+      "wide": 0.05381285618190179
+    },
+    "cap_s": 1200,
+    "elapsed_s": 54.395543296999676,
+    "end": "2026-12-14T18:48:50.778911+00:00",
+    "generated_steps": 503964,
+    "made": 432,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "bridge": 1.9735262883011913,
+          "context": 1.094091760537623,
+          "mixed": 0.25638046869405073,
+          "mutualfresh": 0.10593573777431073,
+          "race": 0.21187819099442426,
+          "wide": 0.05381285618190179
+        },
+        "elapsed_s": 50.01819433399942,
+        "end": "2026-12-14T18:48:46.398678+00:00",
+        "generated_steps": 469176,
+        "made": 432,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 469176,
+        "revision": "d1853643daad7aef1cf55cc6b3795526c38e11be",
+        "start": "2026-12-14T18:47:56.380500+00:00",
+        "study": "shelves",
+        "summary_sha256": "f217656b0b8c10548bd728158d2866885223d1901a45db657cbc104ebf980eb2"
+      },
+      {
+        "approx_ms_per_step": {
+          "bridge": 1.8133502221455675,
+          "context": 0.9922927937219731,
+          "mixed": 0.24667890393239048,
+          "mutualfresh": 0.1079321055536392,
+          "race": 0.1880230189720593,
+          "wide": 0.05355446636771306
+        },
+        "elapsed_s": 4.377348963000259,
+        "end": "2026-12-14T18:48:50.778911+00:00",
+        "generated_steps": 34788,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 36,
+        "repriced_steps": 469176,
+        "revision": "d1853643daad7aef1cf55cc6b3795526c38e11be",
+        "start": "2026-12-14T18:48:46.401586+00:00",
+        "study": "shelves",
+        "summary_sha256": "f217656b0b8c10548bd728158d2866885223d1901a45db657cbc104ebf980eb2"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 36,
+    "repriced_steps": 469176,
+    "repricing_passes": 2,
+    "revision": "d1853643daad7aef1cf55cc6b3795526c38e11be",
+    "stage": "shelves-checked@d1853643daad7aef1cf55cc6b3795526c38e11be",
+    "start": "2026-12-14T18:47:56.380500+00:00",
+    "study": "shelves",
+    "summary_sha256": "f217656b0b8c10548bd728158d2866885223d1901a45db657cbc104ebf980eb2",
+    "watch_cpu_s": 311.917543,
+    "watch_wall_s": 54.631825464999565
+  }
+]
