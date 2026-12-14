@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:55 UTC
+## Where to resume · 14 December, 22:58 UTC
 
-P57 retained 6/8 plain, 5/8 mixed lawful sets, 0 opposite, and
-recovered much earlier after the contradiction. P56 still failed.
-Next: P58 unchanged, previously frozen on the old noise contrast.
+P57 passed, P56 failed late and P58 lost the noisy case entirely
+(5/8 → 0 full lawful sets). First check the short open Field
+panel independently, then test the physical inference failure.
 
 ### Evidence by question
 
@@ -490,3 +490,47 @@ Trick 78.12% / 82.81% vs OneTable 32.81 / 32.81; late all ≥88%,
 each single offer ≥86%. Lifetime differences vs OneTable tiny
 (−.004 to +.024 cents). This passes the exposed P57 conditions
 but does not repair P56. Cautious cost .658 ms/step.
+
+### P58 · a small income change hides a major failure · 22:58 UTC
+
+[Relight](results/relight.json): 128 lives, 524,288 actions, 32
+sample repeats, 64 law pairs and 64 clean/noisy pairs. All 32
+Counted tapes matched. Without malfunctions Cautious retains
+5/8 full lawful tables, 0/8 opposite (only 2/8 first correct);
+late 89.24 / 89.43%, first eight 89.06 / 78.12%. **At 2% gate
+malfunctions all three unified learners fail**: zero full tables
+on either law, only 5 vs 3 first correct, late 50.45 and 49.03%.
+Counted retains 5/8 lawful tables and 88.91% late there but also
+fails late exceptions (50.24%). Expected loss vs Counted never
+worse than .155 cents on average by task/law. .378 vs .245 ms.
+The unified learner passed P57 only. Before considering any claim
+of generality, check the separate short-life panel and inspect
+which physical signatures it lost to missing inputs and to noise.
+
+## P59 · old broad check before another claim
+
+Halfway assessment: most of these examples are long binary lives
+with two delayed offers. An agent that can only handle those is not
+a general replacement. How much has our new *single* learner actually
+retained from the old panel of short unspecified tasks?
+
+Use the full exposed [Field Panel 1.0](yard.py), 12 bundles,
+seven live tasks, each paired null plus one static control. Retain
+the original acquisition, live, null, contrast and adjusted
+significance criteria. All 128 real steps of each life. Verify
+every Context and TwoStep tape from the earlier panel. Compare
+the two-delay book, its previous lower-exploration control, the
+signed repair, and the three unified unsigned-table approaches
+just tried. None receives a panel name, task, horizon, return
+label or control. No tuning. This is a regression screen, not
+a contest for best open example.
+
+Charge failures as well as successes. A viable research
+replacement for Context would preserve each of its six passes
+and expected pay within one cent. A deficit of even three vs
+the elementary two-step notebook is a strong negative signal.
+Identify the timing bottleneck before considering another
+method. If it fails, continue only if the same implementable
+change could plausibly keep both the recent *and* old behaviors;
+do not select a controller by recognizing the task.
+`transfer.study breadth checked`, 600 s.

@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cautious": 0.3783252163162232,
+      "counted": 0.24501297743988035,
+      "footnote": 0.3769844274978638,
+      "menu": 0.360402245552063
+    },
+    "cap_s": 1200,
+    "elapsed_s": 50.27654985099798,
+    "end": "2026-12-14T22:57:54.757277+00:00",
+    "generated_steps": 655360,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.3783252163162232,
+          "counted": 0.24501297743988035,
+          "footnote": 0.3769844274978638,
+          "menu": 0.360402245552063
+        },
+        "elapsed_s": 38.389416734000406,
+        "end": "2026-12-14T22:57:42.864694+00:00",
+        "generated_steps": 524288,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 32.259921701999986,
+        "repeated": 0,
+        "repriced_steps": 524288,
+        "revision": "9b7fc8e574012048037c34ddb36915e52bd2011b",
+        "start": "2026-12-14T22:57:04.475236+00:00",
+        "study": "relight",
+        "summary_sha256": "f88c956c176f6017031b515cab9faced91bc39b99ecd4ddad8f18019a32a9d2a"
+      },
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.37501081588745105,
+          "counted": 0.23758834317016597,
+          "footnote": 0.3733624549560546,
+          "menu": 0.35594619671630856
+        },
+        "elapsed_s": 11.887133116997575,
+        "end": "2026-12-14T22:57:54.757277+00:00",
+        "generated_steps": 131072,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 7.532546871000001,
+        "repeated": 32,
+        "repriced_steps": 524288,
+        "revision": "9b7fc8e574012048037c34ddb36915e52bd2011b",
+        "start": "2026-12-14T22:57:42.870163+00:00",
+        "study": "relight",
+        "summary_sha256": "f88c956c176f6017031b515cab9faced91bc39b99ecd4ddad8f18019a32a9d2a"
+      }
+    ],
+    "probe_cpu_s": 39.79246857299999,
+    "repeated": 32,
+    "repriced_steps": 524288,
+    "repricing_passes": 2,
+    "revision": "9b7fc8e574012048037c34ddb36915e52bd2011b",
+    "stage": "relight-checked@9b7fc8e574012048037c34ddb36915e52bd2011b",
+    "start": "2026-12-14T22:57:04.475236+00:00",
+    "study": "relight",
+    "summary_sha256": "f88c956c176f6017031b515cab9faced91bc39b99ecd4ddad8f18019a32a9d2a",
+    "watch_cpu_s": 270.807818,
+    "watch_wall_s": 50.56565435799712
+  }
+]

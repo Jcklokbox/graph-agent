@@ -227,7 +227,9 @@ METHODS.update(menu=Menu,footnote=Footnote,cautious=Cautious)
 RETHINK=dict(BARGAIN,methods=("revise","menu","footnote","cautious"))
 RETELL=dict(MOSAIC,methods=("onetable","menu","footnote","cautious"))
 RELIGHT=dict(SPARK,methods=("counted","menu","footnote","cautious"))
+BREADTH=dict(YARD,methods=("context","two","two_lags","margin","revise","menu","footnote","cautious"))
 PLANS = {
+    "breadth":BREADTH,
     "rethink":RETHINK,"retell":RETELL,"relight":RELIGHT,
     "repair":REPAIR,
     "mosaicfix":MOSAICFIX,
