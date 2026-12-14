@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:14 UTC
+## Where to resume · 14 December, 22:17 UTC
 
-P46 confirmed. P47 stopped in optional reporting, not in
-admission. Repeat unchanged registered policies as riskretry
-then close the cost record before running P48 on the same source.
+Conserving expensive bids improved Pulse, but not the first
+reversed bills. Reject the alert. Next P48, unchanged source
+and all exploration controls on the old first conjunction.
 
 ### Evidence by question
 
@@ -153,3 +153,30 @@ regression test. No policy or gate change. Same registration,
 new output name `riskretry` to avoid mixing attempts. Save each
 result before the next launch; the verified collector expects
 the most recent run, not an older receipt.
+
+### P47 · conserve expensive moves, reject the alarm · 22:17 UTC
+
+[Completed repeat](results/riskretry.json), 192 lives, 786,432 paid
+commands. 24 repeated in the action sample, distinct from the 24
+complete rows from the interruption which also matched the full
+rerun byte-for-byte after excluding only the run key. Every old
+two-lag record matched, and unchanged Reconciled repeated all 32
+of those complete tapes. The additional physical model did not
+cause the gain here.
+
+Expected | Apart Hold | Apart Flip | Mixed Hold | Mixed Flip
+---|---:|---:|---:|---:
+Original | 59.32 | 58.44 | 59.31 | 58.48
+Greedy | 59.65 | 58.52 | 59.03 | 57.73
+Frugal | 60.03 | 59.58 | 60.27 | 59.54
+Margin | 60.63 | 59.72 | 60.95 | 59.95
+Alarm | 60.54 | 59.70 | 60.70 | 60.07
+
+The primary Alarm income and late checks pass. But its first
+512 weak Flip scores 48.18 and 48.23, only +1.24/+2.34 vs Margin.
+Alarm retired prices even when nothing changed: four and eight
+times in Hold. Reject the alert. Margin alone gains 1.28–1.64
+over the original and .14–.68 over Frugal, but still misreads an
+early reversal (46.94/45.89), and Mixed Flip complete probes
+6→4 out of eight. Greedy and a constant lower exploration rate
+do not suffice here. Carry all prespecified controls to P48.

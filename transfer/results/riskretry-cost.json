@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "alarm": 0.1728672415771485,
+      "frugal": 0.16449445430755624,
+      "greedy": 0.1458824731826782,
+      "margin": 0.16182694619750976,
+      "reconciled": 0.15316097767639153,
+      "two_lags": 0.06250942253875738
+    },
+    "cap_s": 1200,
+    "elapsed_s": 28.88489675600067,
+    "end": "2026-12-14T22:16:44.535125+00:00",
+    "generated_steps": 884736,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "alarm": 0.1728672415771485,
+          "frugal": 0.16449445430755624,
+          "greedy": 0.1458824731826782,
+          "margin": 0.16182694619750976,
+          "reconciled": 0.15316097767639153,
+          "two_lags": 0.06250942253875738
+        },
+        "elapsed_s": 23.148002252997685,
+        "end": "2026-12-14T22:16:38.793125+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 4.230961734000003,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "f320ac6b316dccfeaa031f5b6fd352c2824c2890",
+        "start": "2026-12-14T22:16:15.645252+00:00",
+        "study": "riskretry",
+        "summary_sha256": "5ac04ce15126327c3312794a16e7267bc6d38043d3d23496415a772b43d91b06"
+      },
+      {
+        "approx_ms_per_step": {
+          "alarm": 0.1499111553344727,
+          "frugal": 0.14850788830566408,
+          "greedy": 0.14001381683349612,
+          "margin": 0.14368584936523443,
+          "reconciled": 0.14397923437499996,
+          "two_lags": 0.052313618286132825
+        },
+        "elapsed_s": 5.736894503002986,
+        "end": "2026-12-14T22:16:44.535125+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.4698160859999997,
+        "repeated": 24,
+        "repriced_steps": 786432,
+        "revision": "f320ac6b316dccfeaa031f5b6fd352c2824c2890",
+        "start": "2026-12-14T22:16:38.798248+00:00",
+        "study": "riskretry",
+        "summary_sha256": "5ac04ce15126327c3312794a16e7267bc6d38043d3d23496415a772b43d91b06"
+      }
+    ],
+    "probe_cpu_s": 4.7007778200000025,
+    "repeated": 24,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "f320ac6b316dccfeaa031f5b6fd352c2824c2890",
+    "stage": "riskretry-checked@f320ac6b316dccfeaa031f5b6fd352c2824c2890",
+    "start": "2026-12-14T22:16:15.645252+00:00",
+    "study": "riskretry",
+    "summary_sha256": "5ac04ce15126327c3312794a16e7267bc6d38043d3d23496415a772b43d91b06",
+    "watch_cpu_s": 143.095937,
+    "watch_wall_s": 29.155916317002266
+  }
+]
