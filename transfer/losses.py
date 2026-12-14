@@ -60,7 +60,44 @@ def report(root):
     print(round(process_time()-then,3),"CPU seconds")
 
 
+def age_report(root):
+    """Replay offers, isolating choices that also leave the loop optimum."""
+    from transfer.study import METHODS
+    here=process_time()
+    p,rows=panel(root)
+    groups=defaultdict(list)
+    for (a,i,t,l,m),r in rows.items():
+        if m not in ("armage","edgeage","loopage","reachage"):
+            continue
+        w=Orchard(p["namespace"],a,i,t,l)
+        seen=[]
+        class Observe(METHODS[m]):
+            def step(self,x):
+                actual=super().step(x)
+                seen.append(self.deviates)
+                return actual
+        if w.life(Observe(6,w.k,w.v,w.seed))!=r:
+            raise ValueError("Different active investigations")
+        ticks=w.sites[w.cut:]
+        moves=[int(r["tapes"][0][j]) for j in w.sites]
+        table=w.changed if l=="new" else w.before
+        loss=gaps(table,moves[w.cut-1],moves[w.cut:])
+        lag=r["score"]["lag"]
+        def rate(k):
+            return 100*fmean(seen[j][k] for j in ticks)
+        before=sum(loss[:lag+1])/len(ticks)
+        during=sum(fee for j,fee in zip(ticks,loss,strict=True) if seen[j]["plain"])/len(ticks)
+        extra=sum(fee for j,fee in zip(ticks,loss,strict=True) if seen[j]["loop"])/len(ticks)
+        groups[t,l,m].append((rate("plain"),rate("loop"),before,fmean(loss)-before,during,extra))
+    print("Task, law, policy; % non-greedy, % outside loop offers; cents through bill, later, non-greedy, outside loop")
+    for k,z in groups.items():
+        print(*k,*[round(fmean(col),3) for col in zip(*z,strict=True)])
+    print(round(process_time()-here,3),"CPU seconds")
+
+
 if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("root",type=Path)
-    report(**vars(cli.parse_args()))
+    cli.add_argument("--age",action="store_true")
+    args=cli.parse_args()
+    (age_report if args.age else report)(args.root)

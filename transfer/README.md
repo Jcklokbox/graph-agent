@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:35 UTC
+## Current decision · 14 December, 19:37 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -134,3 +134,42 @@ files staged and no newer run. Matched the live ref, direct parent
 and exact staged tree, fast-forwarded locally and verified again
 by 19:25:14. No repeat push or second trial. This time local disk
 survived; it was not a simulation of complete machine loss.
+
+## P19 · should we pay for reaching an experiment?
+
+P17 and P18 data: owner Library `graph-agent-transfer-evidence-07.zip`
+(983583 bytes, SHA-256 `ebf07f9859480ba57779bab32672dc20c4be603aa6bf930dd23081d05a80e0d2`).
+[Plan and verdict](visits.md). New direction opened 19:37 UTC. Test
+the smallest new choice on **exposed** P17; no label or evaluation
+time in the policy. Only bills received, previous command and age
+per observed word. No discount, lapse or invitation rate search.
+
+[Offer](investigate.py) the usual .04√age, capped at the remaining
+headroom, to one bill. Keep the two-visit forecast, forgetting,
+smoothing and tie stream of There. Age in visits to the site since
+a command (**ArmAge**) or particular transition (**EdgeAge**) was
+last bought. **LoopAge** gives a repeated transition the same optimistic
+revision on both purchases. **ReachAge** asks whether it would pay to
+obtain an opportunity to test a *different* edge next time. Only one
+price can be revised. No obligation to follow through next time;
+buy and pay one step now. No exogenous invitations in these four.
+These are competing rules, not equal amounts of exploration. Charge
+all resulting mistakes on target and unrelated words.
+
+- Prediction: ReachAge earns at least 1 cent per post-cut target
+  visit over There and 0.5 over **each** of ArmAge, EdgeAge and
+  LoopAge on the six-cell mean. Against There require no cell below
+  −1.5, no more than 1 loss on aggregate background or total expected
+  income. Against Flat require ≥+4 on changed onset and ≥−1.5 on
+  release. Include Flat and There again and verify their P17 tapes;
+  report P17 Context separately. Use the same calendar aggregation,
+  censoring and descriptive intervals. No promotion on this screen.
+- If vetoed, inspect decisions outside the nominal and LoopAge
+  maximizing sets on ReachAge's **own histories** and the regret
+  through the first different bill vs later. Timing of costs does
+  not identify a causal contribution. Do not retune the age factor.
+  If a simpler policy accounts for the result, stop here and study
+  unknown external rhythms instead. If useful, freeze for fresh
+  onset, release and external rhythms. `transfer.study age checked`,
+  cap 600 s. Standard rotation; `transfer.losses ROOT --age` also
+  verifies actual offer choices outside the timed estimation.

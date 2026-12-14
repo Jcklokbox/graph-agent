@@ -21,6 +21,7 @@ from transfer.geometry import Geometry
 from transfer.flip import Flip, verify_flip
 from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
+from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
 from transfer.yoke import Yoke, FIELDS as YOKE_FIELDS
 from transfer.orchard import Orchard, FIELDS as ORCHARD_FIELDS, verify_orchard
 from transfer.sequence import Flat, Here, There, Path as PathTable, Options
@@ -104,7 +105,10 @@ ORCHARD = dict(namespace="visit:open:orchard-1", areas=tuple(AREAS), calendars=t
                methods=("context","mutualfresh","flat","here","there","path","options"))
 YOKE = dict(ORCHARD, domain="yoke", tasks=("pulse",), laws=("paired",), fields=YOKE_FIELDS,
             methods=("flat","here","there","path"))
+METHODS.update(armage=ArmAge,edgeage=EdgeAge,loopage=LoopAge,reachage=ReachAge)
+AGE = dict(ORCHARD, methods=("there","flat","armage","edgeage","loopage","reachage"))
 PLANS = {
+    "age":AGE,
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
     "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
     "yard":YARD, "services":SERVICES, "direct":DIRECT,
