@@ -19,6 +19,7 @@ from graph_agent.routes import ContextAgent
 
 from transfer.geometry import Geometry
 from transfer.flip import Flip, verify_flip
+from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
 from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
 from transfer.binding import JoinedRace, BindingRace, DissentRace, TollRace
@@ -91,12 +92,14 @@ DISSENT = dict(GATE,methods=("binding","wide","dissent","toll"))
 METHODS.update(mark=MarkRace,rewrite=RewriteRace)
 FLIP = dict(GATE,namespace="return:open:flip-1",domain="flip",tasks=("straight","reverse"),
             methods=("context","wide","binding","dissent","mark","rewrite"))
+METHODS.update(anchor=AnchorRace,ground=GroundRace)
+ANCHOR = dict(FLIP,methods=("rewrite","wide","anchor","ground"))
 PLANS = {
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
     "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
     "yard":YARD, "services":SERVICES, "direct":DIRECT,
     "bridge":BRIDGE, "oldfield":OLDFIELD, "oldtown":OLDTOWN,
-    "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP,
+    "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP, "anchor":ANCHOR,
 }
 WORLDS = {
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,

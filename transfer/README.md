@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:18 UTC
+## Current decision · 14 December, 19:19 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -335,3 +335,26 @@ F. On all five under both output maps the shared marker was F and
 the receiver rejected it for L. This association is not yet a repair.
 Test the initial convention itself, on these same exposed cases;
 do not lower a gate or optimize a tolerance.
+
+## P16 · intervene on the missing first comparison
+
+**P15 calendars are exposed.** [Anchor](anchor.py) changes only
+the convention when the current address class is one operand of a
+recency comparison and **neither** operand has occurred. An event
+that never occurred cannot have occurred since the first visit.
+Ground instead postpones fitting until all contrasts have at least
+one operand. Its paid history still starts at time zero. Compare
+with Rewrite and Wide, requiring literal replication for both.
+
+- Test the exact five FF losses identified by P15. Predict Anchor
+  restores at least four paired answers and loses at most one
+  previously correct paired answer. Keep all P15 gates verbatim;
+  report Ground's same scores even if it wins. Count the number
+  of command histories affected by this one initialization choice.
+- This is a mechanistic veto, **not** fresh confirmation. Explicit
+  null: a different global ordering or delayed fitting could cure
+  the same artifact; this particular tie need not be the right way
+  to code all missing data. Do not tune another convention here.
+- `transfer.study anchor checked`, cap 600 s. Move to decisions whose
+  consequences change a later opportunity instead of continuing
+  to search calendar-specific thresholds.
