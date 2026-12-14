@@ -41,6 +41,8 @@ from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
+from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.postal import Postal,Envelope,Clock,Present
 from transfer.postmark import Postmark,PLAN as POSTMARK_FAMILY,verify_postmark
 from transfer.form import Formed,Lean,Address,Matched,Hard,FlatKey
 from transfer.repeat import Repeat,release as repeat_release
@@ -261,7 +263,10 @@ INK=("read","sift","timed","cheerful","untaxed")
 PENS=("together","formed","lastmark",*INK,"brief")
 LETTERS=dict(POSTMARK,methods=PENS,meters=INK)
 LEDGERS=dict(FLAGS,methods=PENS,meters=INK)
+METHODS.update(postal=Postal,envelope=Envelope,clocked=Clock,present=Present)
+MAIL=dict(MAIL_FAMILY,methods=("allrows","present","clocked","envelope","postal"))
 PLANS = {
+    "mail":MAIL,
     "letters":LETTERS,"ledgers":LEDGERS,
     "flags":FLAGS,
     "postmark":POSTMARK,
@@ -309,6 +314,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "mail":Mail,
     "postmark":Postmark,
     "repeat":Repeat, "screened":Screened,
     "bargain":Bargain,
@@ -345,6 +351,9 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
+    if plan.get("domain")=="mail":
+        from importlib.metadata import version
+        files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
         for p in sorted((root / folder).rglob("*.py")):
             files[p.relative_to(root).as_posix()] = sha256(p.read_bytes()).hexdigest()
@@ -569,6 +578,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_union(root,plan,key)
     if plan.get("domain")=="bargain":
         result["pairs"]=verify_bargain(root,plan,key)
+    if plan.get("domain")=="mail":
+        result["pairs"]=verify_mail(root,plan,key)
     if plan.get("domain")=="postmark":
         result["pairs"]=verify_postmark(root,plan,key)
     if plan.get("domain")=="mosaic":
