@@ -9,11 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:17 UTC
+## Where to resume · 14 December, 22:22 UTC
 
-Conserving expensive bids improved Pulse, but not the first
-reversed bills. Reject the alert. Next P48, unchanged source
-and all exploration controls on the old first conjunction.
+P48: less random spending gives +2.68 to +2.92 over the same
+old account on exposed cases, first 30/32 when lawful vs 2/32
+on indistinguishable exceptions. Next test P45's vulnerability
+to one contrary example in its learned physical map.
 
 ### Evidence by question
 
@@ -180,3 +181,57 @@ over the original and .14–.68 over Frugal, but still misreads an
 early reversal (46.94/45.89), and Mixed Flip complete probes
 6→4 out of eight. Greedy and a constant lower exploration rate
 do not suffice here. Carry all prespecified controls to P48.
+
+### P48 · the same pricing rule, less waste and a sharper mistake · 22:22 UTC
+
+[Stake](results/stake.json): 320 lives, 1,310,720 paid steps,
+20 repeated in the action sample. All 64 original Reconciled
+tapes reproduced. Every one of 160 matched pairs passed the
+pre-exception check.
+
+Compared with its own fixed 1/8, Margin gains +2.90 [2.67,3.14]
+and +2.68 [2.42,2.95] expected cents on Carry; +2.92 [2.68,3.16]
+and +2.75 [2.49,3.02] on Trick, in Straight/Inverted order.
+The fixed low rate gains 2.18–2.34, Greedy 1.31–1.87. The alarm
+also clears the income and late checks (+2.58–2.70) but does not
+improve lifetime means vs Margin. Retain **Margin**, not the
+specialized reversal alarm. Cost .727 ms per command, very close
+to Reconciled on the same rerun. These are used cases.
+
+Margin Carry first 14+16 out of 32, complete 13+15. Trick first
+2+0, complete 0. First eight free Trick purchases 53.91/42.19%,
+late 91.41/91.34%. Frugal actually did better on late free
+recovery at 93.17/91.77%; its weak direct scores lagged Margin.
+Better prices make the bad first assumption more decisive too.
+The previous 23/32 complete Carry result for Reconciled stands.
+The action scheduling test does not re-establish the causal
+conclusions for a new policy. Next, hold the original policy
+fixed for a separate intervention on the exact physical rules.
+
+## P49 · how much of a physical relation survives one contrary row?
+
+An outside read-only assessment checked the actual P45 registration
+and challenged the exact transition language. A relation supported
+on 64 rows has about a 73% chance to get at least one contradiction
+at an independent 2% error per use. Test the implication on the
+actual windows, not that illustrative power calculation.
+
+[Label edit](fault.py), all 32 exposed Carry histories, same paid
+digest as P46. Use the last refit on exactly 128 transitions, same
+prices, sensor and random draw. Change one training **target** for
+G, chosen on the most recent row with open relay R. Not an actual
+physical glitch: predictors, future states and billing history
+remain frozen. As a sham change only the unrelated controllable
+target D in that row. Use all eight first joint questions.
+
+Compare the original exact inference to a [factored count](counted.py)
+in the same representation. One relation per target. With a unit
+prior on each outcome, admit at most 1/8 estimated dissent, prefer
+a global winner to testing a switch, otherwise favor high support
+and high agreement. Same fit window, command and pricing. Not a
+test outside the shared signed-copy/product language. Expect loss
+of ≥20/32 fully correct preferred-direction sets on one G error,
+none on D. Expect the count rule to retain ≥24/32 on G error and
+≥28/32 unmodified. Report commands separately. Only compare
+new physical noise if the frozen challenge exposes a difference.
+`transfer.fault`, cap 600 s.

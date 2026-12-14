@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "alarm": 0.7171478877983098,
+      "frugal": 0.6943648946075437,
+      "greedy": 0.6509235019645694,
+      "margin": 0.7265725612869262,
+      "reconciled": 0.7273063127899169
+    },
+    "cap_s": 1200,
+    "elapsed_s": 177.7984975090003,
+    "end": "2026-12-14T22:21:40.293248+00:00",
+    "generated_steps": 1392640,
+    "made": 320,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "alarm": 0.7171478877983098,
+          "frugal": 0.6943648946075437,
+          "greedy": 0.6509235019645694,
+          "margin": 0.7265725612869262,
+          "reconciled": 0.7273063127899169
+        },
+        "elapsed_s": 163.4725919550001,
+        "end": "2026-12-14T22:21:25.960478+00:00",
+        "generated_steps": 1310720,
+        "made": 320,
+        "mode": "make",
+        "probe_cpu_s": 33.7037604799999,
+        "repeated": 0,
+        "repriced_steps": 1310720,
+        "revision": "89db66178e36b66dce276e2515fefe1702e11776",
+        "start": "2026-12-14T22:18:42.487905+00:00",
+        "study": "stake",
+        "summary_sha256": "2956a7eb53946f062ebabb97ec6d45ebe235a74c7bda98d213e253569cd06a77"
+      },
+      {
+        "approx_ms_per_step": {
+          "alarm": 0.7114931850585938,
+          "frugal": 0.7124165584716797,
+          "greedy": 0.6521586794433594,
+          "margin": 0.7022124852294921,
+          "reconciled": 0.7262105270996093
+        },
+        "elapsed_s": 14.325905554000201,
+        "end": "2026-12-14T22:21:40.293248+00:00",
+        "generated_steps": 81920,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.1844361700000015,
+        "repeated": 20,
+        "repriced_steps": 1310720,
+        "revision": "89db66178e36b66dce276e2515fefe1702e11776",
+        "start": "2026-12-14T22:21:25.967359+00:00",
+        "study": "stake",
+        "summary_sha256": "2956a7eb53946f062ebabb97ec6d45ebe235a74c7bda98d213e253569cd06a77"
+      }
+    ],
+    "probe_cpu_s": 35.8881966499999,
+    "repeated": 20,
+    "repriced_steps": 1310720,
+    "repricing_passes": 2,
+    "revision": "89db66178e36b66dce276e2515fefe1702e11776",
+    "stage": "stake-checked@89db66178e36b66dce276e2515fefe1702e11776",
+    "start": "2026-12-14T22:18:42.487905+00:00",
+    "study": "stake",
+    "summary_sha256": "2956a7eb53946f062ebabb97ec6d45ebe235a74c7bda98d213e253569cd06a77",
+    "watch_cpu_s": 1029.8508530000001,
+    "watch_wall_s": 178.12238303900085
+  }
+]
