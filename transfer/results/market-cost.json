@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "bearer": 1.7811836115731712,
+      "carrier": 0.3743223381735908,
+      "context": 1.3121223298223617,
+      "crown": 0.3185764093871422,
+      "current": 1.765159672256912,
+      "lastvow": 0.11397888800476651
+    },
+    "cap_s": 1800,
+    "elapsed_s": 337.87488141599897,
+    "end": "2026-12-14T21:19:55.222484+00:00",
+    "generated_steps": 2062620,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "bearer": 1.7811836115731712,
+          "carrier": 0.3743223381735908,
+          "context": 1.3121223298223617,
+          "crown": 0.3185764093871422,
+          "current": 1.765159672256912,
+          "lastvow": 0.11397888800476651
+        },
+        "elapsed_s": 310.67863735599894,
+        "end": "2026-12-14T21:19:28.020688+00:00",
+        "generated_steps": 1933368,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 1933368,
+        "revision": "12bbbd3d629357125f4810874fe47dd751beea14",
+        "start": "2026-12-14T21:14:17.342070+00:00",
+        "study": "market",
+        "summary_sha256": "4b39d2cdbabeb826534ea4fd767ef7909baed3ec61c2da904e2100518b070e76"
+      },
+      {
+        "approx_ms_per_step": {
+          "bearer": 1.74384046462724,
+          "carrier": 0.3574783601801134,
+          "context": 1.3183181646550923,
+          "crown": 0.31412705347692876,
+          "current": 1.8137429218271284,
+          "lastvow": 0.12402952330331449
+        },
+        "elapsed_s": 27.196244060000026,
+        "end": "2026-12-14T21:19:55.222484+00:00",
+        "generated_steps": 129252,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 24,
+        "repriced_steps": 1933368,
+        "revision": "12bbbd3d629357125f4810874fe47dd751beea14",
+        "start": "2026-12-14T21:19:28.026264+00:00",
+        "study": "market",
+        "summary_sha256": "4b39d2cdbabeb826534ea4fd767ef7909baed3ec61c2da904e2100518b070e76"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 24,
+    "repriced_steps": 1933368,
+    "repricing_passes": 2,
+    "revision": "12bbbd3d629357125f4810874fe47dd751beea14",
+    "stage": "market-checked@12bbbd3d629357125f4810874fe47dd751beea14",
+    "start": "2026-12-14T21:14:17.342070+00:00",
+    "study": "market",
+    "summary_sha256": "4b39d2cdbabeb826534ea4fd767ef7909baed3ec61c2da904e2100518b070e76",
+    "watch_cpu_s": 1958.197351,
+    "watch_wall_s": 338.1403710150007
+  }
+]

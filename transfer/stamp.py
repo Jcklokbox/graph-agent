@@ -36,6 +36,16 @@ class Letter:
         self.due=None
         self.origin=None
 
+    def first(self,choices):
+        self.ledger.update((w,self.factory(self.k,self.columns)) for w in choices if w is not None)
+
+    def settle(self,choices,bits,a):
+        for w in tuple(self.ledger):
+            if w not in choices:
+                del self.ledger[w]
+            else:
+                self.ledger[w].observe(bits,a,choices[w],True)
+
     def close(self,middle,allow):
         if self.due is None:
             return
@@ -46,12 +56,8 @@ class Letter:
             for word,bill in middle:
                 choices.setdefault(word,bill)
         if not self.closed:
-            self.ledger.update((w,self.factory(self.k,self.columns)) for w in choices if w is not None)
-        for w in tuple(self.ledger):
-            if w not in choices:
-                del self.ledger[w]
-            else:
-                self.ledger[w].observe(bits,a,choices[w],True)
+            self.first(choices)
+        self.settle(choices,bits,a)
         self.closed+=1
         self.origin=None
         best=max(0.,lead(self.ledger[None].trial))+log(len(self.ledger))
@@ -67,6 +73,7 @@ class Stamp:
     delayed=True
     earliest=True
     horizon=64
+    letter=Letter
 
     def __init__(self,n_inputs,n_actions,value_index,seed=0):
         self.k,self.v=n_actions,value_index
@@ -84,7 +91,7 @@ class Stamp:
 
     def open(self,key):
         if key not in self.pages:
-            self.pages[key]=Letter(self.k,(1+self.earliest)*len(self.pairs),self.factory)
+            self.pages[key]=self.letter(self.k,(1+self.earliest)*len(self.pairs),self.factory)
         page=self.pages[key]
         d=self.now-self.last.get(key,-self.horizon-1)
         middle=list(self.trail)[1-d:] if 1<d<=self.horizon else []

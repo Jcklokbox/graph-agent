@@ -17,9 +17,11 @@ from transfer.sequence import Site
 
 class Account:
     """Materialize only the winning marker's transaction book."""
+    page=Page
+
     def __init__(self,n,count):
         self.n=n
-        self.trial=Page(n,count)
+        self.trial=self.page(n,count)
         self.plain=Site(n)
         self.history=deque(maxlen=128)
         self.slots=()
