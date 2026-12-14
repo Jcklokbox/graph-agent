@@ -42,3 +42,14 @@ class Check(unittest.TestCase):
             w=Mini("test","long",-8,"inverted","trick")
             entry=w.external("x",{"x":actor})
             self.assertEqual(w.external("x",{},entry["tapes"])["score"],entry["score"])
+
+    def test_mixed_keys(self):
+        from transfer.returnbook import ReturnBook
+        b=ReturnBook(2,2)
+        site=(1,1)
+        for i in range(12):
+            b.quote(site)
+            b.pay(i%2,int(i>5))
+            b.recent.append((((0,1),) if i%2 else (-1,-1),1))
+        labels={m for a,r,p,seen,t in b.cache[site].past if seen for m in seen}
+        self.assertEqual(labels,{((0,1),),(-1,-1)})

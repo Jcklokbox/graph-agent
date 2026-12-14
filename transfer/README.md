@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:27 UTC
+## Where to resume · 14 December, 23:30 UTC
 
-P67 compression regains 3.895 expected cents in rain, but loses
-1.421 on the constant expansion. Finish P68 and P69 unchanged.
-Examine the price of the least predictable sign in memory.
+P68: 89 cells saved before a mixed-key error. Check every row on
+the clean retry. No metric or data change. P69 remains frozen.
 
 ### Evidence by question
 
@@ -510,3 +509,20 @@ P63–66. Verified private evidence: `graph-agent-transfer-evidence-28.zip`
 (1,920,459 bytes), SHA-256
 `043a18b27ad15bbaefaaf2c6111bc2eb852c9a87c4de043beca9da15f3c40187`.
 See [recovery](../docs/RECOVERY.md).
+
+### P68 interruption · 23:30 UTC
+
+Attempt 87 [failed](results/project-failed.json): Python cannot
+order a plain sign and an (index, sign) pair. On this repeat a
+single history included both previously ungrouped keys and
+revised keys in its intervening markers. Preserve the old order
+within each class; consider raw markers first when both kinds
+occur. This gives a tie rule only where there was no defined
+behavior before. Regression: a mixed list of observed markers.
+
+4.577 s wall, 24.332 CPU s. Keep hashes of 89 complete bundles
+(170,880 decisions), plus unknown partial work. No scores read
+before repair. No claim from that partial set. Retry the full
+registered design in a new directory with `projectretry checked`,
+same 900 s cap. Compare all 89 old hashes before interpretation.
+The trigger belongs to the policy, not just the accounting.

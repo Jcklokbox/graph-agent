@@ -251,7 +251,7 @@ SHAPE=dict(GLASS,methods=(*KEYS,"lean"),meters=KEYS)
 PROJECT=dict(CONFIRM,methods=("context","shortbook",*KEYS,"lean"),meters=KEYS)
 SPAN=dict(DUAL,methods=("together","formed","empty","lean"),meters=("together","formed","empty"))
 PLANS = {
-    "shape":SHAPE,"project":PROJECT,"span":SPAN,
+    "shape":SHAPE,"project":PROJECT,"projectretry":PROJECT,"span":SPAN,
     "confirm":CONFIRM,"glass":GLASS,
     "return":RETURN,"dual":DUAL,
     "consensus":CONSENSUS,"synapse":SYNAPSE,"stitch":STITCH,

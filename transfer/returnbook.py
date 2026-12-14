@@ -169,7 +169,9 @@ class ReturnBook:
             if score>0:
                 compete(views[prev],score,"command")
             keys={m for a,r,p,old,t in days if old for m in old}
-            for m in sorted(keys):
+            # Old raw addresses and revised groups may both occur
+            # in one history. Preserve each internal ordering.
+            for m in sorted(keys,key=lambda x:(bool(x) and isinstance(x[0],tuple),x)):
                 rows=[(int(m in old),a,r) for a,r,p,old,t in days if old is not None]
                 score,views=comparison(rows,rates,self.age,False)
                 if score>0:
