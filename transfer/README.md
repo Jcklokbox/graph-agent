@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 18:15 UTC
+## Current decision · 14 December, 18:20 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -26,11 +26,12 @@ This is **not** a new stable policy. On this branch:
    variant passed the early-switch check in both directions. Keep as
    controls. Do not select another clock from the exposed cycles.
 4. [P8](prior.md): **veto broad transfer**. The cheap table lost 19 points
-   in changed direct purchases despite 6/7 on Field. Next: separate
-   pooled immediate prices from a separate account per sensor word on
-   those exposed services. Do not select by income alone.
+   in changed direct purchases despite 6/7 on Field.
+5. [P9](#p9--what-is-missing-at-the-instant-of-purchase): pooling helped,
+   but the diagnostic contest still fails on travel and mixed tasks.
+   Keep the earlier controller; test a change of return address next.
 
-[Cost and source receipts](results/) use CPython 3.11.18. To reproduce an
+[Cost and source receipts](results/) use CPython 3.11.18. To reproduce a
 previous Mirror result offline, use the revision inside its cost receipt in a separate
 directory and run `PYTHONPATH=development python -B -S -m transfer.study
 NAME make`; then `sample` to repeat selected actions or `repeat` for all.
@@ -107,3 +108,45 @@ Keep Context and MutualFresh, check both against P8 by paid tapes.
 `transfer.study direct checked`, cap 900 s, site packages as in P8.
 This combines a make and the prespecified action sample on one clean
 verified snapshot, not an optional repeat selected after viewing.
+
+### P9 decision · 18:20:43 UTC
+
+**No Tender promotion.** [Outcomes](results/direct.json), [cost](results/direct-cost.json).
+The same twelve overlapping Context and MutualFresh cells match P8
+exactly on all 219,116 paid steps. Projection matched the informed
+books on all cash choices and payments, not on all 22 tasks. Of
+657,348 paid steps, 329,004 were regenerated. Two pricing passes.
+Frozen at `781d7d4dcc13a9b6d28fb648f707842c7480f606`.
+
+| Policy | Mean pay | Changed cash | Noise | Sign | Price | Changed travel | Mixed | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Context | 56.80 | 89.35 | 90.85 | 89.70 | 87.49 | 65.97 | 60.40 | .791 |
+| MutualFresh | 54.34 | 70.35 | 67.16 | 69.17 | 74.73 | 62.94 | 58.40 | .092 |
+| Exact | 54.54 | 75.69 | 73.19 | 74.83 | 79.03 | 63.17 | 56.88 | .010 |
+| Pool | 53.54 | 85.45 | 91.12 | 77.33 | 87.89 | 59.94 | 54.44 | .010 |
+| Projection | 55.48 | 89.17 | 90.96 | 87.17 | 89.38 | 63.29 | 58.75 | .258 |
+| Tender | 55.82 | 85.83 | 87.07 | 83.19 | 87.23 | 61.81 | 57.87 | .368 |
+
+All entries between mean and cost are changed-tail income. Exact
+recovered **5.34**, not 12. On noise, same rule with complete sharing
+gained **17.93** on Exact, but Pool lost 9.84 to Projection on sign
+(and 17.44 in its stationary tail). Sharing paid observations across
+the right readings matters; removing history alone is insufficient.
+On six calendars, Tender −0.98 [−1.31,−0.65] vs Context. Recovered
+15.48 on changed cash, but changed travel −4.16, mixed −2.54,
+ordinary stable −0.91 (late stable −1.10). Do not call it broad.
+
+[Instrumented replay](readcash.py): 18 changed cash cases. Direct
+quote chosen 76.61%, current local 10.45%, delayed local 12.94%.
+The improved action was taken 72.90%; the concurrent sensory quote
+alone suggested it on 81.82% (average ties equally). Rejected an
+unambiguous improvement on 9.78% of **all** choices while rescuing
+it on only 0.85%. This checks the same paid sequence and forecasts
+available before each payment; it is **not** an alternative rollout.
+No tuning a margin on these cases.
+
+Next: keep the original action and price machinery. Change the
+address of the return without erasing raw readings, rather than
+overriding one policy with a second policy. Test that this buys
+something beyond the simpler table; one more failed design here
+means pivot, not another scoring adjustment.
