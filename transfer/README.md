@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:04 UTC
+## Where to resume · 14 December, 23:06 UTC
 
-P60 restores the two late purchase rates. The less conservative
-rule is slightly better on this exposed study. P61: test the same
-rule on noisy physical gates, P62 on mixed contexts.
+P61 restores 5/8 on noisy Carry, retains the first wrong
+transfer, corrects late on both laws. P62 remains unchanged:
+check mixed contexts. P59 still rules out replacement.
 
 ### Evidence by question
 
@@ -225,3 +225,16 @@ purchases, less joint loss by .202 / .207, lifetime income
 higher by .018 / .016. Evidence for a benefit of predicting
 through an incomplete address, not for the strict rule's necessity.
 The next two exposed controls are as frozen above.
+
+### P61 · the same repair rescued the noisy relay · 23:06 UTC
+
+[Synapse](results/synapse.json), 96 lives, 393,216 actions,
+24 repeats; 48 law and 48 noise pairs; all 32 earlier Cautious
+tapes matched. AllRows and SomeRows identical on all 32 lives.
+With 2% malfunctions, full lawful sets 0 → 5/8; late 50.45 →
+88.72% lawful and 49.03 → 89.54% opposite. No-malfunction
+late 89.24 / 89.43% unchanged. First purchase: 6/8 lawful,
+**2/8 opposite, no full opposite set**, both noise conditions.
+Worst expected delta vs Counted by task/law −.026; noisy Trick
+gains only .132 / .185 despite the large late change. AllRows
+.391 ms/step. P61 passes its exposed screen, not a new cohort.

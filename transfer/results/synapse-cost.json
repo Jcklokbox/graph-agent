@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "allrows": 0.3908480277023315,
+      "cautious": 0.37989107864379895,
+      "somerows": 0.39419051399230964
+    },
+    "cap_s": 1200,
+    "elapsed_s": 42.75248064600237,
+    "end": "2026-12-14T23:06:27.741546+00:00",
+    "generated_steps": 491520,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.3908480277023315,
+          "cautious": 0.37989107864379895,
+          "somerows": 0.39419051399230964
+        },
+        "elapsed_s": 33.05789980100235,
+        "end": "2026-12-14T23:06:18.041839+00:00",
+        "generated_steps": 393216,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 29.119665427999994,
+        "repeated": 0,
+        "repriced_steps": 393216,
+        "revision": "f8412abe21f4d90dd593d41ae05680b97378428f",
+        "start": "2026-12-14T23:05:44.983967+00:00",
+        "study": "synapse",
+        "summary_sha256": "22235c477f9712d8ab43dbe8aef09892be91a3f04e4ca53e4891c9f889bdefe3"
+      },
+      {
+        "approx_ms_per_step": {
+          "allrows": 0.39505628063964854,
+          "cautious": 0.40124624313354484,
+          "somerows": 0.39724773376464845
+        },
+        "elapsed_s": 9.694580845000019,
+        "end": "2026-12-14T23:06:27.741546+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 7.115450002999999,
+        "repeated": 24,
+        "repriced_steps": 393216,
+        "revision": "f8412abe21f4d90dd593d41ae05680b97378428f",
+        "start": "2026-12-14T23:06:18.046995+00:00",
+        "study": "synapse",
+        "summary_sha256": "22235c477f9712d8ab43dbe8aef09892be91a3f04e4ca53e4891c9f889bdefe3"
+      }
+    ],
+    "probe_cpu_s": 36.235115431,
+    "repeated": 24,
+    "repriced_steps": 393216,
+    "repricing_passes": 2,
+    "revision": "f8412abe21f4d90dd593d41ae05680b97378428f",
+    "stage": "synapse-checked@f8412abe21f4d90dd593d41ae05680b97378428f",
+    "start": "2026-12-14T23:05:44.983967+00:00",
+    "study": "synapse",
+    "summary_sha256": "22235c477f9712d8ab43dbe8aef09892be91a3f04e4ca53e4891c9f889bdefe3",
+    "watch_cpu_s": 234.655644,
+    "watch_wall_s": 43.035902471001464
+  }
+]
