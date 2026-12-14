@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:44 UTC
+## Current decision · 14 December, 19:47 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -194,3 +194,55 @@ per visit relative to always buying H in passive. Exact test included.
   period search. Whether positive or negative, the next important
   test is **one** learner with multiple unfamiliar demands. Cost cap
   1,200 s, `transfer.study seasons checked`; mandatory repetition.
+
+### P20 decision · 19:47 UTC
+
+**Keep the competing-clock mechanism as a bounded result.** The
+proposed WeatherEdge met all its point rules. This does **not**
+make it the best policy or show general detection of exogenous
+change. [Results](results/seasons.json), [cost](results/seasons-cost.json),
+revision `1e9c89c2cd54231c7b7ce1039cfc5d85684de228`. 2,688 lives,
+1,462,804 steps, all 1,344 pairs eventually distinguished by a bill;
+56 repeats, 30,562 steps, 33.68 wall / 193.02 child CPU seconds.
+
+| Post-cut expected cents | Fast live → same / passive | Fast passive → same / live | Odd live → same / passive | Odd passive → same / live | Mean | Both phases | Background | All earned | ms/step |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| PlainAge | 46.74 / 66.53 | 66.78 / 46.49 | 46.46 / 67.72 | 67.46 / 46.41 | 56.82 | 17.97% | **78.01** | 70.93 | .008 |
+| There | 55.78 / 59.65 | 66.66 / 50.89 | 55.96 / 62.59 | 66.54 / 51.19 | 58.66 | 46.35% | 75.17 | 69.84 | .013 |
+| Context | 56.35 / 64.58 | 67.87 / 48.76 | 56.62 / 64.07 | 66.84 / 49.04 | 59.27 | 56.51% | 77.51 | 71.42 | .700 |
+| ArmAge | 57.61 / 51.41 | 68.14 / 52.37 | 57.87 / 60.58 | 66.47 / 53.71 | 58.52 | 69.01% | 76.69 | 70.94 | .021 |
+| EdgeAge | 55.82 / 61.28 | 67.51 / 51.46 | 55.71 / 63.37 | 67.34 / 51.48 | 59.25 | 54.17% | 77.05 | 71.30 | .021 |
+| WeatherArm | 57.56 / 64.68 | 67.63 / 54.97 | 57.75 / 62.46 | 66.94 / 53.41 | **60.67** | **70.05%** | 76.71 | **71.45** | .042 |
+| WeatherEdge | 55.78 / 64.82 | 67.20 / 53.22 | 55.72 / 64.06 | 67.51 / 51.31 | 59.95 | 54.95% | 77.02 | 71.39 | .041 |
+
+“Both phases” keeps P17's ≤5 gap on the final 16 of each phase.
+WeatherEdge vs EdgeAge earned **+3.54 [2.36,4.73]** on live → fast
+passive, with +2.32 / +4.66 / +3.65 across regions, positive in 44/48
+pairs. Visits before a different bill 4.79 → 3.08, and loss vs always
+H 8.73 → 5.19. In the reverse switch 6.44 → 8.16 earned **above**
+always H. Worst of eight differences −0.32. Mean +0.70 [0.47,0.94]
+vs EdgeAge, +1.43 [1.08,1.79] vs ArmAge. Overall expected +0.12
+[−0.01,0.24] vs EdgeAge. Background −0.03.
+
+On live → **odd** passive, WeatherEdge vs EdgeAge +0.69
+[−0.75,2.12]; worst individual example coin 2 −14.07. Invocation
+74.86% on fast vs 9.29% odd; actual changed choices **15.50% vs
+2.07%** (equal-weight cases). [Extra replay](periods.py) of changed
+worlds verified 208,972 actions (8.31 CPU seconds). Among 4,280
+fast target visits, the true period 2 won 2,878 times, changing 549
+of the 670 decisions altered by any period. The exact frequency
+is in the candidate set. Prediction, not proof of causal reasoning.
+
+**Counterweight.** The ordinary-arm variant was stronger on average,
++0.72 [0.48,0.97] vs the proposed rule. Against its own unmodified
+baseline it recovered +13.27 on fast release. Against **Context**
+that is only +0.11 [−0.70,0.92], and on odd release −1.61
+[−2.96,−0.26]. On the other hand, converting passive to active gives
++6.20 / +4.38 vs Context. All three have overall expected income
+71.43 (rounded). The premium for the period set is 20 additional rows
+per sensory address and about twice the measured per-step cost of
+the simpler age rule. Keep as a comparator, do not add it by default.
+
+Next: can one policy use an earlier observation and the consequence
+of a past command at **the same decision**? A memory that can answer
+the right question but cannot prepare for it is not sufficient.

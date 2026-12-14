@@ -1,0 +1,78 @@
+[
+  {
+    "approx_ms_per_step": {
+      "armage": 0.021130800389525858,
+      "context": 0.6999505556103212,
+      "edgeage": 0.021337194270045823,
+      "plainage": 0.007977833408303393,
+      "there": 0.013014382477078186,
+      "weatherarm": 0.04197720629558038,
+      "weatheredge": 0.04131824523381138
+    },
+    "cap_s": 1200,
+    "elapsed_s": 33.43150609099939,
+    "end": "2026-12-14T19:46:12.230880+00:00",
+    "generated_steps": 1493366,
+    "made": 2688,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "armage": 0.021130800389525858,
+          "context": 0.6999505556103212,
+          "edgeage": 0.021337194270045823,
+          "plainage": 0.007977833408303393,
+          "there": 0.013014382477078186,
+          "weatherarm": 0.04197720629558038,
+          "weatheredge": 0.04131824523381138
+        },
+        "elapsed_s": 31.18040723299964,
+        "end": "2026-12-14T19:46:09.972820+00:00",
+        "generated_steps": 1462804,
+        "made": 2688,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 1462804,
+        "revision": "1e9c89c2cd54231c7b7ce1039cfc5d85684de228",
+        "start": "2026-12-14T19:45:38.792421+00:00",
+        "study": "seasons",
+        "summary_sha256": "d49c6d5fbc6c5d61ac944187ef947b1124b8f5a4ceaac07f99c5dbc92de8c091"
+      },
+      {
+        "approx_ms_per_step": {
+          "armage": 0.021425664681630745,
+          "context": 0.7145358369216674,
+          "edgeage": 0.021573467475950528,
+          "plainage": 0.008394241181859824,
+          "there": 0.013894075584058656,
+          "weatherarm": 0.04041741639945031,
+          "weatheredge": 0.04267527324782409
+        },
+        "elapsed_s": 2.25109885799975,
+        "end": "2026-12-14T19:46:12.230880+00:00",
+        "generated_steps": 30562,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 56,
+        "repriced_steps": 1462804,
+        "revision": "1e9c89c2cd54231c7b7ce1039cfc5d85684de228",
+        "start": "2026-12-14T19:46:09.979822+00:00",
+        "study": "seasons",
+        "summary_sha256": "d49c6d5fbc6c5d61ac944187ef947b1124b8f5a4ceaac07f99c5dbc92de8c091"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 56,
+    "repriced_steps": 1462804,
+    "repricing_passes": 2,
+    "revision": "1e9c89c2cd54231c7b7ce1039cfc5d85684de228",
+    "stage": "seasons-checked@1e9c89c2cd54231c7b7ce1039cfc5d85684de228",
+    "start": "2026-12-14T19:45:38.792421+00:00",
+    "study": "seasons",
+    "summary_sha256": "d49c6d5fbc6c5d61ac944187ef947b1124b8f5a4ceaac07f99c5dbc92de8c091",
+    "watch_cpu_s": 193.016836,
+    "watch_wall_s": 33.67694993999976
+  }
+]
