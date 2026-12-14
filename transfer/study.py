@@ -22,6 +22,8 @@ from transfer.flip import Flip, verify_flip
 from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
 from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
+from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
+from transfer.weather import PlainAge, WeatherArm, WeatherEdge
 from transfer.yoke import Yoke, FIELDS as YOKE_FIELDS
 from transfer.orchard import Orchard, FIELDS as ORCHARD_FIELDS, verify_orchard
 from transfer.sequence import Flat, Here, There, Path as PathTable, Options
@@ -107,7 +109,13 @@ YOKE = dict(ORCHARD, domain="yoke", tasks=("pulse",), laws=("paired",), fields=Y
             methods=("flat","here","there","path"))
 METHODS.update(armage=ArmAge,edgeage=EdgeAge,loopage=LoopAge,reachage=ReachAge)
 AGE = dict(ORCHARD, methods=("there","flat","armage","edgeage","loopage","reachage"))
+METHODS.update(plainage=PlainAge,weatherarm=WeatherArm,weatheredge=WeatherEdge)
+SEASONS = dict(ORCHARD, namespace="visit:open:seasons-1", calendars=tuple(range(16)),
+               tasks=("live_fast","passive_fast","live_odd","passive_odd"),
+               domain="seasons", fields=SEASON_FIELDS,
+               methods=("edgeage","armage","plainage","there","context","weatherarm","weatheredge"))
 PLANS = {
+    "seasons":SEASONS,
     "age":AGE,
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
     "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
@@ -117,6 +125,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "seasons":Seasons,
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
     "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip, "orchard":Orchard, "yoke":Yoke,
 }
@@ -319,8 +328,8 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_gate(root,plan,key)
     if plan.get("domain")=="flip":
         result["pairs"] = verify_flip(root,plan,key)
-    if plan.get("domain")=="orchard":
-        result["pairs"] = verify_orchard(root,plan,key)
+    if plan.get("domain") in ("orchard","seasons"):
+        result["pairs"] = verify_orchard(root,plan,key,WORLDS[plan["domain"]])
         result["visits"] = {t:tally({**plan,"tasks":[t]},rows) for t in plan["tasks"]}
     payload = canonical(result)
     if mode == "make":

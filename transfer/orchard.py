@@ -121,6 +121,9 @@ class Orchard:
                     rest=100*fmean(a==self.c for a in post),
                     repeat=100*fmean(u==a==self.h for u,a in later))
 
+    def prices(self,j):
+        return self.changed if self.law=="new" and j>=self.cut else self.before
+
     def life(self,actor=None,saved=None):
         if (actor is None)==(saved is None):
             raise ValueError("Need one paid source")
@@ -141,7 +144,7 @@ class Orchard:
                 price = 80 if a==self.favorites[word] else 30
                 bg.append(price)
             else:
-                table = self.changed if self.law=="new" and len(targets)>=self.cut else self.before
+                table = self.prices(len(targets))
                 price = table[targets[-1] if targets else self.h][a]
                 targets.append(a)
             charge = self.bill(t,price)
@@ -165,11 +168,11 @@ class Orchard:
         return self.life(actor,saved)
 
 
-def verify_orchard(root,plan,key):
+def verify_orchard(root,plan,key,world=Orchard):
     counts = []
     distinguish = 0
     for a,i,t in product(*(plan[k] for k in ("areas","calendars","tasks"))):
-        w = Orchard(plan["namespace"],a,i,t,"same")
+        w = world(plan["namespace"],a,i,t,"same")
         for m in plan["methods"]:
             rows,pair = [],[]
             for law in ("same","new"):

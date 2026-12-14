@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:41 UTC
+## Current decision · 14 December, 19:44 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -58,6 +58,11 @@ This is **not** a new stable policy. On this branch:
    identical with opposite causal structure. A paid intervention
    exposed the difference, but only 5/24 first paired decisions
    were both right. Next: test the **price of getting evidence**.
+
+10. [P19](visits.md): reject paying for future experiments in a
+    plan that does not have to execute them. The agent postponed
+    283 of 288 specific proposals. Simple command age won the main
+    comparison, not the most elaborate rule. New question below.
 
 [Cost and source receipts](results/) use CPython 3.11.18. To reproduce a
 previous Mirror result offline, use the revision inside its cost receipt in a separate
@@ -135,85 +140,57 @@ and exact staged tree, fast-forwarded locally and verified again
 by 19:25:14. No repeat push or second trial. This time local disk
 survived; it was not a simulation of complete machine loss.
 
-## P19 · should we pay for reaching an experiment?
+## P20 · weather or work?
 
-P17 and P18 data: owner Library `graph-agent-transfer-evidence-07.zip`
-(983583 bytes, SHA-256 `ebf07f9859480ba57779bab32672dc20c4be603aa6bf930dd23081d05a80e0d2`).
-[Plan and verdict](visits.md). New direction opened 19:37 UTC. Test
-the smallest new choice on **exposed** P17; no label or evaluation
-time in the policy. Only bills received, previous command and age
-per observed word. No discount, lapse or invitation rate search.
+**Opened 19:42 UTC.** P19 rejected paying for a future investigation
+based on an unexecuted promise. Keep command age (simpler) and edge
+age (may reveal that a once useful correlation broke). Does the
+command really change the next price, or is it merely a marker of
+a recurring season? New open schedules, not a sealed release.
 
-[Offer](investigate.py) the usual .04√age, capped at the remaining
-headroom, to one bill. Keep the two-visit forecast, forgetting,
-smoothing and tie stream of There. Age in visits to the site since
-a command (**ArmAge**) or particular transition (**EdgeAge**) was
-last bought. **LoopAge** gives a repeated transition the same optimistic
-revision on both purchases. **ReachAge** asks whether it would pay to
-obtain an opportunity to test a *different* edge next time. Only one
-price can be revised. No obligation to follow through next time;
-buy and pay one step now. No exogenous invitations in these four.
-These are competing rules, not equal amounts of exploration. Charge
-all resulting mistakes on target and unrelated words.
+[Seasons](seasons.py): 3 instruments × 16 calendars × four tasks ×
+two twins. Same live opportunity as P17, but the passive world now
+has a **common** schedule fixed in advance. No policy-specific yoke
+or forced command. External H prices alternate 45 and 95 with a
+random phase (fast), or follow a random nearly balanced 7- or
+11-visit cycle (odd); C always costs 25 for its receipt. Passive H
+is strictly better on every visit. Live H pays 95 after C, 45
+otherwise. In the fast case *alternating C on low days and H on high
+days* can produce exactly the live income while giving up 10 cents
+per visit relative to always buying H in passive. Exact test included.
 
-- Prediction: ReachAge earns at least 1 cent per post-cut target
-  visit over There and 0.5 over **each** of ArmAge, EdgeAge and
-  LoopAge on the six-cell mean. Against There require no cell below
-  −1.5, no more than 1 loss on aggregate background or total expected
-  income. Against Flat require ≥+4 on changed onset and ≥−1.5 on
-  release. Include Flat and There again and verify their P17 tapes;
-  report P17 Context separately. Use the same calendar aggregation,
-  censoring and descriptive intervals. No promotion on this screen.
-- If vetoed, inspect decisions outside the nominal and LoopAge
-  maximizing sets on ReachAge's **own histories** and the regret
-  through the first different bill vs later. Timing of costs does
-  not identify a causal contribution. Do not retune the age factor.
-  If a simpler policy accounts for the result, stop here and study
-  unknown external rhythms instead. If useful, freeze for fresh
-  onset, release and external rhythms. `transfer.study age checked`,
-  cap 600 s. Standard rotation; `transfer.losses ROOT --age` also
-  verifies actual offer choices outside the timed estimation.
-
-### P19 decision · 19:40 UTC
-
-**Reject the reach bonus; keep the cheaper command-age alternative.**
-[Results](results/age.json), [cost](results/age-cost.json), revision
-`e1dc7dd9346c3d88f90032918ce4e29191ed6163`. 864 lives, 459,192
-steps, 36 repeats (17,880 steps), 2.87 s wall / 13.53 CPU. 407/432
-twins eventually had a different paid bill. Flat and There reproduced
-all 288 P17 histories (153,064 steps). [Offer replay](losses.py) of
-all four alternatives also matched (6.25 CPU seconds extra).
-
-| Cents per target visit | Onset same / new | Release same / new | Lure same / new | Mean | Background | Earned overall |
-|---|---:|---:|---:|---:|---:|---:|
-| P17 Context | 40.70 / 47.56 | 56.13 / 91.13 | 59.64 / 60.95 | 59.35 | 77.58 | 70.17 |
-| Flat | 42.09 / 45.94 | 46.21 / 90.97 | 60.07 / 61.36 | 57.77 | 76.12 | 68.73 |
-| There | 41.41 / 51.14 | 56.14 / 88.64 | 59.96 / 60.91 | 59.70 | 75.27 | 68.81 |
-| ArmAge | 41.12 / 53.40 | 57.64 / 92.38 | 60.23 / 61.11 | **60.98** | 77.07 | 70.28 |
-| EdgeAge | 41.66 / 53.17 | 56.11 / 92.68 | 60.35 / 61.14 | 60.85 | 77.35 | 70.46 |
-| LoopAge | 40.81 / 51.76 | 54.87 / 93.33 | 60.04 / 60.75 | 60.26 | 77.52 | 70.52 |
-| ReachAge | 42.14 / 50.90 | 54.74 / 93.19 | 61.43 / 61.88 | 60.71 | 77.62 | **70.58** |
-
-ReachAge improves 1.01 [0.39,1.63] over There but **−0.27**
-[−0.80,0.26] vs ArmAge, −0.14 vs EdgeAge, +0.45 vs LoopAge. Its
-overall expected 70.39 beats There 68.55; the best overall realized
-income is misleading here. Even though it changed the first offer
-relative to LoopAge's maximizing set on 23.1% of changed-onset visits,
-it delayed the first different bill from 7.21 to 24.00 visits. Gap
-through that bill 4.27 vs 1.29, later 4.82 vs 6.98. Four of 24 never
-reached a changed bill. ArmAge vs Flat: +7.46 [6.07,8.85] changed
-onset, +1.41 [−0.09,2.90] changed release. Six-cell ArmAge vs There
-+1.28 [0.78,1.78], vs P17 Context +1.63 [1.23,2.03]. Exploratory
-comparison; the winning baseline was not the proposed method.
-
-**How a plan can pay itself for work it never does.** In coin 2,
-on all 74 changed-onset visits with another visit to come, the
-winning offer favored H now **only because** it could buy C next.
-All 74 times it chose H again instead. Across 24 histories, 283/288
-such C proposals were not followed. Count only a unique second
-proposal, H selected outside LoopAge's winners on that same history,
-and a next visit. Replay: `transfer.losses ROOT --deferrals`.
-This explains a real failure mode, not every failure: third 3 got
-no signal either, with **zero** such deferrals. No search for a
-better multiplier. Compare ordinary age with a genuine external
-clock and charge one rule across both causes instead.
+- For each period class, live stays live or becomes passive; passive
+  stays passive or becomes live. Independent days per task, identical
+  exogenous script and actor seed within each pair. The occupation
+  index advances by visits, not intervening actions. Validate the
+  common history up to the first actual different bill and censor
+  uninformative histories. Dynamic-program regret on live phases;
+  passive regret to H on that visit. Also report after-cut advantage
+  vs buying only H **starting at the same entry state**, not from
+  a sequence of states obtained by the subject paying for rest.
+- [WeatherEdge](weather.py) scores periodic estimates (periods 2…6)
+  vs the previous-command forecast on **realized** bills, before
+  learning that bill. Use the same pooled pseudocount, fading by .95
+  per site visit for the log lead, scaling by the pooled meter estimate.
+  Only if a period beats the action prediction by more than log(5)
+  does it replace the two-visit offer with the immediate forecast
+  and ordinary age. This is an alternative forecast, not a causal
+  test. Odd is deliberately outside its candidate set. WeatherArm
+  uses the same veto on ArmAge. Record both invocation and decisions
+  outside the unmodified policy's choice on exactly this history.
+- Rival: EdgeAge without the veto. Include ArmAge, WeatherArm,
+  Context, There and PlainAge (one ordinary immediate-price row).
+  Main prediction: WeatherEdge vs EdgeAge gains ≥2 cents per
+  post-cut visit **on live → fast passive**, and faces no cell
+  worse than −1.5 against that baseline. To keep the extra machinery
+  require also ≥0.5 on the eight-cell mean vs both unmodified age
+  rivals; no loss >1 overall or on background vs EdgeAge. Report
+  changed and persistent active income, first evidence, regret,
+  and actual forecast interventions. No compensation by old tasks
+  for missed new conditions. Use equal area and task weights within
+  calendar and descriptive ±2SE as before.
+- If falsified, keep the cheapest adequate alternative and seek an
+  explanation for inquiry itself (which price to disturb), not a
+  period search. Whether positive or negative, the next important
+  test is **one** learner with multiple unfamiliar demands. Cost cap
+  1,200 s, `transfer.study seasons checked`; mandatory repetition.
