@@ -28,6 +28,8 @@ from transfer.challenge import BASELINES, PLANNING, Challenge
 from transfer.twobills import TwoBills, TwoImmediate
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
+from transfer.stamp import Stamp, NoSlip, NoEarly
+from transfer.parcel import Parcel, LAWS as PARCEL_LAWS, FIELDS as PARCEL_FIELDS
 from transfer.weave import Weave, SeparateVisits, NoFuture
 from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
 from transfer.weather import PlainAge, WeatherArm, WeatherEdge
@@ -137,7 +139,12 @@ IMPORT = dict(COLD,methods=("notebook","weave","twobills","order","induct","ques
 SWAP = dict(COLD,namespace="branch:transfer:swap-1",areas=("drift","buzz"),tasks=("branch",),
             laws=("recall","display"),fields=SWAP_FIELDS,domain="swap",
             methods=("induct","dictate","question","order","notebook","context"))
+METHODS.update(stamp=Stamp,noslip=NoSlip,noearly=NoEarly)
+PARCEL=dict(GROVE,namespace="combine:open:parcel-1",domain="parcel",tasks=("exchange",),
+            laws=PARCEL_LAWS,fields=PARCEL_FIELDS,
+            methods=("weave","noslip","noearly","stamp","induct","dictate","context"))
 PLANS = {
+    "parcel":PARCEL,
     "swap":SWAP,
     "import":IMPORT,
     "bills":BILLS,
@@ -156,6 +163,7 @@ PLANS = {
 WORLDS = {
     "swap":Swap,
     "reservation":Challenge,
+    "parcel":Parcel,
     "grove":Grove,
     "seasons":Seasons,
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
@@ -358,7 +366,7 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_pairs(root,plan,key)
     if plan.get("domain")=="swap":
         result["pairs"] = verify_swap(root,plan,key)
-    if plan.get("domain")=="grove":
+    if plan.get("domain") in ("grove","parcel"):
         result["pairs"] = verify_grove(root,plan,key)
     if plan.get("domain")=="gate":
         result["pairs"] = verify_gate(root,plan,key)
