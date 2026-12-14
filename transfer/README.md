@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:09 UTC
+## Where to resume · 14 December, 23:11 UTC
 
-P60–62 recover late purchases, noisy transfer and mixed contexts.
-Short-life P59 still 2/7. P63–64: a bounded ledger in the same
-action score, with explicit controls for a dormant component.
+P63 Together and short notebook 7/7 exposed; −1.97 expected vs
+Context fails the guard. P64 fixed long-life comparison, then
+independent open replication and sensitivity to sensory changes.
 
 ### Evidence by question
 
@@ -304,3 +304,30 @@ not a proof of separately identified causal effects.
   effect almost always lies dormant, **do not call this evidence
   of useful interaction**. Neither study establishes transfer to
   new distributions or more than two commands.
+
+### P63 · seven passes are not a cash victory · 23:11 UTC
+
+[Return](results/return.json) 96 bundles / 184,320 actions,
+24 repeats. Matched 24 Context and TwoStep bundles. AllRows
+identical to Cautious on all twelve (2/7). Together **7/7**
+on this exposed panel, including resource acquisition 72.40%,
+late 77.86% and null 76.56%. With no value assigned to the next
+visit these collapse to 17.71 / 18.23 / 91.41% (6/7). Without
+return and history bids 4/7. More exploration 4/7.
+
+But the short notebook **also** passes all seven. Expected pay
+Together 65.69 (realized 66.01); ShortBook 65.86 (66.17);
+Context 67.66 (68.12). Deficit 1.968 [1.063,2.873] vs Context
+fails the cash guard. Gap vs ShortBook −.170 [−.519,.179].
+The no-next ablation actually yields 66.13 expected. Time per
+decision .115 / .074 / .218 ms respectively for Together /
+ShortBook / Context. Active short quote 94.71%. Mean choice
+distance to short only .45%, slow only 43.92% on Together's
+actual states. Not a demonstration of synergy. Still a provisional
+improvement; needs a fresh open repeat before generalizing the
+seven passes. First run the registered long comparison.
+
+P59–62. Verified private evidence: `graph-agent-transfer-evidence-27.zip`
+(818,134 bytes), SHA-256
+`5bcc4882400a6a72f0f5b6956b252e17403514f7a4d7634e88c0ba3c1bdc4c06`.
+See [recovery](../docs/RECOVERY.md).
