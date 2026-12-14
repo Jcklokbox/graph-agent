@@ -20,6 +20,7 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.yard import Yard, TOPLINE, CALENDAR, full_release
 from transfer.cells import Separate, SeparateRecent, SeparateFresh, MutualLedger, MutualRecent, MutualFresh
 from transfer.cycle import Cycle, METRICS
 from transfer.fading import RecentRules, RecentPrices, RecentBoth
@@ -53,7 +54,12 @@ CYCLE = dict(namespace="reflect:open:cycle-1", areas=PILOT["areas"], calendars=(
 METHODS.update(separate=Separate, sideage=SeparateRecent, sidefresh=SeparateFresh,
                mutual=MutualLedger, mutualage=MutualRecent, mutualfresh=MutualFresh)
 CELLS = dict(CYCLE, methods=("patient","patientfresh","separate","sideage","sidefresh","mutual","mutualage","mutualfresh"))
-PLANS = {"cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+REFERENCE = ("context","main","patient","patientfresh","both","mutualage","mutualfresh")
+YARD = dict(namespace="first",areas=("set",),calendars=tuple(range(12)),tasks=("field",),laws=("open",),
+            methods=(*REFERENCE,"two"),probes=(),domain="yard",fields=TOPLINE)
+SERVICES = dict(YARD,namespace="open:relay-260",areas=PILOT["areas"],calendars=(260,261),tasks=("relay",),
+                methods=(*REFERENCE,"books"),fields=CALENDAR)
+PLANS = {"yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -65,7 +71,12 @@ def canonical(x):
 def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
-    for folder in ("transfer","development/graph_agent","context","occasion","journey","revisit"):
+    folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
+    if plan.get("domain") == "yard":
+        from importlib.metadata import version
+        folders += ("field_panel",)
+        files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
+    for folder in folders:
         for p in sorted((root / folder).rglob("*.py")):
             files[p.relative_to(root).as_posix()] = sha256(p.read_bytes()).hexdigest()
     return dict(plan=plan, sources=files, python=platform.python_version(), implementation=platform.python_implementation())
@@ -121,14 +132,18 @@ def work(task):
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
-    world_class = {"cycle":Cycle, "mirror":Mirror}[plan.get("domain","mirror")]
+    world_class = {"cycle":Cycle, "mirror":Mirror, "yard":Yard}[plan.get("domain","mirror")]
     world = world_class(plan["namespace"], area, i, task, law)
     probe = world.law != "still" and method in plan["probes"]
     make = mode == "make" and not path.exists()
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
+    def create():
+        if isinstance(world,Yard):
+            return world.external(method,METHODS)
+        return generate(world,method,probe)
     if make:
-        data = generate(world, method, probe)
+        data = create()
         payload = canonical([marker, data])
         install(path, gzip.compress(payload, mtime=0))
     else:
@@ -136,11 +151,14 @@ def work(task):
         stamp, data = json.loads(payload)
         if stamp != marker:
             raise ValueError(f"Unmatched key: {path.name}")
-        if again and canonical(generate(world, method, probe)) != canonical(data):
+        if again and canonical(create()) != canonical(data):
             raise ValueError(f"Different actions or probes: {path.name}")
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
-    _, score = world.pair(saved=data["tapes"])
+    if isinstance(world,Yard):
+        score = world.external(method,METHODS,saved=data["tapes"])["score"]
+    else:
+        _, score = world.pair(saved=data["tapes"])
     if canonical(data["score"]) != canonical(score):
         raise ValueError(f"Changed outcome: {path.name}")
     world.details = data["probes"]
@@ -193,6 +211,8 @@ def run(study, mode, jobs, destination):
     # Cover all laws/methods, all areas and both mode assignments, not just first indices.
     selected = {(plan["areas"][a % len(plan["areas"])], plan["calendars"][a % len(plan["calendars"])],
                  plan["tasks"][a % len(plan["tasks"])]) for a in range(max(len(plan["areas"]),len(plan["tasks"])))}
+    if plan.get("domain")=="yard" and plan["tasks"]==("field",):
+        selected = {("set",j,"field") for j in (0,5,10)}
     tasks = [(study,mode,root,key,c,c[:3] in selected) for c in cases]
     rows, hashes, bills = {}, [], []
     with ProcessPoolExecutor(jobs) as pool:
@@ -212,6 +232,8 @@ def run(study, mode, jobs, destination):
             raise ValueError("Unequal paid ticks")
     result = dict(key=key, evidence=sha256(canonical(hashes)).hexdigest(), cells=len(cases), plan=plan,
                   steps=sum(x["steps"] for x in bills), **tally(plan,rows))
+    if plan.get("domain")=="yard" and plan["tasks"]==("field",):
+        result["release"] = full_release(root,plan,key)
     payload = canonical(result)
     if mode == "make":
         install(root/"summary.json",payload)
