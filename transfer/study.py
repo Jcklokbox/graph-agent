@@ -167,7 +167,9 @@ STOCK=dict(ROTATE,namespace="combine:open:stock-1",domain="stock",laws=STKLAWS,f
            methods=("stamp","sustain","crown","crownhold","singlecrown"))
 METHODS.update(current=Current,resident=Resident,loanonly=PersistentLoan,adjacent=Adjacent,currentraw=CurrentRaw)
 CURRENT=dict(SWAP,methods=("context","lastvow","resident","loanonly","current"))
+DRILL=dict(ROTATE, methods=("stamp","sustain","crown","lastvow","context","current","currentraw"))
 PLANS = {
+    "drill":DRILL,
     "current":CURRENT,
     "stock":STOCK,
     "crown":CROWN,

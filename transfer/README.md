@@ -9,15 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 20:52 UTC
+## Where to resume · 14 December, 21:01 UTC
 
-**No general winner.** The reading that predicts payment need not
-be the reading at which an action was chosen. Nor is it a free
-license to share every lesson. P33 improved both switches but P34
-erased a physical distinction. Next: P35, one continuous learner.
-Compare with simple clocks, the former
-Context, and especially the strongest small notebook on each claim.
-Do not tune the exposed scores or raise a qualification from them.
+**No general winner.** P35 changed a first choice using experience
+at another address, and changed the next one after one paid mistake.
+But on other agreements it lost to the cheap two-bill notebook.
+P36: test the same learner where the bill travels. Do not generalize
+from old cases; the marker and the answer must both transfer.
 
 ### Evidence by question
 
@@ -106,3 +104,56 @@ delayed restoration, a fresh within-life mixture, broader vetoes and
 measured complexity before considering a recommendation. If ineffective,
 identify missing support vs an active but wrong bid. `transfer.study
 current checked`, cap 1,800 s.
+
+### P35 · instructions travel, safety fails · 21:01 UTC
+
+| Method | Recall first /32 | Display first /32 | Display second /32 | Cold cents Recall / Display | Final 8 conflict % Recall / Display |
+|---|---:|---:|---:|---:|---:|
+| Context | 0 | 32 | 31 | 8.56 / 33.32 | 1.95 / 97.66 |
+| LastVow | 31 | 1 | 30 | 34.21 / 30.15 | 98.83 / 99.22 |
+| Resident | 1 | 27 | 28 | 9.71 / 29.79 | 10.55 / 86.72 |
+| PersistentLoan | 32 | 0 | 0 | 31.55 / 24.13 | 98.83 / 100 |
+| Current | 32 | 0 | 30 | 31.55 / 27.76 | 98.83 / 89.45 |
+
+Current had enough preparation (minimum 86.13%). The borrowed
+command changed the ordinary bid on **31/32** first disagreements.
+Display then revoked the instruction on the second, *different*
+departure in **32/32**; 30 successful purchases vs none without
+the veto. Every collector bought the same first action in its
+twins. No first-action gain on Display is possible simultaneously.
+
+A useful mechanism, **not** a better policy. Buzz missed by
+4.26 and 4.43 cents vs LastVow, and finished Display at 87.5% on
+conflicts. On Buzz Recall Current collected **128/128** early
+conflicts, but only **99/128** agreements: 18 idle, 11 wrong
+deposits, no failed pickups on the remaining 99. The much cheaper
+LastVow missed four agreements and no conflicts. Investigate a
+shared two-bill fallback rather than rewarding transfers alone.
+Approx. ms/paid tick: 1.76 Current vs 1.34 Context and 0.123 LastVow.
+
+[Open study](results/current.json), 320 lives / 981,400 steps,
+20 repeats. 160 matched twins through 324,017 paid actions.
+64 Context and 64 LastVow histories exactly reproduced from the
+previous runs. 240.73 s wall / 1,406.43 CPU s. The next rejection
+asks whether any return justifies keeping the extra machinery.
+
+P33–34. Verified private evidence: `graph-agent-transfer-evidence-14.zip`
+(5,215,284 bytes), SHA-256
+`5333bc55c5cbe07ef51da1872f75d2f987a41b4aef84957b7280113f35a46192`.
+See [recovery](../docs/RECOVERY.md).
+
+## P36 · delayed consequence with the same policy
+
+**Exposed rejection, not qualification.** Reuse Rotation exactly,
+same current learner and terms, no signal naming the family.
+Require ≥5 cents post-change over LastVow and Context in Live and
+Onset, ≤2 cents loss relative to **each** of Crown and Stamp in
+each law, no more than two cents lost in other purchases, all
+four counts of joint probes no more than four below Crown. A
+separate warning if the simpler held table beats it by ≥2. Compare
+CurrentRaw without role pooling. Check literal order, correct bill,
+coverage, early vs late, turnover and timing. Overlaps of Stamp,
+Hold and Crown with previous paid histories must be exact. If
+underperforming, inspect activation before introducing another
+rule. No qualification from old cases. `transfer.study drill
+checked`, cap 1,800 s.
