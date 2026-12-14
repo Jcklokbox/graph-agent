@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:57 UTC
+## Current decision · 14 December, 20:00 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -294,3 +294,38 @@ obligation to carry it out. Match all 192 repeated endpoint histories.
   reading these designs or results. Its eventual tests are not
   sealed or access-controlled. If unavailable, say so rather than
   replacing them with a self-chosen case.
+
+### P22 decision · 20:00 UTC
+
+**The observed predecessor pays. The full continuation forecast
+is not necessary for the mean gain here.** [Results](results/parts.json),
+[cost](results/parts-cost.json), revision
+`6fecaf3f5e67d151eb5979998b77788ee02d17bd`. 480 lives, 766,820
+paid actions, 6,420 shadow steps. 720 prefix comparisons; 60 repeats
+(93,380 paid actions). All 192 earlier endpoint tapes and probe sets
+matched across 306,728 paid steps. 11.76 wall, 68.38 child CPU seconds.
+
+| Previous command | Next sign in plan | Late Joint | Full / 24 |
+|---|---|---:|---:|
+| Same sign only | Current (SeparateVisits) | 48.97 | 0 |
+| Same sign only | Average best responses (LocalPast) | 48.82 | 0 |
+| Actual | Current (CurrentMarker) | 55.85 | 10 |
+| Actual | Average best responses (Weave) | 55.92 | 14 |
+| Actual | Choose before reading (BeforeReading) | 53.74 | 5 |
+
+Effect of actual predecessor +6.88 [5.86,7.89] with fixed future
+marker, +7.11 [6.53,7.69] with averaging. Weave vs CurrentMarker
+**+0.08 [−0.98,1.14]**, despite 3,187 different actions on 24/24
+Joint tapes. Controls within 0.16 between them. The 14 vs 10 probe
+difference has a descriptive paired interval spanning zero
+(−10.1 to +43.4 pp). The expected ≥3 cost of choosing before reading
+also missed: 2.18 [1.29,3.07]. Late means in Prepare were identical,
+but not every action was: e.g. 385 differences on 5 of 24 histories
+between Weave and CurrentMarker, including non-target actions.
+
+**Revise the P21 interpretation:** +6.95 vs the original strongest
+alternative is reproducible, not an advantage over every plausible
+simplification. Retain CurrentMarker as a simple comparison. Do
+not optimize on these tapes. The prior commitment to test Weave as
+originally frozen stands. Next expose which of two consecutive
+earlier cues matters and when the bill is delivered.
