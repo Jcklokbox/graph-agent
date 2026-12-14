@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:56 UTC
+## Current decision · 14 December, 19:57 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -265,3 +265,32 @@ streams before accepting this cost.
 challenge. Test a real change of cue grammar and a delayed consequence,
 not just more of the single-signal worlds. Keep a simpler alternative
 if one part of the mechanism accounts for the same result.
+
+## P22 · which part of the plan was worth buying?
+
+19:57 UTC. [Factorial check](parts.py) **only on the exposed P21
+cases**. Frozen Weave and SeparateVisits have both or neither
+of two features. Complete the square: actual preceding command on
+this word vs only on matching markers; average future return across
+marker frequencies vs assume the next marker stays the same. Also
+evaluate a fixed command inside the two-visit forecast before knowing
+that next marker (max of means rather than mean of maxima). No
+obligation to carry it out. Match all 192 repeated endpoint histories.
+
+- Prediction: the **actual predecessor** adds ≥3 on Joint late income
+  for both assumptions about the next sign. Conditioned on this past,
+  predicting the next sign to be the current one comes within 2 of
+  averaging the best future values. If that holds and it loses ≤2
+  on controls, keep this simpler horizon for comparison. Averaging
+  **before** choosing a future action should hurt by ≥3 vs Weave.
+  Check paired ±2SE, all probe successes and paid traces;
+  count how often changes are inert. This is a decomposition, not
+  independent validation.
+- Costs: `transfer.study parts checked`, 600 s. The original
+  Weave is already frozen as the primary actor for a separate outside
+  challenge; no update in this comparison changes its selection.
+  An independent designer was asked at 19:56 UTC for an open case
+  from the stream interface and capability question **without**
+  reading these designs or results. Its eventual tests are not
+  sealed or access-controlled. If unavailable, say so rather than
+  replacing them with a self-chosen case.

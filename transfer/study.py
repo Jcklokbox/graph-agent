@@ -23,6 +23,7 @@ from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
 from transfer.investigate import ArmAge, EdgeAge, LoopAge, ReachAge
 from transfer.grove import Grove, AREAS as GROVE_AREAS, LAWS, FIELDS as GROVE_FIELDS, verify_grove
+from transfer.parts import CurrentMarker, LocalPast, BeforeReading
 from transfer.weave import Weave, SeparateVisits, NoFuture
 from transfer.seasons import Seasons, FIELDS as SEASON_FIELDS
 from transfer.weather import PlainAge, WeatherArm, WeatherEdge
@@ -120,7 +121,10 @@ METHODS.update(weave=Weave, separatevisits=SeparateVisits, nofuture=NoFuture)
 GROVE = dict(ORCHARD, namespace="combine:open:grove-1",areas=tuple(GROVE_AREAS),
              tasks=("stream",),laws=LAWS,domain="grove",fields=GROVE_FIELDS,
              methods=("armage","plainage","weatherarm","mixed","context","nofuture","separatevisits","weave"))
+METHODS.update(currentmarker=CurrentMarker,localpast=LocalPast,beforereading=BeforeReading)
+PARTS = dict(GROVE,methods=("weave","separatevisits","currentmarker","localpast","beforereading"))
 PLANS = {
+    "parts":PARTS,
     "grove":GROVE,
     "seasons":SEASONS,
     "age":AGE,
