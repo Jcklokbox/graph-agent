@@ -17,8 +17,14 @@
   "review": {
     "A": {
       "digest": "ce7580e851d84db68436ec863cf98d8cf2031317a197b0e68a8de999c7284c1a",
-      "status": "open",
-      "start": "2026-12-14T17:20:00Z"
+      "status": "early",
+      "start": "2026-12-14T17:20:00Z",
+      "slot": 3,
+      "nonce": "cdedf957c77987a15d3869ed8ecd8d62",
+      "ready": "2026-12-14T18:04:42.270133Z",
+      "answered": "2026-12-14T18:05:06Z",
+      "complete": true,
+      "next_spend": "2026-12-14T18:06:37.085102Z"
     },
     "B": {
       "digest": "58caa2a03aff11faab56a7d61af8841dac7fe903d94278007410e38bd1800e5e",
@@ -28,7 +34,7 @@
   },
   "review_anchor": "60a1fac3a349f387b9c4f936144d0da7138e6fe4",
   "settled": {
-    "number": 16,
-    "sha": "4ff3a1239e04591f9ffe6fb6ccd4e9fe114ae8d27e02a79c5b36363dbd0c7e75"
+    "number": 20,
+    "sha": "03ca362af99c245ee9abc0d5c40b86be9b58e31ea5fafcc7001e0a1c161ebebd"
   }
 }

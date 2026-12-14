@@ -144,3 +144,50 @@ neither this early damage nor the many neutral steps that dilute it.
 Retain these as controls. Do not spend another reversal run on selecting
 a clock. The limiting question now is whether any of these ledgers
 preserves the skills that led to a graph in the first place.
+
+### Evidence bundle 02
+
+The complete P5, P5b, P6 and P7 synthetic receipts are in the owner's
+Library as `graph-agent-transfer-evidence-02.zip`, 3,593,258 bytes,
+SHA-256 `b918300c0ec5fa660391d17bed1b74a31c59678c62de88ad1d3b78d4d29d4856`.
+Check all 2,505 lines of SHA256SUMS in the extracted folder. Read
+README.txt for the per-study revision and how to repeat actions.
+All can also be regenerated offline from the pinned source.
+
+## X02 · optical aliases without the wiring
+
+Free exploration, 18:00:58–18:02:08 UTC, during already registered P8.
+An exposed structure diagnostic, **not** another training run. Before
+measuring I expected that at least 3/4 of the paired fork appearances
+would be identifiable within 256 frames but not the precursor pairs.
+The original binary positions are useless after an arbitrary bijection.
+Can a method that sees only the order of anonymous words do better?
+
+[Neighborhood heuristic](aliases.py) · [control](neighborhood.py).
+Use P5's 24 spent calendars/tasks, nonlinear code, first 64/128/256
+sensors on action zero. Secondary probes cycle through allowed actions,
+or permute the same words before looking for a match. No value channel.
+For each two words sum the savings from coding incoming and outgoing
+neighbor counts together rather than separately, using a symmetric
+Dirichlet with total concentration one on the observed vocabulary.
+Require a unique positive reciprocal best. Overlapping votes: this is
+a compression score, **not** a probability or test of independence.
+
+- Fork matches /24, no false pairing on ordered paths: 19,24,24
+  under both action schedules. Shuffling gave 2,1,1 correct at action
+  zero and 2,0,0 when cycling.
+- Two precursor signs ×24: 8,12,8 correct with action zero; 14,15,11
+  when cycling. At 256 with action zero **34/48** were incorrectly
+  paired, six abstained. CPU for all probes ~0.745 s.
+- A true limitation: the four precursor colors are exchangeable under
+  these fixed actions if we see only sensor order, not feedback. The
+  latent sign is drawn independently; conditional on its arrival the
+  coin is fair, and neither sign nor coin selects the next frames.
+  Relabeling the colors can change the true matching without changing
+  the law of the visible sequence in this diagnostic. A successful
+  pooling key for a **visit** is not a license to erase the separate
+  precursor colors when learning **prices**.
+
+This supports testing local return keys with finer prior events. It
+does not identify the valuable decision in an unknown world, predict
+a learner's action or settle whether the extra machinery pays.
