@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:08 UTC
+## Current decision · 14 December, 19:11 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -218,3 +218,33 @@ rewiring requirements, and require those two histories to match P13.
   disagree even with the same marker. If not, distinguish action
   prices from marker choice before adding clocks.
   `transfer.study dissent checked`, cap 600 s.
+
+### P14 decision · 19:10:37 UTC
+
+Dissent and Toll pass **on the exposed panel**. [Results](results/dissent.json),
+[cost](results/dissent-cost.json), revision
+`2c5706794dc73d06fa3319de37f898015bc56aac`.
+576 lives, 799,232 steps; 48 regenerated (69,696 steps).
+Binding and Wide replicated all 399,616 previous paid actions and
+rewards. 864 same-prefix pairs and 288 exact affine matches.
+12.76 s wall, 70.53 child CPU. Approximate ms/step .082 Dissent,
+.081 Binding, .051 Wide during initial generation.
+
+| Measure | Binding | Dissent | Toll | Wide |
+|---|---:|---:|---:|---:|
+| First shared | 94.44 | 80.56 | 83.33 | 50 |
+| First four shared | 93.75 | 86.81 | 89.58 | 75.69 |
+| First four opposite | 8.33 | **72.22** | 70.14 | 75.69 |
+| Late other, both assignments | 93.98 | 93.98 | 93.98 | 93.52 |
+| Late teacher, both assignments | 93.29 | 93.29 | 93.29 | 90.51 |
+| Common, worse assignment | 90.63 | 90.60 | 90.52 | 87.38 |
+
+Dissent's first right LL/LF/FL/FF: 16/2/5/13 of 18.
+First four opposite vs Binding +63.89 pp [53.24,74.54], **not**
+better than independent Wide (−3.47 [−8.78,1.83]). Price: first
+shared −13.89 [−24.72,−3.06] vs Binding, first four shared −6.94
+[−12.43,−1.46]. Paid/100 on opposite +0.21 [0.17,0.26] vs Binding
+and +0.97 [0.59,1.35] vs Wide. Keep the simpler Dissent comparator
+over Toll per plan. New question: does the notebook transfer the
+relevant past distinction, or just the winning command? Make the
+receiving address pay for the opposite command from the beginning.

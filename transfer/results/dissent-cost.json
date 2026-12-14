@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "binding": 0.08146990480361149,
+      "dissent": 0.08219244383608258,
+      "toll": 0.08251498182254963,
+      "wide": 0.05062621778907749
+    },
+    "cap_s": 600,
+    "elapsed_s": 12.525687789000585,
+    "end": "2026-12-14T19:10:17.273744+00:00",
+    "generated_steps": 868928,
+    "made": 576,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "binding": 0.08146990480361149,
+          "dissent": 0.08219244383608258,
+          "toll": 0.08251498182254963,
+          "wide": 0.05062621778907749
+        },
+        "elapsed_s": 10.861113943001328,
+        "end": "2026-12-14T19:10:15.605161+00:00",
+        "generated_steps": 799232,
+        "made": 576,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 799232,
+        "revision": "2c5706794dc73d06fa3319de37f898015bc56aac",
+        "start": "2026-12-14T19:10:04.744066+00:00",
+        "study": "dissent",
+        "summary_sha256": "2a7261f89b54e121f44499025d9dcac82c2cbe00f4a196bb45b3f8e5d7cbdd66"
+      },
+      {
+        "approx_ms_per_step": {
+          "binding": 0.07508375901056018,
+          "dissent": 0.07604690983700642,
+          "toll": 0.07125950774793385,
+          "wide": 0.0458731814738292
+        },
+        "elapsed_s": 1.6645738459992572,
+        "end": "2026-12-14T19:10:17.273744+00:00",
+        "generated_steps": 69696,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 48,
+        "repriced_steps": 799232,
+        "revision": "2c5706794dc73d06fa3319de37f898015bc56aac",
+        "start": "2026-12-14T19:10:15.609187+00:00",
+        "study": "dissent",
+        "summary_sha256": "2a7261f89b54e121f44499025d9dcac82c2cbe00f4a196bb45b3f8e5d7cbdd66"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 48,
+    "repriced_steps": 799232,
+    "repricing_passes": 2,
+    "revision": "2c5706794dc73d06fa3319de37f898015bc56aac",
+    "stage": "dissent-checked@2c5706794dc73d06fa3319de37f898015bc56aac",
+    "start": "2026-12-14T19:10:04.744066+00:00",
+    "study": "dissent",
+    "summary_sha256": "2a7261f89b54e121f44499025d9dcac82c2cbe00f4a196bb45b3f8e5d7cbdd66",
+    "watch_cpu_s": 70.532326,
+    "watch_wall_s": 12.75948573900132
+  }
+]
