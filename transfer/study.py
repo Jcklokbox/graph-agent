@@ -21,6 +21,8 @@ from transfer.geometry import Geometry
 from transfer.flip import Flip, verify_flip
 from transfer.anchor import AnchorRace, GroundRace
 from transfer.notation import MarkRace, RewriteRace
+from transfer.orchard import Orchard, FIELDS as ORCHARD_FIELDS, verify_orchard
+from transfer.sequence import Flat, Here, There, Path as PathTable, Options
 from transfer.gate import Gate, FIELDS as GATE_FIELDS, verify_gate
 from transfer.binding import JoinedRace, BindingRace, DissentRace, TollRace
 from transfer.cross import Cross, FIELDS as CROSS_FIELDS
@@ -94,16 +96,22 @@ FLIP = dict(GATE,namespace="return:open:flip-1",domain="flip",tasks=("straight",
             methods=("context","wide","binding","dissent","mark","rewrite"))
 METHODS.update(anchor=AnchorRace,ground=GroundRace)
 ANCHOR = dict(FLIP,methods=("rewrite","wide","anchor","ground"))
+METHODS.update(flat=Flat,here=Here,there=There,path=PathTable,options=Options)
+ORCHARD = dict(namespace="visit:open:orchard-1", areas=tuple(AREAS), calendars=tuple(range(8)),
+               tasks=("onset","release","lure"), laws=("same","new"), probes=(),
+               domain="orchard", fields=ORCHARD_FIELDS,
+               methods=("context","mutualfresh","flat","here","there","path","options"))
 PLANS = {
     "pilot":PILOT, "screen":SCREEN, "folio":FOLIO, "factor":FACTOR,
     "codes":CODES, "patience":PATIENCE, "cycle":CYCLE, "cells":CELLS,
     "yard":YARD, "services":SERVICES, "direct":DIRECT,
     "bridge":BRIDGE, "oldfield":OLDFIELD, "oldtown":OLDTOWN,
-    "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP, "anchor":ANCHOR,
+    "shelves":SHELVES, "cross":CROSS, "gate":GATE, "dissent":DISSENT, "flip":FLIP,
+    "orchard":ORCHARD, "anchor":ANCHOR,
 }
 WORLDS = {
     "mirror":Mirror, "cycle":Cycle, "yard":Yard,
-    "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip,
+    "shelves":Shelves, "cross":Cross, "gate":Gate, "flip":Flip, "orchard":Orchard,
 }
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -183,7 +191,7 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
-        if isinstance(world,Shelves):
+        if isinstance(world,(Shelves,Orchard)):
             return world.external(method,METHODS)
         if isinstance(world,Yard):
             if method not in ("bridge","veil"):
@@ -219,7 +227,7 @@ def work(task):
             raise ValueError(f"Different actions or probes: {path.name}")
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
-    if isinstance(world,(Yard,Shelves)):
+    if isinstance(world,(Yard,Shelves,Orchard)):
         score = world.external(method,METHODS,saved=data["tapes"])["score"]
     else:
         _, score = world.pair(saved=data["tapes"])
@@ -304,6 +312,9 @@ def run(study, mode, jobs, destination):
         result["pairs"] = verify_gate(root,plan,key)
     if plan.get("domain")=="flip":
         result["pairs"] = verify_flip(root,plan,key)
+    if plan.get("domain")=="orchard":
+        result["pairs"] = verify_orchard(root,plan,key)
+        result["visits"] = {t:tally({**plan,"tasks":[t]},rows) for t in plan["tasks"]}
     payload = canonical(result)
     if mode == "make":
         install(root/"summary.json",payload)

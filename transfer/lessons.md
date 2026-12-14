@@ -308,3 +308,9 @@ Anchor. A very visible transfer effect need not change much money.
 Not a release or a new blind test. [Paired readout](lessoncheck.py)
 takes the parent of the four evidence directories. Test decisions
 that alter future prices next.
+
+Owner Library evidence for P13–16:
+`graph-agent-transfer-evidence-06.zip`, 3,093,663 bytes, SHA-256
+`15af357bf2c4a26254853b5555d8d86a1994c354c7d5d0a322502c3e8f337a22`.
+Use one pinned source per receipt, not the latest tree for old runs.
+The compact paired readout uses all four directories together.
