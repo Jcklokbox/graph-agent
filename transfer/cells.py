@@ -52,7 +52,9 @@ class BySide:
         if bit:
             self.old[READING] = None
         self.advantage = sum(part.advantage for part in self.ledgers)
-        return self.ledgers[bool(bit)].scores(self.old)
+        origin = self.ledgers[bool(bit)]
+        self.selected = origin.all if origin.best is None else origin.windows[origin.best][origin.best in self.old]
+        return self.selected.scores()
 
 
 class Separate(Patient):
@@ -91,9 +93,8 @@ class Mutual(BySide):
                 gain, best = lead, tag
         self.advantage = active-passive
         source = self.ledgers[bool(bit)]
-        if best is None:
-            return source.all.scores()
-        return source.windows[best][best in self.old].scores()
+        self.selected = source.all if best is None else source.windows[best][best in self.old]
+        return self.selected.scores()
 
 
 class MutualLedger(Separate):

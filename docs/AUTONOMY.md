@@ -122,3 +122,13 @@ evidence. The 30-minute cue is advisory, not a dispatch gate.
    missing receipt, isolate retries and repeat only matching units.
    A wrong boot or active writer blocks reuse of a lab clock. Keep
    previous files; do not make a new period to restore spent time.
+
+For a fixed open panel with a mandatory sample, use
+`transfer.study NAME checked` inside the same registered foreground
+charge. It runs both on one snapshot and checks their receipts. A
+failed or interrupted second phase is **not** a successful study.
+Use separate charges for decisions that can change between phases.
+A timeout comparing the live ref is not permission; reconcile and retry.
+Two 30 s timeouts preceded P8; allow the network read up to 60 s,
+without relaxing the original clock or charging a failed admission
+as an executed job.

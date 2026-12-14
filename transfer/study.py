@@ -20,6 +20,8 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.direct import Immediate, Pool, Tender
+from occasion.relay import Projections
 from transfer.yard import Yard, TOPLINE, CALENDAR, full_release
 from transfer.cells import Separate, SeparateRecent, SeparateFresh, MutualLedger, MutualRecent, MutualFresh
 from transfer.cycle import Cycle, METRICS
@@ -59,7 +61,9 @@ YARD = dict(namespace="first",areas=("set",),calendars=tuple(range(12)),tasks=("
             methods=(*REFERENCE,"two"),probes=(),domain="yard",fields=TOPLINE)
 SERVICES = dict(YARD,namespace="open:relay-260",areas=PILOT["areas"],calendars=(260,261),tasks=("relay",),
                 methods=(*REFERENCE,"books"),fields=CALENDAR)
-PLANS = {"yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(exact=Immediate, pool=Pool, projection=Projections, tender=Tender)
+DIRECT = dict(SERVICES,methods=("context","mutualfresh","exact","pool","projection","tender"))
+PLANS = {"direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -254,10 +258,34 @@ def run(study, mode, jobs, destination):
     return receipt
 
 
+def checked(study, jobs, destination):
+    """The selected sample is mandatory; neither phase can select the next plan."""
+    first = run(study, "make", jobs, destination)
+    second = run(study, "sample", jobs, destination)
+    for k in ("study","revision","summary_sha256","repriced_steps"):
+        if first[k] != second[k]:
+            raise ValueError(f"Different phase receipts on {k}")
+    if not second["repeated"] or first["repeated"] or second["made"]:
+        raise ValueError("Invalid phase accounting")
+    both = {**first, "mode":"checked", "phases":[first,second], "end":second["end"],
+            "repeated":second["repeated"], "repricing_passes":2}
+    for k in ("elapsed_s","generated_steps","probe_cpu_s"):
+        both[k] += second[k]
+    # Per-tick comparison always uses the make phase. The outer clock
+    # charges startup, both phases and the gap in one foreground job.
+    print(json.dumps(both,sort_keys=True), flush=True)
+    return both
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("study",choices=PLANS)
-    cli.add_argument("mode",choices=("make","verify","sample","repeat"))
+    cli.add_argument("mode",choices=("checked","make","verify","sample","repeat"))
     cli.add_argument("--jobs",type=int,choices=range(1,7),default=6)
     cli.add_argument("--destination",type=Path,default=Path(os.environ.get("GA_OUTPUT",".run/offline")))
-    run(**vars(cli.parse_args()))
+    args = vars(cli.parse_args())
+    if args["mode"] == "checked":
+        del args["mode"]
+        checked(**args)
+    else:
+        run(**args)

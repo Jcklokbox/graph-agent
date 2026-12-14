@@ -21,7 +21,9 @@ MANIFEST = ROOT / "ops/period.json"
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", ROOT, *args], timeout=30).decode().strip()
+    # A transport timeout is not evidence that the remote branch is stale.
+    cap = 60 if args[0]=="ls-remote" else 30
+    return subprocess.check_output(["git", "-C", ROOT, *args], timeout=cap).decode().strip()
 
 
 def utc(value):
