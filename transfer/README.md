@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:40 UTC
+## Where to resume · 14 December, 23:43 UTC
 
-P70: the last matching sign beats both grouping and fixed lags on
-the previously discarded bit under delay. Try to use that small
-notebook alone. Stick to the observed payoffs, not a task label.
+P71: strong memory failed four protections on every display.
+P72–73: when is a command-sign contrast informative enough to
+override the old quote? Check use, not a guessed task.
 
 ### Evidence by question
 
@@ -339,3 +339,65 @@ there is a ≥10 point gain on a memory contrast and also a ≥10
 point loss on a control, try **evidence for a particular quote**,
 not a selector trained to identify which screen it faces.
 Open `flags checked`, 600 s cap; no qualification.
+
+### P71 · the latch alone is not enough · 23:42 UTC
+
+[Flags](results/flags.json), 180 bundles, 345,600 paid steps.
+All 108 overlaps reproduced; 45 repeated in the new run.
+LastMark: three passes each time. Income 63.79 / 63.89 /
+61.89. Cue live 98.09% every time; gap 88.02, 86.98 and
+91.15%. The latter vs 72.40% on Formed or 43.75% on fixed
+lag. On the constant expansion, however, resource only 12.24%,
+route 50.00%, silent change 2.83%, overt change 15.78%.
+It acquired the old silent response on 98.44%. Winning a lot
+by following a relation can be evidence against switching at
+all. The rule is especially unsafe if a failure does not mean
+the opposite command would have paid. No standalone promotion.
+
+## P72–73 · what supports a message?
+
+Do not discard the earlier sign, but do not infer that every
+bill recommends a sign either. A strong immediate action-price
+contrast is not enough. Was the *relation* between a chosen
+command and a sign useful, above the sensory sign alone, the
+command alone, or a windfall independent of both? Is it worth
+the number of hypotheses tried?
+
+[Proposed rule](letter.py). Write a for signed choice, z for
+a raw or last matching sign, q for twice the paid bill minus
+one. On a candidate context (a matching literal or all frames),
+retain only the same encounters in each sum. Compare the square
+of sum(a z q) with the largest squared sum of a q, z q and q,
+divide the difference by twice (one plus number of encounters),
+charge log(number of available sign accounts). Pick the strongest
+positive remaining score; otherwise keep the whole old rule.
+The charge is per context and does not correct for every search.
+This is a screen, not a test of causation. A command and its
+outcome need not be exchangeable. Keep fractional evidence in
+the accounts without inventing extra steps.
+
+Read uses the quote in the shared comparison of Together. Sift
+adds it to Formed instead. Other changes relative to Read:
+Timed uses fixed offsets; Cheerful removes all three contrasts;
+Untaxed removes the charge; Brief removes the slow calculations.
+No task names, no training on the outcomes of isolated probes.
+Control each versus Together, Formed and LastMark. Source data
+already exposed. Freeze both tests, even on performance failure.
+
+* P72 `letters checked`, 600 s. Repeat [P70](postmark.py).
+  Require exact agreement on all 288 overlapping lives.
+  Primary Read: ≥75% on each of Known, Stamp and Recent after
+  the gap, ≥75% late training on the extra sign, idle within
+  ten points of chance. No claim over LastMark if it does as
+  well. Record all first contradictory choices, and count quote
+  use separately from shadow steps.
+* P73 `ledgers checked`, 900 s. Repeat [P71](screened.py).
+  Require all 108 overlaps. Seek ≥80% cue and gap in every
+  display, plus actual protection: on static Read should retain
+  resource, route and both changes to within 5 points of Together
+  live, and lose ≤.5 expected. Apply that protection to Sift vs
+  Formed in all three. To recommend a single line require ≥70%
+  on all four protected behaviors on all three displays, and
+  ≤.5 expected below the better incumbent on each. Require
+  ≤1.5 CPU ms per step. Prefer a simpler account within 2 points
+  and .25 income. No long run on the strength of gap alone.

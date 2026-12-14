@@ -21,7 +21,7 @@ def metered(world,name,cls):
             return a
     row=world.external(name,{name:Audit})
     life=sum(bills,Counter())
-    reasons=("ordinary","command","marker","return","unsupported")
+    reasons=("ordinary","command","marker","return","unsupported","letter")
     if sum(life[k] for k in reasons)!=row["score"]["turns"]:
         raise ValueError("Missing or duplicated real decision")
     if life["disagree"]>life["both"]:

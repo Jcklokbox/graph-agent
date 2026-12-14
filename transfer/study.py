@@ -39,6 +39,7 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.postmark import Postmark,PLAN as POSTMARK_FAMILY,verify_postmark
 from transfer.form import Formed,Lean,Address,Matched,Hard,FlatKey
@@ -255,7 +256,13 @@ SPAN=dict(DUAL,methods=("together","formed","empty","lean"),meters=("together","
 METHODS.update(lagmark=LagMark,lastmark=LastMark)
 POSTMARK=dict(POSTMARK_FAMILY,methods=("together","formed","address","lean","lagmark","lastmark"))
 FLAGS=dict(GLASS,methods=("together","formed","two","lagmark","lastmark"),meters=())
+METHODS.update(read=Read,brief=Brief,sift=Sift,cheerful=Cheerful,untaxed=Untaxed,timed=Timed)
+INK=("read","sift","timed","cheerful","untaxed")
+PENS=("together","formed","lastmark",*INK,"brief")
+LETTERS=dict(POSTMARK,methods=PENS,meters=INK)
+LEDGERS=dict(FLAGS,methods=PENS,meters=INK)
 PLANS = {
+    "letters":LETTERS,"ledgers":LEDGERS,
     "flags":FLAGS,
     "postmark":POSTMARK,
     "shape":SHAPE,"project":PROJECT,"projectretry":PROJECT,"span":SPAN,
