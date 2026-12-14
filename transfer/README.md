@@ -85,3 +85,81 @@ positions and commands. No learner resets between phases.
   calendar weights, descriptive intervals only. Prior codes are spent.
   `transfer.study cycle make` (cap 1,200 s) and `sample` (480 s).
   No change to the default or use of any sealed cohort.
+
+### P6 decision · provisional 17:50:19 UTC, 36 repeats verified 17:51:44
+
+[Paired results](results/cycle.json) · [cost](results/cycle-cost.json) ·
+`637a7fafcf02a0ad5760f108cfe7df0c05a69fd5`.
+144 cells, 1,454,148 ticks. 12 task/calendars in six equally weighted
+calendars per order. Affected decisions, %; F = bit irrelevant first,
+J = important first. Last column: worst change to **any** of guard or
+stay measures in that order relative to Patient, pp.
+
+| Start | Policy | First 16 | Switch tail | Back 16 | Return tail | Full /12 | Protection Δ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| F | Patient | 6.77 | 70.83 | 28.65 | 85.42 | 6 | 0 |
+| F | PatientFresh | 22.92 | 67.71 | 32.29 | 81.25 | 5 | −6.77 |
+| F | Combined | 26.56 | 71.88 | 44.79 | 83.33 | 8 | −12.50 |
+| F | Prices | 10.94 | 75.00 | 39.58 | 91.15 | 7 | −5.73 |
+| F | Rules | 57.29 | 82.29 | 55.21 | 77.08 | 8 | −10.94 |
+| F | Both | 57.29 | 89.58 | 51.56 | 81.77 | 8 | −13.54 |
+| J | Patient | 7.29 | 58.33 | 36.46 | 86.46 | 6 | 0 |
+| J | PatientFresh | 9.38 | 72.40 | 38.54 | 84.38 | 8 | −6.77 |
+| J | Combined | 19.27 | 70.31 | 39.06 | 83.85 | 6 | −11.46 |
+| J | Prices | 11.98 | 62.50 | 35.42 | 92.19 | 6 | −4.17 |
+| J | Rules | 51.56 | 80.21 | 55.73 | 82.81 | 8 | −13.54 |
+| J | Both | 46.88 | 79.69 | 63.54 | 84.38 | 7 | −10.94 |
+
+**No general repair.** Both improved the weaker tail by +10.94 / +21.35,
+but lost a guard in each order. The switch-only paired differences were
++18.75 [0.50,37.00] and +21.35 [9.80,32.91] pp. Both earned merely
+−0.015 [−0.127,+0.097] / +0.065 [−0.075,+0.206] per 100 ticks more.
+Its 0.725 ms/tick cost about 2.3× Patient. Combined cost 3.32 ms/tick
+for less pay. These are small open screens, not population bounds.
+
+Two exploratory checks on **these same receipts** make timing or a
+delay to first evidence unlikely to explain the large early loss alone.
+
+1. [Phase check](phase.py). All matched branches received a different
+   bill in the relevant phase. Patient passed only 0.33 / 0.25 affected
+   opportunities on average before that first discrepancy. Still,
+   it got just 6.77 / 7.29% right across the *whole first 16*, compared
+   with 4.17 / 5.73% on matching unchanged branches scored against the
+   new target. This does not imply the first bill was conclusive.
+2. [Readout](readout.py). Is a useful forecast already on the ledger?
+   Replay the fork page using only its prior paid choices. Check that
+   its maxima contain every actual fork choice after the key is fixed.
+   All 24 Patient paths qualified. On the switch tail its slot was correct
+   on 100%, yet it selected the true grouping only 64.06 / 44.27%.
+   Using the evaluator to identify the right existing grouping rather
+   than the usual winner gave 93.75 / 94.79% correct **on those same
+   histories**. No invented receipts or feedback to the actor. This
+   privileged offline diagnostic is not a new policy's performance.
+
+The exposed controls justify testing whether one must pick a single
+two-way grouping in the first place. Do not optimize the decay here.
+
+## P7 · pool the trip, not the prices?
+
+One factorial comparison on the **exposed** P6 cycles. Preserve the
+shared visit key for aligning payments, but keep the residual in the
+address of the price ledger. The affected half should then be able to
+change without relearning the others. Counterprediction: pooling is
+what made the estimates reliable; fragmenting them will waste visits.
+
+- [Side and mutual](cells.py): pick the prior event by side or pick a
+  common event from summed evidence, always price its four cases
+  separately. No assumed truth table, phase clock or marker identity.
+  Cross both choices with Patient's dormant-price estimate, an additional
+  0.95 active-price clock, and the previous renewal estimate. Require
+  exact overlap with Patient and PatientFresh. Use Both in P6 for the
+  early adaptation comparison.
+- A candidate for **new open testing**, not acceptance: vs Patient
+  require ≥20 pp switched first-16 gain and ≥10 pp switch-tail gain,
+  return tail ≥80%, no loss >5 pp on any guard or stay, no pay loss
+  >0.10 per 100 ticks, all by order. Report both early losses, both
+  complete chains and cost. Prefer the least machinery within 5 pp.
+  Do not retune on these cases; a failure calls for testing the
+  choice of grouping, not a larger sweep of the same clocks.
+- Same six calendars, tasks, weights, prefixes and rule orders as P6.
+  `transfer.study cells make` (600 s), `sample` (360 s).

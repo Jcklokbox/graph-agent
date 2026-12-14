@@ -20,6 +20,7 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
+from transfer.cells import Separate, SeparateRecent, SeparateFresh, MutualLedger, MutualRecent, MutualFresh
 from transfer.cycle import Cycle, METRICS
 from transfer.fading import RecentRules, RecentPrices, RecentBoth
 from transfer.quotient import Fiber, Pivot, Fresh, Patient, PatientFresh
@@ -49,7 +50,10 @@ METHODS.update(rules=RecentRules, prices=RecentPrices, both=RecentBoth)
 CYCLE = dict(namespace="reflect:open:cycle-1", areas=PILOT["areas"], calendars=(0,1), tasks=("early","lure"),
              domain="cycle", fields=METRICS, laws=("axis_free_joint","axis_joint_free"),
              methods=("patient","patientfresh","combined","prices","rules","both"), probes=())
-PLANS = {"cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+METHODS.update(separate=Separate, sideage=SeparateRecent, sidefresh=SeparateFresh,
+               mutual=MutualLedger, mutualage=MutualRecent, mutualfresh=MutualFresh)
+CELLS = dict(CYCLE, methods=("patient","patientfresh","separate","sideage","sidefresh","mutual","mutualage","mutualfresh"))
+PLANS = {"cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
