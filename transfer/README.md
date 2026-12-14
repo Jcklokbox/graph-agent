@@ -45,3 +45,50 @@ actually earned 57.166 instead of 57.139, but missed 13.43 rather than
   not a lock or independent monitor. Original work from a lost machine
   still requires coordination. A stale tail cannot be detected from
   remaining local files alone.
+
+## P1 · Mirror diagnostic, registered before outcomes
+
+Opened 16:46:30 UTC. Earlier diagnosis: in a spent sign task, one extra
+independent bit destroyed retention even without changing the fork's
+appearance. Shorter waits were misleading. Before paying to adjust
+rechecking, ask which perception of a return, memory or price fails.
+An independent sensor-only challenge also suggests that geometry alone
+can often identify an artificial noise channel. So let that same channel
+sometimes determine value, without any change in frame geometry.
+
+- Open pilot, not a qualification. Six area/calendar units (reed, clay,
+  dune × indices 0,1); average early and destination payouts within unit.
+  Four versions of each: still, irrelevant independent bit (free),
+  relevant bit at the fork (here), or bit and earlier cue jointly (joint).
+  The last three have identical non-payment sensors given the same
+  actions. Secret-free random coding, polarity and reward coordinate;
+  hidden phase, best action, masks and task names never reach the learner.
+  Each case pays both a steady life and an improvement life. Actions can
+  diverge after different feedback. No use of the closed population.
+- Context, Single (remove the age debit), history Notebook and
+  [Geometry](geometry.py), which chooses one alphabet-minimizing
+  deletion after 64 actual steps without seeing rewards in its selector.
+  Reindexing uses the same paid commands. No credit for the first 64
+  steps is discarded. Measure retention in steady worlds, complete
+  chain, post-change use, protected neighboring cue, delay and income.
+- Three steady visits: just before the cut, halfway into the tail and
+  third from the end. Branch *before learning the arrival*, vary just
+  the new bit, stop before a new payment. Count both choices correct,
+  changed action, exact last-fork match and marker use. This intervention
+  is off-policy and separate from the paid scores. Never attribute all
+  damage to a changed action if the pair repeats the same wrong answer.
+- Decision: if free loses <10 pp retention vs still and there is no
+  missing return or marker, deprioritize representation. If a geometric
+  deletion repairs free but loses >10 pp where the bit matters, reject
+  permanent deletion; compare action-conditioned pooling next. Pursue a
+  simpler control instead if it preserves both within 5 pp of the best
+  exposed alternative. No broad claim from this small screen. Costs:
+  first job ≤600 s, optional subset repeat ≤300 s. Display mean differences
+  ±2 stratified SE across matched calendars, descriptive only.
+- Reproduce at the registration commit with Python 3.11.18,
+  `PYTHONPATH=development python -B -S -m transfer.study pilot make`
+  then replace make by verify or sample. Fresh destination per version;
+  check all charges on reuse. A sample regenerates all four methods
+  and all laws on one selected task/calendar per area, alternating the
+  difficulty. Prior history stays spent. The local execution clock
+  does not make these studies blind.

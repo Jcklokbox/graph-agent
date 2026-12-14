@@ -1,0 +1,205 @@
+"""One study = one fixed plan, clean sources, independent lives, matched evaluators."""
+from argparse import ArgumentParser
+from concurrent.futures import ProcessPoolExecutor
+from datetime import UTC, datetime
+from hashlib import sha256
+from itertools import product
+from math import sqrt
+import gzip
+import json
+import os
+from pathlib import Path
+import platform
+from statistics import fmean, variance
+from time import process_time, monotonic
+
+from context.confirm import intervention
+from context.table import Notebook
+from graph_agent.routes import ContextAgent
+
+from transfer.geometry import Geometry
+from transfer.world import Mirror
+
+# The roster and generator name are fixed *before* opening a study.
+METHODS = {"context": ContextAgent, "single": ContextAgent, "book": Notebook, "shape": Geometry}
+PILOT = dict(namespace="reflect:open:pilot", areas=("reed","clay","dune"), calendars=(0,1),
+             tasks=("early","destination"), laws=("still","free","here","joint"),
+             methods=("context","single","book","shape"), probes=("context","single","book","shape"))
+PLANS = {"pilot": PILOT}
+FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
+
+
+def canonical(x):
+    return (json.dumps(x, sort_keys=True, allow_nan=False, separators=(",",":"))+"\n").encode()
+
+
+def environment(plan):
+    root = Path(__file__).resolve().parents[1]
+    files = {}
+    for folder in ("transfer","development/graph_agent","context","occasion","journey","revisit"):
+        for p in sorted((root / folder).rglob("*.py")):
+            files[p.relative_to(root).as_posix()] = sha256(p.read_bytes()).hexdigest()
+    return dict(plan=plan, sources=files, python=platform.python_version(), implementation=platform.python_implementation())
+
+
+def install(path, data):
+    """Do not replace an existing scientific result with a retry's billing record."""
+    if path.exists():
+        if path.read_bytes() != data:
+            raise ValueError(f"Different content at {path.name}")
+        return
+    tmp = path.with_suffix(f".{os.getpid()}.part")
+    tmp.write_bytes(data)
+    os.link(tmp, path)
+    tmp.unlink()
+
+
+def diagnose(world):
+    probes = world.details
+    if not probes:
+        return {}
+    a = [z["sides"] for z in probes]
+    result = dict(pair_correct=fmean(x["action"] == x["best"] and y["action"] == y["best"] for x,y in a),
+                  choice_flips=fmean(x["action"] != y["action"] for x,y in a))
+    if "gap" in a[0][0]:
+        rows = [r for pair in a for r in pair]
+        for k in ("correct_return","marked","cue"):
+            result[k] = fmean(r[k] for r in rows)
+        result["matching_mark"] = fmean(
+            x["mark"] is not None and x["mark"] == y["mark"] and x["slot"] == y["slot"] for x,y in a)
+    return result
+
+
+def generate(world, method, probing):
+    with intervention("single" if method == "single" else "keep"):
+        tapes, row = world.play(METHODS[method], probe=probing)
+    extra = {}
+    if method == "shape":
+        extra["drop_extra"] = fmean(a.drop == world.extra for a in world.trials)
+        extra["drop_any"] = fmean(a.drop is not None for a in world.trials)
+    return dict(tapes=tapes, score=row, probes=world.details, extra=extra)
+
+
+def work(task):
+    study, mode, root, key, case, sample = task
+    plan = PLANS[study]
+    area, i, task, law, method = case
+    marker = [key, *case]
+    path = root / ("-".join(map(str, case))+".json.gz")
+    world = Mirror(plan["namespace"], area, i, task, law)
+    probe = law != "still" and method in plan["probes"]
+    make = mode == "make" and not path.exists()
+    again = mode == "repeat" or (mode == "sample" and sample)
+    cpu = process_time()
+    if make:
+        data = generate(world, method, probe)
+        payload = canonical([marker, data])
+        install(path, gzip.compress(payload, mtime=0))
+    else:
+        payload = gzip.decompress(path.read_bytes())
+        stamp, data = json.loads(payload)
+        if stamp != marker:
+            raise ValueError(f"Unmatched key: {path.name}")
+        if again and canonical(generate(world, method, probe)) != canonical(data):
+            raise ValueError(f"Different actions or probes: {path.name}")
+    seconds = process_time() - cpu
+    # All receipts are repriced, including the ones surviving a restart.
+    _, score = world.field.pair(saved=data["tapes"])
+    if canonical(data["score"]) != canonical(score):
+        raise ValueError(f"Changed outcome: {path.name}")
+    world.details = data["probes"]
+    if len(world.details) != (len(world.probes) if probe else 0):
+        raise ValueError(f"Missing intervention: {path.name}")
+    observation = {**{k:score[k] for k in FIELDS}, **data["extra"], **diagnose(world)}
+    bill = dict(made=make, repeated=again, steps=score["turns"], cpu=seconds, probe_cpu=world.probe_cpu)
+    return tuple(case), observation, sha256(payload).hexdigest(), bill
+
+
+def estimate(cells, plan):
+    """Average tasks within calendar, then calendars within area. Equal area weight."""
+    levels = [[fmean(cells[a,i,t] for t in plan["tasks"]) for i in plan["calendars"]] for a in plan["areas"]]
+    mean = fmean(map(fmean, levels))
+    se = sqrt(sum(variance(x)/len(x) for x in levels))/len(levels)
+    return [round(x,7) for x in (mean, mean-2*se, mean+2*se)]
+
+
+def tally(plan, rows):
+    scores, deltas = {}, {}
+    keys = list(product(plan["areas"], plan["calendars"], plan["tasks"]))
+    for law in plan["laws"]:
+        scores[law], deltas[law] = {}, {}
+        for m in plan["methods"]:
+            source = {k:rows[(*k,law,m)] for k in keys}
+            scores[law][m] = {f:estimate({k:v[f] for k,v in source.items()}, plan)[0]
+                              for f in next(iter(source.values()))}
+            if m == plan["methods"][0]:
+                continue
+            deltas[law][m] = {f:estimate({k:v[f]-rows[(*k,law,plan["methods"][0])][f]
+                                          for k,v in source.items()}, plan) for f in FIELDS}
+    return dict(scores=scores, against_first=deltas)
+
+
+def run(study, mode, jobs, destination):
+    plan = PLANS[study]
+    env = environment(plan)
+    key = sha256(canonical(env)).hexdigest()
+    start, zero = datetime.now(UTC).isoformat(), monotonic()
+    root = destination / study
+    if mode == "make":
+        root.mkdir(parents=True, exist_ok=True)
+        install(root/"lock.json", canonical(env))
+    if (root/"lock.json").read_bytes() != canonical(env):
+        raise ValueError("Check study sources, interpreter and plan. Keep the old result.")
+    cases = list(product(*(plan[k] for k in ("areas","calendars","tasks","laws","methods"))))
+    if len(set(cases)) != len(cases):
+        raise ValueError("Duplicate cell")
+    print(start, key, len(cases), "cells", flush=True)
+    # Cover all laws/methods, all areas and both mode assignments, not just first indices.
+    selected = {area:(plan["calendars"][a%len(plan["calendars"])],plan["tasks"][a%len(plan["tasks"])])
+                for a,area in enumerate(plan["areas"])}
+    tasks = [(study,mode,root,key,c,selected[c[0]] == (c[1],c[2])) for c in cases]
+    rows, hashes, bills = {}, [], []
+    with ProcessPoolExecutor(jobs) as pool:
+        for j,(case,row,digest,bill) in enumerate(pool.map(work,tasks),1):
+            if case != cases[j-1]:
+                raise ValueError("Wrong result key")
+            rows[case] = row
+            hashes.append(digest)
+            bills.append(bill)
+            if j%48 == 0:
+                print(j, "of", len(cases), round(monotonic()-zero,2), flush=True)
+    if len(rows) != len(cases):
+        raise ValueError("Incomplete panel")
+    prices = {}
+    for case, bill in zip(cases,bills,strict=True):
+        if prices.setdefault(case[:3], bill["steps"]) != bill["steps"]:
+            raise ValueError("Unequal paid ticks")
+    result = dict(key=key, evidence=sha256(canonical(hashes)).hexdigest(), cells=len(cases), plan=plan,
+                  steps=sum(x["steps"] for x in bills), **tally(plan,rows))
+    payload = canonical(result)
+    if mode == "make":
+        install(root/"summary.json",payload)
+    elif (root/"summary.json").read_bytes() != payload:
+        raise ValueError("Summary drift")
+    costs = {}
+    for method in plan["methods"]:
+        spent = [b for c,b in zip(cases,bills,strict=True) if c[-1] == method and (b["made"] or b["repeated"])]
+        if spent:
+            costs[method] = 1000*sum(b["cpu"]-b["probe_cpu"] for b in spent)/sum(b["steps"] for b in spent)
+    receipt = dict(study=study, mode=mode, start=start, end=datetime.now(UTC).isoformat(),
+                   revision=os.environ.get("GA_COMMIT","unregistered"), elapsed_s=monotonic()-zero,
+                   made=sum(x["made"] for x in bills), repeated=sum(x["repeated"] for x in bills),
+                   generated_steps=sum(x["steps"] for x in bills if x["made"] or x["repeated"]),
+                   repriced_steps=result["steps"], probe_cpu_s=sum(x["probe_cpu"] for x in bills),
+                   approx_ms_per_step=costs, summary_sha256=sha256(payload).hexdigest())
+    print(json.dumps(receipt,sort_keys=True), flush=True)
+    return receipt
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("study",choices=PLANS)
+    cli.add_argument("mode",choices=("make","verify","sample","repeat"))
+    cli.add_argument("--jobs",type=int,choices=range(1,7),default=6)
+    cli.add_argument("--destination",type=Path,default=Path(os.environ.get("GA_OUTPUT",".run/offline")))
+    run(**vars(cli.parse_args()))
