@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 20:25 UTC
+## Current decision · 14 December, 20:31 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -97,6 +97,12 @@ This is **not** a new stable policy. On this branch:
     One full-intervention requirement missed at **11/24**. Check
     the paid state with different quotes, not another marker yet.
 
+17. [P28, P30](unlearning.md). A cheaper last-vote rule took
+    Display from 1 to **30/32** on the untried second conflict.
+    Scoped sharing is a separate question. [P29](delivery.md):
+    accurate prices, not dropping exploration, most often repaired
+    the specific depletion mistakes; test a physical readout next.
+
 [Cost and source receipts](results/) use CPython 3.11.18. To reproduce a
 previous Mirror result offline, use the revision inside its cost receipt in a separate
 directory and run `PYTHONPATH=development python -B -S -m transfer.study
@@ -173,142 +179,30 @@ and exact staged tree, fast-forwarded locally and verified again
 by 19:25:14. No repeat push or second trial. This time local disk
 survived; it was not a simulation of complete machine loss.
 
-## P28 · is negative experience itself portable?
+## P31 · a second discount for an old transition
 
-**A specific error in [P26](issuance.md)**. All 32 second conflicts
-occurred on the **other** raw display: forced by balanced packs. In
-Display, Induct's 31 first mistakes earned just 0.80–0.85 across two
-actions instead of 1.35; next time 31 mistakes again. This is a missed
-learning opportunity *after* decisive evidence. In Recall 31 wins
-earned 1.35. Not a request to debug 32 first mistakes: no learner can
-know which convention applies from the shared warm-up.
+Same 96 exposed Parcel cases per method. On the depleted visit,
+some harvest commands have mostly been bought while ripe. A rare
+paid transition to harvest, even a known bad one, gradually borrows
+the average harvest price again. A different mechanism already
+puts a bonus on trying an old arm. The overdue conditional price
+is the object of the test, not all forgetting or all exploration.
 
-On the same exposed Swap calendars [Reply](reply.py) compares the
-observed pair's value to the midpoint between the two proposed
-commands' prices on the prevalent side. It asks: did the command
-ranking appear to **reverse** here? Share this signed discrepancy
-with every recipient of the same ordering and ordered pair of
-commands. Negative balance → ordinary pooled tab; positive → allow
-the conditional offer. Carry .95 of the previous balance across
-informative observations, no clock decay, no assumed start, transfer
-or change point. Controls: LocalReply learns separately per current
-address, LastReply only last non-tie, Loan drops the local support
-requirement while retaining one-try addressing, Induct and Dictate
-repeat exactly. The last two test different simplifications.
+[Hold](carry.py) changes one read. Keep the same pooled rate and one
+unit of that rate as a prior. Keep all observed transitions, the
+adaptive row update and the age invitation, but do not interpolate
+that shrunken transition estimate toward the pooled rate a second
+time during inactivity. Use for immediate quotes (HoldNow), future
+quotes (HoldNext), or both (Hold = sustain). Original Stamp unchanged
+in behavior; its receipt account factory is now injectable. Check
+exact old histories, same prompts, probes and quotes.
 
-Require Display **second conflict** ≥12/16 in each area, ≥8 more
-than LocalReply in each; ≥25 cents cold mean in each, ≥5 above
-Induct, and final eight ≥90% in each. Preserve Recall first conflict
-within one calendar and cold within two cents of Induct in both
-layouts. The simpler last-outcome rule wins a tie (≤1 difference in
-first or second counts and ≤1 cent cold overall in each law).
-If a first contradiction suffices, generality is still not licensed:
-the source can mislead in only one subset of destinations, and an
-occasional noisy bad outcome is not a rule. Require both conflicts
-on different addresses, direct training skills and overlap checks.
-`transfer.study reply checked`, cap 600 s.
-
-### P28 · rejection · 20:23 UTC
-
-The second clash indeed occurs at the other display in all 32 pairs.
-Reply vs Induct, Display second **17 vs 1/32**; LocalReply 1, Loan 1,
-LastReply 23. Reply obtained 12/16 in Drift but **5/16** in Buzz.
-Cold gain on Display 28.96 and **23.03** cents vs 22.11 and 16.97.
-Late final eight 97.66 and 100%. But even on the first conflict
-before the new evidence, Recall fell to 8/16 and 11/16 vs 15/16 and
-16/16. Recall cold gain fell 3.64 cents [−5.5,−1.8] overall, Display
-gained 6.46 [4.1,8.9]. LastReply lost still more on Recall. No tie.
-Training rates remain above 90% for Reply, overlap exact on 128 lives
-and 392,560 steps, 384 histories, 24 repeats, 26.79 s wall, 142.78 s
-CPU. A global opinion can already form on unrelated transactions
-**before** the relevant conflict. Its second trial is not a clean
-estimate of transferring the first failure. Inspect what paid for the
-opinion and a narrower eligibility rule before any new claim.
-
-## P29 · diagnostic of the actual decisions
-
-P26–27 raw tapes: owner Library `graph-agent-transfer-evidence-11.zip`,
-2352024 bytes, SHA-256
-`bfd0e44fdbcd3a77fe0ba8abc7a22fb43493d726d0f1d15ddb48f2881ad9d7ac`.
-
-Reconstruct all 96 P27 Stamp histories and every branch, require
-exact agreement on commands, charges, grades, diagnostics and true
-previous purchase. On the **same** probe copy only after the actual
-choice, without accepting new evidence, compare six choices:
-
-* Actual; quiet (remove only explicit age); greedy (remove both age
-  and future); price (quiet, true current price but estimated future);
-  follow (quiet, estimated current price but perfect next-visit
-  continuation); price_age (true current price and age, estimated
-  future). The last three are scorer-only diagnoses. Same tie coin.
-* If quiet fixes most mistakes without changing history, test the
-  **cost of information** next; if only the exact-current or exact-
-  future fixes most, inspect that estimator. Otherwise retain
-  uncertainty. A one-choice calculation is not a new whole policy,
-  and cannot show that learning without exploration would work.
-  `transfer.auditparcel` reads the P27 folder, not a new test.
-  Cap 300 s. Escalate only on a distinction with a concrete next use.
-
-### P29 · answer at 20:25 UTC
-
-Using [the same 96 paid states and all switches](results/dissection.json)
-as P27 (277,716 paid and 4,568 extra probe calls, wall 15.41 s CPU
-59.45 s): actual 57/96 full sets. Quiet **50**, greedy **0**,
-true current price with estimated future **94**, same with age **95**,
-estimated price with true next best **81**. On First Now: 11 → 10,
-0, 23, 24, 17 respectively. Quiet repaired 10 branch choices but
-broke 12. Accurate immediate prices with the age term repaired all
-32 and broke zero in First Now. Greedy without age obtained every
-available set on every law, but **zero** depleted sets. Forecast is
-needed, but removing exploration right now is not the leading repair.
-Investigate a better **pooled estimate of the current charge** at
-sparsely sampled transitions, not a change to the evaluation action.
-Informed alternatives never entered training. A wrong price can
-matter even if precisely the correct receipt was selected.
-
-## P30 · which bad news can travel?
-
-[P28 vote provenance](veto.py) at the first actual Recall conflict on
-the 32 reply histories. Reproduced the first 64,771 choices across
-these histories (7.50 CPU s). 12/32 blocked an available offer, 19/32
-accepted correctly, one no offer. In **the 12** there were 750 earlier
-votes from neutral travel and 91 from direct purchases, none from an
-unseen sign. Even a tiny numerical difference on random incidental
-future bills can vote. This is not evidence about the first untried
-combination.
-
-Freeze [Vow](vow.py): only the first visit to that side of the
-question at the receiving address can vote, previous agreement
-required as in Induct. PrivateVow keeps the vote only here. LastVow
-uses the last vote. Neighborhood shares only with addresses with
-at least one common successor word in actual experience, and sums
-their separate balances. Induct and Reply unchanged. Two studies,
-both required because the weakness of global voting can exist even
-if the first result is good:
-
-1. On the exposed P26 fixture repeat P28's behavioral criteria for
-   Vow, vs PrivateVow rather than LocalReply. In both layouts require
-   12/16 second Display, eight above PrivateVow, cold ≥25 cents and
-   ≥5 above Induct, late ≥90%. Preserve first Recall within one and
-   cold within two cents. Prefer LastVow when equivalent as before.
-2. [Two anonymous shops](branches.py), fresh open layouts: each
-   inventory has its own raw addresses, not a visible ID. Both ask
-   the same question and use the same two action identities. 16
-   calendars (8 drift, 8 buzz). Earlier direct disagreements and
-   deferred alignments. Deferred law per shop R = remember or D =
-   current display; all four combinations. First contradictions in
-   order A, B, opposite side A, opposite side B. After each shop has
-   paid for its own evidence, count BOTH next collections under those
-   opposite addresses. Keep the diagnostic with disjoint receipt
-   vocabularies (private), and its control where **all receipt words
-   are shared** (public). Both are synthetic open data. Predict
-   Neighborhood wins ≥10/16 paired sets on each mixed private law
-   and ≥4 more than Vow on average across those two, ≤2 lost on
-   either uniform law. The advantage should fall below four under
-   shared receipts. Also show preparation and gain, not just count;
-   a failure of preparation (<70% per layout) disqualifies transfer.
-   Check all identical observable prefixes; no claim true general
-   groups are inferable if no distinction is supplied.
-
-`transfer.study vow checked` (600 s), then `transfer.study branches
-checked` (1,200 s). No tuning or advancing on a partial result.
+Preregister HoldNow as the direct test. Require at least 12/24
+complete sets on each law, at least 12 extra sets overall and no
+loss above 2 cents on a late target or unrelated shops under any
+law. Compare the amount explained by HoldNext and the interaction
+in Hold, without choosing a new primary. A miss with strong local
+evidence can justify a different test; no further attempts on this
+threshold. If useful, ask what happens when **the transition itself
+changes**, before calling this a general repair. `transfer.study press
+checked`, cap 900 s.

@@ -29,6 +29,7 @@ from transfer.twobills import TwoBills, TwoImmediate
 from transfer.reply import Loan, Reply, LocalReply, LastReply
 from transfer.branches import Branches, verify_branches, LAWS as BRANCH_LAWS, FIELDS as BRANCH_FIELDS
 from transfer.vow import Vow, PrivateVow, LastVow, Neighborhood
+from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
 from transfer.swap import Swap, verify_swap, FIELDS as SWAP_FIELDS
 from transfer.stamp import Stamp, NoSlip, NoEarly
@@ -152,7 +153,10 @@ METHODS.update(vow=Vow,lastvow=LastVow,privatevow=PrivateVow,neighborhood=Neighb
 VOW=dict(SWAP,methods=("induct","reply","vow","lastvow","privatevow","neighborhood"))
 BRANCHES=dict(VOW,namespace="branch:transfer:two-1",calendars=tuple(range(8)),domain="branches",
               tasks=("private","public"),laws=BRANCH_LAWS,fields=BRANCH_FIELDS)
+METHODS.update(sustain=Hold,holdnow=HoldNow,holdnext=HoldNext)
+PRESS=dict(PARCEL,methods=("stamp","sustain","holdnow","holdnext"))
 PLANS = {
+    "press":PRESS,
     "vow":VOW,"branches":BRANCHES,
     "reply":REPLY,
     "parcel":PARCEL,

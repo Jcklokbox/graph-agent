@@ -28,9 +28,10 @@ def lead(page):
 
 
 class Letter:
-    def __init__(self,k,columns):
+    def __init__(self,k,columns,factory=Account):
+        self.factory=factory
         self.k,self.columns=k,columns
-        self.ledger={None:Account(k,columns)}
+        self.ledger={None:self.factory(k,columns)}
         self.closed=0
         self.due=None
         self.origin=None
@@ -45,7 +46,7 @@ class Letter:
             for word,bill in middle:
                 choices.setdefault(word,bill)
         if not self.closed:
-            self.ledger.update((w,Account(self.k,self.columns)) for w in choices if w is not None)
+            self.ledger.update((w,self.factory(self.k,self.columns)) for w in choices if w is not None)
         for w in tuple(self.ledger):
             if w not in choices:
                 del self.ledger[w]
@@ -62,6 +63,7 @@ class Letter:
 
 class Stamp:
     """A single departure command can have different arrival and payoff addresses."""
+    factory=Account
     delayed=True
     earliest=True
     horizon=64
@@ -82,7 +84,7 @@ class Stamp:
 
     def open(self,key):
         if key not in self.pages:
-            self.pages[key]=Letter(self.k,(1+self.earliest)*len(self.pairs))
+            self.pages[key]=Letter(self.k,(1+self.earliest)*len(self.pairs),self.factory)
         page=self.pages[key]
         d=self.now-self.last.get(key,-self.horizon-1)
         middle=list(self.trail)[1-d:] if 1<d<=self.horizon else []

@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "induct": 0.11175164162930505,
+      "lastvow": 0.11604841814244964,
+      "neighborhood": 0.11875315159975545,
+      "privatevow": 0.11389425496229875,
+      "reply": 0.11598087508661097,
+      "vow": 0.11447311765844707
+    },
+    "cap_s": 600,
+    "elapsed_s": 27.941089341000406,
+    "end": "2026-12-14T20:28:25.700909+00:00",
+    "generated_steps": 1249800,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "induct": 0.11175164162930505,
+          "lastvow": 0.11604841814244964,
+          "neighborhood": 0.11875315159975545,
+          "privatevow": 0.11389425496229875,
+          "reply": 0.11598087508661097,
+          "vow": 0.11447311765844707
+        },
+        "elapsed_s": 24.702446604000215,
+        "end": "2026-12-14T20:28:22.458001+00:00",
+        "generated_steps": 1177680,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 1177680,
+        "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+        "start": "2026-12-14T20:27:57.755571+00:00",
+        "study": "vow",
+        "summary_sha256": "0b7ce9c10570c9de3270a18b5099ffa5d69a150d6ecb1bd5912b6b1ae3ca335b"
+      },
+      {
+        "approx_ms_per_step": {
+          "induct": 0.10444736755407655,
+          "lastvow": 0.1101848574875208,
+          "neighborhood": 0.11562026148086522,
+          "privatevow": 0.11461523485856905,
+          "reply": 0.11187932188019968,
+          "vow": 0.1129492898502496
+        },
+        "elapsed_s": 3.238642737000191,
+        "end": "2026-12-14T20:28:25.700909+00:00",
+        "generated_steps": 72120,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 24,
+        "repriced_steps": 1177680,
+        "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+        "start": "2026-12-14T20:28:22.462289+00:00",
+        "study": "vow",
+        "summary_sha256": "0b7ce9c10570c9de3270a18b5099ffa5d69a150d6ecb1bd5912b6b1ae3ca335b"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 24,
+    "repriced_steps": 1177680,
+    "repricing_passes": 2,
+    "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+    "stage": "vow-checked@d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+    "start": "2026-12-14T20:27:57.755571+00:00",
+    "study": "vow",
+    "summary_sha256": "0b7ce9c10570c9de3270a18b5099ffa5d69a150d6ecb1bd5912b6b1ae3ca335b",
+    "watch_cpu_s": 151.593575,
+    "watch_wall_s": 28.195114198000738
+  }
+]

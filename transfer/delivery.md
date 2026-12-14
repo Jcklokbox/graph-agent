@@ -96,3 +96,44 @@ bookkeeping. [Receipt](results/parcel-cost.json).
 Disentangle a stale price, a bad transition model and the price
 of exploration at the **same paid states** before changing the
 algorithm. Keep the following other question separate.
+
+## P29 · diagnostic of the actual decisions
+
+P26–27 raw tapes: owner Library `graph-agent-transfer-evidence-11.zip`,
+2352024 bytes, SHA-256
+`bfd0e44fdbcd3a77fe0ba8abc7a22fb43493d726d0f1d15ddb48f2881ad9d7ac`.
+
+Reconstruct all 96 P27 Stamp histories and every branch, require
+exact agreement on commands, charges, grades, diagnostics and true
+previous purchase. On the **same** probe copy only after the actual
+choice, without accepting new evidence, compare six choices:
+
+* Actual; quiet (remove only explicit age); greedy (remove both age
+  and future); price (quiet, true current price but estimated future);
+  follow (quiet, estimated current price but perfect next-visit
+  continuation); price_age (true current price and age, estimated
+  future). The last three are scorer-only diagnoses. Same tie coin.
+* If quiet fixes most mistakes without changing history, test the
+  **cost of information** next; if only the exact-current or exact-
+  future fixes most, inspect that estimator. Otherwise retain
+  uncertainty. A one-choice calculation is not a new whole policy,
+  and cannot show that learning without exploration would work.
+  `transfer.auditparcel` reads the P27 folder, not a new test.
+  Cap 300 s. Escalate only on a distinction with a concrete next use.
+
+### P29 · answer at 20:25 UTC
+
+Using [the same 96 paid states and all switches](results/dissection.json)
+as P27 (277,716 paid and 4,568 extra probe calls, wall 15.41 s CPU
+59.45 s): actual 57/96 full sets. Quiet **50**, greedy **0**,
+true current price with estimated future **94**, same with age **95**,
+estimated price with true next best **81**. On First Now: 11 → 10,
+0, 23, 24, 17 respectively. Quiet repaired 10 branch choices but
+broke 12. Accurate immediate prices with the age term repaired all
+32 and broke zero in First Now. Greedy without age obtained every
+available set on every law, but **zero** depleted sets. Forecast is
+needed, but removing exploration right now is not the leading repair.
+Investigate a better **pooled estimate of the current charge** at
+sparsely sampled transitions, not a change to the evaluation action.
+Informed alternatives never entered training. A wrong price can
+matter even if precisely the correct receipt was selected.

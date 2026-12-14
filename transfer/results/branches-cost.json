@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "induct": 0.18857479607529629,
+      "lastvow": 0.1915348752122241,
+      "neighborhood": 0.19699537734682776,
+      "privatevow": 0.19375506193853345,
+      "reply": 0.19165740865091396,
+      "vow": 0.19292488225888874
+    },
+    "cap_s": 1200,
+    "elapsed_s": 122.06388267500006,
+    "end": "2026-12-14T20:31:00.984812+00:00",
+    "generated_steps": 3093288,
+    "made": 768,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "induct": 0.18857479607529629,
+          "lastvow": 0.1915348752122241,
+          "neighborhood": 0.19699537734682776,
+          "privatevow": 0.19375506193853345,
+          "reply": 0.19165740865091396,
+          "vow": 0.19292488225888874
+        },
+        "elapsed_s": 105.09109410400015,
+        "end": "2026-12-14T20:30:44.006412+00:00",
+        "generated_steps": 2912016,
+        "made": 768,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 2912016,
+        "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+        "start": "2026-12-14T20:28:58.915361+00:00",
+        "study": "branches",
+        "summary_sha256": "d7edd7ebc3b9ca1cf3c424b38010f6f9588cab3bca35ab19a38aa65486f54746"
+      },
+      {
+        "approx_ms_per_step": {
+          "induct": 0.1786908605189991,
+          "lastvow": 0.18313344700781142,
+          "neighborhood": 0.1846129298954058,
+          "privatevow": 0.19294199847742616,
+          "reply": 0.19599211670859265,
+          "vow": 0.18642544912617504
+        },
+        "elapsed_s": 16.97278857099991,
+        "end": "2026-12-14T20:31:00.984812+00:00",
+        "generated_steps": 181272,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 48,
+        "repriced_steps": 2912016,
+        "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+        "start": "2026-12-14T20:30:44.012056+00:00",
+        "study": "branches",
+        "summary_sha256": "d7edd7ebc3b9ca1cf3c424b38010f6f9588cab3bca35ab19a38aa65486f54746"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 48,
+    "repriced_steps": 2912016,
+    "repricing_passes": 2,
+    "revision": "d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+    "stage": "branches-checked@d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+    "start": "2026-12-14T20:28:58.915361+00:00",
+    "study": "branches",
+    "summary_sha256": "d7edd7ebc3b9ca1cf3c424b38010f6f9588cab3bca35ab19a38aa65486f54746",
+    "watch_cpu_s": 629.557805,
+    "watch_wall_s": 122.26339732700035
+  }
+]
