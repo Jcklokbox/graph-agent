@@ -1,0 +1,84 @@
+[
+  {
+    "approx_ms_per_step": {
+      "brief": 0.7169805480179399,
+      "cheerful": 0.8542116466145836,
+      "formed": 0.361666474450232,
+      "lastmark": 0.34274713807870366,
+      "read": 0.9439528564236113,
+      "sift": 1.0013573908420137,
+      "timed": 0.811368222931134,
+      "together": 0.30010759411168986,
+      "untaxed": 1.2010704686631946
+    },
+    "cap_s": 900,
+    "elapsed_s": 99.83412782300002,
+    "end": "2026-12-14T23:48:30.058697+00:00",
+    "generated_steps": 777600,
+    "made": 324,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "brief": 0.7169805480179399,
+          "cheerful": 0.8542116466145836,
+          "formed": 0.361666474450232,
+          "lastmark": 0.34274713807870366,
+          "read": 0.9439528564236113,
+          "sift": 1.0013573908420137,
+          "timed": 0.811368222931134,
+          "together": 0.30010759411168986,
+          "untaxed": 1.2010704686631946
+        },
+        "elapsed_s": 78.04868691600132,
+        "end": "2026-12-14T23:48:08.266191+00:00",
+        "generated_steps": 622080,
+        "made": 324,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 622080,
+        "revision": "ae02b1c19aba05d106759c3edd7725351edb03f5",
+        "start": "2026-12-14T23:46:50.217522+00:00",
+        "study": "ledgers",
+        "summary_sha256": "7cd9ab8230a44b56c3e30f23438ad3b65f6e162fd40431045b4df90c79a74655"
+      },
+      {
+        "approx_ms_per_step": {
+          "brief": 0.724214808449074,
+          "cheerful": 0.8632420686921297,
+          "formed": 0.3625974883101853,
+          "lastmark": 0.3467009669560184,
+          "read": 0.9532636828703702,
+          "sift": 0.9938860130787037,
+          "timed": 0.8191107948495371,
+          "together": 0.2962018003472222,
+          "untaxed": 1.1982248225694443
+        },
+        "elapsed_s": 21.7854409069987,
+        "end": "2026-12-14T23:48:30.058697+00:00",
+        "generated_steps": 155520,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 81,
+        "repriced_steps": 622080,
+        "revision": "ae02b1c19aba05d106759c3edd7725351edb03f5",
+        "start": "2026-12-14T23:48:08.273279+00:00",
+        "study": "ledgers",
+        "summary_sha256": "7cd9ab8230a44b56c3e30f23438ad3b65f6e162fd40431045b4df90c79a74655"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 81,
+    "repriced_steps": 622080,
+    "repricing_passes": 2,
+    "revision": "ae02b1c19aba05d106759c3edd7725351edb03f5",
+    "stage": "ledgers-checked@ae02b1c19aba05d106759c3edd7725351edb03f5",
+    "start": "2026-12-14T23:46:50.217522+00:00",
+    "study": "ledgers",
+    "summary_sha256": "7cd9ab8230a44b56c3e30f23438ad3b65f6e162fd40431045b4df90c79a74655",
+    "watch_cpu_s": 572.039901,
+    "watch_wall_s": 100.14573324999947
+  }
+]

@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:45 UTC
+## Where to resume · 14 December, 23:48 UTC
 
-P72: the message improves Stamp by +28.91 vs Together,
-yet a simpler unchecked rule does better. Run all the frozen
-P73 protections; check whether the new rule interferes.
+The simpler message notebook was enough to retain the useful
+coin. Combining it with the return address did not protect old
+skills in noise. Try one memory in the price of a delayed offer.
 
 ### Evidence by question
 
@@ -452,3 +452,69 @@ but it paid 0 vs 1. The 89th was 1 vs 0 (both right), the 92nd
 1 vs 1 (one wrong). The whole paid trajectory matters.
 Use `--from-open DIR/postmark` on the checked histories for the
 paired follow-up. 0.50 s wall, .42 CPU s on these tapes.
+
+### P73 · better retention, no winner · 23:48 UTC
+
+[Ledgers](results/ledgers.json): 324 bundles / 622,080 actions.
+81 repeated. 108 P71 overlaps exact. Every score includes the
+actual cost of the alternatives the controller chose.
+
+| Method | Still | Blink | Rain | Gap % in the same order | ms/tick |
+|---|---:|---:|---:|---|---:|
+| Together | 65.67 | 62.74 | 59.44 | 98 / 51 / 45 | .30 |
+| Formed | 64.25 | 64.30 | 63.33 | 80 / 79 / 72 | .36 |
+| LastMark | 63.79 | 63.89 | 61.89 | 88 / 87 / 91 | .34 |
+| Read | 65.90 | 63.90 | 60.83 | 90 / 90 / 88 | .94 |
+| Brief | 65.90 | 63.90 | 60.84 | 90 / 90 / 90 | .72 |
+| Sift | 64.76 | 64.85 | 63.41 | 88 / 89 / 86 | 1.00 |
+
+Read meets the local protection on Still. It uses a Letter quote
+13.58% of the time there and 25.20% on Rain. But it is still
+−2.51 vs Formed on Rain, resource 45.31%, silent 50.92%, swap
+45.34%. Sift uses the new quote on 23.76% of Rain. It keeps the
+income but drops live resource 70.83→57.03%, route 82.81→75.00%,
+silent 76.13→67.98% and swap 71.19→65.36%. A clear veto.
+
+Dropping the three contrasts moves Still income by only −.043
+but drops resource 75.26→30.47%. Without the search charge
+47.14% there; in Rain the unchecked quote fires on 87.52%,
+costing 2.98 expected cents vs Read. Fixed time alone loses
+the delay on both noisy displays. Prefer Brief as a *comparator*
+for the three short screens; do not add more unchecked rules.
+P67–73 do not warrant promotion or an expensive new long
+repetition of the same parallel accounts.
+
+## P74 · force two skills into one decision
+
+A specific weakness survived every short/long check: a costly
+mechanism may be dormant exactly where the other one works.
+Do not build another menu of special cases or call this a
+joint capability. Make the **same sign** essential to a delayed
+bill and to deciding whether to buy a second offer. Start from
+the two old open designs. Keep the untouched Bargain and Field
+tests as separate guards; this is a new diagnostic, not either
+old success counted twice.
+
+Proposed intervention before coding: retain the second signed
+quote (worth 25) but read its direction at the present time,
+one step ago, or the last time an identified light was on.
+The light itself is available as one of the anonymous signs;
+neither its index, role, memory, timing nor command orientation
+is told to the learner. Keep the case where it was irrelevant.
+The first signed quote (worth 21), price delays and simultaneous
+purchase logic stay. Avoid forcing the first sign opposite to
+the hidden one: that would put the answer back on the display.
+With independent signs include both actual conflicts and
+agreeing controls. Preserve separately learned and then jointly
+applied mechanisms, and their observationally equivalent first
+exception.
+
+Hypothesis: price a remembered sign just like a raw sign using
+the observed command innovation on each candidate delayed bill.
+Test the same memory with no future offer valuation, the same
+price mechanism with only current readings or fixed offsets,
+and the prior long incumbent. Reject a solution if the rival
+does as well, pricing improves without appropriate sacrifices,
+or it breaks the previous achievements. Before paying, freeze
+the exact costs and comparisons and check a cheap artificial
+known-answer case. No real learning outcome for P74 yet.
