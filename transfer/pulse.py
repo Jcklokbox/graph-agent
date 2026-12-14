@@ -161,7 +161,7 @@ class Pulse(Challenge):
                    probe_moves=len(checks),share=100*arrivals.count(2)/len(arrivals))
         if hasattr(actor,"repairs"):
             readings.update(resets=len(actor.repairs),
-                            resets_weak=sum(d==db for _,d in actor.repairs),
+                            resets_weak=sum(d==self.delays[1] for _,d in actor.repairs),
                             before=sum(k<self.cut for k,_ in actor.repairs))
         return dict(tapes=tape,score=score,probes=[],extra=readings)
 

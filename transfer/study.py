@@ -205,7 +205,7 @@ METHODS.update(greedy=Greedy,frugal=Frugal,margin=Margin,alarm=Alarm)
 RISK=dict(PULSE,methods=("two_lags","reconciled","greedy","frugal","margin","alarm"))
 STAKE=dict(JUNCTION,methods=("reconciled","greedy","frugal","margin","alarm"))
 PLANS = {
-    "risk":RISK,"stake":STAKE,
+    "riskretry":RISK,"stake":STAKE,
     "junction":JUNCTION,
     "sluice":SLUICE,
     "receipt":RECEIPT,

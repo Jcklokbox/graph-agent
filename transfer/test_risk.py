@@ -45,3 +45,14 @@ class Bills(unittest.TestCase):
                 w=short("unit",*conditions)
                 r=w.external("x",{"x":learner})
                 self.assertEqual(r["score"],w.external("x",{},r["tapes"])["score"])
+
+    def test_nonempty_repair_log(self):
+        class ForcedRepair(Alarm):
+            def __init__(self,*args):
+                super().__init__(*args)
+                self.repairs.extend(((1,3),(2,11)))
+        class Mini(Pulse):
+            count=1280
+        w=Mini("regression","slow",-7,"mixed","hold")
+        r=w.external("x",{"x":ForcedRepair})
+        self.assertGreaterEqual(r["extra"]["resets_weak"],1)

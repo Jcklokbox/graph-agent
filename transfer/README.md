@@ -9,12 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:12 UTC
+## Where to resume · 14 December, 22:14 UTC
 
-P46: every first preferred direction used the learned chain,
-including the eight sets in which exploration lost actual
-answers. Next: lower the cost of exploration on the very same
-paid streams without losing the ability to correct mistakes.
+P46 confirmed. P47 stopped in optional reporting, not in
+admission. Repeat unchanged registered policies as riskretry
+then close the cost record before running P48 on the same source.
 
 ### Evidence by question
 
@@ -139,3 +138,18 @@ not calibrated odds in an adaptive selection.
   studies are complementary diagnostics on a single freeze. Run
   `transfer.study risk checked` then `transfer.study stake checked`
   with 1,200 s each. No broad qualification or product change.
+
+### P47 interruption · optional accounting error · 22:14 UTC
+
+Attempt 65, [failed](results/risk-failed.json), 3.525 s wall,
+17.699 CPU s. An undefined local was referenced only on nonempty
+retirements, **after** the life in question. Tests with empty
+logs missed it. 24 completed cells (98,304 saved actions) plus
+unknown partial work. No study result. No scientific readout
+before correction. Keep partial data; compare all 24 complete
+row hashes against the full rerun. Refer directly to the world's
+own second delay in this one diagnostic and add a nonempty
+regression test. No policy or gate change. Same registration,
+new output name `riskretry` to avoid mixing attempts. Save each
+result before the next launch; the verified collector expects
+the most recent run, not an older receipt.
