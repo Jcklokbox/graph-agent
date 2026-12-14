@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 17:21 UTC
+## Current decision · 17:35 UTC
 
 The open rehearsal, pilot and independent cold recovery are complete.
 This is **not** a new stable policy. [First line and receipts](first.md)
@@ -21,8 +21,9 @@ exploratory symmetry argument X01 opens a later representation test.
 
 - [P4](#p4--separate-a-missed-check-from-ignoring-a-changed-bill)
   separates two sources of loss in the table. Preserve both cheap
-  challengers; next test new codes on new open histories. No inherited
-  claim of a graph advantage.
+  challengers. P5 preserved paid actions across a change of wiring
+  but failed the original-layout guard. Next: [bounded correction](#p5b--one-bounded-correction-on-the-now-exposed-codes).
+  No inherited claim of a graph advantage.
 - Recheck P3 on Python 3.11.18 at the source specified in the [receipt](results/folio-cost.json):
   `PYTHONPATH=development python -B -S -m transfer.study folio make`.
   Follow with `sample` for selected actions or `repeat` for all.
@@ -182,3 +183,61 @@ net payments and feedback opportunities are unchanged.
   recoding ability on twist failure. No T4 or default-policy promotion.
   `transfer.study codes make`: 1,440 cells, 1,500 s cap; `sample` cap
   480 s for all 6 policies × 10 laws on three task/area representatives.
+
+### P5 decision · affine agreement passed, protection failed
+
+[Scores](results/codes.json) · [cost](results/codes-cost.json) · original
+source `452532077e35fca6b55fbd4e8e216e9767569ec4`. 3,182,400 paid
+ticks. [Compare paired histories](parity.py) with
+`PYTHONPATH=development python -B -S -m transfer.parity PATH/codes`.
+
+- All 96 matched cells (**212,160** paid steps per rendering per method)
+  had identical command and payment tapes under the new wiring for each
+  of Fiber and Fresh. Fiber also matched every paired probe. Pivot,
+  using the same discovered directions without local normalization,
+  matched only 49/96, although average hold barely moved. The ordinary
+  raw-key controls Reprice and Rebuild each matched 28/96. Combined
+  matched none. These are paired trajectories, not 96 independent
+  test units.
+- Why exact agreement is plausible: affine relabeling preserves equality,
+  the frequency of every pair difference up to renaming and the rank.
+  If a unique direction is chosen, its orbits correspond. On that orbit
+  the two possible local orientations differ by a constant flip; the
+  first example removes it. Insertion order, observations, prices, ties
+  and subsequent actions can match inductively. This would also work
+  with the **wrong** direction, and a table using equality alone can
+  be invariant while failing to learn. Hence the separate hold tests.
+- On woven free/joint, Fiber retained 80.53/83.90%, vs Reprice
+  50.07/53.39%, differences +30.46 [24.04,36.88] / +30.51
+  [25.56,35.47] pp. Fresh vs Rebuild: 83.02/83.69 vs 52.32/50.37.
+  **But** axis Reprice had 88.48/89.40. Fiber's 7.95/5.50 pp losses
+  miss the five-point guard. On axis here/still, Fiber 89.86/92.64
+  vs 92.35/92.64. Nonlinear free/joint: Fiber only 52.47/55.59%.
+  No generic recoding or non-regression claim.
+- Woven joint: Fiber earned 51.06 vs 49.45 per 100 ticks, yet bought
+  the improved command on 37.25% of eligible occasions. Fresh 51.12
+  and 60.94%. Costs ~0.19 and 0.38 ms/tick vs 2.30 Combined. Probe
+  and source preparation times are outside those estimates.
+- [Support diagnosis](support.py): `python -B -S -m transfer.support
+  PATH/codes fiber` with that same import path. Among 72 moving axis
+  cases Fiber identified 50/72 correctly at 64; the 22 others abstained.
+  On those **same paid histories**, checking later would find 71/72
+  at 128 and 72/72 at 256. All theoretical supports had only one
+  nonzero symmetry. Mean hold was 94.03% on identified cases vs 63.69%
+  otherwise. This is post-selection, not an intervention; later
+  identification does not imply the same future actions.
+
+## P5b · one bounded correction on the now exposed codes
+
+If no mask is accepted at 64, allow a second check at 128 and a final
+one at 256; otherwise stop. Never reopen an accepted mapping. Re-index
+only actual purchases, at most once. Same numerical fee and ambiguity
+rule. No calibration claim for these extra looks. Compare Patient
+(Fiber) and PatientFresh (Fresh), and rerun Fiber to catch regression.
+Same cases as P5, not new evidence. No new pursuit of a threshold:
+require exact affine agreement and check old guard vs original axis
+Reprice. Watch for incorrect merges, including still and adverse twist,
+and worsening of post-change behavior. Report timing and extra lookback.
+If it works, go to independently generated examples and changes of role
+within one life; otherwise isolate the obstruction without claiming a
+solution. `transfer.study patience make`, 720 s cap; `sample`, 300 s cap.

@@ -20,7 +20,7 @@ from graph_agent.routes import ContextAgent
 from transfer.geometry import Geometry
 from transfer.facets import Compressed, Marginal, Combined
 from transfer.world import Mirror
-from transfer.quotient import Fiber, Pivot, Fresh
+from transfer.quotient import Fiber, Pivot, Fresh, Patient, PatientFresh
 from transfer.sketch import Sketch, Total
 from transfer.reprice import Align, Discount, Reprice, Renew, Rebuild
 
@@ -41,7 +41,10 @@ CODES = dict(namespace="reflect:open:codes-1", areas=PILOT["areas"], calendars=t
              tasks=("early","lure"),
              laws=tuple(f"{c}_{r}" for c in ("axis","woven") for r in PILOT["laws"])+("twist_free","twist_joint"),
              methods=("reprice","rebuild","combined","pivot","fiber","fresh"), probes=("fiber",))
-PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES}
+METHODS.update(patient=Patient, patientfresh=PatientFresh)
+PATIENCE = dict(CODES, methods=("fiber","patient","patientfresh"), probes=("patient",))
+PLANS = {"pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+         "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 
@@ -97,6 +100,8 @@ def generate(world, method, probing):
         if world.direction is not None:
             extra["drop_extra"] = fmean(inferred(a) == world.direction for a in world.trials)
         extra["drop_any"] = fmean(a.drop is not None for a in world.trials)
+    if hasattr(world.trials[0], "inspection"):
+        extra["last_inspection"] = fmean(a.inspection for a in world.trials)
     return dict(tapes=tapes, score=row, probes=world.details, extra=extra)
 
 

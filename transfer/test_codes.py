@@ -50,3 +50,23 @@ class TestGeometry(TestCase):
         b = Mirror("codes-test","reed",0,"early","woven_joint")
         self.assertEqual(a.play(Fiber),b.play(Fiber))
         self.assertEqual(a.trials[0].mask == a.direction,b.trials[0].mask == b.direction)
+
+    def test_only_abstention_allows_a_retry(self):
+        from transfer.quotient import Patient
+
+        class Count(Patient):
+            def select(self, words):
+                self.log.append(len(words))
+                self.mask = 1 if len(words) >= self.threshold else None
+                self.origins = {}
+                return 0 if self.mask else None
+
+        for threshold, log in ((64,[64]),(128,[64,128]),(256,[64,128,256]),(512,[64,128,256])):
+            x = Count(4,2,3)
+            x.log, x.threshold = [], threshold
+            for i in range(300):
+                x.step((i%2,0,1,.5))
+                x.learn(((i+1)%2,0,1,.5))
+            self.assertEqual(x.log,log)
+            self.assertEqual(x.events,300)
+            self.assertIsNone(x.prefix)

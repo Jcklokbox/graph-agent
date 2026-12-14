@@ -92,3 +92,12 @@ class Fresh(Orbits, Rebuild):
 class Pivot(Fiber):
     """Ablation: leave the local orientation to the lowest set coordinate."""
     canonical = False
+
+
+class Patient(Fiber):
+    """Retry only after abstaining. Never replace an accepted return key."""
+    attempts = (64,128,256)
+
+
+class PatientFresh(Fresh):
+    attempts = Patient.attempts

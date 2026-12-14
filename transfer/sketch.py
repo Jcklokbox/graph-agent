@@ -102,6 +102,7 @@ class Sketch:
         return (self.price(path),)
 
     select = staticmethod(independent)
+    attempts = (64,)
 
     def key(self, raw):
         k = self.drop
@@ -143,8 +144,11 @@ class Sketch:
         if self.prefix is None:
             return
         self.prefix.append((raw, a, y[self.v]))
-        if len(self.prefix) == 64:
+        if len(self.prefix) in self.attempts:
+            self.inspection = len(self.prefix)
             self.drop = self.select([w for w, _, _ in self.prefix])
+            if self.drop is None and len(self.prefix) < self.attempts[-1]:
+                return
             if self.drop is not None:
                 self.trail.clear()
                 self.pages.clear()
