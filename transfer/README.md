@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:26 UTC
+## Current decision · 14 December, 19:28 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -97,6 +97,38 @@ parallel availability before D10 included 0.444 s network and about
 0.34 s extraction/probes. No deliberate wait for review. The next
 material charge started 2026-12-14T18:06:37.085102Z. No change to the scientific plan. The added independent branch read took 0.454 s. A suggested 8 s transport probe alone would have produced another false negative; the successful direct API and Git checks took 15.016 and 17.546 s in parallel. No time savings established.
 
+### Review B · early
+
+Slot 2 from 19:20 UTC. Signal independent of the lead; reader active
+from 19:20:06. P16 was already chosen. The first new decision and
+also the first deferral was D34 at 19:21:31.372629. Intent bound
+outside the checkout, SHA-256
+`de93aae8274f66a199d5229697c477556dc48beabe7e853b91fddf4897d8fadb`.
+The reviewer had access before D34 and received the packet by 19:21:37.
+Response sent by 19:21:45 and seen by 19:21:55 (conservative upper
+bound ≤23.63 s). The next ordinary paid charge began 2026-12-14T19:27:31.128735Z.
+
+The independent reader recovered 5/5 cases, the full transfer count,
+identical first choices with a second convention and the opposite-law
+penalty. Agreed with rejecting another tie search and any unique or
+general success claim. Suggested a passive externally driven counterpart
+to the resource mechanism. The next study was **unchanged** and already
+had no-change controls, but a stronger yoked intervention became a
+separate live alternative. No claim of measured time saved. Reader
+availability before D34 ~85 s including ~10 s reattachment. Two reads
+~0.14 s including 0.071 s for initial verification. Later checks
+0.452 s remote and 0.382 s tapes; lead's cross-check 0.7 s including
+the draw. No deliberate wait.
+
+**A second live interruption.** By 19:24:12 UTC execution context
+vanished between the P16 push and local reconciliation. GitHub had
+already advanced to 382f08d0aeb15ad6f07f758a7ac5ec4efb46c25a;
+the returning checkout was still on its parent with the expected
+files staged and no newer run. Matched the live ref, direct parent
+and exact staged tree, fast-forwarded locally and verified again
+by 19:25:14. No repeat push or second trial. This time local disk
+survived; it was not a simulation of complete machine loss.
+
 ## P17 · can a choice become worth making before its own price improves?
 
 Addresses carry not only evidence: **buying one action can change
@@ -160,3 +192,55 @@ only in the fixed-invitation set; report all incomes and timing.
   to act on it. Do not tune invitation rates here.
 - `transfer.study orchard checked`, cap 1,200 s; standard mandatory
   rotation. New open exercise only; not a product candidate.
+
+### P17 decision · 19:28 UTC
+
+**Do not accept There. It misses the release guard.** [Results](results/orchard.json),
+[cost](results/orchard-cost.json), revision
+`310017689e1150075a22d48a2700ef2d3c0c67f3`.
+1,008 lives, 535,724 paid choices, 42 repeated (20,860 steps), 13.90 s
+wall and 77.17 child CPU. 504 prefix pairs, 495 actually different
+bills. All nine non-distinctions were on lure. No claim of a silent
+trigger on these censored lives.
+
+| After-cut cents per target visit | Onset same / new | Release same / new | Lure same / new | Mean | Both phases within 5, % | Background | All paid | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Context | 40.70 / 47.56 | 56.13 / 91.13 | 59.64 / 60.95 | 59.35 | 54.86 | **77.58** | **70.17** | .772 |
+| MutualFresh | 40.47 / 46.83 | 46.48 / 94.21 | 60.04 / 61.59 | 58.27 | 29.17 | 75.73 | 68.21 | .064 |
+| Flat | 42.09 / 45.94 | 46.21 / 90.97 | 60.07 / 61.36 | 57.77 | 33.33 | 76.12 | 68.73 | .012 |
+| Here | 42.90 / 46.41 | 46.73 / 90.76 | 59.97 / 61.36 | 58.02 | 34.03 | 75.90 | 68.60 | .013 |
+| There | 41.41 / 51.14 | 56.14 / 88.64 | 59.96 / 60.91 | 59.70 | 57.64 | 75.27 | 68.81 | .015 |
+| Path | 40.98 / 51.21 | 56.04 / 88.75 | 59.93 / 61.10 | 59.67 | 56.94 | 75.30 | 68.87 | .026 |
+| Options | 36.51 / 50.97 | 52.19 / 90.33 | 55.49 / 57.96 | 57.24 | 22.22 | 74.18 | 67.11 | .006 |
+
+First three columns and background are **expected**. “Both” checks
+the final 16 target visits of each phase against its own finite-horizon
+optimum. “All paid” is realized, including all pre-cut and unrelated
+visits. 24 paired area/calendars per task. Path was the strongest fixed
+target competitor by the chosen rule; its cell means were within 0.44
+of There. No reason here to buy the longer forecast. But neither beat
+Context on total paid work.
+
+There vs Flat: changed onset +5.20 [3.51,6.88], persistent alternation
++9.93 [9.24,10.62], **release −2.33** [−3.46,−1.21] vs a floor of −2.
+Other three cells −0.67, −0.11, −0.45; worst background −0.94.
+The interval spans the allowed loss but the point rule failed. On the
+worst release example vs Flat (coin, 3), −11.44: There waited 37 target
+opportunities for the first different bill, Flat zero.
+
+[Partition](losses.py) the post-cut DP cost / 100 target visits at
+the first *actually* different bill (including its choice in “before”).
+On release There: 2.49 before, 3.88 later; Flat 0.07 and 3.96. The
+shortfall was in **eliciting evidence**, not additional average loss
+after it. Of There's later cost, 3.78 was on invitation steps. This does
+not estimate the value of turning exploration off. Onset tells the
+opposite story: 1.53 before, 7.37 later for There, vs 1.34 and 12.73
+Flat. Here a better first test alone cannot close the remaining gap.
+There reached both phase targets on only 8/24 changed onset lives.
+
+Mean visits before the first informative transition / changed bill
+for There: onset 8.67 / 9.96, release 4.92 / 6.96, lure 22.50 / 32.25.
+Corresponding Flat: 6.62 / 8.79, 0.25 / 0.42, 23.96 / 35.58.
+Charging uncertainty should depend on what the learner's **own policy**
+cannot reveal. First check the stronger passive-copy alternative raised
+in Review B; a learned transition need not prove causal attribution.

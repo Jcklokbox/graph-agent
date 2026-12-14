@@ -1,0 +1,78 @@
+[
+  {
+    "approx_ms_per_step": {
+      "context": 0.7722244744289971,
+      "flat": 0.0122766206031465,
+      "here": 0.013067909854701215,
+      "mutualfresh": 0.06358769147546126,
+      "options": 0.0064231370668477936,
+      "path": 0.026370955613338284,
+      "there": 0.014756050122824372
+    },
+    "cap_s": 1200,
+    "elapsed_s": 13.680234204000953,
+    "end": "2026-12-14T19:27:44.816077+00:00",
+    "generated_steps": 556584,
+    "made": 1008,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "context": 0.7722244744289971,
+          "flat": 0.0122766206031465,
+          "here": 0.013067909854701215,
+          "mutualfresh": 0.06358769147546126,
+          "options": 0.0064231370668477936,
+          "path": 0.026370955613338284,
+          "there": 0.014756050122824372
+        },
+        "elapsed_s": 12.411782094000955,
+        "end": "2026-12-14T19:27:43.540499+00:00",
+        "generated_steps": 535724,
+        "made": 1008,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 535724,
+        "revision": "310017689e1150075a22d48a2700ef2d3c0c67f3",
+        "start": "2026-12-14T19:27:31.128735+00:00",
+        "study": "orchard",
+        "summary_sha256": "488d2b3fd813fd6621a150ced73348f2137122353e70afa592eecf21e107285a"
+      },
+      {
+        "approx_ms_per_step": {
+          "context": 0.7094338795302013,
+          "flat": 0.012775603020134219,
+          "here": 0.013802233557046972,
+          "mutualfresh": 0.057572549664429554,
+          "options": 0.006296543959731563,
+          "path": 0.02854822785234902,
+          "there": 0.01673446208053692
+        },
+        "elapsed_s": 1.2684521099999984,
+        "end": "2026-12-14T19:27:44.816077+00:00",
+        "generated_steps": 20860,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 42,
+        "repriced_steps": 535724,
+        "revision": "310017689e1150075a22d48a2700ef2d3c0c67f3",
+        "start": "2026-12-14T19:27:43.547638+00:00",
+        "study": "orchard",
+        "summary_sha256": "488d2b3fd813fd6621a150ced73348f2137122353e70afa592eecf21e107285a"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 42,
+    "repriced_steps": 535724,
+    "repricing_passes": 2,
+    "revision": "310017689e1150075a22d48a2700ef2d3c0c67f3",
+    "stage": "orchard-checked@310017689e1150075a22d48a2700ef2d3c0c67f3",
+    "start": "2026-12-14T19:27:31.128735+00:00",
+    "study": "orchard",
+    "summary_sha256": "488d2b3fd813fd6621a150ced73348f2137122353e70afa592eecf21e107285a",
+    "watch_cpu_s": 77.169124,
+    "watch_wall_s": 13.903426524000679
+  }
+]

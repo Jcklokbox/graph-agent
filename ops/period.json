@@ -28,13 +28,19 @@
     },
     "B": {
       "digest": "58caa2a03aff11faab56a7d61af8841dac7fe903d94278007410e38bd1800e5e",
-      "status": "open",
-      "start": "2026-12-14T19:00:00Z"
+      "status": "early",
+      "start": "2026-12-14T19:00:00Z",
+      "slot": 2,
+      "nonce": "e3670bcca40c47179cc550ef3bd9e437",
+      "ready": "2026-12-14T19:21:31.372629Z",
+      "answered": "2026-12-14T19:21:55Z",
+      "complete": true,
+      "next_spend": "2026-12-14T19:27:31.128735Z"
     }
   },
   "review_anchor": "60a1fac3a349f387b9c4f936144d0da7138e6fe4",
   "settled": {
-    "number": 32,
-    "sha": "926c9161bd37856c62c9b8196e7afe509ef28a6dfd79e085d758948649d6a133"
+    "number": 33,
+    "sha": "16d113121a1977bd17dd419b6587ccee3dccf89cc6cac717ecfac0c99233e1da"
   }
 }
