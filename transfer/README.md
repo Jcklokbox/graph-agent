@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:06 UTC
+## Where to resume · 14 December, 23:09 UTC
 
-P61 restores 5/8 on noisy Carry, retains the first wrong
-transfer, corrects late on both laws. P62 remains unchanged:
-check mixed contexts. P59 still rules out replacement.
+P60–62 recover late purchases, noisy transfer and mixed contexts.
+Short-life P59 still 2/7. P63–64: a bounded ledger in the same
+action score, with explicit controls for a dormant component.
 
 ### Evidence by question
 
@@ -238,3 +238,69 @@ late 89.24 / 89.43% unchanged. First purchase: 6/8 lawful,
 Worst expected delta vs Counted by task/law −.026; noisy Trick
 gains only .132 / .185 despite the large late change. AllRows
 .391 ms/step. P61 passes its exposed screen, not a new cohort.
+
+### P62 · kept the mixed case exactly · 23:09 UTC
+
+[Stitch](results/stitch.json), 64 lives, 262,144 actions, eight
+repeats; all 32 Cautious histories matched P57. AllRows kept
+all 32 *entire tapes*, not just the same score. 6/8 and 5/8 full
+lawful sets, zero on each exception, no sham or idle responses.
+Late 88.44 / 91.85% plain, 90.29 / 90.85% mixed. Single-offer
+choices ≥86.85%. .656 ms/step. Together P60–62 meet their
+exposed point screens without a new special case. These are
+still long two-offer tasks. **P59** remains a decisive reason
+not to promote this policy.
+
+## P63–64 · when the next opportunity arrives soon
+
+P59 was a much larger regression than the losses on either of the
+two long studies. A new correction to missing inputs **cannot**
+address a learner that waits longer than a life to fit them.
+
+[Use the same bill twice as evidence, not as two rewards](together.py).
+One signed decision, one random draw, one bill. Keep the two delayed
+accounts and the physical table with all-completion inference, but
+let an immediate quote replace a zero-lag guess rather than adding
+them. Add a [bounded account of returns](returnbook.py):
+pool, split by a single observed sign, or retain an exact word;
+weight by how each actually predicted the payments on the chosen
+commands. Reuse the anchored Revisit discount and age mechanism.
+Transfer across words only after a predictive advantage over a
+command-blind account; two recent visits suffice for a local check.
+When a word returns, ask whether its command better predicts the
+bill **before the return**, or whether the previous command or an
+intervening event separates the current prices. For the previous
+command, include the best estimated price on a subsequent visit.
+
+Bounds: retain 32 sites, a 16-step trail, 64 closed returns/site;
+the previous 1,024-frame transition table and two-delay account
+are unchanged. Unseen conditional estimates are shrunk back to
+the ordinary forecast rather than treated as known. No dimension, task, budget, cohort or period
+switches the learner. A design risk: fast reward updates can now
+change future commands inside the delay-search horizon. The sparse
+coefficients can include policy feedback, and a delayed quote may
+overlap the last bill on a return. These are predictive heuristics,
+not a proof of separately identified causal effects.
+
+* P63: `return checked`, 600 seconds. P59 unchanged plus standalone
+  ReturnBook, Together, no history/return quotes, no value on next
+  visit, or old high randomization. Verify Context and TwoStep
+  histories, and that AllRows does no better on lives too short
+  to fit its table. Want to keep the six Context passes and stay
+  within one expected cent; a narrower provisional improvement
+  would need ≥4 including one of gap/silent, ≥63 expected and
+  within one cent of the short notebook. Disclose failures by
+  condition; inspect relative advantage of the short notebook.
+* P64: `dual checked`, 1,200 seconds. Same learner, no changes,
+  even if P63 fails. Recheck all 48 AllRows lives on P60.
+  Preserve ≥10/24 lawful sets, both warranted choices ≥68%, both
+  late ≥76%, within .2 expected cents of AllRows on each law and
+  ≤1.5 ms per paid step. Compare to the standalone short ledger.
+* In both cases directly log how often a short quote is active,
+  as well as the [total variation of immediate choices](meter.py)
+  vs the price with the fast or slow term omitted at that same
+  paid state (including its exploration probability). A local
+  ablation is not a replay of alternative future learning. If one
+  effect almost always lies dormant, **do not call this evidence
+  of useful interaction**. Neither study establishes transfer to
+  new distributions or more than two commands.

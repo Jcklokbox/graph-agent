@@ -39,6 +39,7 @@ from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
 from transfer.menu import Menu,Footnote,Cautious
+from transfer.together import Together,ShortBook,NoNext,OldCoin,JustNow
 from transfer.closure import AllRows,SomeRows
 from transfer.forecast import Forecast,Average
 from transfer.mosaic import Mosaic,verify_mosaic,PLAN as MOSAIC_FAMILY
@@ -233,7 +234,12 @@ METHODS.update(allrows=AllRows,somerows=SomeRows)
 CONSENSUS=dict(BARGAIN,methods=("cautious","somerows","allrows"))
 SYNAPSE=dict(SPARK,methods=("cautious","somerows","allrows"))
 STITCH=dict(MOSAIC,methods=("cautious","allrows"))
+METHODS.update(together=Together,shortbook=ShortBook,nonext=NoNext,oldcoin=OldCoin,justnow=JustNow)
+RETURN=dict(YARD,methods=("context","two","allrows","shortbook","justnow","nonext","oldcoin","together"),
+            meters=("justnow","nonext","oldcoin","together"))
+DUAL=dict(BARGAIN,methods=("allrows","shortbook","together"),meters=("together",))
 PLANS = {
+    "return":RETURN,"dual":DUAL,
     "consensus":CONSENSUS,"synapse":SYNAPSE,"stitch":STITCH,
     "breadth":BREADTH,
     "rethink":RETHINK,"retell":RETELL,"relight":RELIGHT,
@@ -372,6 +378,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if method in plan.get("meters",()):
+            from transfer.meter import metered
+            return metered(world,method,METHODS[method])
         if isinstance(world,(Shelves,Orchard,Challenge)):
             return world.external(method,METHODS)
         if isinstance(world,Yard):
