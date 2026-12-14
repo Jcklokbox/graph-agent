@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "context": 1.2255945972428257,
+      "mixed": 0.33171516119750266,
+      "race": 0.25884102391426633,
+      "wide": 0.06207179551383756
+    },
+    "cap_s": 1200,
+    "elapsed_s": 92.00399455399929,
+    "end": "2026-12-14T18:56:43.020089+00:00",
+    "generated_steps": 335976,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "context": 1.2255945972428257,
+          "mixed": 0.33171516119750266,
+          "race": 0.25884102391426633,
+          "wide": 0.06207179551383756
+        },
+        "elapsed_s": 83.60024978900037,
+        "end": "2026-12-14T18:56:34.612690+00:00",
+        "generated_steps": 312784,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 339.14190981,
+        "repeated": 0,
+        "repriced_steps": 312784,
+        "revision": "bb1c58e6b2379ddbcea01680324e1274c9c281cf",
+        "start": "2026-12-14T18:55:11.012372+00:00",
+        "study": "cross",
+        "summary_sha256": "3b085c4858d016e2eb7b9e55f7adbe2fb57c97a02f051a5054dfb98d6ae3bc63"
+      },
+      {
+        "approx_ms_per_step": {
+          "context": 1.1312749444636083,
+          "mixed": 0.3155577969989654,
+          "race": 0.2091811314246291,
+          "wide": 0.067301932735426
+        },
+        "elapsed_s": 8.403744764998919,
+        "end": "2026-12-14T18:56:43.020089+00:00",
+        "generated_steps": 23192,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 27.135357500999998,
+        "repeated": 24,
+        "repriced_steps": 312784,
+        "revision": "bb1c58e6b2379ddbcea01680324e1274c9c281cf",
+        "start": "2026-12-14T18:56:34.616363+00:00",
+        "study": "cross",
+        "summary_sha256": "3b085c4858d016e2eb7b9e55f7adbe2fb57c97a02f051a5054dfb98d6ae3bc63"
+      }
+    ],
+    "probe_cpu_s": 366.277267311,
+    "repeated": 24,
+    "repriced_steps": 312784,
+    "repricing_passes": 2,
+    "revision": "bb1c58e6b2379ddbcea01680324e1274c9c281cf",
+    "stage": "cross-checked@bb1c58e6b2379ddbcea01680324e1274c9c281cf",
+    "start": "2026-12-14T18:55:11.012372+00:00",
+    "study": "cross",
+    "summary_sha256": "3b085c4858d016e2eb7b9e55f7adbe2fb57c97a02f051a5054dfb98d6ae3bc63",
+    "watch_cpu_s": 525.6368829999999,
+    "watch_wall_s": 92.26148202299919
+  }
+]
