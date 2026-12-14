@@ -151,3 +151,36 @@ class Rehearsal(TestCase):
             resample.choose(modes[:-1], 0)
         with self.assertRaises(ValueError):
             resample.choose(modes[1:], 0)
+
+    def test_real_clock_interruption_requires_a_free_lock_and_specific_witness(self):
+        import fcntl
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)/"clock"
+            watch.begin(folder,120,None)
+            job = folder/"job-0001"
+            job.mkdir()
+            start = dict(start_s=0.0,plan=watch.digest(watch.read(folder/"plan.json")))
+            watch.save(job/"start.json",start)
+            key = watch.digest(start)
+            def close(request=key,witness="a"*64,prefix=period.ZERO):
+                period.reconcile(folder,prefix,request,witness)
+
+            with (folder/"plan.json").open() as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX)
+                with self.assertRaises(BlockingIOError):
+                    close()
+            with patch.object(watch,"boot",return_value="different"):
+                with self.assertRaises(ValueError):
+                    close()
+            for kwargs in (dict(request="b"*64),dict(witness=""),dict(prefix={"number":9,"sha":"b"*64})):
+                with self.assertRaises(ValueError):
+                    close(**kwargs)
+            self.assertFalse((job/"lost.json").exists())
+            close()
+            self.assertFalse((job/"end.json").exists())
+            self.assertEqual(period.check_attempts(folder)["number"],1)
+            with self.assertRaises(ValueError):
+                close()
+            watch.save(job/"end.json",dict(status="ok",code=0,end_s=1.,wall_s=1.))
+            with self.assertRaisesRegex(ValueError,"conflicting"):
+                period.check_attempts(folder)

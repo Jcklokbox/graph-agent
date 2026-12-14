@@ -132,3 +132,17 @@ A timeout comparing the live ref is not permission; reconcile and retry.
 Two 30 s timeouts preceded P8; allow the network read up to 60 s,
 without relaxing the original clock or charging a failed admission
 as an executed job.
+
+**Interrupted tail on the same host.** If the last request has no
+end, stop. Check the actual writer, original boot, live branch and
+external coordinator. Preserve the original times, quota and exposures.
+Only after an outside record confirms reconciliation, use
+`python -B -m ops.period reconcile --until UTC_FROM_OWNER --start START_CHECKSUM
+--witness EXTERNAL_RECORD_SHA256`. This needs the free lab lock,
+the matching last request and an intact prefix. It writes a separate
+`lost.json`, never an end. Runtime and exit remain unknown. Check
+that any surviving units belong to exactly the same study fingerprint;
+finish only missing units in a new charge, reprice everything and
+repeat actions. A changed boot, active writer, contradictory record
+or unreliable witness is not covered. The witness is an assertion,
+not proof of external exclusivity. Use the original deadline.

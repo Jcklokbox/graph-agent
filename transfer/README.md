@@ -112,3 +112,21 @@ identical. [Bridge](bridge.py) and [invariants](test_bridge.py).
 - `transfer.study bridge checked`, cap 1,500 s. Same exposure and
   reproducibility conditions as P5; three repeated task/calendars
   including both old-winner and third-winner assignments.
+
+### P10 interruption · 18:29:45–18:30:02 UTC
+
+Real loss of the executor connection. Registration and remote tip
+`919056d43ec2c6da2b3de204426f13627785c924` survived. The local
+launcher refused a missing end after job 22 began at 18:27:19 UTC.
+209 of 240 cells remained; no score or end. Same boot, local elapsed
+and UTC agreed. The inherited run lock was free at 18:30:43. External
+confirmation: no second launch or delegation. The originals and
+elapsed time are retained, not replaced with a successful receipt.
+
+D15, SHA-256 `be909f41c25bb5998ff6cec6d7133b3718b7964a231985c31556c0163c20199e`
+(external record of the fault and intended response, before code
+changes). Preserve the same registered protocol and check the exact
+lock `beffd9ca2fa89c774f36fd7fba906922b114fd05f29c5bc5dd72e5f015975a9d`.
+After explicit reconciliation: new checked attempt for missing cells
+only, plus one full action repeat (each cap 1,500 s). No new test
+population. Restart unavailable if any active writer or mismatch.

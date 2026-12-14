@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from datetime import UTC, datetime
 from hashlib import sha256
 import io
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -154,7 +155,50 @@ def inspect(p, check_remote):
 ZERO = {"number": 0, "sha": "0"*64}
 
 
-def check_attempts(folder, sealed=ZERO):
+def reconcile(folder, sealed, start, witness):
+    """Retire an interrupted tail, not an active, corrupt or completed attempt.
+
+    The outside witness is required; its truth is not machine-verifiable.
+    The same local clock and lock must survive. Never synthesize an end.
+    """
+    with (folder / "plan.json").open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        clock = watch.read(folder / "plan.json")
+        if watch.boot() != clock["boot"]:
+            raise ValueError("Wrong host or boot")
+        jobs = sorted(folder.glob("job-*"))
+        if not jobs:
+            raise ValueError("No attempt")
+        last = jobs[-1]
+        if (last / "end.json").exists() or (last / "lost.json").exists():
+            raise ValueError("Attempt already closed")
+        record = dict(status="interrupted", request=start, witness=witness,
+                      noticed_s=watch.now()-clock["start"])
+        expected = check_attempts(folder, sealed, pending=(last,record))
+        watch.save(last / "lost.json", record)
+        if check_attempts(folder, sealed) != expected:
+            raise ValueError("Clock changed while reconciling")
+        print(last.name, "retired without an end; runtime and outcome unknown.", expected)
+
+
+def result(place, request, pending):
+    if (place / "lost.json").exists() or pending and pending[0] == place:
+        record = pending[1] if pending and pending[0] == place else watch.read(place / "lost.json")
+        if ((place / "end.json").exists() or record.get("status") != "interrupted"
+                or record.get("request") != watch.digest(request)
+                or not re.fullmatch("[a-f0-9]{64}", record.get("witness",""))
+                or not request["start_s"] <= record["noticed_s"] < float("inf")):
+            raise ValueError("Invalid or conflicting interruption")
+        return record
+    end = watch.read(place / "end.json")
+    if end["status"] not in {"failed","ok","timeout","cancelled"} or (end["status"] == "ok") != (end["code"] == 0):
+        raise ValueError("Unresolved earlier attempt")
+    if not abs(end["end_s"] - request["start_s"] - end["wall_s"]) <= 1e-6 or end["wall_s"] < 0:
+        raise ValueError("Impossible timing")
+    return end
+
+
+def check_attempts(folder, sealed=ZERO, pending=None):
     """Check execution records independently of the scientific outputs."""
     plan = watch.read(folder / "plan.json")
     prior = folder / "after.json"
@@ -164,13 +208,9 @@ def check_attempts(folder, sealed=ZERO):
         if place.name != f"job-{n:04d}":
             raise ValueError("Missing earlier attempt")
         request = watch.read(place / "start.json")
-        end = watch.read(place / "end.json")
         if request["plan"] != watch.digest(plan):
             raise ValueError("Mismatched clock")
-        if end["status"] not in {"failed","ok","timeout","cancelled"} or (end["status"] == "ok") != (end["code"] == 0):
-            raise ValueError("Unresolved earlier attempt")
-        if abs(end["end_s"] - request["start_s"] - end["wall_s"]) > 1e-6 or end["wall_s"] < 0:
-            raise ValueError("Impossible timing")
+        end = result(place, request, pending)
         tip = dict(number=tip["number"]+1, sha=watch.digest([tip, request, end]))
         found |= tip == sealed
     if not found:
@@ -235,6 +275,10 @@ def main():
     view = sub.add_parser("status")
     view.add_argument("--remote", action="store_true", help="read the live repository, not a local tracking ref")
     sub.add_parser("checkpoint", help="bind the known receipt prefix in the local manifest before saving")
+    loss = sub.add_parser("reconcile", help="retire an externally verified interrupted last attempt")
+    loss.add_argument("--until", required=True)
+    loss.add_argument("--start", required=True, help="exact checksum of that request")
+    loss.add_argument("--witness", required=True, help="SHA-256 of the external reconciliation record")
     run = sub.add_parser("run")
     run.add_argument("--after", type=int, help="first launch on this machine only; confirm outside this checkout")
     run.add_argument("--until", required=True, help="authoritative deadline from outside the checkout")
@@ -244,7 +288,13 @@ def main():
     a = cli.parse_args()
     try:
         p = json.loads(MANIFEST.read_bytes())
-        head, dirty = inspect(p, a.action == "run" or getattr(a,"remote",False))
+        head, dirty = inspect(p, a.action in ("run","reconcile") or getattr(a,"remote",False))
+        if a.action == "reconcile":
+            if dirty:
+                raise ValueError("Save the intended changes before reconciliation")
+            budget(p,a.until,time())
+            reconcile(ROOT / ".run" / p["id"], p.get("settled",ZERO), a.start, a.witness)
+            return 0
         if a.action == "run":
             if dirty:
                 raise ValueError("Save the intended changes before dispatch")
@@ -255,7 +305,13 @@ def main():
         print("Last saved execution prefix in this checkout:", p.get("settled", ZERO))
         if (ROOT / ".run" / p["id"]).exists():
             watch.status(ROOT / ".run" / p["id"])
-            print("Local:", check_attempts(ROOT / ".run" / p["id"], p.get("settled", ZERO)))
+            folder = ROOT / ".run" / p["id"]
+            local = check_attempts(folder, p.get("settled", ZERO))
+            print("Local:",local)
+            for marker in sorted(folder.glob("job-*/lost.json")):
+                print(marker.parent.name, "retired: no end; runtime and outcome unknown")
+            if local != p.get("settled",ZERO):
+                print("CHECKPOINT DUE: unsealed local attempts, even if Git is clean")
         else:
             print("No clock on this machine; prior work is not erased")
         if p["state"] == "closed":
