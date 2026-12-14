@@ -68,7 +68,9 @@ METHODS.update(bridge=Bridge,veil=Veil)
 BRIDGE = dict(CODES, calendars=PILOT["calendars"],
               laws=("axis_still","axis_free","axis_here","axis_joint","woven_joint"),
               methods=("context","mutualfresh","bridge","veil"), probes=("bridge",))
-PLANS = {"bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
+OLDFIELD = dict(YARD,methods=("context","bridge","veil"))
+OLDTOWN = dict(SERVICES,methods=OLDFIELD["methods"])
+PLANS = {"oldfield":OLDFIELD, "oldtown":OLDTOWN, "bridge":BRIDGE, "direct":DIRECT, "yard":YARD, "services":SERVICES, "cells": CELLS, "cycle": CYCLE, "pilot": PILOT, "screen": SCREEN, "folio": FOLIO, "factor": FACTOR, "codes": CODES,
          "patience": PATIENCE}
 FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
@@ -149,7 +151,25 @@ def work(task):
     cpu = process_time()
     def create():
         if isinstance(world,Yard):
-            return world.external(method,METHODS)
+            if method not in ("bridge","veil"):
+                return world.external(method,METHODS)
+            activated = []
+            class Count(METHODS[method]):
+                def __init__(self,*args):
+                    super().__init__(*args)
+                    self.ordinal = len(activated)
+                    activated.append(False)
+
+                def learn(self,y):
+                    super().learn(y)
+                    activated[self.ordinal] |= self.mask is not None
+
+            panel = world.external(method, {method: Count})
+            expected = 15 if world.task == "field" else 42
+            if len(activated) != expected:
+                raise ValueError("Uncounted life")
+            panel["extra"].update(paired_lives=sum(activated),lives=expected)
+            return panel
         return generate(world,method,probe)
     if make:
         data = create()
