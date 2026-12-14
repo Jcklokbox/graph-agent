@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:13 UTC
+## Current decision · 14 December, 19:18 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -289,3 +289,49 @@ address can be effective without carrying over anything.
   shared laws LL+FF and opposite LF+FL have equal weight within a
   calendar. No use of probes to train. `transfer.study flip checked`,
   cap 1,200 s; no release or holdout claim.
+
+### P15 decision · 19:15:59 UTC
+
+**Neither passes. A comparison can be undefined.** [Results](results/flip.json),
+[cost](results/flip-cost.json), version
+`c2b9e51023bdb3972c54f2d5baa34c371f4e322a`. 864 lives, 1,188,384
+paid steps, 72 regenerated (97,872 steps), 65.64 s wall, 375.65
+child CPU. 1,296 paired-law and 432 paired-map histories matched
+through the first different bill. First answers below concern
+the initially untaught separator, not the first paying query.
+
+| Learner | First shared, straight / reverse | Shared both /36 | First 4 shared, S / R | First 4 opposite, S / R | Late other opposite, S / R |
+|---|---:|---:|---:|---:|---:|
+| Context | 44.4 / 47.2 | 10 | 52.8 / 57.6 | 55.6 / 54.2 | 83.3 / 83.8 |
+| Wide | 50 / 50 | 14 | 66.0 / 68.1 | 66.0 / 68.1 | 89.4 / 91.7 |
+| Binding | 86.1 / 50 | 14 | 83.3 / 68.8 | 15.3 / 68.8 | 90.3 / 91.7 |
+| Dissent | 72.2 / 50 | 13 | 76.4 / 68.8 | 63.9 / 70.1 | 90.3 / 91.7 |
+| Mark | 86.1 / 86.1 | 27 | 83.3 / 83.3 | 15.3 / 15.3 | 42.6 / 48.4 |
+| Rewrite | 72.2 / 72.2 | 22 | 76.4 / 79.9 | 63.9 / 66.7 | 90.3 / 93.1 |
+
+Mark transfers even to a different command at the second address,
+but does badly when the law itself differs. Rewrite learns the
+exceptions. It misses **both** shared first-answer targets, the joint
+target (22/36, need 24), and both shared early floors. Its reverse
+first shared gain over Wide +22.22 pp [9.55,34.89] does not establish
+a ≥20 pp population difference. First answers on opposite laws were
+27.78% on either map (Mark 13.89%). Shared LL versus FF correct first
+counts: 17 vs 9 of 18 straight, 13 vs 13 reverse. Rewrite's worst
+common rate 89.00%, minimum late teacher 91.20%. It earned 0.90–1.06
+points more per 100 ticks than Wide across the four cells, at .071
+vs .061 ms per tick. This does not buy a pass.
+
+[Exposed reconstruction](ties.py), 0.77 CPU s for the first-query
+readout, 1.08 s including the paired check. On 16/18 calendars the
+geometry matched. Check the actual commands from the two query pages
+under both maps. **All five** joint successes lost by Rewrite vs Mark
+were FF with a specific first-read tie: the receiving address was
+queried first, neither the focal event nor the question had been seen
+before then. In this ordering a strict greater-than test returned
+false, as if the focal event had occurred after the question. It had
+not occurred at all. Despite identical observable laws during local
+training, this *one* convention left unequal fitted scores for L and
+F. On all five under both output maps the shared marker was F and
+the receiver rejected it for L. This association is not yet a repair.
+Test the initial convention itself, on these same exposed cases;
+do not lower a gate or optimize a tolerance.
