@@ -9,7 +9,7 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Current decision · 14 December, 19:37 UTC
+## Current decision · 14 December, 19:41 UTC
 
 This is **not** a new stable policy. On this branch:
 
@@ -173,3 +173,47 @@ all resulting mistakes on target and unrelated words.
   onset, release and external rhythms. `transfer.study age checked`,
   cap 600 s. Standard rotation; `transfer.losses ROOT --age` also
   verifies actual offer choices outside the timed estimation.
+
+### P19 decision · 19:40 UTC
+
+**Reject the reach bonus; keep the cheaper command-age alternative.**
+[Results](results/age.json), [cost](results/age-cost.json), revision
+`e1dc7dd9346c3d88f90032918ce4e29191ed6163`. 864 lives, 459,192
+steps, 36 repeats (17,880 steps), 2.87 s wall / 13.53 CPU. 407/432
+twins eventually had a different paid bill. Flat and There reproduced
+all 288 P17 histories (153,064 steps). [Offer replay](losses.py) of
+all four alternatives also matched (6.25 CPU seconds extra).
+
+| Cents per target visit | Onset same / new | Release same / new | Lure same / new | Mean | Background | Earned overall |
+|---|---:|---:|---:|---:|---:|---:|
+| P17 Context | 40.70 / 47.56 | 56.13 / 91.13 | 59.64 / 60.95 | 59.35 | 77.58 | 70.17 |
+| Flat | 42.09 / 45.94 | 46.21 / 90.97 | 60.07 / 61.36 | 57.77 | 76.12 | 68.73 |
+| There | 41.41 / 51.14 | 56.14 / 88.64 | 59.96 / 60.91 | 59.70 | 75.27 | 68.81 |
+| ArmAge | 41.12 / 53.40 | 57.64 / 92.38 | 60.23 / 61.11 | **60.98** | 77.07 | 70.28 |
+| EdgeAge | 41.66 / 53.17 | 56.11 / 92.68 | 60.35 / 61.14 | 60.85 | 77.35 | 70.46 |
+| LoopAge | 40.81 / 51.76 | 54.87 / 93.33 | 60.04 / 60.75 | 60.26 | 77.52 | 70.52 |
+| ReachAge | 42.14 / 50.90 | 54.74 / 93.19 | 61.43 / 61.88 | 60.71 | 77.62 | **70.58** |
+
+ReachAge improves 1.01 [0.39,1.63] over There but **−0.27**
+[−0.80,0.26] vs ArmAge, −0.14 vs EdgeAge, +0.45 vs LoopAge. Its
+overall expected 70.39 beats There 68.55; the best overall realized
+income is misleading here. Even though it changed the first offer
+relative to LoopAge's maximizing set on 23.1% of changed-onset visits,
+it delayed the first different bill from 7.21 to 24.00 visits. Gap
+through that bill 4.27 vs 1.29, later 4.82 vs 6.98. Four of 24 never
+reached a changed bill. ArmAge vs Flat: +7.46 [6.07,8.85] changed
+onset, +1.41 [−0.09,2.90] changed release. Six-cell ArmAge vs There
++1.28 [0.78,1.78], vs P17 Context +1.63 [1.23,2.03]. Exploratory
+comparison; the winning baseline was not the proposed method.
+
+**How a plan can pay itself for work it never does.** In coin 2,
+on all 74 changed-onset visits with another visit to come, the
+winning offer favored H now **only because** it could buy C next.
+All 74 times it chose H again instead. Across 24 histories, 283/288
+such C proposals were not followed. Count only a unique second
+proposal, H selected outside LoopAge's winners on that same history,
+and a next visit. Replay: `transfer.losses ROOT --deferrals`.
+This explains a real failure mode, not every failure: third 3 got
+no signal either, with **zero** such deferrals. No search for a
+better multiplier. Compare ordinary age with a genuine external
+clock and charge one rule across both causes instead.

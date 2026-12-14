@@ -95,9 +95,60 @@ def age_report(root):
     print(round(process_time()-here,3),"CPU seconds")
 
 
+def deferrals(root):
+    """Count a promise only when the second-edge revision strictly wins.
+
+    A deferred proposal did not bind the next visit. It is not a
+    choice the actor silently executed or a reward it received.
+    """
+    from transfer.investigate import ReachAge
+    from graph_agent.revisit import _ties
+    from math import sqrt
+    from itertools import groupby
+    p,rows=panel(root)
+    for (a,i,t,l,m),r in rows.items():
+        if (t,l,m)!=("onset","new","reachage"):
+            continue
+        w=Orchard(p["namespace"],a,i,t,l)
+        actor=ReachAge(6,w.k,w.v,w.seed)
+        intended=[]
+        ticks=set(w.sites[w.cut:])
+        actions,meter=r["tapes"]
+        def frame(index,z):
+            word=w.words[w.words_at[index]]
+            return (*word[:w.v],z,*word[w.v:])
+        observation=frame(0,.5)
+        for j,(x,bill) in enumerate(zip(actions,bytes.fromhex(meter),strict=True)):
+            cmd=actor.step(observation)
+            if cmd!=int(x):
+                raise ValueError("Action drift")
+            if j in ticks:
+                site,u=actor.pending
+                q=site.quotes()
+                v=None
+                # Count only proposals that also reverse the first choice.
+                if u not in _ties(q["loop"]):
+                    _,matrix=site.rates()
+                    uplift=[min(1.,value+.04*sqrt(site.now-site.seen[u][k])) for k,value in enumerate(matrix[u])]
+                    best=_ties(uplift)
+                    if len(best)==1:
+                        v=best[0]
+                    if abs(q["reach"][u]-matrix[site.previous][u]-.9*max(uplift))>1.e-8:
+                        raise ArithmeticError("Award not due to a second edge")
+                intended.append((cmd,v))
+            observation=frame(j+1,bill/(w.coins or 100))
+            actor.learn(observation)
+        planned=[v==w.c and x==w.h for x,v in intended[:-1]]
+        waived=[b and x!=w.c for b,(x,_) in zip(planned,intended[1:],strict=True)]
+        longest=max((len(list(g)) for on,g in groupby(waived) if on),default=0)
+        print(a,i,r["score"]["absent"],len(intended),sum(planned),sum(waived),longest)
+
+
 if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("root",type=Path)
-    cli.add_argument("--age",action="store_true")
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument("--age",action="store_true")
+    mode.add_argument("--deferrals",action="store_true")
     args=cli.parse_args()
-    (age_report if args.age else report)(args.root)
+    (deferrals if args.deferrals else age_report if args.age else report)(args.root)
