@@ -9,12 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 21:31 UTC
+## Where to resume · 14 December, 21:42 UTC
 
-**A local intervention with costs, not a new default.** P39
-kept broad group losses small but lost on lure. P40 next:
-can an ambiguous sign be identified before its copies disagree?
-Then move an irrelevant purchase through the old P37 cue.
+**A price can arrive early even if the next visit is late.**
+P40: all eight immediate cases, none delayed. The short horizon
+deleted the right evidence. First revisit the claimed P37 transfer
+by physically moving the irrelevant shop, then test two causal
+contributors to one receipt before any new station-specific patch.
 
 ### Evidence by question
 
@@ -254,3 +255,92 @@ late defeats claims of necessity. Neither the familiar policy's
 broader skills nor action-dependent transfer are implied by this
 test. No qualification from a narrow contrast. `transfer.study
 union checked`, cap 1,800 s.
+
+### P40 · veto, not a tie-breaking problem alone · 21:42 UTC
+
+Opposite, 16 calendars: complete A tables **8** for Concord vs
+2 for Carrier, 8 for Totals and Parallel, 1 Context, **0** for
+each simple ballot. Concord also scored 8 on Same and only 2
+on Blind. Below the required 12. Its averages can mislead: 14/16
+first purchases on Opposite Keep but only 75% across all eight
+readouts. Its worst income loss to Carrier was just 0.005 cents.
+Opposite Change late 76.04%, below 85%. Separate the two meters:
+
+| Opposite | Training | Complete A | Late Keep | Late Change |
+|---|---:|---:|---:|---:|
+| Carrier immediate | 85.42 | 2/8 | 100 | 100 |
+| Concord immediate | 85.42 | 8/8 | 100 | 100 |
+| Parallel immediate | 100 | 8/8 | 100 | 100 |
+| Carrier, Concord delayed | 45.31 | 0/8 | 52.08 | 52.08 |
+| Parallel delayed | 50.52 | 0/8 | 47.40 | 44.79 |
+
+Immediate Opposite: first divergence vs Carrier exactly at that
+purchase in 10/16 lives, later in one, never in five. On Blind
+and on **every** delayed condition, zero changes across the entire
+action tapes. No winning local marker at any delayed Opposite
+readout, no occasion for the purported choice. The weaker ballots
+also failed to acquire the prerequisite. Do not attribute the gap
+vs copied answers to a unique need for this mechanism.
+
+**Different clocks confused.** Reward follows a purchase within
+a few ticks. Yet before the first conflict, *every* site in *every*
+delayed calendar had at least one consecutive-visit gap above 64.
+At the recipient the maximum ranged 72–139 ticks. [Stamp](stamp.py)
+then closes on an empty interval; the delayed candidates are
+permanently removed. The comparison cannot then select that bill,
+even if it identified it earlier. Test preserving short payable
+prefixes irrespective of return time, not just a longer horizon.
+
+[Result](results/union.json), 864 lives and 4,348,188 paid ticks;
+34,992 separate probe actions. 432 pairs matched through 1,431,972
+actions. 54 lives repeated. 525.18 s wall / 3,082.24 CPU.
+
+P39. Verified private evidence: `graph-agent-transfer-evidence-17.zip`
+(292,413 bytes), SHA-256
+`5ede59f9ed5a9dfaa42251bd736517597cef5e6a9a3d6511e312d16277eb5a0a`.
+See [recovery](../docs/RECOVERY.md).
+
+## P41 · move the unrelated shop, not the desired command
+
+Reopen **all 16** Later histories in [Market](single.md).
+No new qualification. Can the first transfer that looked perfect
+survive an irrelevant order change? The original policy never cites
+both literal cues at its donor. The suspected substitute is the order
+of one cue and the side shop, which always came first.
+
+A [direct intervention](riddle.py) recomputes each paid prefix of
+Bearer on the lossless representation through the first conflict.
+Verify exact actions and prices against the stored exposure. From the
+state **before** that transaction including the unpaid action at its
+left boundary, replay the four combinations of cue and displayed door.
+Repeat with the paid side shop moved just past the cue. Its price
+still follows the action there. The correct Recall deposit is
+unchanged. Also run the original order with the neutral fillers
+reversed, a weak sham (count how often it is a real change). Stop
+all probes immediately after the deposit. No outcome on a probe is
+fed back to the original. Require unchanged commands on the actual
+path. Do not claim receipt or overall income from these readouts.
+
+Separate the causal question about the **program**: on a clone
+of the actual first conflict, flip just the cited bit in the
+input to the loan rule, not in the stored accounts or settlement.
+Flip one uncited bit as a control. Require the control never to
+change the purchase. Count exact marker names only on the grader
+side. Predict ≥14/16 complete deposit tables originally, ≥8 lost
+after moving the shop, ≥12 changes with the cited bit flipped.
+Failure to see those losses rejects this proxy diagnosis.
+
+A second readout on the **same** pre-state, not another tuned
+family. Only at the last deposit on moved paths, permit the donor
+to choose one of its equally scoring exact sign aliases. Compare
+overlap of empirical predecessor and successor distributions with
+two simpler rules: closest counts, or overlap of return-time
+histograms. Use no event names; orientation comes from the actual
+price rows. Predict ≥12/16 complete sets on topology. Matching
+within two sets rejects a claim that topology is required. None
+of these one-purchase interventions establishes autonomous use,
+a viable new policy or success after an adverse receipt.
+
+Linux, checked-out open Market tapes in GA_OUTPUT, run
+`transfer.riddle`, 600 s. Report checks of pre-exposure and
+physical versus internal interventions separately.
