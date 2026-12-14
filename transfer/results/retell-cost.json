@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cautious": 0.6576345956802367,
+      "footnote": 0.6498304533996586,
+      "menu": 0.6383083566131594,
+      "onetable": 0.6237284129943851
+    },
+    "cap_s": 1200,
+    "elapsed_s": 76.88390616700053,
+    "end": "2026-12-14T22:54:41.413860+00:00",
+    "generated_steps": 589824,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.6576345956802367,
+          "footnote": 0.6498304533996586,
+          "menu": 0.6383083566131594,
+          "onetable": 0.6237284129943851
+        },
+        "elapsed_s": 66.96172712500265,
+        "end": "2026-12-14T22:54:31.487010+00:00",
+        "generated_steps": 524288,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 47.169166127999915,
+        "repeated": 0,
+        "repriced_steps": 524288,
+        "revision": "e94968eda106411f4b826dab74d9f0c33d7cb33a",
+        "start": "2026-12-14T22:53:24.525300+00:00",
+        "study": "retell",
+        "summary_sha256": "548db30100b64bc7956eb0e83d649cf40a2a87a437eef19aa1f10a0c188532c5"
+      },
+      {
+        "approx_ms_per_step": {
+          "cautious": 0.6188794830322265,
+          "footnote": 0.6257688456420898,
+          "menu": 0.597895248840332,
+          "onetable": 0.5937495469360352
+        },
+        "elapsed_s": 9.922179041997879,
+        "end": "2026-12-14T22:54:41.413860+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 5.418437928000002,
+        "repeated": 16,
+        "repriced_steps": 524288,
+        "revision": "e94968eda106411f4b826dab74d9f0c33d7cb33a",
+        "start": "2026-12-14T22:54:31.491698+00:00",
+        "study": "retell",
+        "summary_sha256": "548db30100b64bc7956eb0e83d649cf40a2a87a437eef19aa1f10a0c188532c5"
+      }
+    ],
+    "probe_cpu_s": 52.58760405599992,
+    "repeated": 16,
+    "repriced_steps": 524288,
+    "repricing_passes": 2,
+    "revision": "e94968eda106411f4b826dab74d9f0c33d7cb33a",
+    "stage": "retell-checked@e94968eda106411f4b826dab74d9f0c33d7cb33a",
+    "start": "2026-12-14T22:53:24.525300+00:00",
+    "study": "retell",
+    "summary_sha256": "548db30100b64bc7956eb0e83d649cf40a2a87a437eef19aa1f10a0c188532c5",
+    "watch_cpu_s": 435.988796,
+    "watch_wall_s": 77.15834311700019
+  }
+]

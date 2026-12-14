@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 22:51 UTC
+## Where to resume · 14 December, 22:55 UTC
 
-P56 fails late despite a useful quick correction. Keep the
-same code for P57 and P58, then assess the loss in the old
-Bargain traces; no new worlds.
+P57 retained 6/8 plain, 5/8 mixed lawful sets, 0 opposite, and
+recovered much earlier after the contradiction. P56 still failed.
+Next: P58 unchanged, previously frozen on the old noise contrast.
 
 ### Evidence by question
 
@@ -479,3 +479,14 @@ of failure is not simply how fast it should believe an error;
 even Menu loses the identical amount on Carry. Compare late
 table addresses, support and missing forecasts after completing
 the registered P57–58 controls unchanged.
+
+### P57 · retained the ambiguous control · 22:55 UTC
+
+[Retell](results/retell.json): 128 lives, 524,288 actions, 16
+repeats, 64 paired prefixes. All 32 OneTable tapes matched.
+Every method retained 6/8 full plain and 5/8 full mixed sets on
+Carry with no sham flips, zero on Trick. Cautious first eight on
+Trick 78.12% / 82.81% vs OneTable 32.81 / 32.81; late all ≥88%,
+each single offer ≥86%. Lifetime differences vs OneTable tiny
+(−.004 to +.024 cents). This passes the exposed P57 conditions
+but does not repair P56. Cautious cost .658 ms/step.
