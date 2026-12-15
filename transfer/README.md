@@ -9,13 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:19 UTC
+## Where to resume · 15 December, 01:25 UTC
 
-P88: with old nominations locked, changing the sign of an
-already recognized delayed contribution mattered. P89 asks
-whether a different previously used argument will work in that
-same role. Compare to both unchanged addresses and a broader
-directory. All data open; no promotion.
+P89 passed the swap of two paid signs vs exact stored addresses,
+not the claim that restricting candidates is always better. Check
+the same claim against two cheaper explanations in P90. No new
+data or default changes.
 
 ### Evidence by question
 
@@ -137,3 +136,61 @@ only previously selected arguments, also require +2 on the double
 over Directory, otherwise prefer a simpler explanation. Stop
 after this single contrast if disclosure of the key is unnecessary.
 No new calendars or qualification. Recast checked, cap 1,200 s.
+
+### P89 · successful reassignment with a known argument · 01:25 UTC
+
+[Recast](results/recast.json) at 82a121e. 32 Reserve paths and
+double reversals matched P87 in full, including all 12 equivalent
+return measures. In P87 **both** meant the two sign reversals;
+here they are **reverse**, while **both** is the two argument swaps.
+A blind comparison by equal column names caught this distinction.
+897,024 main steps and 251,040 conditional commands, 12 repeats,
+214.25 s wall / 1,265.55 child CPU. Root ~0.61–0.62 ms/step.
+
+| Carry / Trick | Reserve | Retarget | Directory |
+|---|---:|---:|---:|
+| Double exchange, pay | 52.72 / 52.71 | 58.27 / 59.32 | 56.50 / 57.23 |
+| Present only, conflict % | 53.84 / 51.70 | 63.95 / 61.58 | 59.75 / 60.00 |
+| Earlier only, conflict % | 57.91 / 57.68 | 72.70 / 75.32 | 69.59 / 68.90 |
+| Double, conflict % | 56.43 / 56.25 | 67.19 / 69.96 | 64.61 / 65.24 |
+| Four right on conflict, % | 16.68 / 17.07 | 27.65 / 27.09 | 24.42 / 22.89 |
+| Third signal, pay | 52.36 / 52.21 | 52.70 / 54.29 | 57.38 / 57.06 |
+
+[Matched](results/recast-matched.json). Retarget cleared the point
+gates vs Reserve: +5.55 [3.28,7.83] / +6.61 [5.56,7.65] on double;
+largest protected income loss −0.78 unchanged, largest protected
+action loss 1.76 pp on Passive; middle aggregate −0.06 / +0.03.
+Directory misses four right on both, and Carry current conflict.
+But the proposed special advantage of using known arguments ONLY
+fails: +1.77 [0.89,2.66] / +2.09 [1.18,3.00], first short of +2.
+Against the third substitute, −9.60 / −2.76 pp on conflicts.
+The broader rival is compelling. Do not claim general identification
+of role, or a unique need for a roster. The temporal selector,
+offer trigger and payment lag have *not* moved.
+
+## P90 · does the price contrast require the large system?
+
+Use Retarget, the one passing P89 vs Reserve, as the reference.
+Same [Recast](recast.py) gates and histories. [Two smaller rivals](desk.py).
+Window repeats the broad search over every signal, date, gate and
+lag from scratch on the 128 most recent eligible examples every
+eight steps. No archived nominations. Same search charge per
+alternative as the long screen, all free delays can compete.
+Keep its ordinary memory and planner like the incumbent.
+Teller keeps the template and its usual price search. No short
+account, immediate notices or forecasts; just vote from the delayed
+price tables. No boundary, labels or supplied calendar for any
+actor. The compact rival is not a proposal to remove abilities
+without checking the loss elsewhere.
+
+Require +2 expected/100 over Window on unchanged, double reversal
+and exchanged arguments for a material gain over frequent search.
+Use both wirings. If a cash-only table is within 1 on these and
+within 5 pp on disagreement trials, prefer it as an explanation
+of these choices. Also show what is lost on earlier long purchases,
+short income, Stamp and both Resource tasks; degradation >1 income
+or >5 pp on a skill vetoes replacement. Record per-step CPU;
+Window's own cost is a result, not an excuse to skip it.
+Require exact recovery of the reference Recast histories.
+One screening run, not new evidence of generality or a parameter
+search. Desk checked, cap 1,200 s.

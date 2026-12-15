@@ -42,6 +42,7 @@ from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.desk import Window,Teller
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
 from transfer.recall import Recall,PLAN as RECALL_FAMILY
@@ -296,7 +297,9 @@ TOUR=dict(TOUR_FAMILY,methods=("freight","serial","clerk","plainfare","guided"))
 METHODS.update(express=Express,recurrent=Recurrent)
 METHODS.update(reserve=Reserve,yesterday=Yesterday)
 METHODS.update(retarget=Retarget,directory=Directory)
+METHODS.update(teller=Teller,window=Window)
 PLANS = {
+    "desk":dict(RECAST_FAMILY,methods=("retarget","window","teller")),
     "recast":dict(RECAST_FAMILY,methods=("reserve","retarget","directory")),
     "recall":dict(RECALL_FAMILY,methods=("recurrent","reserve","yesterday")),
     "arrival":dict(RETURN_FAMILY,methods=("recurrent","reserve","yesterday")),

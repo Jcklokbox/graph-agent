@@ -82,6 +82,9 @@ class Reserve(Recurrent):
 
     def learn(self,y):
         super().learn(y)
+        self.remember()
+
+    def remember(self):
         for item in self.saved.values():
             item.observe(self.ledger.rows,self.steps,self.horizon-1)
         if not self.locked and self.steps%self.refresh==0:
