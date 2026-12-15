@@ -9,10 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:55 UTC
+## Where to resume · 15 December, 00:59 UTC
 
-Inspect the same short commands on a single recorded Freight history.
-Is the damage from old prices or old local guesses?
+The slow offer wrongly overrules good short bids. Can a simpler
+priority rule recover income on the same stream without resetting?
 
 ### Evidence by question
 
@@ -205,3 +205,82 @@ and addresses. A label-informed fix cannot compete. Show exposure
 of both terms even if the effects cancel. Off-policy conditional
 contrasts, not predicted income for an alternative life. No
 presumption of independent histories. Readout cap 360 s.
+
+### P84 · first fix the clock, not the key · 00:57 UTC
+
+[Paid prefix audit](results/tour-shadow.json). All 167,936
+commands matched. 33.42 s wall, 178.51 child CPU. Percent
+right on the very same histories, actual coins and questions;
+per-life averages across 32 tracks (8 slots). Pooled also
+weights by question count within each track.
+
+| After the change | Actual | No slow terms | No notices either | Fresh local only | Slow only |
+|---|---:|---:|---:|---:|---:|
+| Pooled | 74.64 | 80.40 | 79.40 | 80.98 | 49.78 |
+| Active resource | 68.36 | 81.64 | 84.38 | 84.47 | 45.80 |
+| Passive resource | 74.51 | 79.98 | 77.64 | 78.42 | 54.59 |
+| Gap | 88.28 | 90.43 | 97.66 | 97.66 | 58.01 |
+| Route | 85.94 | 91.21 | 96.09 | 95.90 | 49.80 |
+| Stamp | 63.87 | 66.80 | 47.27 | 47.66 | 46.29 |
+| Silent | 57.96 | 64.35 | 65.72 | 66.55 | 50.97 |
+| Swap | 56.96 | 66.26 | 68.28 | 67.32 | 46.48 |
+
+Deleting slow bids would repair 8.87%, break 3.11%.
+Delayed terms are nonzero on 43.56%, future opportunities
+on 2.97%. By short leg 1–4 vs 7–9 the conditional gain fades
+from a range of +6.85 to +14.52 pp to nearly zero. The first and later
+questions have different task compositions, so do not infer
+a recovery curve for a particular skill. A fresh local account
+selects exactly the same address subset 99.93% of test visits.
+No 10-point difference from regular prices on any protected
+test question; **before** the switch within each short task
+76.83 vs 66.03%, a separate cost worth following. No new
+commands yet.
+
+P82–83. Verified private evidence: `graph-agent-transfer-evidence-34.zip`
+(949,624 bytes), SHA-256
+`1a803fe4c7fd08523c7fa229817a4fa88f3da3c96203f25af1151ce7ee014c9f`.
+See [recovery](../docs/RECOVERY.md).
+
+### One tempting remedy rejected at preflight · 00:58 UTC
+
+An independent-of-pay [alarm](change_code.py) looks for a common
+change point in the raw signs. Four codes per sign: fair, bias,
+flips, two-bit memory. Look every four ticks in the last 128,
+offer the last 8/16/32 as a new regime. Predeclared outside
+the checkout at 00:57 UTC: savings > log(768), require 70%
+coverage within 24 ticks, ≤1 other alarm per outbound leg.
+One [display replay](change_audit.py) on all original Freight
+histories, no new decisions. 305/320 switches detected on time
+(median eight ticks), but **84 alarms / 32 outbound legs**.
+Only 13 at most 128 steps away from the first joint event.
+125 more on the home leg after the first 24 ticks; 136 inside
+the short tasks outside those initial windows. An alarm may
+indicate a real change without warranting a reset. Invert and
+permute, compare exact small-sequence code prices. Audit 1.87 s
+wall, 9.82 s worker CPU before follow-up counts. No threshold
+search, no reset used.
+
+## P85 · do we need an alarm at all?
+
+Keep learning both accounts forever. The sole change to Freight
+is the right to ignore the delayed and planning terms for one
+decision, without clearing them. Express gives that right to
+any active immediate forecast. Recurrent needs support from
+the regular account BEFORE the new notice. They differ precisely
+on a notice without supporting local activation. No labels,
+new flags, clocks or tuned thresholds.
+
+On the unchanged P83 protocol, test both, repeat all 32 Freight
+controls against the earlier data and compare to the archived
+Clerk, Guided, Serial and PlainFare. Predictions: suppressing late
+signals helps short income but Express may sacrifice purchases on
+the long market. Prefer Express if comparable. For a useful mechanism
+require on both wirings at least +1 middle income vs Freight,
+active Resource ≥75%, Gap and Route ≥80%, no >5 point loss
+on passive Resource or Stamp. Keep P83 delayed protections
+and ≤.5/100 long income cost vs Freight in each specific leg.
+Also report **all original P83 gates**. A mechanism gain is
+not an overall pass. If both fail the same goal, inspect
+early paid prices rather than adding an ad hoc clock.
+Exposed calendars; 96 paid streams. express checked, cap 900 s.

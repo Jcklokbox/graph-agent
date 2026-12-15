@@ -89,6 +89,7 @@ class Freight(Clerk):
     include=True
     full_charge=False
     interval=8
+    priority=None
 
     def __init__(self,n_inputs,n_actions,value_index,seed=0):
         if n_inputs<2 or not 0<=value_index<n_inputs:
@@ -109,6 +110,7 @@ class Freight(Clerk):
         address=self.history.address(bits)
         self.history.past.appendleft(bits)
         self.quote=self.book.quote(bits)
+        was_active=self.quote.active
         self.test=None
         proposal=None
         for h in self.offers:
@@ -126,6 +128,10 @@ class Freight(Clerk):
         access=self.gain(bits)
         self.slow_mean=advantage(present+delayed+access,self.bonus)
         self.fast_mean=advantage(local,.96)
+        if self.priority=="any" and self.quote.active or self.priority=="repeated" and was_active:
+            # Unmodified slow estimate is still logged above. Neither
+            # stale evidence nor its training examples are deleted.
+            delayed=access=0.
         now=local if self.quote.active else present
         self.used=advantage(now+delayed+access,.96 if self.quote.active else self.bonus)
         a=int(2*self.rng.random()<1+self.used)
@@ -165,3 +171,13 @@ class Unchecked(Freight):
 
 class Toll(Freight):
     full_charge=True
+
+
+class Express(Freight):
+    """Give any active immediate quote the whole decision."""
+    priority="any"
+
+
+class Recurrent(Freight):
+    """Only give priority when the local account was already active."""
+    priority="repeated"

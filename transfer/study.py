@@ -45,7 +45,7 @@ from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
 from transfer.tour import Tour,PLAN as TOUR_FAMILY,verify_tour
 from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
 from transfer.rankquote import Ranked
-from transfer.freight import Freight,Plain as PlainFreight,Unchecked,Toll as TollFreight
+from transfer.freight import Freight,Express,Recurrent,Plain as PlainFreight,Unchecked,Toll as TollFreight
 from transfer.rekey import Refile,Serial,NextKey
 from transfer.exchange import Exchange,crossed as check_exchange,PLAN as EXCHANGE_FAMILY
 from transfer.quotes import Clerk,Alone,Timer,Counter as ClerkCounter
@@ -288,7 +288,9 @@ FASTLETTER=dict(POSTMARK,methods=("lastmark","serial",*SKIFF),meters=SKIFF)
 FASTLONG=dict(SPREAD,calendars=(0,3,6),methods=("clerk",*SKIFF),meters=SKIFF)
 METHODS.update(guided=Freight)
 TOUR=dict(TOUR_FAMILY,methods=("freight","serial","clerk","plainfare","guided"))
+METHODS.update(express=Express,recurrent=Recurrent)
 PLANS = {
+    "express":dict(TOUR,methods=("freight","express","recurrent")),
     "tour":TOUR,
     "fastlong":FASTLONG,
     "fastglass":FASTGLASS,

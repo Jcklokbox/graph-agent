@@ -99,3 +99,20 @@ class Test(unittest.TestCase):
         again=metered(w,"m",Freight)
         self.assertEqual(again["tapes"],original["tapes"])
         self.assertEqual(again["score"],w.external("m",{},again["tapes"])["score"])
+
+    def test_priorities(self):
+        from transfer.freight import Express,Recurrent,Link,Quote
+        from unittest.mock import patch
+        for present in (False,True):
+            for cls in Freight,Express,Recurrent:
+                model=cls(5,2,1,seed=72)
+                model.offers=(Link(10.,.1,0,0,0,0),)
+                model.links=(Link(12.,-.2,3,0,0,0),)
+                with patch.object(model.book,"quote",return_value=Quote((.4,.6),"ordinary",0.,present)):
+                    model.step((1,.5,0,0,0))
+                d=model.last_decision
+                self.assertEqual(d.basis,"letter")
+                override=cls is Express or (cls is Recurrent and present)
+                self.assertEqual(d.delayed,0 if override else -.2)
+                self.assertEqual(d.mean,.96 if override else -.96)
+                self.assertEqual(model.slow_mean,-.75)
