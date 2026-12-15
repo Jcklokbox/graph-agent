@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:31 UTC
+## Where to resume · 15 December, 03:33 UTC
 
-P116 see conditional results below. Distinguish a rare informative bill from a failure to use it before changing the learner.
+P117 the three known laws are distinguishable on the very same commands. P118 spend less on finding a condition under which the activated price changes.
 
 ### Evidence by question
 
@@ -250,3 +250,45 @@ poor account of the learner's remaining errors; this would neither
 prove the labels are learnable nor bound a different policy. Check
 every factual payment and the late metric against P116. Readout
 only; cap 240 s.
+
+### P117 · informative observations, costly search · 03:33 UTC
+
+[Readout](results/privilege.json), ebe963b, all 144 tapes,
+1,105,920 payments independently priced and the original late
+conflict scores checked; 4.63 s / 4.61 CPU. On Borrow histories,
+after 64 conditional offers both laws had 15.50 informative bills
+on average. Before the last offer this had grown to 55.38 / 54.81.
+Late conflicts: full reader 99.44 / 100%, even ignoring the companion
+97.78 / 99.58%, actual commands 49.94 / 49.67%. Early full reader
+77.69 / 81.48%. Before the final offer on all 32 histories the
+correct law had at least .95 posterior weight with all hints.
+On the useless-cue control both readers reach 100% late. The crude
+reader does not require exact cross-term prices. Both need the
+coding, dates and a three-law prior. The remaining gap cannot be
+blamed simply on missing bills in that three-law problem; estimating
+the wiring, retaining the evidence and competing with unrelated
+conditions are different problems.
+
+Verified private evidence: `graph-agent-transfer-evidence-47.zip`
+(1,463,516 bytes), SHA-256
+`91d64d14f4ac57d6371b1530a8266d7ad5580799d90779a935d6e91314180583`.
+See [recovery](../docs/RECOVERY.md).
+
+## P118 · pay for one exception rather than two new leaves
+
+[Override](overlay.py). Revisit P116, no new calendars. Keep one
+leaf identical to the fitted Borrow model. On the other, allow a
+change to any current or nominated argument or sign, with no
+additional coefficient. This reduces rather than expands the class
+of fitted exceptions. Compare the previous squared-loss approximation
+to the log score of a bounded payment; clip at half an unseen count
+at each end. Both use the same penalty for two terms, every possible
+active test, polarity, argument and sign. The companion forecast is
+fitted, not given as in P117. No cue or switch date supplied.
+
+Keep all P116 criteria, including both cue polarities and paid
+performance on conflicting cases. Compare the two scores and verify
+the common Borrow cells. A positive result would apply to spent
+cases only. If it still fails, prefer isolating the missing evidence
+or rejecting this local exception to adjusting its threshold.
+Overlay checked; cap 1,200 s.

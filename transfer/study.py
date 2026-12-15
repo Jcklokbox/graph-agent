@@ -66,6 +66,7 @@ from transfer.reassign import Borrow,ExchangeOnly,AtTill
 from transfer.brief import ShortMemory,ShortTrial
 from transfer.contradiction import Amendment,LastVotes
 from transfer.forkprice import ForkPrice,ForkFree
+from transfer.overlay import Override,LogOverride
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -337,7 +338,9 @@ METHODS.update(borrow=Borrow,peercheck=ExchangeOnly,attill=AtTill)
 METHODS.update(shortmemory=ShortMemory,shorttrial=ShortTrial)
 METHODS.update(amendment=Amendment,lastvotes=LastVotes)
 METHODS.update(forkprice=ForkPrice,forkfree=ForkFree)
+METHODS.update(override=Override,logoverride=LogOverride)
 PLANS = {
+    "overlay":dict(SWITCHBOARD_FAMILY,methods=("borrow","override","logoverride")),
     "switchboard":dict(SWITCHBOARD_FAMILY,methods=("borrow","forkprice","forkfree")),
     "exposureclock":dict(EXCHANGEBACK_FAMILY,methods=("borrow","amendment","lastvotes")),
     "exchangeback":dict(EXCHANGEBACK_FAMILY,methods=("borrow","shortmemory","shorttrial")),
