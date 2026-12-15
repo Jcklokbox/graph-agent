@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "clerk": 0.6610976861923433,
+      "freight": 0.8622151571763963,
+      "guided": 0.5845352598325128,
+      "plainfare": 0.8050571394143304,
+      "serial": 0.12084448033162991
+    },
+    "cap_s": 1200,
+    "elapsed_s": 203.2084712420001,
+    "end": "2026-12-15T00:55:02.577574+00:00",
+    "generated_steps": 1681920,
+    "made": 160,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "clerk": 0.6610976861923433,
+          "freight": 0.8622151571763963,
+          "guided": 0.5845352598325128,
+          "plainfare": 0.8050571394143304,
+          "serial": 0.12084448033162991
+        },
+        "elapsed_s": 176.7107651309998,
+        "end": "2026-12-15T00:54:36.067642+00:00",
+        "generated_steps": 1495040,
+        "made": 160,
+        "mode": "make",
+        "probe_cpu_s": 114.41189636399974,
+        "repeated": 0,
+        "repriced_steps": 1495040,
+        "revision": "320a3e17c671fd5e449607ec8c95127dfc9a37c8",
+        "start": "2026-12-15T00:51:39.356940+00:00",
+        "study": "tour",
+        "summary_sha256": "41ee29307f71d793d2ee92ce5cbb56452157c12f77e94f6fb4dfacc361954e36"
+      },
+      {
+        "approx_ms_per_step": {
+          "clerk": 0.6636883280179793,
+          "freight": 0.8566184041630994,
+          "guided": 0.5953338831335617,
+          "plainfare": 0.7988511250535103,
+          "serial": 0.11881344384096756
+        },
+        "elapsed_s": 26.497706111000298,
+        "end": "2026-12-15T00:55:02.577574+00:00",
+        "generated_steps": 186880,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 14.29859725999999,
+        "repeated": 20,
+        "repriced_steps": 1495040,
+        "revision": "320a3e17c671fd5e449607ec8c95127dfc9a37c8",
+        "start": "2026-12-15T00:54:36.079888+00:00",
+        "study": "tour",
+        "summary_sha256": "41ee29307f71d793d2ee92ce5cbb56452157c12f77e94f6fb4dfacc361954e36"
+      }
+    ],
+    "probe_cpu_s": 128.71049362399972,
+    "repeated": 20,
+    "repriced_steps": 1495040,
+    "repricing_passes": 2,
+    "revision": "320a3e17c671fd5e449607ec8c95127dfc9a37c8",
+    "stage": "tour-checked@320a3e17c671fd5e449607ec8c95127dfc9a37c8",
+    "start": "2026-12-15T00:51:39.356940+00:00",
+    "study": "tour",
+    "summary_sha256": "41ee29307f71d793d2ee92ce5cbb56452157c12f77e94f6fb4dfacc361954e36",
+    "watch_cpu_s": 1169.09047,
+    "watch_wall_s": 203.58896427999935
+  }
+]
