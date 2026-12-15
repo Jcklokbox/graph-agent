@@ -63,6 +63,7 @@ from transfer.limited import LocalPrice
 from transfer.relative import Scope,PerCase
 from transfer.reassign import Borrow,ExchangeOnly,AtTill
 from transfer.brief import ShortMemory,ShortTrial
+from transfer.contradiction import Amendment,LastVotes
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -332,7 +333,9 @@ METHODS.update(localprice=LocalPrice)
 METHODS.update(learnscope=Scope,percase=PerCase)
 METHODS.update(borrow=Borrow,peercheck=ExchangeOnly,attill=AtTill)
 METHODS.update(shortmemory=ShortMemory,shorttrial=ShortTrial)
+METHODS.update(amendment=Amendment,lastvotes=LastVotes)
 PLANS = {
+    "exposureclock":dict(EXCHANGEBACK_FAMILY,methods=("borrow","amendment","lastvotes")),
     "exchangeback":dict(EXCHANGEBACK_FAMILY,methods=("borrow","shortmemory","shorttrial")),
     "legacies":dict(LESSON_FAMILY,methods=("borrow","learnscope","peercheck","localprice")),
     "pivoted":dict(PIVOT_FAMILY,methods=("longlist","learnscope","borrow","peercheck","attill")),

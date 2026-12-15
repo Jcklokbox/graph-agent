@@ -1,0 +1,51 @@
+{
+  "cap_s": 240,
+  "cpu_s": 137.770485,
+  "data": {
+    "counts": {
+      "borrow": {
+        "cases": 32,
+        "changed": 0,
+        "new_copy": 432,
+        "new_different": 0,
+        "new_edits": 512,
+        "new_raw": 432,
+        "old_copy": 432,
+        "old_different": 0,
+        "old_edits": 512,
+        "old_raw": 432,
+        "replaced": 0,
+        "single_diff": 0,
+        "tied": 0
+      },
+      "peercheck": {
+        "cases": 32,
+        "changed": 2,
+        "new_copy": 256,
+        "new_different": 32,
+        "new_edits": 512,
+        "new_raw": 224,
+        "old_copy": 432,
+        "old_different": 0,
+        "old_edits": 512,
+        "old_raw": 432,
+        "replaced": 16,
+        "single_diff": 0,
+        "tied": 4
+      }
+    },
+    "margins": {
+      "borrow": [],
+      "peercheck": [
+        5.258016244624741e-13,
+        3.765876499528531e-13,
+        3.481659405224491e-13,
+        1.4210854715202004e-13
+      ]
+    },
+    "replayed": 64,
+    "source": "55e91ecbdd39817ec665277b6ffe097cad33a594cd0e311912e7e3100316d79e"
+  },
+  "stage": "roundoff-readout@f71f4cad04607816ad3adb0d13390eb87dee2be1",
+  "wall_s": 35.31997329300066
+}
