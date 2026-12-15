@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cashonly": 0.21920949996948239,
+      "directmeet": 0.2202889478607177,
+      "meet": 0.21996219224548347,
+      "pocket": 0.21381262561798098
+    },
+    "cap_s": 1200,
+    "elapsed_s": 33.75675700700231,
+    "end": "2026-12-15T02:35:30.487326+00:00",
+    "generated_steps": 589824,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cashonly": 0.21920949996948239,
+          "directmeet": 0.2202889478607177,
+          "meet": 0.21996219224548347,
+          "pocket": 0.21381262561798098
+        },
+        "elapsed_s": 28.73459643300157,
+        "end": "2026-12-15T02:35:25.457874+00:00",
+        "generated_steps": 524288,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 44.68049869400001,
+        "repeated": 0,
+        "repriced_steps": 524288,
+        "revision": "9d215425a55255c76732354c6412c6289922c805",
+        "start": "2026-12-15T02:34:56.723297+00:00",
+        "study": "meeting",
+        "summary_sha256": "d7fa9caf297a00602bfd58f90037c1352957847f6ea1b8af83296592f4631443"
+      },
+      {
+        "approx_ms_per_step": {
+          "cashonly": 0.21048449401855474,
+          "directmeet": 0.20309933941650393,
+          "meet": 0.20944076568603515,
+          "pocket": 0.20452410357666012
+        },
+        "elapsed_s": 5.022160574000736,
+        "end": "2026-12-15T02:35:30.487326+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 5.264743138,
+        "repeated": 16,
+        "repriced_steps": 524288,
+        "revision": "9d215425a55255c76732354c6412c6289922c805",
+        "start": "2026-12-15T02:35:25.465189+00:00",
+        "study": "meeting",
+        "summary_sha256": "d7fa9caf297a00602bfd58f90037c1352957847f6ea1b8af83296592f4631443"
+      }
+    ],
+    "probe_cpu_s": 49.94524183200001,
+    "repeated": 16,
+    "repriced_steps": 524288,
+    "repricing_passes": 2,
+    "revision": "9d215425a55255c76732354c6412c6289922c805",
+    "stage": "meeting-checked@9d215425a55255c76732354c6412c6289922c805",
+    "start": "2026-12-15T02:34:56.723297+00:00",
+    "study": "meeting",
+    "summary_sha256": "d7fa9caf297a00602bfd58f90037c1352957847f6ea1b8af83296592f4631443",
+    "watch_cpu_s": 184.771923,
+    "watch_wall_s": 34.08736063600372
+  }
+]

@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:33 UTC
+## Where to resume · 15 December, 02:36 UTC
 
-P101 passed on two archived streams. Leave the faster solver optional.
-P102 next: check whether a locally learned exception repairs P100
-without undoing the useful additive price. Meeting, open evidence only.
+P102 failed: a local reversal left late purchases at 50% on Cross.
+P103 diagnostic on those same receipts next. No extra cohorts.
 
 ### Evidence by question
 
@@ -312,3 +311,45 @@ and incompatible laws, no selected calendars. Observe whether
 Pocket repeats. For failure diagnose nomination vs application;
 do not change the threshold after observing outcomes.
 Meeting checked, cap 1,200 s.
+
+### P102 · a local price correction fails to repair decisions · 02:36 UTC
+
+[Meeting](results/meeting.json) at 9d21542, 128 open lives,
+524,288 paid commands and 16 full repeats; 34.09 s elapsed,
+184.77 child CPU. [Paired data](results/meeting-matched.json).
+All 32 overlapping Pocket receipts matched P100. No competitor
+changed a single prefix through the first joint decision or any
+of its 40 edited choices. The innovation did not help here.
+
+| % correct | Late Add | Late Cross | Next cash Cross |
+|---|---:|---:|---:|
+| Pocket | 79.10 | 49.22 | 84.90 |
+| Meet | 79.10 | 50.20 | 84.90 |
+| CashOnly | 79.10 | 49.12 | 84.86 |
+| DirectMeet | 79.10 | 51.95 | 84.90 |
+
+**Reject**. Cross late Meet − Pocket +0.98 [−0.76,2.72] pp,
+Meet − CashOnly +1.07 [−0.67,2.82], ordinary DirectMeet − Pocket
++2.73 [−0.99,6.46]. No gain at the required size. Opposite
+evidence might have arrived only after one of the two terms
+disappeared. Distinguish these before building another learner.
+
+## P103 · is the forecast still able to use that exception?
+
+[Readout](episode.py) on every P102 Meet and Pocket life.
+Hold the observed trajectory, random coin and the actual current
+physical model and memory fixed. Recreate complete receipts;
+any difference invalidates the diagnostic. On the last 64 invitations
+compare independent one-off menu interventions: use the current
+terms or nominate those that were active at the very first ticket;
+project their sum or flip one term only on coactivation. Count
+whether the two correct delay/column/gate addresses are structurally
+present (price signs not required); track live Meet flags.
+The intervention does **not** alter the immediate bid. If using
+the incompatible projection on the current menu cannot rescue
+≥65% late on Cross but repeating the first menu with it can, work
+on retaining useful questions while isolating their conflicting
+answers. If the current menu suffices, investigate the estimator
+of the correction itself. This uses the test boundary and laws,
+so it may direct research but cannot earn a capability.
+Cap 240 s, four workers.
