@@ -1,0 +1,63 @@
+[
+  {
+    "approx_ms_per_step": {
+      "clerk": 0.5047448933410643,
+      "counterdesk": 0.11371891867065431
+    },
+    "cap_s": 300,
+    "elapsed_s": 11.293865127998288,
+    "end": "2026-12-15T00:11:01.059781+00:00",
+    "generated_steps": 163840,
+    "made": 32,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "clerk": 0.5047448933410643,
+          "counterdesk": 0.11371891867065431
+        },
+        "elapsed_s": 8.359951711998292,
+        "end": "2026-12-15T00:10:58.119684+00:00",
+        "generated_steps": 131072,
+        "made": 32,
+        "mode": "make",
+        "probe_cpu_s": 3.3212304730000044,
+        "repeated": 0,
+        "repriced_steps": 131072,
+        "revision": "752df7aa3be5e353c185e3fb7587e5d29b0a841a",
+        "start": "2026-12-15T00:10:49.759748+00:00",
+        "study": "latecross",
+        "summary_sha256": "b6abd96edc5bab4c579f47d17f0313585dc89b5d047ec28b9ff206d2dd6f8406"
+      },
+      {
+        "approx_ms_per_step": {
+          "clerk": 0.5077233356933594,
+          "counterdesk": 0.11336829248046874
+        },
+        "elapsed_s": 2.9339134159999958,
+        "end": "2026-12-15T00:11:01.059781+00:00",
+        "generated_steps": 32768,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.7913160370000007,
+        "repeated": 8,
+        "repriced_steps": 131072,
+        "revision": "752df7aa3be5e353c185e3fb7587e5d29b0a841a",
+        "start": "2026-12-15T00:10:58.125885+00:00",
+        "study": "latecross",
+        "summary_sha256": "b6abd96edc5bab4c579f47d17f0313585dc89b5d047ec28b9ff206d2dd6f8406"
+      }
+    ],
+    "probe_cpu_s": 4.112546510000005,
+    "repeated": 8,
+    "repriced_steps": 131072,
+    "repricing_passes": 2,
+    "revision": "752df7aa3be5e353c185e3fb7587e5d29b0a841a",
+    "stage": "latecross-checked@752df7aa3be5e353c185e3fb7587e5d29b0a841a",
+    "start": "2026-12-15T00:10:49.759748+00:00",
+    "study": "latecross",
+    "summary_sha256": "b6abd96edc5bab4c579f47d17f0313585dc89b5d047ec28b9ff206d2dd6f8406",
+    "watch_cpu_s": 56.945461,
+    "watch_wall_s": 11.603798104999441
+  }
+]

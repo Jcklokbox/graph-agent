@@ -42,6 +42,8 @@ from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
+from transfer.rankquote import Ranked
 from transfer.exchange import Exchange,crossed as check_exchange,PLAN as EXCHANGE_FAMILY
 from transfer.quotes import Clerk,Alone,Timer,Counter as ClerkCounter
 from transfer.postal import Postal,Envelope,Clock,Present
@@ -272,7 +274,10 @@ METHODS.update(clerk=Clerk,alone=Alone,counterdesk=ClerkCounter,timer=Timer)
 QUOTES=dict(MAIL,methods=("postal","alone","clerk","counterdesk"))
 EXCHANGE=dict(EXCHANGE_FAMILY,methods=("postal","alone","timer","counterdesk","clerk"))
 LATECROSS=dict(MAIL,tasks=("letter",),methods=("clerk","counterdesk"),late_cross=True)
+METHODS.update(ranked=Ranked)
+SPREAD=dict(SPREAD_FAMILY,methods=("clerk","alone","counterdesk","ranked"))
 PLANS = {
+    "spread":SPREAD,
     "latecross":LATECROSS,
     "exchange":EXCHANGE,
     "quotes":QUOTES,
@@ -325,6 +330,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "spread":Spread,
     "exchange":Exchange,
     "mail":Mail,
     "postmark":Postmark,
@@ -363,7 +369,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange"):
+    if plan.get("domain") in ("mail","exchange","spread"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -600,6 +606,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_mail(root,plan,key)
     if plan.get("domain")=="exchange":
         result["pairs"]=check_exchange(root,plan,key)
+    if plan.get("domain")=="spread":
+        result["pairs"]=verify_spread(root,plan,key)
     if plan.get("domain")=="postmark":
         result["pairs"]=verify_postmark(root,plan,key)
     if plan.get("domain")=="mosaic":

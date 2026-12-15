@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:09 UTC
+## Where to resume · 15 December, 00:11 UTC
 
-Static reversal passed, within-life change was slow. Run the
-independent cheap challenge on frozen evidence: cross a stored
-read with the competing offer, before the last price control.
+The same action uses memory and competing supply. An ordinal
+priority rule remains a serious rival. Finish the threshold test,
+then revisit missing short skills rather than retuning the price.
 
 ### Evidence by question
 
@@ -426,3 +426,56 @@ If this fails, narrow the behavioral claim. Whether or not
 it passes, preserve the cheap price-threshold discriminator
 as the final challenge here. No more variants of the price fit.
 latecross checked, cap 300 s.
+
+### P78 · the same decision uses both · 00:11 UTC
+
+[Latecross](results/latecross.json) reproduced every P76
+history in scope (32 lives / 131,072 decisions), plus
+3,072 late queries, 512 early fork actions; eight repeats.
+Four late openings per calendar, eight calendars per law.
+The interventions in one opening are NOT independent lives.
+
+Complete eight-answer tables, Clerk: **21/32 Carry, 15/32
+Trick**. Disabling projection at the same instant: **0/32 and
+0/32**. Counterdesk, also trained without it: 0/32 both.
+Unrelated edits changed none of Clerk's 64 tables. Flipping
+the remembered sign with Q=1 changed 42/64 and 34/64 orders,
+with Q=0 just 0/64 and 4/64. Some calendar arms were entirely unsolved, several more
+partly lost (full coverage by calendar: Carry 4,3,4,3,0,3,3,1;
+Trick 4,3,0,3,0,2,3,0). This passed the local conjunction
+check, not the arithmetic challenge.
+
+P74–77. Verified private evidence: `graph-agent-transfer-evidence-31.zip`
+(2,167,406 bytes), SHA-256
+`6633bcbf0077622a87124f467fba9e3452101005e54da0fd343b284b03b4f74f`.
+See [recovery](../docs/RECOVERY.md).
+
+### P79 · value or priority?
+
+[Spread](spread.py), original P74 schedules on 16 fresh
+calendars (two delay placements × eight) with the same lamp
+frequency .5. Two price pairs cross the threshold while
+**maintaining the order**. Narrow (23,27): pay 8 to gain 23.
+Wide (18,32): pay 28 to gain 18, so never do it. Both use the
+same sensors and coins, not the same actual histories.
+On the exact disagreements where buying costs something and
+Q is off, compare percent spending on Narrow to percent
+declining on Wide. Here the historical field buy is correctness
+on that subset, not the rate of purchase. The spend and decline
+fields name actual commands. Save still means no redundant
+payment when Q is on.
+
+Unchanged Clerk vs separate refit Alone, Counterdesk and an
+[ordinal shortcut](rankquote.py) on the **same physical learner**.
+Ranked keeps sign and order but sets magnitudes to a fixed
+4:5 before valuing the future. It does not receive the identities
+of S, T or Q. If the gain comes from mere priority, it can match
+Clerk. Counterdesk can succeed on Wide by never planning.
+Require on both physical laws: Clerk ≥65% on each critical
+choice, ≥15 pp over Ranked for Wide and over Counterdesk on
+Narrow, ≥65% on Save and ≥70% on Deep. Check first tables,
+agreements, price of mistakes and total income with paired
+uncertainty. No general or economic superiority claim. A
+failure goes in the record, not another price search. Then
+return to earlier skills, short lives and cost. spread checked,
+cap 900 s.
