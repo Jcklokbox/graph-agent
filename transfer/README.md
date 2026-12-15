@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:15 UTC
+## Where to resume · 15 December, 04:19 UTC
 
-P125: Reach uses action-dependent forecasts but changes too often on equivalent edits. A broader small-fee search was competitive. Last settled 0148; P126 transplant is the next diagnostic, not an assertion of completion. Check live jobs and external confirmation before a restart.
+P126: a donor map learned before joint prices changes decisions selectively. A simple parity fit ties it. Last settled 0149; P127 tests the first offer after the same physical change inside one history. Check live jobs and external confirmation before a restart.
 
 ### Evidence by question
 
@@ -296,3 +296,63 @@ the same fixed valuation. If ≤5 pp difference on each disputed
 side, do not credit any unique value to the original learner of
 the transition. This is local intervention, not a new deployment
 or a fresh independent sample. Diagnostic transplant, cap 720 s.
+
+### P126 result · changing learned dynamics was enough; parity tied
+
+[Transplant](results/transplant.json). 96 histories matched;
+737,280 paid steps; 103.92 s wall / 618.35 CPU. 4,608 queries
+under the passive histories, each using the same sensing and
+price model. Both maps frozen before the conditional prices
+predicted the true next indicator for both commands on every query.
+The passive one reproduced every real decision. On the two disputed
+sets (375 offers each), the original choice was correct 81.87/76.20%
+for the passive law, hence only 18.13/23.80% under control.
+After substituting the controlled map those latter rates were
+79.86/73.08%. Improvements +61.72 [51.80,71.65] and +49.28
+[38.23,60.34] pp; both choices correct 61.72/49.28%.
+Of 227 and 187 switches, all went the right way. Equal-target
+switch rates 1.69/.55%; unchanged control 0. Schedule means,
+not the pooled fraction of edits.
+
+The diagnostic passes, but the simple [affine predictor](affine.py)
+from just 128 transitions gives the same predictions **and every
+same choice**. These data establish sensitivity to what was learned
+without these conditional bills. They do not distinguish the two
+physical learners, show autonomous detection of a change or establish
+that a record is worth its cost.
+
+Verified private evidence: `graph-agent-transfer-evidence-50.zip`
+(1,462,393 bytes), SHA-256
+`2d6a0255421bec222738c1658026cd33cd0b711ab0b9989b4789dcede16e9c40`.
+See [recovery](../docs/RECOVERY.md).
+
+## P127 · change the physics when no prices depend on it
+
+[Freewalk](freewalk.py). Instead of giving the bidder a donor, make it
+notice the difference in its own life. Branch each P125 Reach history
+just before joint offer 384, in both directions, both conditional
+laws, and the irrelevant control. Keep the original pricing rule.
+Use a new stretch of 96 steps with no joint offers, with the actual
+outstanding bills preserved. Other services still pay, but no new
+price depends on the indicator. One continuation keeps the physics;
+the other exchanges passive and controlled from the first frame.
+No signal, reset or special treatment by the acting policy.
+
+At the first renewed offer, before any new joint outcome, read all
+16 p,k,u,c edits with the same current state, recent cues, bills,
+random bit and history. Stop there. On p negative and k ≠ u, the two
+conditional worlds require opposite responses. Require ≥65% right
+on each disputed side of each switch, ≥40% correct on both, ≤20%
+changes when the right answer is unchanged, ≥70% in the irrelevant
+control. Report both directions. Never count 16 correlated edits as
+16 independent histories.
+
+Compare Reach with a local, general shadow readout: fit affine parity
+functions on the last 64 transitions for **every** sensor, use those
+with exact support on both commands, otherwise leave the old forecast.
+Only change next-step valuation. No choice of the target by the reader.
+Require ≥15 pp improvement on the changed side if Reach itself misses,
+≤5 pp loss in the unaltered branch. This is not a trained agent or
+evidence of successful future adaptation. The continuation is paired
+by its source and random draws, not by its freely chosen commands.
+Diagnostic freewalk; cap 720 s.
