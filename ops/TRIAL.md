@@ -156,3 +156,47 @@ explicit anti-duplication instruction. A synthetic 20-attempt
 check agreed with the previous tip, 19 operations tests passed.
 The isolated reader also detected the live, unresolved attempt
 107 without moving the prefix or blocking that job.
+
+### 15 Dec · what the next publisher can actually repeat
+
+A local push credential is not a prerequisite for a Git connector.
+I asked a second reader to challenge the cost and design of the
+missing connector handoff. They proposed a paired read-only test. On the
+nine changes already public at 47265f6, in an isolated local fixture,
+the temporary collector and the candidate produced byte-identical
+path/mode/blob payloads in all three pairs. 0.063–0.075 s vs
+0.035–0.044 s, excluding remote calls and some interpreter setup.
+No useful speed gain. Keep the new adapter only for its reproducible
+checks: it refuses an omitted path and a change after the tree was
+pinned. It does not discover all secrets or grant permission.
+Do not remove the last independent read of the live branch merely
+because the connector or a local ref said an earlier transfer worked.
+
+### Small staged updates without local push access
+
+Optional, only for authorized research publishing and an available
+connector. First inspect the diff for private records, leaked histories
+and unrelated changes. Stage only explicitly reviewed files. Check the
+real branch equals the intended parent. For small text-only changes:
+
+```sh
+parent=$(git rev-parse HEAD)
+tree=$(git write-tree)
+python -B -S -m ops.packet "$parent" "$tree" PATHS
+```
+
+Supply each reviewed path separately. The first call is an inventory.
+Use the same command with `--content` only inside a trusted transport;
+never log that payload. Unsupported changes require separate review.
+Create the remote tree over the parent's tree and compare the resulting
+ID to `tree`. Create a single-parent commit; update only the authorized
+branch, expected old SHA `parent`, **no force**. Read the actual branch.
+If anything is uncertain, reconcile instead of repeating the write.
+
+Fetch only that branch. Before moving the local ref, require the observed
+remote SHA, its single parent, its tree, the staged tree and the actual
+changes to agree. Fast-forward the local ref conditional on its old SHA;
+require a clean checkout. A rejected lease, changed local index or missing
+observation is not a reason to overwrite. The ordinary launch gate still
+reads the live branch independently. This packet helper does not send,
+authenticate or store credentials.

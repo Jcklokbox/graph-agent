@@ -43,6 +43,7 @@ from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
 from transfer.desk import Window,Teller
+from transfer.reroute import Reroute,Silence
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -299,7 +300,9 @@ METHODS.update(express=Express,recurrent=Recurrent)
 METHODS.update(reserve=Reserve,yesterday=Yesterday)
 METHODS.update(retarget=Retarget,directory=Directory)
 METHODS.update(teller=Teller,window=Window)
+METHODS.update(reroute=Reroute,silence=Silence)
 PLANS = {
+    "reroute":dict(TIDE_FAMILY,methods=("retarget","silence","reroute"),overlay=("retarget",)),
     "tide":dict(TIDE_FAMILY,methods=("retarget","window","teller")),
     "desk":dict(RECAST_FAMILY,methods=("retarget","window","teller")),
     "recast":dict(RECAST_FAMILY,methods=("reserve","retarget","directory")),
@@ -484,6 +487,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if method in plan.get("overlay",()):
+            from transfer.intervene import intervene
+            return intervene(world,method,factories[method])
         if plan.get("late_cross"):
             from transfer.latecross import crossed
             return crossed(world,method,factories[method])

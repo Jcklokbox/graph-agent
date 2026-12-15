@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "retarget": 0.9744765857429507,
+      "teller": 0.1383044665279389,
+      "window": 1.0035425940017704
+    },
+    "cap_s": 1500,
+    "elapsed_s": 231.45770862299833,
+    "end": "2026-12-15T01:35:12.258385+00:00",
+    "generated_steps": 1769472,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "retarget": 0.9744765857429507,
+          "teller": 0.1383044665279389,
+          "window": 1.0035425940017704
+        },
+        "elapsed_s": 199.83584862499993,
+        "end": "2026-12-15T01:34:40.623208+00:00",
+        "generated_steps": 1572864,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 32.09091006900005,
+        "repeated": 0,
+        "repriced_steps": 1572864,
+        "revision": "cb1c11c6e80eaf40bfe50de9d5e594a86a67eadd",
+        "start": "2026-12-15T01:31:20.787791+00:00",
+        "study": "tide",
+        "summary_sha256": "d525500727b97c9c0351c51f17de84a02b2fbe5d909eec57e52f6caf49068c7e"
+      },
+      {
+        "approx_ms_per_step": {
+          "retarget": 0.9462923851776123,
+          "teller": 0.13482640377807611,
+          "window": 0.9775502639007569
+        },
+        "elapsed_s": 31.6218599979984,
+        "end": "2026-12-15T01:35:12.258385+00:00",
+        "generated_steps": 196608,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 3.8161862310000085,
+        "repeated": 24,
+        "repriced_steps": 1572864,
+        "revision": "cb1c11c6e80eaf40bfe50de9d5e594a86a67eadd",
+        "start": "2026-12-15T01:34:40.636543+00:00",
+        "study": "tide",
+        "summary_sha256": "d525500727b97c9c0351c51f17de84a02b2fbe5d909eec57e52f6caf49068c7e"
+      }
+    ],
+    "probe_cpu_s": 35.90709630000006,
+    "repeated": 24,
+    "repriced_steps": 1572864,
+    "repricing_passes": 2,
+    "revision": "cb1c11c6e80eaf40bfe50de9d5e594a86a67eadd",
+    "stage": "tide-checked@cb1c11c6e80eaf40bfe50de9d5e594a86a67eadd",
+    "start": "2026-12-15T01:31:20.787791+00:00",
+    "study": "tide",
+    "summary_sha256": "d525500727b97c9c0351c51f17de84a02b2fbe5d909eec57e52f6caf49068c7e",
+    "watch_cpu_s": 1313.541597,
+    "watch_wall_s": 231.79043755400198
+  }
+]

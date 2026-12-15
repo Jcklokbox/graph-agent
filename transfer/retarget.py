@@ -52,6 +52,9 @@ class Retarget(Reserve):
         occupied={a.lag for a in self.links}
         if len(occupied)>=self.ledger.limit or not self.saved:
             return ()
+        return self.select(self.candidates(occupied),occupied)
+
+    def candidates(self,occupied):
         ports=self.ports()
         rows=list(self.ledger.rows)
         choices=[]
@@ -61,7 +64,7 @@ class Retarget(Reserve):
             q=substitute(item,rows,self.horizon-1,self.d,ports,log(2*self.capacity))
             if q is not None:
                 choices.append(q)
-        return self.select(choices,occupied)
+        return choices
 
 
 class Directory(Retarget):

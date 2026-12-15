@@ -9,12 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:29 UTC
+## Where to resume · 15 December, 01:36 UTC
 
-P90: fast search alone was insufficient; a compact price table
-kept much of the return behavior but failed cheap future purchases.
-P91 freezes both rivals and the same Retarget on new open schedules.
-Can a paid signal change roles **without a long absence**?
+P91 failed: both a paid swap and an unpaid rhythm defeat the current policy. Follow P92 on the silent change first. Keep the distractor control separate.
 
 ### Evidence by question
 
@@ -47,6 +44,7 @@ NAME make`, then `sample` to repeat selected actions or `repeat` for
 all. Match the summary SHA-256, which covers the ordered tape hashes.
 Check dependencies in the study record, in particular for Field.
 The external evidence packs are indexed in the corresponding notes.
+[No local push access?](../ops/TRIAL.md#small-staged-updates-without-local-push-access)
 [Historical archives](../docs/RECOVERY.md) are separate. Replay
 does not reset exposure, permissions or time. [Launch contract](../docs/AUTONOMY.md#open-research-on-this-branch).
 
@@ -267,3 +265,73 @@ and ≥70% Deep on both wirings. Target ≤1.5 ms per paid command.
 If failures coincide with a large delayed recovery, inspect
 stale commitments before adding any more roles. One sample
 cannot qualify the policy. Tide checked, cap 1,500 s.
+
+### P91 · prices persist when wrong, a free signal costs more · 01:36 UTC
+
+[Tide](results/tide.json) at cb1c11c. 192 lives, 1,572,864 actions,
+24 repeats. Clock and bill prefix checks 144/144 and 96/96.
+231.79 s wall, 1,313.54 child CPU. Unchanged policies at
+0.97 / 1.00 / 0.14 ms per step for Retarget / Window / Teller.
+
+| Retarget, income / disputed correct % | pre | change | late | back |
+|---|---:|---:|---:|---:|
+| No change | 64.86 / 87 | 64.54 / 85 | 63.95 / 85 | 64.02 / 84 |
+| Only noise | 64.86 / 87 | 53.95 / 59 | 51.01 / 52 | 61.22 / 74 |
+| Silent | 64.86 / 87 | 51.22 / 24 | 63.87 / 84 | 51.63 / 25 |
+| Both | 64.86 / 87 | 49.50 / 40 | 51.61 / 52 | 56.31 / 56 |
+
+[Paired](results/tide-matched.json). **Reject**. Silent swap:
+the last 128 commands of the first 512 recover only to 33%,
+then 42% after reversal. Even Teller scored only 21% / 22%.
+Late correct at the new tariff before reversal: 84% vs 87%.
+Rule change while old estimates are live is not recall after
+a gap. Guardrails survive (later Narrow buys, Wide declines
+and Deep at least 79% under both wirings, averaged over tasks).
+
+More serious: replacing a useless coin with alternation, by
+itself, cost 10.59 [9.77,11.40] and then 12.93 [10.64,15.22]
+per 100. Window also fell by 13.11 late, Teller lost **zero**
+on the corresponding income slices. This is not explained by
+an obsolete template alone. Test the price conflict on silent
+shifts; separately isolate the cost of predicting unpaid events.
+Do not call a synchronized benefit after restoration a new skill.
+
+P89–90: Verified private evidence: `graph-agent-transfer-evidence-36.zip`
+(1,143,219 bytes), SHA-256
+`eccc4213a5b1acd2bd7fd88b9d6ab7bdba3f4594a0009a3d06f99114d2dece4a`.
+See [recovery](../docs/RECOVERY.md).
+
+## P92 · may a correction replace an active term?
+
+Conditional on P91 showing a stale-price loss. A previously stored
+question could fill a vacancy, but it could never evict an active
+long estimate at its own settlement date. A simple veto can remove
+an obsolete vote. Is a positive replacement any better?
+
+[Reroute](reroute.py) considers exactly the P89 proposals, including
+when all slots are occupied. At a supported conflict in **the same
+role** (lag, type and date of observation, gate, polarity) use the
+direction of the strongest recent proposal and the old absolute
+amount. Silence discards the old vote at the same disagreement.
+Each actor earns its own bills. No extra vote, earlier observation,
+world sign, role name or delay. Do not change the planning price,
+map, current reading of a bill or short priority. Nomination remains
+a slow rule. The distinction concerns the immediate use of a delayed
+cash quote, not reasoning with a new physical law.
+
+Also [intervene once](intervene.py) with the same action coin on
+each original Retarget prefix, counting opposed fixes and harms
+on the disputed sole offers. Check all the incumbent histories
+against P91 before interpreting, including bills, probes and
+scores. The incumbent is instrumented, so compare its speed to
+P91 separately. Use the same open calendars, summarize without
+double counting the two equal training prefixes. For the four
+switch/return windows with actual role changes require on each:
++2/100 over Retarget and +1 over Silence, and ≥60% correct on the
+disputed commands. Require a net of ≥5 pp corrections for the
+same-history replacement on both outward shifts and report
+returns as well. Lose ≤1/100 vs Retarget on either stable control
+and ≤5 pp in each eventual critical category and Deep. Target
+≤1.5 ms/step. If the causal action test works but live histories
+fail, examine whether the proposals survive their own decisions,
+not more search thresholds. Reroute checked, 1,500 s cap.
