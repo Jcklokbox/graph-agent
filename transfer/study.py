@@ -330,6 +330,7 @@ METHODS.update(localprice=LocalPrice)
 METHODS.update(learnscope=Scope,percase=PerCase)
 METHODS.update(borrow=Borrow,peercheck=ExchangeOnly,attill=AtTill)
 PLANS = {
+    "legacies":dict(LESSON_FAMILY,methods=("borrow","learnscope","peercheck","localprice")),
     "pivoted":dict(PIVOT_FAMILY,methods=("longlist","learnscope","borrow","peercheck","attill")),
     "scope":dict(LESSON_FAMILY,methods=("longlist","localprice","learnscope","percase")),
     "lesson":dict(LESSON_FAMILY,methods=("pocket","longlist","localprice")),

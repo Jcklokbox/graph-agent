@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:04 UTC
+## Where to resume · 15 December, 03:09 UTC
 
-P111 initial assembly failed before any paid case. Retry as pivoted with the same plan and explicit world guard. [Small worker](WORKER.md).
+P111 paid decisions and edits switched to a formerly irrelevant port. P112 check whether Borrow subsumes the narrower conditional law on prior lessons. [Small worker](WORKER.md).
 
 ### Evidence by question
 
@@ -177,3 +177,43 @@ policy, check that every world accepts the five required arguments
 before writing a study lock and run the registry checks. Retry
 as **pivoted** with the same namespace, cases, methods, criteria
 and cap. It has a new code fingerprint; do not merge directories.
+
+### P111 · the unpriced reading became decisive · 03:08 UTC
+
+[Pivoted](results/pivoted.json), 1222401. 240 paid lives / 1,105,920
+steps, 30 complete repeats, 529.43 child CPU s / 94.18 elapsed.
+[Calendar scores](results/pivoted-matched.json). All 80 coupled
+triples checked, including opposite first answers for the two new
+laws and 504,090 common-prefix commands versus Add.
+
+| % | Late Add / Other / Against | Final edits, same order | Relevant pair | Unused changed | Sole |
+|---|---|---|---|---|---:|
+| Borrow | 86.91 / 87.40 / 84.08 | 81.25 / 81.25 / 75.00 | 62.5 / 62.5 / 50 | 0 / 0 / 6.25 | 81.25 |
+| Scope | 86.91 / 50.29 / 50.88 | 81.25 / 50 / 50 | 62.5 / 0 / 0 | 0 / 31.25 / 31.25 | 81.25 |
+| PeerCheck | 86.33 / 50.49 / 49.02 | 78.12 / 50 / 50 | 56.25 / 0 / 0 | 0 / 31.25 / 31.25 | 81.25 |
+| AtTill | 86.91 / 49.02 / 51.76 | 81.25 / 50 / 50 | 62.5 / 0 / 0 | 0 / 43.75 / 37.5 | 81.25 |
+
+**Pass within this vocabulary**. The weakest relevant pair rate
+exactly hit the 50% floor. All 16 choices correct together in 10,
+10 and 8 of 16 calendars. Pre-training 87.57%, cash within 1.2 pp
+of LongList. On replacements, over AtTill late +38.38 [35.99,40.77]
+and +32.32 [30.17,34.48] pp; expected income +.205 [.172,.237] and
++.224 [.191,.257] per 100. Before enough bills arrived the first
+16 answers were only 52.73 and 48.05%. This is **learned after
+exposure**, not immediate identification. No overall gain on Add.
+AtTill is a policy comparison, not a common-history ablation.
+
+## P112 · can this replace the conditional amendment?
+
+Do not keep both P110 and P111 without a reason. Replay the spent
+[Lesson](lesson.py) calendars with unchanged Borrow vs Scope,
+PeerCheck and LocalPrice. Check the 192 shared histories against
+P110. A new label or price is never supplied to the worker. The
+copy restricted to paid relations remains a common-history check.
+For a useful simplification require ≥70% on new Cross edits and
+on the last 64 decisions in each law, at least +15 pp vs LocalPrice
+on new Cross edits, and losses ≤5 pp vs Scope on simple edits,
+cash, new Cross edits and late decisions. The familiar Local
+exception intentionally inverts the unseen early answer.
+This is retention, not unseen confirmation. Report computational
+price either way. Legacies checked, cap 1,200 s.
