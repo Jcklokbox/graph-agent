@@ -9,10 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:59 UTC
+## Where to resume · 15 December, 01:04 UTC
 
-The slow offer wrongly overrules good short bids. Can a simpler
-priority rule recover income on the same stream without resetting?
+The late decisions recover, the earliest paid commands do not.
+Test reactivating short questions about delayed payment, without resets.
 
 ### Evidence by question
 
@@ -284,3 +284,81 @@ Also report **all original P83 gates**. A mechanism gain is
 not an overall pass. If both fail the same goal, inspect
 early paid prices rather than adding an ad hoc clock.
 Exposed calendars; 96 paid streams. express checked, cap 900 s.
+
+### P85 · immediate priority alone is unsafe · 01:04 UTC
+
+[Express](results/express.json). All 299,008 Freight actions
+and scores matched the earlier controls. 897,024 generated,
+12 of 96 repeated, 91,524 paired prefix steps. 168.90 s wall,
+999.63 child CPU. .880–.881 ms per command.
+
+| Priority | Middle expected | Stamp | Gap / Route | Active / passive | Silent / Swap |
+|---|---:|---:|---:|---:|---:|
+| Any, Carry | 60.89 | 61.72 | 88.28 / 94.92 | 75.00 / 71.09 | 60.93 / 61.03 |
+| Any, Trick | 61.09 | 67.19 | 89.45 / 91.41 | 67.19 / 71.48 | 59.43 / 72.15 |
+| Regular active, Carry | 61.12 | 67.97 | 87.89 / 91.41 | 74.61 / 72.27 | 64.17 / 64.35 |
+| Regular active, Trick | 60.73 | 62.50 | 89.45 / 92.19 | 75.98 / 69.92 | 58.73 / 62.07 |
+
+[Paired](results/express-matched.json). Both keep the P83 long
+protections (worst critical vs Clerk −5.58 pp, all critical
+≥75.37%, Deep ≥80.92%, Save ≥76.03%). Both stay within one
+point of Serial but lose 2.70–3.09 to Guided in the middle.
+Both beat PlainFare by >10 pp on Stamp but remain below 70%.
+Both active and passive resource rates are above P83's 65%.
+
+**Reject both as fixes.** Express also sacrifices .53–1.06
+per 100 on the long legs. Recurrent improves short pay by
+1.16 [.39,1.94] / 1.06 [.35,1.77], loses at worst .017 on
+long pay, but misses the active resource target by .39 pp and
+loses 7.42 [−15.45,+.61 for the signed difference] on Trick's
+passive. Use Recurrent to investigate the first bills on return:
+it is the less costly interference model, not a qualified agent.
+
+## P86 · relearning is not retrieval
+
+On P83, Freight's apparently successful return to the market
+earned only **51.94** on the first 512 commands (52.91% correct
+at sole offers). First 256: 49.44 (49.37%). The reset rival
+already earned 56.07 on the 512. Cold outbound was 56.89.
+The second 512 home earn 62.55. Serial on the first 512 home
+earned 49.12. Even Clerk was 49.45. This compares money generated
+by those commands, including bills received later, not a crop of
+settlements received in that span. [Check](arrival.py) every
+initial period for equal availability with all commands inverted,
+and every recorded payment through 1,536. Additional display and
+payment checks on all five P83 actors: 5.06 s, no new lives.
+
+Recurrent also earned 49.54 over the first 256, 52.26 over
+the first 512, on the way home (49.16 / 53.25% sole offers);
+P85 follow-up 3.14 s wall. No memory rescue yet.
+
+What is worth remembering between regimes? Keep a small set of
+**questions**, not the old commands or the name of the environment.
+A [record](reserve.py) is a delay and a product of a remembered
+sign with an optional gate. Keep the last eight distinct queries
+that won the ordinary delayed-price search. Nominations use the
+same exposure rules as before. For each, after its nomination,
+keep at most 128 paid contrasts with the realized command
+innovation, including in a period of inactivity. A contrast
+enters only after its bill and another 15 steps. Rescore every
+eight steps at cost log(16) instead of relearning over the full
+dictionary. Signs and prices can reverse. The short priority
+remains unchanged. Fill only vacant slots and delays; no extra
+planning value given to a borrowed term. This is deliberately
+limited; one impulse can change later decisions and their prices.
+
+Compare the incumbent and Reserve against Yesterday, which
+keeps the old price literally (same capacity and slot policy).
+Same 32 exposed Tour paths per actor. Match every incumbent tape
+against the corresponding original, check all bills and a subset
+of actions. Eight paired slots, reused displays. On both wirings
+require vs the incumbent +4 expected per 100 commands generated
+on return in the first 512, ≥70% single-service accuracy on the
+first 256 and +2 price vs the informed reset over the first 512.
+Guard ≤1/100 middle and cold first 512 loss and ≤5 pp on each
+Stamp, resources, critical long action and Deep. Show each
+direction of prices and the trade against literal memory; do
+not require beating Yesterday on a literal recurrence. If it
+is the same or better here, the missing test is a contradiction,
+not another fee choice. Target under 1.5 ms/command, 900 s cap,
+arrival checked. No claim of freshness.

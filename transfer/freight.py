@@ -100,6 +100,9 @@ class Freight(Clerk):
         self.credit_log=0.
         self.last_decision=None
 
+    def deferred(self,address):
+        return sum(q.quote(address) for q in self.links if q.lag)
+
     def step(self,x):
         if self.pending is not None:
             raise ValueError("Missing feedback")
@@ -124,7 +127,7 @@ class Freight(Clerk):
                 break
         local=self.quote.diff if self.quote.active else 0.
         present=sum(q.quote(address) for q in self.links if not q.lag)
-        delayed=sum(q.quote(address) for q in self.links if q.lag)
+        delayed=self.deferred(address)
         access=self.gain(bits)
         self.slow_mean=advantage(present+delayed+access,self.bonus)
         self.fast_mean=advantage(local,.96)

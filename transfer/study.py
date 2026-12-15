@@ -42,6 +42,8 @@ from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.arrival import Arrival,PLAN as RETURN_FAMILY
+from transfer.reserve import Reserve,Yesterday
 from transfer.tour import Tour,PLAN as TOUR_FAMILY,verify_tour
 from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
 from transfer.rankquote import Ranked
@@ -289,7 +291,9 @@ FASTLONG=dict(SPREAD,calendars=(0,3,6),methods=("clerk",*SKIFF),meters=SKIFF)
 METHODS.update(guided=Freight)
 TOUR=dict(TOUR_FAMILY,methods=("freight","serial","clerk","plainfare","guided"))
 METHODS.update(express=Express,recurrent=Recurrent)
+METHODS.update(reserve=Reserve,yesterday=Yesterday)
 PLANS = {
+    "arrival":dict(RETURN_FAMILY,methods=("recurrent","reserve","yesterday")),
     "express":dict(TOUR,methods=("freight","express","recurrent")),
     "tour":TOUR,
     "fastlong":FASTLONG,
@@ -349,6 +353,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "arrival":Arrival,
     "tour":Tour,
     "spread":Spread,
     "exchange":Exchange,
@@ -385,7 +390,7 @@ def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
     folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
-    if plan.get("domain") in ("yard","repeat","screened","postmark","tour"):
+    if plan.get("domain") in ("yard","repeat","screened","postmark","tour","arrival"):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
@@ -636,7 +641,7 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_mail(root,plan,key)
     if plan.get("domain")=="exchange":
         result["pairs"]=check_exchange(root,plan,key)
-    if plan.get("domain")=="tour":
+    if plan.get("domain") in ("tour","arrival"):
         result["pairs"]=verify_tour(root,plan,key)
     if plan.get("domain")=="spread":
         result["pairs"]=verify_spread(root,plan,key)
