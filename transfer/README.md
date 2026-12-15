@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:08 UTC
+## Where to resume · 15 December, 04:15 UTC
 
-P124: Priority protects both short blocks but misses the old fast-change criterion. P125: test command-dependent forecasts. Latest sealed job 0147. Agency checked is a planned profile, not a completion receipt. Before any launch, check for an active or missing tail with the coordinator and live jobs as well as the remote tip.
+P125: Reach uses action-dependent forecasts but changes too often on equivalent edits. A broader small-fee search was competitive. Last settled 0148; P126 transplant is the next diagnostic, not an assertion of completion. Check live jobs and external confirmation before a restart.
 
 ### Evidence by question
 
@@ -228,3 +228,71 @@ invariant. Need ≥10 pp over Preview on each controlled conflict
 mean, no >5 pp loss vs Cheap, no >5 pp loss on passive conflicts
 or late return vs Preview. Report income and CPU and state whether
 full search was as good. Agency checked; cap 1,200 s.
+
+### P125 result · the smaller search lost an invariance test
+
+[Agency](results/agency.json), 288 paid lives and 2,211,840 steps.
+[343.49 s wall / 1,984.44 CPU](results/agency-cost.json).
+Late conflicting decisions in the controlled task were 48.96/50.68%
+with Preview and 75.75/78.46% with Reach (+26.79 [21.21,32.37]
+and +27.78 [22.04,33.51] pp). In passive worlds 81.39/76.58 and
+80.01/76.06. Both effective cue sides above 70% for Reach. On
+the controlled worlds it gave 65.62/53.12% correct paired cue edits
+and 71.88/62.50% correct paired door edits on conflicts, up from
+0/0 and 6.25/6.25.
+
+But reversing only the opening command on an active conflict, when
+the correct response must **not** move, changed 21.88/28.12%.
+Reject the complete claim for Reach (limit 20%). Cheap, which
+searches all current indicators with the same small fee, had
+18.75/15.62% and late conflicts 74.72/77.92%, and qualifies on the
+observed means. No useful accuracy lead of Reach vs Cheap established
+(+1.03 [−3.82,5.88], +.53 [−3.98,5.04]). Reach has a slight income
+advantage, +.045/+.057 per 100 over Cheap and +.035/+.031 over
+Preview on the two controlled laws. All three about .70 ms/step
+in this study. Sixteen paired schedules; same edit coin can mask
+or amplify invariance. No new product recommendation.
+
+An independent reader proposed the following check after P123;
+keep the original choice of Reach despite the negative test.
+The previous indicator shortlist was a limitation, not proof of
+a unique learning mechanism.
+
+## P126 · transplant the predictor, not the answer
+
+An independent reader objected: inverting a sign at use cannot
+distinguish a learned forecast from a formula that always predicted
+the same role correctly. [Transplant](transplant.py) uses paired
+P125 histories. Precommit to Reach (not chosen from results).
+Reconstruct all 96 cells for this policy; require a match against
+the sealed evidence. For each world, freeze its **fitted physical
+map before the first conditional price**. No extra training. The
+physical law differs from birth; the paid conditional convention
+does not yet exist in either history.
+
+Take the passive history, both pricing rules and the unchanged
+control. On each of the final 96 middle offers, preserve its exact
+current observations, cash, later forecasts, history, usage of any
+split, and coin. Substitute just the learned destination function
+in next-step valuation. Compare a copy with its own early predictor
+vs the matched controlled donor. Nobody supplies a predicted sign.
+On k ≠ u and p = −1 their correct decisions must be opposite under
+conditional prices. Everywhere else the right response must agree.
+The analyst knows where to transplant. No fake choices feed back.
+
+Require ≥95% physical accuracy on both commands for both early
+predictors and ≥95% reproduction of the actual choice with the
+passive early copy. For each conditional law on disagreement require
+≥65% correct with each appropriate predictor, ≥40% both right and
+≥25 pp advantage over leaving the passive function in place when
+the active law holds. Require ≤10% changes when the answer is the
+same, including the unchanged law. An identical fixed function on
+both sides gets exactly 50% across the two disagreeing targets.
+
+A deliberately strong inexpensive rival fits an affine parity on
+all input bits and the previous executed command, for every next
+destination. Train on only the first 128 paid transitions. Use
+the same fixed valuation. If ≤5 pp difference on each disputed
+side, do not credit any unique value to the original learner of
+the transition. This is local intervention, not a new deployment
+or a fresh independent sample. Diagnostic transplant, cap 720 s.

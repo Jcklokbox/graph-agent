@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cheap": 0.7022510323540584,
+      "preview": 0.7017058916232638,
+      "reach": 0.7039772566067165
+    },
+    "cap_s": 1200,
+    "elapsed_s": 343.0687169189987,
+    "end": "2026-12-15T04:15:05.628206+00:00",
+    "generated_steps": 2350080,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cheap": 0.7022510323540584,
+          "preview": 0.7017058916232638,
+          "reach": 0.7039772566067165
+        },
+        "elapsed_s": 316.21525355099584,
+        "end": "2026-12-15T04:14:38.762252+00:00",
+        "generated_steps": 2211840,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 285.84023218599964,
+        "repeated": 0,
+        "repriced_steps": 2211840,
+        "revision": "14fb44506bbb8dc2449874b4211e5201812c542e",
+        "start": "2026-12-15T04:09:22.547017+00:00",
+        "study": "agency",
+        "summary_sha256": "77139ac6438f145cdcb2fd5967b2d43825ebfddea872f8afc6bd657505522494"
+      },
+      {
+        "approx_ms_per_step": {
+          "cheap": 0.7018410610026039,
+          "preview": 0.6875094049262153,
+          "reach": 0.6970597194878473
+        },
+        "elapsed_s": 26.85346336800285,
+        "end": "2026-12-15T04:15:05.628206+00:00",
+        "generated_steps": 138240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 17.322929654000003,
+        "repeated": 18,
+        "repriced_steps": 2211840,
+        "revision": "14fb44506bbb8dc2449874b4211e5201812c542e",
+        "start": "2026-12-15T04:14:38.774766+00:00",
+        "study": "agency",
+        "summary_sha256": "77139ac6438f145cdcb2fd5967b2d43825ebfddea872f8afc6bd657505522494"
+      }
+    ],
+    "probe_cpu_s": 303.16316183999965,
+    "repeated": 18,
+    "repriced_steps": 2211840,
+    "repricing_passes": 2,
+    "revision": "14fb44506bbb8dc2449874b4211e5201812c542e",
+    "stage": "agency-checked@14fb44506bbb8dc2449874b4211e5201812c542e",
+    "start": "2026-12-15T04:09:22.547017+00:00",
+    "study": "agency",
+    "summary_sha256": "77139ac6438f145cdcb2fd5967b2d43825ebfddea872f8afc6bd657505522494",
+    "watch_cpu_s": 1984.4409569999998,
+    "watch_wall_s": 343.4876973809951
+  }
+]
