@@ -7,31 +7,11 @@ are selected by task. Read the two hypothetical menus through the
 same tables. An optional correction concerns one missed transition
 in one narrow part of a table. This is a binary research controller.
 """
+from transfer.dynamics import qualifier
 from transfer.forecast import Forecast
 from transfer.fragments import predict,reading
 from transfer.lagbook import LagBook
 from transfer.subset import tables
-
-
-def qualifier(records,base,j,minimum=1):
-    """Exactly one extra literal marked every error and no success."""
-    ok=wrong=seen=0
-    shared=-1
-    for x,a,y in records:
-        mask=reading((*x,a))
-        v=predict(base,mask)
-        if v is None:
-            continue
-        if v==y[j]:
-            ok+=1
-            seen|=mask
-        else:
-            wrong+=1
-            shared&=mask
-    term=shared&~seen
-    if wrong and ok>=16 and term.bit_count()==1:
-        return term,wrong>=minimum
-    return None
 
 
 def addressed(base,note,word):

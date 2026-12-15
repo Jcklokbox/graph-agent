@@ -5,14 +5,25 @@ Use the P60 physical-table and P52 menu operations directly. There is
 no recognition of worlds and no supplied role for any observation.
 """
 from collections import deque
+from itertools import product
 from random import Random
 
-from transfer.closure import resolve,scope
-from transfer.forecast import best
-from transfer.fragments import reading
-from transfer.menu import qualifier
+from transfer.dynamics import qualifier,reading,resolve,scope,tables
 from transfer.station import Archive,Fixed,Raw,Station
-from transfer.subset import tables
+
+
+def best(links,columns,known):
+    """Expected value of choosing after reading a partially predicted word."""
+    missing=tuple(i for i,v in enumerate(known) if v is None)
+    if len(missing)>4:
+        raise ValueError("Only the two-quote dictionary is supported")
+    bits=dict(zip(columns,known,strict=True))
+    total=0.
+    for signs in product((-1,1),repeat=len(missing)):
+        for i,v in zip(missing,signs,strict=True):
+            bits[columns[i]]=v
+        total+=abs(sum(q.quote(bits) for q in links))
+    return total/(1<<len(missing))
 
 
 class Map:
@@ -24,6 +35,7 @@ class Map:
         self.frames=deque(maxlen=window)
         self.edges=()
         self.notes={}
+        self.builder=None
 
     def answer(self,j,word):
         if j not in self.notes:
@@ -50,7 +62,7 @@ class Map:
                         failures[j]=root
         self.frames.append((x,a,y))
         if refit:
-            self.edges=tables(self.frames,self.degree)
+            self.edges=(self.builder or tables)(self.frames,self.degree)
             self.notes={j:(base,note) for j,(base,_) in self.notes.items()
                         if (note:=qualifier(self.frames,base,j,2)) is not None}
         for j,base in failures.items():
@@ -145,6 +157,41 @@ class Postal:
             self.cache.clear()
         if self.planning:
             self.map.observe(bits,a,self.signals(y),refit)
+
+
+class Projection:
+    def recorded(self,i):
+        frame,j=divmod(i,self.d)
+        if frame==1:
+            return self.history.past[0][j]
+        gate,bit=divmod(frame-2,2)
+        return next((row[j] for row in self.history.past if row[gate]==2*bit-1),0)
+
+    def next_price(self,a,b):
+        # Same memory on both paths. Future physical readings must still
+        # be known on both sides or contribute as unresolved fair signs.
+        known=tuple(self.recorded(i) if i>=self.d else None for i in self.columns)
+        def value(x):
+            key=tuple(k if i>=self.d else x[i] if None not in (a[i],b[i]) else None
+                      for k,i in zip(known,self.columns,strict=True))
+            if key not in self.cache:
+                self.cache[key]=best(self.links,self.columns,key)
+            return self.cache[key]
+        return value(a)-value(b)
+
+    def gain(self,bits):
+        if not self.map.edges or not self.links:
+            return 0.
+        plus=minus=bits
+        extra=0.
+        for k in range(1,self.horizon+1):
+            plus=self.map.advance(plus,1 if k==1 else None)
+            minus=self.map.advance(minus,-1 if k==1 else None)
+            if plus==minus:
+                break
+            assess=self.next_price if k==1 else self.difference
+            extra+=assess(plus,minus)*self.credit**k/2
+        return extra
 
 
 class Envelope(Postal):

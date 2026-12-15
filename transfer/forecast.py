@@ -5,25 +5,10 @@ then, including whatever other opportunities are present. Unresolved
 price inputs are provisionally treated as independent fair signs; this
 may be a poor model. No search over future action sequences.
 """
-from itertools import product
-
 from transfer.circuit import infer
 from transfer.counted import Counted
 from transfer.lagbook import LagBook
-
-
-def best(links,columns,known):
-    """Expected value of choosing after reading a partially predicted word."""
-    missing=tuple(i for i,v in enumerate(known) if v is None)
-    if len(missing)>4:
-        raise ValueError("Only the two-quote dictionary is supported")
-    bits=dict(zip(columns,known,strict=True))
-    total=0.
-    for signs in product((-1,1),repeat=len(missing)):
-        for i,v in zip(missing,signs,strict=True):
-            bits[columns[i]]=v
-        total+=abs(sum(q.quote(bits) for q in links))
-    return total/(1<<len(missing))
+from transfer.postal import best
 
 
 class Forecast(Counted):

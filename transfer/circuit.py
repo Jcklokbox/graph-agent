@@ -9,6 +9,7 @@ from collections import deque
 from dataclasses import dataclass
 from itertools import combinations
 
+from transfer.dynamics import packed
 from transfer.lagbook import LagBook
 from transfer.wake import Voucher
 
@@ -40,10 +41,6 @@ def infer(rules,x,a=None):
             return None
         answer=pred
     return answer
-
-
-def packed(rows):
-    return tuple(sum((x==1)<<j for j,x in enumerate(bits)) for bits in zip(*rows,strict=True))
 
 
 class Window:

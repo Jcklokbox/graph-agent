@@ -6,23 +6,11 @@ on one reading of another sensor. A bill updates every eligible delay.
 No supplied delay, relevant coordinate, sign, gate, law or time of change.
 """
 from collections import deque
-from dataclasses import dataclass
 from itertools import combinations
 from math import exp,log
 from random import Random
 
-
-@dataclass(frozen=True)
-class Link:
-    strength:float
-    price:float
-    lag:int
-    column:int
-    gate:int
-    polarity:int
-
-    def quote(self,x):
-        return self.price*x[self.column] if not self.polarity or x[self.gate]==self.polarity else 0.
+from transfer.station import Link
 
 
 class Account:

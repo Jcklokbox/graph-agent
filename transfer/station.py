@@ -9,9 +9,35 @@ score identify a physical mechanism: the command can change later
 readings, decisions and prices.
 """
 from collections import deque
+from dataclasses import dataclass
 from math import log
 
-from transfer.lagbook import Link
+
+@dataclass(frozen=True)
+class Link:
+    strength:float
+    price:float
+    lag:int
+    column:int
+    gate:int
+    polarity:int
+
+    def quote(self,x):
+        return self.price*x[self.column] if not self.polarity or x[self.gate]==self.polarity else 0.
+
+
+def port(i,v):
+    return i+int(i>=v)
+
+
+def source(column,width,value_index):
+    frame,i=divmod(column,width)
+    if frame<2:
+        time=("now","previous")[frame]
+    else:
+        q,b=divmod(frame-2,2)
+        time=f"last prior sensor[{port(q,value_index)}]={b} (16 frames)"
+    return f"sensor[{port(i,value_index)}] at {time}"
 
 
 class Archive:

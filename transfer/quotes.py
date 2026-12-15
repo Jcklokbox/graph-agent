@@ -9,7 +9,7 @@ only differences between the two actions enter the policy.
 """
 from dataclasses import replace
 
-from transfer.postal import Postal
+from transfer.postal import Postal,Projection
 from transfer.station import Station,Fixed
 
 
@@ -68,6 +68,10 @@ class Clerk(Postal):
     def __init__(self,*args,**kw):
         super().__init__(*args,**kw)
         self.ledger=self.bank(self.d,self.window,self.horizon)
+
+
+class Pocket(Projection,Clerk):
+    """No substitute credits, archives of nominees, local quotes or notices."""
 
 
 class Alone(Clerk):

@@ -5,20 +5,13 @@ including the action if useful. A conclusion may be a positive or a
 negative bit. Rules with a known shorter explanation are not added.
 The bill dictionary and binary interface remain restricted.
 """
-from functools import lru_cache
 from itertools import combinations
 from math import ceil,comb,log2
 
 from transfer.circuit import Circuit,packed
+from transfer.dynamics import bits_of_evidence,predict,reading
 from transfer.counted import Counted
 from transfer.lagbook import LagBook
-
-
-@lru_cache(maxsize=4096)
-def bits_of_evidence(n,miss):
-    # Against a fair coin. Not a certificate under biased selection.
-    tail=sum(comb(n,r) for r in range(miss+1))
-    return n-log2(tail)
 
 
 def fits(frames,degree):
@@ -52,20 +45,6 @@ def fits(frames,degree):
                         continue
                     rules[j].append((pattern,1 if hits*2>m else -1))
     return tuple(tuple(group) for group in rules)
-
-
-def reading(x):
-    return sum(1<<(2*i+(s>0)) for i,s in enumerate(x) if s is not None)
-
-
-def predict(rules,observed):
-    v=None
-    for mask,sign in rules:
-        if mask&observed==mask:
-            if v is not None and v!=sign:
-                return None
-            v=sign
-    return v
 
 
 class Fragments(Circuit):

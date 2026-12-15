@@ -5,11 +5,8 @@ Does a second value of the same input explain the other side? Can
 one small subset account for the well-supported transitions instead
 of retaining all minimal fragments?
 """
-from itertools import combinations
-from math import ceil,comb,log2
-
-from transfer.fragments import Fragments,bits_of_evidence
-from transfer.circuit import packed
+from transfer.dynamics import tables
+from transfer.fragments import Fragments
 from transfer.lagbook import LagBook
 
 
@@ -35,50 +32,6 @@ class TwoSides(Fragments):
 
 class ThreeSides(TwoSides):
     degree=3
-
-
-def tables(frames,degree):
-    """One best subset per output, by strongly supported coverage.
-
-    Enumerate the same literal groups and use the same per-row screen.
-    Keep every identified row of ONE table. Prefer smaller addresses
-    on equal evidence, then first in input order (not invariant).
-    """
-    n=len(frames)
-    source=packed((*x,a) for x,a,_ in frames)
-    target=packed(y for x,a,y in frames)
-    d=len(source)
-    depth=min(d,degree)
-    fee=ceil(log2(64*2*sum(comb(d,k)*2**k for k in range(1,depth+1))*len(target)))
-    whole=(1<<n)-1
-    columns=tuple((whole^x,x) for x in source)
-    support=[0.]*len(target)
-    best=[() for t in target]
-    for k in range(1,depth+1):
-        for subset in combinations(range(d),k):
-            rows=[(whole,0)]
-            for i in subset:
-                rows=[(a&b,p|(1<<(2*i+v))) for a,p in rows for v,b in enumerate(columns[i])
-                      if (a&b).bit_count()>=fee]
-            scores={}
-            table={}
-            for group,address in rows:
-                m=group.bit_count()
-                for j,out in enumerate(target):
-                    hits=(out&group).bit_count()
-                    miss=min(hits,m-hits)
-                    if (miss+1)*8>m+2:
-                        continue
-                    bits=bits_of_evidence(m,miss)
-                    if bits<fee:
-                        continue
-                    scores[j]=scores.get(j,0.)+bits
-                    table.setdefault(j,[]).append((address,1 if hits*2>m else -1))
-            for j,value in scores.items():
-                if value>support[j]:
-                    support[j]=value
-                    best[j]=tuple(table[j])
-    return tuple(best)
 
 
 class OneTable(Fragments):

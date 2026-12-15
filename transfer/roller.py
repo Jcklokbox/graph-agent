@@ -8,8 +8,7 @@ from functools import lru_cache
 from itertools import combinations
 from math import ceil,comb,log2
 
-from transfer.fragments import bits_of_evidence
-from transfer.subset import tables
+from transfer.dynamics import bits_of_evidence,tables
 
 
 @lru_cache(maxsize=8)

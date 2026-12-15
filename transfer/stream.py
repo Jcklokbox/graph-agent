@@ -7,20 +7,7 @@ Record an explanation of this choice now, before it can be paid.
 from math import isclose
 
 from transfer.retarget import Retarget
-
-
-def port(i,v):
-    return i+int(i>=v)
-
-
-def source(column,width,value_index):
-    frame,i=divmod(column,width)
-    if frame<2:
-        time=("now","previous")[frame]
-    else:
-        q,b=divmod(frame-2,2)
-        time=f"last prior sensor[{port(q,value_index)}]={b} (16 frames)"
-    return f"sensor[{port(i,value_index)}] at {time}"
+from transfer.station import port,source
 
 
 def capture(actor):

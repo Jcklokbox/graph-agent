@@ -1,0 +1,171 @@
+{
+  "cap_s": 240,
+  "cpu_s": 12.038153,
+  "data": {
+    "numpy": "2.4.6",
+    "timings": [
+      {
+        "case": [
+          "short",
+          0,
+          "free",
+          "add",
+          "pocket"
+        ],
+        "fast": {
+          "all_ns": 830291033,
+          "cell": "e1441be59bfdb955233764d44ec7a8d67d989add6e15c31b70a1c785e5c504bd",
+          "fit_ns": {
+            "maximum": 3669767,
+            "mean": 3065646,
+            "median": 3216934,
+            "n": 32,
+            "p95": 3479875,
+            "p99": 3669767
+          },
+          "ordered": "995b8930851177d621adfdf687ef33ae2507a8375af45b541f987ae954154b73"
+        },
+        "tables": {
+          "all_ns": 1150328951,
+          "cell": "e1441be59bfdb955233764d44ec7a8d67d989add6e15c31b70a1c785e5c504bd",
+          "fit_ns": {
+            "maximum": 16739125,
+            "mean": 11884455,
+            "median": 12597598,
+            "n": 32,
+            "p95": 14713007,
+            "p99": 16739125
+          },
+          "ordered": "995b8930851177d621adfdf687ef33ae2507a8375af45b541f987ae954154b73"
+        }
+      },
+      {
+        "case": [
+          "long",
+          3,
+          "free",
+          "cross",
+          "pocket"
+        ],
+        "fast": {
+          "all_ns": 809153600,
+          "cell": "cd3b3d4bd30460e93dec28342932acc3fac99585abe3770577af68da87fa3924",
+          "fit_ns": {
+            "maximum": 3793060,
+            "mean": 3094083,
+            "median": 3266628,
+            "n": 32,
+            "p95": 3644570,
+            "p99": 3793060
+          },
+          "ordered": "9fa56b124a1624f97883e10de2a465ca1f24481a02bb20147888daa7407236f1"
+        },
+        "tables": {
+          "all_ns": 1099395297,
+          "cell": "cd3b3d4bd30460e93dec28342932acc3fac99585abe3770577af68da87fa3924",
+          "fit_ns": {
+            "maximum": 13434279,
+            "mean": 11752049,
+            "median": 12764205,
+            "n": 32,
+            "p95": 13379648,
+            "p99": 13434279
+          },
+          "ordered": "9fa56b124a1624f97883e10de2a465ca1f24481a02bb20147888daa7407236f1"
+        }
+      }
+    ],
+    "traced": {
+      "13": {
+        "fast": {
+          "cold": {
+            "peak": 7313513,
+            "retained": 488740
+          },
+          "warm": {
+            "peak": 6983341,
+            "retained": 158600
+          }
+        },
+        "tables": {
+          "cold": {
+            "peak": 236316,
+            "retained": 159352
+          },
+          "warm": {
+            "peak": 236316,
+            "retained": 159352
+          }
+        }
+      },
+      "16": {
+        "fast": {
+          "cold": {
+            "peak": 17083983,
+            "retained": 902514
+          },
+          "warm": {
+            "peak": 16364637,
+            "retained": 183200
+          }
+        },
+        "tables": {
+          "cold": {
+            "peak": 262088,
+            "retained": 184192
+          },
+          "warm": {
+            "peak": 262088,
+            "retained": 184192
+          }
+        }
+      },
+      "3": {
+        "fast": {
+          "cold": {
+            "peak": 173428,
+            "retained": 79072
+          },
+          "warm": {
+            "peak": 173428,
+            "retained": 76504
+          }
+        },
+        "tables": {
+          "cold": {
+            "peak": 150828,
+            "retained": 76344
+          },
+          "warm": {
+            "peak": 150828,
+            "retained": 76344
+          }
+        }
+      },
+      "9": {
+        "fast": {
+          "cold": {
+            "peak": 1674201,
+            "retained": 204836
+          },
+          "warm": {
+            "peak": 1594621,
+            "retained": 125288
+          }
+        },
+        "tables": {
+          "cold": {
+            "peak": 201808,
+            "retained": 125872
+          },
+          "warm": {
+            "peak": 201808,
+            "retained": 125872
+          }
+        }
+      }
+    }
+  },
+  "stage": "fitmemory-readout@a239220b768d29e4f5ecffba27061df6809d723f",
+  "wall_s": 12.048680774998502
+}

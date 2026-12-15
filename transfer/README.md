@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:52 UTC
+## Where to resume · 15 December, 02:55 UTC
 
-P107 transferred the signed amendment to an unseen relation, sharply failed
-the local alternative. P108 measures a remaining engineering cost before
-a standalone replay. Then test whether the scope of transfer can be revised.
+P108: lower CPU at substantial transient memory cost, opt-in only.
+P109: [small research interface](WORKER.md) with no evaluator imports.
+Verify archived actions on this layout before any further experiment.
 
 ### Evidence by question
 
@@ -287,3 +287,51 @@ only if this completes, the 9-input mean fit improves ≥1.5× on
 each life and the 16-input peak remains below 32 MiB on the
 sample. No behavioral improvement can be attributed to it.
 Cap 240 s.
+
+### P108 · offer the fast path explicitly, not by default · 02:55 UTC
+
+[Fit memory](results/fitmemory.json), a239220, 12.05 s elapsed /
+12.04 child CPU. Both complete lives and all 64 physical fits
+matched. Mean fit CPU (ms) 11.88 → 3.07 on Short 0, 11.75 → 3.09
+on Long 3. Whole evaluation (seconds) 1.150 → .830 and 1.099 → .809.
+With the cache cold, peak traced allocations in a full synthetic
+fit (bytes) rose from 201,808 to 1,674,201 at d=9; from 236,316
+to 7,313,513 at d=13; and from 262,088 to 17,083,983 at d=16.
+The last peak is 16.29 MiB, within the sample ceiling but 65×
+the original. No silent change. On a memory-constrained machine
+keep the ordinary implementation. This is a fixed-size search,
+not a scaling solution.
+
+Before this checkpoint a prepared update declined to overwrite
+an existing older diagnostic called footprint. No branch or job
+change occurred. Renamed the *new* file fitmemory and resumed
+from the already verified study receipts.
+
+P106–P107. Verified private evidence: `graph-agent-transfer-evidence-44.zip`
+(993,198 bytes), SHA-256
+`79f54fbda0269e8e3b6353af062cab3ada97d4f85f28d0679a8b74c559d57ffc`.
+See [recovery](../docs/RECOVERY.md).
+
+## P109 · one import path without inheriting a laboratory
+
+[Worker](WORKER.md) exposes the selected research prototype without
+a switch for individual tasks. The LongList module previously pulled
+in 22 transfer modules (including itself, counting static imports)
+and a production dependency through unrelated predecessors.
+Move the *same* physical functions, quotation record, projection and
+shared menu evaluator to their runtime owners. Keep old names as
+imports. No new graph initialization, feature pruning or changes to
+the issued command rule. Before publication, in a private copy:
+285 transfer tests passed (76.16 s); the seven standard Worker
+modules total 855 lines including comments and study relatives.
+Neither production code nor the evaluator loads on first import.
+Recheck the focused tests in this checkout.
+
+[Exhibit](exhibit.py) must verify every paid and edited receipt
+listed in the worker guide, four workers, cap 480 s. Include both
+input styles through the actual histories and their probes, the
+optional builder on the fixed subset and a prior life outside this
+family. Check the words and payouts through their canonical
+digests, not average metrics. Only after equivalence is verified
+consider the separate problem of learning which extrapolations to
+retire. No production changes or global usefulness claim.

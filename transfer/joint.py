@@ -10,9 +10,8 @@ contributors correlated with them; it is not an identification proof.
 from dataclasses import dataclass
 from math import log
 
-from transfer.lagbook import Link
-from transfer.prospect import Pocket
-from transfer.station import Station
+from transfer.quotes import Pocket
+from transfer.station import Link,Station
 
 
 @dataclass(frozen=True)
