@@ -9,11 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:05 UTC
+## Where to resume · 15 December, 02:11 UTC
 
-P95: Nominal passed the balanced comparison, Debate missed the
-return margin. Test a fixed offset before adopting either.
-P96 is open; no rhythm fix, product change or closed test.
+P96: a tip cost Nominal 21.86 pp when paid roles changed, but
+its mirror missed the 10 pp mark. No small-price solution. P97
+now tests one new anonymous sign as noise and information on
+matched histories. Open only, no product or release change.
 
 ### Evidence by question
 
@@ -39,6 +40,7 @@ P96 is open; no rhythm fix, product change or closed test.
 | [P80–82](freight.md) | Reindexing and predicting helped with distractors; noticing the last marked coin lifted the short score, but not to the specialist. Small long cost. |
 | [P83–88](continuity.md) | Delayed prices interfere with short decisions. Revaluing the same two terms after a long interruption worked, at some expense to the stable side. Old signs alone failed. |
 | [P89–93](channels.md) | Old roles can take new arguments after a break. Without the break, even one unpaid rhythm destroyed the earlier skill. A replacement came late. Separate the two losses. |
+| [P94–96](estimates.md) | Repairing an irrelevant rhythm cost a regression elsewhere. An ordinary vote won on balanced changes; do not confuse a passive transfer with a price. |
 
 [Cost and source receipts](results/) pin CPython 3.11.18 and the
 revision for each open study. Replay in a clean separate directory at
@@ -125,225 +127,56 @@ The earliest disagreement is illustrative; do not count it as
 an independent trial. `--help` selects another of the 32 histories.
 No tapes are needed. Neither demonstration is a qualification.
 
-## P94 · does the veto destroy its own alternative?
+## P97 · the very same moving light can be required
 
-P93 refused both simple switches on late noise. The proximate
-early loss is large. Does responding early keep the delayed
-account *capable* of responding later? Use the entire old Tide
-as a mechanism study, not a new schedule or a qualification.
-No price replacement in this test.
+A useful clock experiment must not reward the rule "ignore the
+clock". [Chime](chime.py), eight new open slots, two matched
+displays. The extra bit remains a fair coin (Free), or temporarily
+flips with probability 15/16 each tick during the middle interval
+(Beat). Independent orientation. Four uses under each display:
+none, paid current bit only, paid bit at the previous marked frame
+only, or both. Preserve the other argument when only one changes.
+No tip. Identical schedules, no announced changes. For each
+display require equality under prescribed actions, and identical
+choices before the first differing actual payment for each pair.
+Measure all disputed cases including after the reversal. Same
+3,520-command screen as P95, no claim about physical planning.
 
-A paid delayed score above log 2 in the last 128 settlements,
-plus an already active recurring local account, is the trigger.
-[Change the choice](cleared.py) on this *same rule*, recalculated
-on the actor's own experience. Retarget: do nothing. Uncertain:
-keep the local direction, use the slow confidence (.75).
-Persuaded: take the slow direction, keep the local confidence
-(.96). Cleared: use both the slow direction and its confidence.
-Ties always random. Different histories can change how often
-the condition holds; this is not a forced factorial assignment.
+**Can a claimed difference be traced to this particular signal?**
+Last 512 before restoration, first four disputed opportunities
+per role, mark age 2..16. On the same paid prefix and action coin,
+individually flip (i) the received current bit at learn AND step,
+(ii) that bit in the stored frame at the last mark or (iii) its
+more recent unmarked neighbor. The latter two edit just the stored
+frame, not past actions, cash, physical learning or any other book.
+Sham clones must match. Require simultaneously the correct actual
+choice and a correct response to the target edit, no response to
+either other edit. New pay: flip on the relevant edit; old pay:
+ignore it. No branch trains the actor. These checks are paired
+consequences of eight schedules, not independent trials.
 
-[Audit](checkprice.py) the innovation variance, whether the
-*exact* paid term and sign is present in the long or borrowed
-account, the direction recommended by slow and its ties on each
-disputed sole opportunity. These reference addresses are not
-policy inputs. Check the incumbent's probes and tapes against P91.
+[Duet](duet.py): allow any sign to compete in Debate within a
+live delayed role. Keep the old restricted search for an absent
+slot. Use Cleared's route for returning control to a sufficiently
+supported long ledger. Charge that ledger for its **actual** signed
+offers, corrected or not. OpenVote has the competitors but no
+control handback, Cleared the opposite. OrdinaryVote casts the
+same ballot without propensity correction, and BalanceVote is the
+same ordinary comparison centered as in P96. Purse has no local
+claims, forecasts or recurrence: direct delayed votes and
+template ledger alone. Same anonymous observations, history,
+actions and delayed settlement in each comparison.
 
-Predict on late pure rhythm that Cleared restores ≥15 pp exact
-term availability over Retarget and ≥8 pp over Persuaded.
-Require improvement ≥8/100 over Retarget, loss ≤2/100 vs own
-stable, ≥75% disputed decisions right. First 512 with rhythm:
-loss ≤3/100. No other window >1/100 below Retarget on either
-flat or silent; losses ≤5 pp on later critical choices and Deep
-per wiring. Report synchronized change too. Require ≤1.5 ms
-per move. If the simpler change works at least as well, prefer
-it. If useful, check earlier uninterrupted journeys, especially
-Cue. No threshold scan. Cleared checked, cap 1,500 s.
-
-### P94 · an unused price can die of neglect · 01:56 UTC
-
-[Cleared](results/cleared.json), d2e5a81. All 64 P91 incumbent
-histories and probes matched. 256 lives, 2,097,152 actions and
-32 repeats. 417.08 s wall / 2,412.43 child CPU, 0.97–0.98 ms
-per command. [Meters](results/cleared-meter.json) per task,
-field, actor, area, calendar. Carry and Trick identical on
-these early diagnostic windows. Use matched.contrast on two
-actor matrices; these are checks against the overall means,
-not proof of individual histories.
-
-| Unpaid rhythm, late | Exact term % | Slow right direction % | Correct % | Income |
-|---|---:|---:|---:|---:|
-| Retarget | 45.51 | 47.77 | 51.75 | 51.01 |
-| Confidence only | 88.67 | 88.86 | 53.83 | 52.43 |
-| Direction only | 62.45 | 63.24 | 73.56 | 60.56 |
-| Cleared | 94.51 | 94.70 | 84.26 | 63.90 |
-
-[Paired](results/cleared-matched.json): **narrow pass** on
-the unpaid rhythm, not on paid change. Lowering confidence alone
-preserved the term (+43.16 pp) but not the income (+1.42
-[−0.48,3.31]); following long advice alone lost 3.41/100
-vs its own control. Cleared: +49.00 [26.69,71.32] pp exact
-availability vs Retarget and +32.06 [17.76,46.35] vs changing
-direction alone. Income +12.89 [10.97,14.81], disputed accuracy
-+32.51 [26.58,38.44] pp. Cost vs its own stable control:
-0.73 [−0.67,2.12] then 0.07 [−0.58,0.71]. On the same disputed
-cases, mean conditional variance 0.173 → 0.459. Stable and silent
-controls retained; later critical and Deep losses <1 pp.
-
-Silent conflict still only 23.03 / 25.67% (switch / return).
-When the unpaid rhythm was synchronized to the swap, initial /
-late / back 37.65 / 66.62 / 40.60%; **back was 55.64%** without
-the change. A veto fix does not teach the new rule. Check earlier
-abilities before attempting to combine the two.
-
-## P94b · what did protection on long histories cost?
-
-Return to the previously exposed Desk journeys. No change to
-the actor. Require exact matched Retarget tapes, probes, scores
-and all alternate continuations against P90. Use 32 histories,
-eight paired calendar slots. For each wiring compare earned
-opportunities after the intervening changes. Do not rely on
-average return if the short tasks were sacrificed.
-
-Require at most 1/100 loss in the short middle and each 512-step
-price slice (unchanged, reversed, exchanged, third argument) vs
-Retarget, at most 5 pp on each of active and passive Resource,
-Cue, Stamp, exchanged conflict, the held side of single exchanges,
-Deep, and critical Narrow / Wide on each long leg. Prefer a simpler
-successful alternative. Target ≤1.5 ms per command, excluding
-conditional continuations as before. Stop on a short veto rather
-than retune confidence. Retention checked, 1,200 s cap.
-
-### P94b · the regression budget just failed · 02:02 UTC
-
-[Retention](results/retention.json) at 9c32468. Exact match for
-all 32 common P90 cases incl alternate continuations. 96 lives,
-897,024 main commands, 12 repeats, 219.72 s wall / 1,294.96 s
-child CPU; 0.63–0.65 ms per main command (alternate work
-included). [Pairs](results/retention-matched.json).
-
-**Do not replace the old policy.** Cleared lost 1.094/100
-[−2.913,+0.725] on the Trick exchange of both signs, outside
-the 1-point budget even though this small panel does not resolve
-the direction. No other registered point veto for it. Middle
-61.13→60.64 Carry and 60.83→60.51 Trick; active Resource
-+5.47/+4.30 pp, but Cue −2.34/−1.17 and Stamp −3.52/−0.39.
-Other price losses within 0.76/100. Narrow buy on return −1.86
-and −2.36 pp. Following the old direction without lowering
-confidence (Persuaded) failed on Carry Stamp (−5.47 pp);
-also watch the unguarded Carry swap (−11.18 pp). No retry with
-another confidence. The rhythm result is **local**.
-
-## P95 · let a live price lose an argument
-
-P92's correct substitute often arrived only after hundreds of
-missed opportunities. It was asked to support a price **in
-isolation**. To challenge old, compare only what the proposals
-dispute. Here keep the original Retarget clock policy; the
-target is Tide's silent switch, not a combined intervention.
-
-[Debate](debate.py) tracks alternative signs and paid arguments
-within each *currently nominated* role. Fixed short list: both
-directions for each archived signal and the current one, same
-time-of-observation, gate and lag. Reallocate 1/1024 to a uniform
-vote each tick. At issue, record predicted signed contributions
-c (capped at ±.5) with the chosen action surprise a−m. When the
-bill arrives, multiply support by exp(4·c·(a−m)·(bill−½)) and
-normalize. Equal predictions earn equal credit: they cannot tilt
-the vote. At strict majority (ties to machine precision retain
-old), one opposed term can replace the old cash direction. No
-candidate can change its magnitude, create a role or affect
-planning directly. This is a discounted decision statistic,
-not a Bayesian guarantee. No assumed switch window. Only fixed
-alternatives already issued can use a just-received bill; the
-broad search still waits out its quarantine.
-
-Opinion keeps only the current argument, allowing sign reversal.
-Nominal uses a, not a−m; it may be faster and **confounded**.
-Ordinary Reroute remains the practical comparator. [Harbor](harbor.py)
-replays Tide from birth for 3,520 paid commands (same seed and
-whole future generator, only Carry, no reset). Includes every
-scored price decision and its settlements before the first joint
-offer. Require exact matched Reroute actions, bills and every
-window against P92. The screen cannot measure Deep or later
-purchases and does not earn them by inheritance.
-
-On **each** silent change, require ≥60% disputed accuracy,
-≥75% in the last 128 and ≥2/100 over both Reroute and Opinion.
-Do not lose >1/100 in any stable or rhythm-only window against
-Reroute. Report the synchronized shift, the first 128, and
-the stronger simple rival even if it wins. Predict Nominal
-faster in the first 128 but do not rely on passive associations:
-before considering it for general use test an action-independent
-payment. Target ≤1.5 ms/step. Debate checked, cap 900 s.
-
-### P95 · the statistically dangerous shortcut won · 02:05 UTC
-
-[Debate](results/debate.json), 7753cb3. 128 histories, 450,560
-actions; 16 repeated, 86.71 s wall / 496.34 child CPU,
-0.94–0.95 ms/step. Exact Reroute overlap, including all 32
-bill prefixes and 28 fields each. [Pairs](results/debate-matched.json).
-
-| Silent, change / return | First 128 % | All 512 % | Last 128 % | Income |
-|---|---:|---:|---:|---:|
-| Reroute | 16.85 / 25.19 | 46.89 / 53.22 | 66.15 / 74.55 | 57.00 / 57.91 |
-| Opinion | 21.54 / 20.82 | 41.96 / 43.10 | 52.85 / 67.10 | 51.45 / 51.42 |
-| Debate | 28.85 / 34.90 | 64.27 / 64.14 | 76.96 / 77.09 | 60.32 / 59.56 |
-| Nominal | 51.40 / 44.85 | 73.66 / 71.29 | 81.91 / 79.84 | 62.02 / 61.47 |
-
-Debate misses the return income target vs Reroute: +3.33
-[1.98,4.67] on the first change, **+1.65 [−0.33,3.63]** back.
-Letting the argument itself change, not just the sign, mattered:
-+8.88 / +8.15 over Opinion. Nominal passes the stated screen:
-+5.02 [3.13,6.91] / +3.56 [1.57,5.55] over Reroute; first
-128 accuracy +22.55 / +9.95 pp over Debate. Largest losses
-on flat or noise controls vs Reroute were 0.24 (Nominal)
-and 0.54 (Debate). **No rhythm fix.** On synchronized change
-Nominal 50.25 / 68.70%, Debate 47.10 / 66.41%. No transfer
-claim from an undiscounted statistic in a balanced world.
-
-P94–94b. Verified private evidence: `graph-agent-transfer-evidence-38.zip`
-(1,615,793 bytes), SHA-256
-`d4e91bf5ed1225eaccf572b493cd8b8945759c7a8484300fe1d7873927125da0`.
-See [recovery](../docs/RECOVERY.md).
-
-## P96 · a price or a windfall?
-
-A correct forecast of income is not necessarily a correct action.
-Suppose the signed habit follows x with mean 0.75x, while the bill
-has mean 0.7 − 0.1ax. The ordinary statistic E[ax(bill−½)] is
-+0.05, although a=x is worse. The randomized one is −0.04375,
-if nothing else is downstream of this choice. A moving average
-can also remove the offset in this stationary example. It is
-a necessary rival.
-
-[Stipend](stipend.py), eight new exposed slots and no rhythmic
-distractor. Two independent factors during the middle interval:
-keep the paid signals or exchange both; pay full price, about a
-third, a third plus a fixed tip, or a third minus a fixed fee.
-A 23-cent signed contribution becomes ±8, ±8+15, or ±8−15.
-All three have identical command advantage. The offset is fixed
-by whether the service is open and not by the chosen command.
-Each component arrives on its original clock and contributes
-to the same one stochastic bill. Full before and after. Reconstruct
-each bill from its issue dates and test all 28 paired prefix
-comparisons per actor and slot. One wiring only, 3,520 paid moves
-as in Harbor. No claim about later physical choices.
-
-Compare Reroute, Debate, Nominal, Centered and Adjusted. The fourth uses the
-existing pre-payment ordinary running mean instead of ½ in Nominal.
-Adjusted uses that same control with randomized surprise. No
-access to the offsets. Report accuracy on disputed offers in
-each full 512-interval, first and last 128, and income contrasts
-only *within* a condition. Do not count receipts from the offset
-as a skill.
-
-Prediction: relative to the small no-offset control, the tip
-impedes Nominal on a real swap and the fee hurts it when the
-old address is still correct. Require ≥10 pp loss in each first
-512 and smaller losses from Debate to support both directions.
-To claim a practical answer require ≥60% correct on every small
-condition late, at most 5 pp late loss from either offset in each
-direction and at most 2/100 loss vs the best on the full-price
-windows. Prefer Centered if comparably robust. No tuning on these
-slots. Stipend checked, 1,200 s cap.
+Predict that widening the vocabulary hastens learning of the
+new role without spending away either old role. Versus Cleared
+require ≥5 pp higher disputed accuracy on each first 512 when
+**both** roles change, with ≤3 pp loss if neither does. For a
+useful skill require ≥70% in **each** of the two role-specific
+late disputes for every display and monetary use; ≥60% joint
+action/edit success, averaged over schedules and the two
+applicable uses, separately by role, display and presence of
+that role in pay. Require ≥60% disputed accuracy on restoration
+after both changed. Report losses even on apparent matches of
+aggregate income. Prefer the simple Purse here if within 3 pp.
+Cap 1,200 s, target 1.5 ms per command excluding probes. Chime
+checked; these are eight new **open** slots, not a blind test.

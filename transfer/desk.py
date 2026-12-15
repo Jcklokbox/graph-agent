@@ -31,13 +31,16 @@ class Teller(Retarget):
     """A direct price table: no forecasts, local prices or short notices."""
     planning=False
 
+    def paid_terms(self,address):
+        return (*self.links,*self.loans)
+
     def step(self,x):
         if self.pending is not None:
             raise ValueError("Missing prior payment")
         bits=tuple(map(int,self.signals(x)))
         address=self.history.address(bits)
         self.history.past.appendleft(bits)
-        value=sum(q.quote(address) for q in (*self.links,*self.loans))
+        value=sum(q.quote(address) for q in self.paid_terms(address))
         mean=self.bonus*((value>0)-(value<0))
         action=int(2*self.rng.random()<1+mean)
         self.pending=bits,2*action-1,address,mean

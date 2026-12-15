@@ -51,6 +51,9 @@ class Debate(Retarget):
     def role(self,q):
         return q.lag,q.column//self.d,q.gate,q.polarity
 
+    def rivals(self):
+        return self.ports() if self.move else ()
+
     def prepare(self):
         retained={}
         for q in self.links:
@@ -58,20 +61,29 @@ class Debate(Retarget):
                 continue
             key=self.role(q)
             ballot=self.votes.get(key) or Ballot()
-            ports=self.ports() if self.move else ()
+            ports=self.rivals()
             base=q.column-q.column%self.d
             ballot.admit({q.column,*(base+i for i in ports)},1/self.window)
             retained[key]=ballot
         self.votes=retained
 
+    def contract(self,q,address):
+        if q.lag:
+            alt=self.votes[self.role(q)].recommendation(q)
+            if q.quote(address)*alt.quote(address)<0:
+                return alt
+        return q
+
+    def paid_terms(self,address):
+        return (*(self.contract(q,address) for q in self.links),*self.loans)
+
     def deferred(self,address):
         total=super().deferred(address)
         for q in self.links:
             if q.lag:
-                other=self.votes[self.role(q)].recommendation(q)
-                before,after=q.quote(address),other.quote(address)
-                if before*after<0:
-                    total+=after-before
+                other=self.contract(q,address)
+                if other is not q:
+                    total+=other.quote(address)-q.quote(address)
         return total
 
     def step(self,x):

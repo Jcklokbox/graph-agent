@@ -12,13 +12,16 @@ class Cleared(Retarget):
         super().__init__(*args,**kw)
         self.dates=Settlements(self.horizon)
 
+    def paid_terms(self,address):
+        return (*self.links,*self.loans)
+
     def prefer_long(self):
         return self.dates.earned()
 
     def step(self,x):
         action=super().step(x)
         _,signed,address,mean=self.pending
-        self.dates.issue((*self.links,*self.loans),address,signed,mean)
+        self.dates.issue(self.paid_terms(address),address,signed,mean)
         return action
 
     def learn(self,y):

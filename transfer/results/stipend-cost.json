@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "adjusted": 0.8696563222434304,
+      "centered": 0.8699165304643113,
+      "debate": 0.8688939220525567,
+      "nominal": 0.8699279139026985,
+      "reroute": 0.861302417946555
+    },
+    "cap_s": 1200,
+    "elapsed_s": 195.14702746999683,
+    "end": "2026-12-15T02:10:29.555882+00:00",
+    "generated_steps": 1267200,
+    "made": 320,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "adjusted": 0.8696563222434304,
+          "centered": 0.8699165304643113,
+          "debate": 0.8688939220525567,
+          "nominal": 0.8699279139026985,
+          "reroute": 0.861302417946555
+        },
+        "elapsed_s": 169.07272101599665,
+        "end": "2026-12-15T02:10:03.468699+00:00",
+        "generated_steps": 1126400,
+        "made": 320,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 1126400,
+        "revision": "01edf7ef9ba73ac25126c84c0a6762f9c8dbd81b",
+        "start": "2026-12-15T02:07:14.395997+00:00",
+        "study": "stipend",
+        "summary_sha256": "2f047bd77f5f1b3a8f8eab96abfc7c4a2da2a21ad6e7e4b691c472a278126a76"
+      },
+      {
+        "approx_ms_per_step": {
+          "adjusted": 0.8851465998224431,
+          "centered": 0.8715297099786935,
+          "debate": 0.8723269004616478,
+          "nominal": 0.869234474112216,
+          "reroute": 0.8705786712357954
+        },
+        "elapsed_s": 26.07430645400018,
+        "end": "2026-12-15T02:10:29.555882+00:00",
+        "generated_steps": 140800,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 40,
+        "repriced_steps": 1126400,
+        "revision": "01edf7ef9ba73ac25126c84c0a6762f9c8dbd81b",
+        "start": "2026-12-15T02:10:03.481598+00:00",
+        "study": "stipend",
+        "summary_sha256": "2f047bd77f5f1b3a8f8eab96abfc7c4a2da2a21ad6e7e4b691c472a278126a76"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 40,
+    "repriced_steps": 1126400,
+    "repricing_passes": 2,
+    "revision": "01edf7ef9ba73ac25126c84c0a6762f9c8dbd81b",
+    "stage": "stipend-checked@01edf7ef9ba73ac25126c84c0a6762f9c8dbd81b",
+    "start": "2026-12-15T02:07:14.395997+00:00",
+    "study": "stipend",
+    "summary_sha256": "2f047bd77f5f1b3a8f8eab96abfc7c4a2da2a21ad6e7e4b691c472a278126a76",
+    "watch_cpu_s": 1141.5773680000002,
+    "watch_wall_s": 195.47879809499864
+  }
+]

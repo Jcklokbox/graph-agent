@@ -49,6 +49,8 @@ from transfer.harbor import Harbor,PLAN as HARBOR_FAMILY
 from transfer.debate import Debate,Opinion,Nominal
 from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FAMILY
 from transfer.debate import Centered,CenteredDebate
+from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
+from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -309,7 +311,9 @@ METHODS.update(reroute=Reroute,silence=Silence)
 METHODS.update(cleared=Cleared,persuaded=Persuaded,uncertain=Uncertain)
 METHODS.update(debate=Debate,opinion=Opinion,nominal=Nominal)
 METHODS.update(centered=Centered,adjusted=CenteredDebate)
+METHODS.update(openvote=Open,duet=Duet,ordinaryvote=Ordinary,balancevote=Balance,purse=Purse)
 PLANS = {
+    "chime":dict(CHIME_FAMILY,methods=("cleared","openvote","duet","ordinaryvote","balancevote","purse")),
     "stipend":dict(STIPEND_FAMILY,methods=("reroute","debate","nominal","centered","adjusted")),
     "debate":dict(HARBOR_FAMILY,methods=("reroute","opinion","debate","nominal")),
     "retention":dict(RECAST_FAMILY,methods=("retarget","cleared","persuaded")),
@@ -379,6 +383,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "chime":Chime,
     "stipend":Stipend,
     "harbor":Harbor,
     "tide":Tide,
@@ -425,7 +430,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -680,6 +685,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=check_exchange(root,plan,key)
     if plan.get("domain") in ("tour","arrival","recall","recast"):
         result["pairs"]=verify_tour(root,plan,key)
+    if plan.get("domain")=="chime":
+        result["pairs"]=verify_chime(root,plan,key)
     if plan.get("domain")=="stipend":
         result["pairs"]=verify_stipend(root,plan,key)
     if plan.get("domain") in ("tide","harbor"):
