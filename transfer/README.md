@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:46 UTC
+## Where to resume · 15 December, 04:50 UTC
 
-P130 accurate short predictions were not always used. Broad search recovered late decisions but missed early and stable requirements. Last settled 0153. P131 diagnostic planned; verify runner and coordinator, do not duplicate.
+P131 fixed histories examined. Last settled 0154. P132 is the last planned test, not proof of execution. Check the active clock and outside witness first; no launch in reserve.
 
 ### Evidence by question
 
@@ -573,3 +573,58 @@ relaxing tests. Permit at most 5 pp loss in unchanged and irrelevant
 controls across the three windows. Otherwise do not attribute the
 observed difference solely to one restriction. No claim of transfer
 or of earnings over a changed trajectory. Diagnostic axes; 570 s.
+
+### P131 result · charge and trajectory held fixed
+
+[Axes](results/axes.json). All 96 P130 NearMap records regenerated
+exactly, including payment histories, edited choices and observations.
+No control copy changed its choice or propensity. With the same
+randomness and an unchanged charge for all four choices, the fully
+expanded branch matched the existing broad search. The question
+concerns fixed decisions, not a changed stream of future rewards.
+
+On 11,760 conflict questions, opening only candidate **conditions**
+changed 519 actions, only alternative readings 135. Late post-change
+test-only gains +12.09 [4.09,20.10], +20.73 [9.46,32.00],
++16.44 [10.79,22.08], +19.77 [11.17,28.36] pp, in P130 order.
+Reading-only changes +0.25/+2.57/+1.75/+1.87 pp; on top of the
+expanded conditions −1.11/−0.24/−0.75/−0.30. Unchanged or irrelevant
+controls lost at most 3.22 pp. The registered **late** contrast
+passes. It need not hold immediately: e.g. early, lost control,
+positive price, lifting the reading restriction adds 3.42 pp on
+its own. No new calendars in this analysis.
+
+This distinguishes two restrictions, not a license to increase
+search without charge. The next candidate spends the actual search
+penalty on a single pool of recent nominations, common to both
+roles. It must act throughout life.
+
+Verified private evidence: `graph-agent-transfer-evidence-52.zip`
+(1,033,427 bytes), SHA-256
+`bbdf5bbc21a3a5cc038999d4d30564169515f446a86fdee55b5723d17145675f`.
+See [recovery](../docs/RECOVERY.md).
+
+## P132 · let the current predictor nominate a fact, at full search price
+
+[Admission](admission.py). The short linear correction is already
+computed every eight observations. At the regular price refresh
+let it also nominate present readings that are nonconstant and exactly
+affine on the last available 64 transitions, with **full input rank**.
+Union these with the original candidates; charge the ordinary fee
+on the expanded list before selection. Both axes, no free search,
+no lowered penalty. No target labels or reset. Compare NearMap vs
+Admit from birth, eight new calendars, two directions and the six
+P128 conditions. No third model or new threshold. The observation
+called `allowed` still refers to the unexpanded long screen alone.
+
+Require the P128 absolute floors on changed and unchanged conditions
+(65% conflict in all windows and on first disputed edits, 40%
+simultaneous, ≤20% edits changed when targets agree, controls ≥70%).
+Predict ≥10 pp better conflict accuracy on the later 96 after each
+switch. Do not accept a loss >5 pp on unchanged conflicts or first
+edits, or >.2 expected income per 100 on any comparison. Compare
+actual conditional selection and predictions; report all failures.
+A ceiling on prediction is not a proof of use. This question was
+set while the fixed-history analysis was running. No further tuning
+on this series. Admission checked; 450 s or remaining authorization
+before reserve, whichever comes first.

@@ -80,6 +80,7 @@ from transfer.blend import Priority,Insist
 from transfer.agency import Reach
 from transfer.nearmap import NearMap
 from transfer.pruning import AllReach,AllNear
+from transfer.admission import PLAN as ADMISSION,Admit
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -359,7 +360,9 @@ METHODS.update(priority=Priority,insist=Insist)
 METHODS.update(reach=Reach)
 METHODS.update(nearmap=NearMap)
 METHODS.update(allreach=AllReach,allnear=AllNear)
+METHODS.update(admit=Admit)
 PLANS = {
+    "admission":dict(ADMISSION,methods=("nearmap","admit")),
     "pruning":dict(PRUNING_FAMILY,methods=("nearmap","allreach","allnear")),
     "renovate":dict(RENOVATE_FAMILY,methods=("reach","nearmap")),
     "agency":dict(AGENCY_FAMILY,methods=("preview","cheap","reach")),
