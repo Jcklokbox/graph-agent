@@ -44,6 +44,7 @@ from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
 from transfer.desk import Window,Teller
 from transfer.reroute import Reroute,Silence
+from transfer.cleared import Cleared,Persuaded,Uncertain
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -301,7 +302,9 @@ METHODS.update(reserve=Reserve,yesterday=Yesterday)
 METHODS.update(retarget=Retarget,directory=Directory)
 METHODS.update(teller=Teller,window=Window)
 METHODS.update(reroute=Reroute,silence=Silence)
+METHODS.update(cleared=Cleared,persuaded=Persuaded,uncertain=Uncertain)
 PLANS = {
+    "cleared":dict(TIDE_FAMILY,methods=("retarget","uncertain","persuaded","cleared"),monitor=True),
     "reroute":dict(TIDE_FAMILY,methods=("retarget","silence","reroute"),overlay=("retarget",)),
     "tide":dict(TIDE_FAMILY,methods=("retarget","window","teller")),
     "desk":dict(RECAST_FAMILY,methods=("retarget","window","teller")),
@@ -487,6 +490,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if plan.get("monitor"):
+            from transfer.checkprice import metered
+            return metered(world,method,factories[method])
         if method in plan.get("overlay",()):
             from transfer.intervene import intervene
             return intervene(world,method,factories[method])

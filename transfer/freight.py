@@ -100,6 +100,12 @@ class Freight(Clerk):
         self.credit_log=0.
         self.last_decision=None
 
+    def confidence(self,prior_active,scale):
+        return scale
+
+    def prefer_long(self):
+        return False
+
     def deferred(self,address):
         return sum(q.quote(address) for q in self.links if q.lag)
 
@@ -125,6 +131,12 @@ class Freight(Clerk):
                 if not self.guard or h.strength+self.credit_log>0:
                     self.quote=Quote(prices,"letter",h.strength,True)
                 break
+        prior_active=was_active
+        if was_active and self.prefer_long():
+            # Only the action changes. Old local prices, their passive
+            # comparisons and the delayed forecasts still update.
+            was_active=False
+            self.quote=Quote(self.quote.prices,self.quote.basis,self.quote.strength,False)
         local=self.quote.diff if self.quote.active else 0.
         present=sum(q.quote(address) for q in self.links if not q.lag)
         delayed=self.deferred(address)
@@ -136,7 +148,8 @@ class Freight(Clerk):
             # stale evidence nor its training examples are deleted.
             delayed=access=0.
         now=local if self.quote.active else present
-        self.used=advantage(now+delayed+access,.96 if self.quote.active else self.bonus)
+        scale=self.confidence(prior_active,.96 if self.quote.active else self.bonus)
+        self.used=advantage(now+delayed+access,scale)
         a=int(2*self.rng.random()<1+self.used)
         self.pending=bits,2*a-1,address,self.used
         self.last_decision=Decision(a,self.quote.basis if self.quote.active else "long",
