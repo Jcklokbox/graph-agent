@@ -77,3 +77,31 @@ The more expensive `--audit` also checks all 96 LongList histories,
 Retarget lives and one P37 life. These are reproducibility checks,
 not fresh evidence. For the original study code always use the
 revision in its own cost receipt. Production controller unchanged.
+
+## One worked stream
+
+[Adaptive](adaptive.py) has the same interface and timing. It adds
+[replacement readings](reassign.py) and a [check of recent jointly
+priced offers](contradiction.py). It is Amendment, not an ensemble.
+Use it when inspecting the re-use and subsequent rejection of a
+previously unpaid sign in P115. This is not a claim that the same
+controller can price a new conditional switch on each tick.
+
+```sh
+export PYTHONPATH=development OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -B -m transfer.capsule --write ../example
+cd ../example
+unset PYTHONPATH
+python -B -m transfer.playback
+python -B -m unittest discover -s transfer
+```
+
+Choose a **new directory outside version control** in place of
+`../example`. The builder reconstructs one complete open history, checks
+it against the published receipt set, then writes only the controller,
+small tests, a playback driver and one stream of observations. There
+are no command labels in the stream. Playback checks the command hash,
+not a simulated world: if a policy changes, old future inputs may stop
+making sense. Use the full checkout for decisions about new research.
+For a broader audit use `python -B -m transfer.capsule --audit` in
+the full checkout with the environment variables above.

@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:42 UTC
+## Where to resume · 15 December, 03:48 UTC
 
-P119: both searches passed on familiar cases, no clear need for a
-narrow shortlist. P120 Encoded: can a price depend on a two-input
-forecast? Test Preview, forced single-wire restriction, Cheap and
-Borrow. No promotion. Read the job journal before resuming.
+P120: the two-input case passed but its raw code may be a clue.
+P121: package a smaller controller and verify actual rehabilitation
+of one old result. Then remove the clue in a single-life test.
+Confirm current job status before any launch. No promotion.
 
 ### Evidence by question
 
@@ -151,3 +151,50 @@ to including the more general relation **in the restricted search**. Separately
 report whether Cheap did as well (within five points on each). Report continuous income,
 the effect on normal cases and the cost. Do not count this as a test
 of arbitrary encodings. Encoded checked; cap 1,200 s.
+
+### P120 · a two-input forecast transferred; check the shortcut · 03:48 UTC
+
+[Encoded](results/encoded.json), 2b68446. 192 histories, 1,474,560
+paid steps. 24 repeats, 251.60 s / 1,453.05 CPU. [Matched](results/encoded-matched.json).
+
+Preview passed. On late conflicts 78.41 / 74.60% vs Borrow 50.77 /
+50.17%, Wire 52.43 / 49.20%. Gain over Wire +25.98 [20.07,31.90] /
++25.40 [20.52,30.28] pp. Weaker cue sides 73.89 / 70.40%, edited
+conflicts 76.56 / 75%, both opposed responses right 54.69 / 50%, false
+flips 6.25%. Useless cue: 86.46% late, zero false flips. Initial,
+late return, cash and sole above 81%. Expected difference per 100
+vs Borrow +.033 [.013,.053] / +.018 [.005,.032]; on the unchanged
+law −.002 [−.005,.001]. Paid action accuracy in the first 64
+return offers was **lower** than Borrow, 71.68 vs 82.32 and 71.39
+vs 77.64. The late return gate did not catch that cost.
+
+Cheap scored 77.66 / 73.41%, close; its opposing pairs missed
+the 40% target in one direction (39.06%). A single-wire restriction
+is costly here. No general need for a shortlist was established.
+On conflicts alone the raw sign c*k is the desired **argument**
+up to polarity, not a test of arbitrary encodings. The next
+integration should remove that shortcut.
+
+P118–119. Verified private evidence: `graph-agent-transfer-evidence-48.zip`
+(984,412 bytes), SHA-256
+`266f1993529c52b8c43dbbc580dcbb36531b13bd19927331793b07b91b73cfb2`.
+See [recovery](../docs/RECOVERY.md).
+
+## P121 · a ten-module controller, not 120 separate hobby projects
+
+Provide a practical entry to Amendment from P115 as
+[Adaptive](adaptive.py), with the same call boundary and readable
+intent as [Worker](worker.py). Not the last conditional prototype:
+the user-facing example is the smaller instrument for a replacement
+followed by a return. A test with a strong simple alternative on
+these old cases is [already recorded](results/exposureclock.json).
+
+[Capsule](capsule.py) must recreate all paid bills, decisions and
+price edits from 32 full original cases: all drift/return and
+plain/unchanged, both areas and all schedules. Eight again batched.
+Compare canonical hashes against the P115 root. Retain the first
+drift/return in the short area (index 0), successful or not. Explain
+the 113th offer of each span; replay all commands twice from the raw
+sensor and bill stream alone, without the evaluator. Expose the
+recipe, not the raw observations. No new scientific evidence.
+Diagnostic capsule; cap 480 s.
