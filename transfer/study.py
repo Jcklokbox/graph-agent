@@ -42,6 +42,7 @@ from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.tour import Tour,PLAN as TOUR_FAMILY,verify_tour
 from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
 from transfer.rankquote import Ranked
 from transfer.freight import Freight,Plain as PlainFreight,Unchecked,Toll as TollFreight
@@ -285,7 +286,10 @@ SKIFF=("freight","plainfare","unrated","fullfare")
 FASTGLASS=dict(GLASS,methods=("serial",*SKIFF),meters=SKIFF)
 FASTLETTER=dict(POSTMARK,methods=("lastmark","serial",*SKIFF),meters=SKIFF)
 FASTLONG=dict(SPREAD,calendars=(0,3,6),methods=("clerk",*SKIFF),meters=SKIFF)
+METHODS.update(guided=Freight)
+TOUR=dict(TOUR_FAMILY,methods=("freight","serial","clerk","plainfare","guided"))
 PLANS = {
+    "tour":TOUR,
     "fastlong":FASTLONG,
     "fastglass":FASTGLASS,
     "fastletter":FASTLETTER,
@@ -343,6 +347,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "tour":Tour,
     "spread":Spread,
     "exchange":Exchange,
     "mail":Mail,
@@ -378,7 +383,7 @@ def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
     folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
-    if plan.get("domain") in ("yard","repeat","screened","postmark"):
+    if plan.get("domain") in ("yard","repeat","screened","postmark","tour"):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
@@ -629,6 +634,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_mail(root,plan,key)
     if plan.get("domain")=="exchange":
         result["pairs"]=check_exchange(root,plan,key)
+    if plan.get("domain")=="tour":
+        result["pairs"]=verify_tour(root,plan,key)
     if plan.get("domain")=="spread":
         result["pairs"]=verify_spread(root,plan,key)
     if plan.get("domain")=="postmark":

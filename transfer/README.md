@@ -9,10 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:45 UTC
+## Where to resume · 15 December, 00:50 UTC
 
-Freight fails the complete short target. Carry the unchanged
-settings through the agreed P79 interference check, not a wider search.
+Do the same paid skills survive in one uninterrupted stream?
+Test the return to a delayed market without telling the actor.
 
 ### Evidence by question
 
@@ -324,3 +324,92 @@ expected pay within .5 per 100. Report estimated cost against
 tape parity. If a noninterfering control simply sleeps, do not
 call this simultaneous competence. A short cheap veto on spent
 examples, six calendars only. fastlong checked, cap 600 s.
+
+### P82 · largely preserved, but not for free · 00:48 UTC
+
+[Fastlong](results/fastlong.json), 120 lives, 491,520 actions
+and 20 repeats. The 24 original Clerk histories and the first
+114,310 within-physical-twin commands matched. Critical choices
+and expected whole-life income, in the same six calendars:
+
+| Wiring | Narrow pay Clerk / Freight | Wide decline Clerk / Freight | Income change Narrow / Wide |
+|---|---:|---:|---:|
+| Carry | 80.41 / 82.44 | 83.09 / 82.28 | −.152 / −.275 |
+| Trick | 78.60 / 82.72 | 85.67 / 82.54 | −.170 / −.196 |
+
+Freight passed the point guards; [paired](results/fastlong-matched.json)
+Wide on Trick −3.13 [−6.13,−.13] pp still allows a substantial
+loss. Save 80.35–88.60%, Deep 86.12–90.80%. No evidence of
+improvement. .692 ms/step vs Clerk .498. Notices used on 5.49–6.80%
+of these delayed decisions, changing every full tape. PlainFare
+without the short notices instead reproduced 22/24 full tapes
+and never had a compressed address. Unrated used 16.98–18.86%
+and lost .524–.746 income in all four. Lower interference with
+the full charge came at a cost on P81b. No post hoc promotion.
+
+P80–81. Verified private evidence: `graph-agent-transfer-evidence-33.zip`
+(952,028 bytes), SHA-256
+`33ac3d53ce85af6bc2f27148d69d272f273a5f65726aec7a744f41a24f87a091`.
+See [recovery](../docs/RECOVERY.md).
+
+During the outage, two issues on older open cases could be
+resolved independently of the unavailable clock. [Matched
+answers, time to detect a price change](letters.md#mechanism-checks-after-the-open-studies).
+Recovered and verified both the calculations and the original
+paid command pairing. The inert rescue draft was not an admission.
+
+## P83 · The return test · resources one learner has to keep
+
+A good decision on an unfamiliar order is worth much less if
+it requires clearing the animal between jobs. Test this with
+already exposed worlds. No new payment rule. No reset, episode,
+clock or labels reach a tested actor. **Diagnostic, not qualification.**
+Use CPython 3.11.18 and the already pinned numerical packages.
+One actual paid stream, 9,344 commands:
+
+* P79 out (indices 0–3, two delay assignments), full 4,096 ticks.
+* Interleave nothing else during each short task. Seven complete
+  Field live legs in the P80 Rain display, a passive Resource and
+  P70 Stamp, 128 ticks each. One shuffled order per calendar, same
+  across learners, price pairs and wiring. Map the payment port
+  to the first leg's position and preserve all twelve signal bits.
+  Use display calendar `2*i + int(area=="long")`; Passive and
+  Stamp use that plus four modulo twelve.
+* P79 home, 4,096 ticks, calendar i+4 with the outbound sensor
+  mapping and orientation. Fresh schedules relative to the
+  outbound leg but already used in P79. Same prices and wiring.
+  No overlapping bills: original cutoff of each source retained.
+
+Only the next real observation carries the latest bill. No end
+of leg observation or artificial .5 in between. Keep all actor
+state and randomization. The Guided diagnostic gets a fresh Freight
+at every boundary and continuous exploration coins; it is deliberately
+told something the others are not. The short legs line up with the
+slow refit clock; no robustness to other phases claimed. The world
+is allowed to change abruptly. This is not the official Field score.
+
+Compare Freight with Serial, Clerk, PlainFare and Guided. Check
+**every** outbound Clerk tape against P79, paired exposure
+before the first new conjunction, factual interventions, every
+bill, a sample of full action histories, per-method CPU
+time per tick and elapsed job cost. Eight paired calendar slots,
+not 32 independent effects. Passive and Stamp also reuse calendars
+with other slots. Summarize per wiring, conditional on price
+for the critical purchases. Green only if, on both wirings:
+
+1. Keep both critical command rates ≥65% and Deep ≥70% on each
+   long leg; lose no more than 7 pp to Clerk on the critical actions
+   (Buy on Narrow, decline on Wide) on either leg. Also show Save.
+2. Middle expected income within 1/100 of Guided and of Serial.
+   Stamp ≥70%; route and Gap ≥75%; neither active nor passive
+   Resource below 65%. Report Silent and Swap as costs, not averages
+   hidden in 8,192 long ticks.
+3. Show evidence for using immediate messages instead of plain
+   local memory: at least +10 pp on Stamp vs PlainFare. Target
+   <1.5 ms per command. Compare the **same** controller throughout.
+
+A failure is a veto. If Guided itself fails, it is not a gold
+standard; if early short ability is lost inspect delayed terms,
+address interference and any ordinary prior before another fit.
+Avoid another short world. No receipt, no result. tour checked,
+cap 1,200 s.

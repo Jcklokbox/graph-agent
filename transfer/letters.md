@@ -423,3 +423,187 @@ Verified private evidence: `graph-agent-transfer-evidence-32.zip`
 (650,782 bytes), SHA-256
 `488c52522af861aa3e85ba6cde6995e7ed6360dc4b0236e17309456df4afd1f9`.
 See [recovery](../docs/RECOVERY.md).
+
+## Mechanism checks after the open studies
+
+### A stronger arithmetic check on Exchange · exposed P77
+
+Any adaptation rate should charge needless changes too.
+Compare low vs raised and high vs cut on **exactly** the same
+openings after the unannounced pivot, when signs differ and
+another service is arriving. These are the premium observations,
+not the narrower no subsets, which would change with the price.
+S and T* disagree, so the correct command is opposite in the two
+worlds. Exogenous information, supply opportunities at those ticks
+and calendar match, not necessarily the whole histories.
+
+[Paired bounds](twins.py), no more lives: if p of n and
+q of n commands are correct in the two worlds, at least
+max(0,p+q−n) and at most min(p,q) are right on BOTH. Compute
+within each calendar before averaging, not on global rates.
+The count n is reconstructible: the two no_n subsets at either
+wiring under Low and High partition premium. So do both wirings
+under any one price. Both reconstructions and integer hits checked.
+1,191 paired questions on 12 calendars per comparison; the
+questions recur across the comparisons.
+
+| Baseline → change, law | Clerk mean % | Clerk both % | Timer both % | Counterdesk both % |
+|---|---:|---:|---:|---:|
+| Low → Raised, Carry | 69.14 | 38.28 – 52.95 | .10 – 11.46 | 43.92 – 57.47 |
+| Low → Raised, Trick | 73.36 | 46.71 – 61.31 | .00 – 11.36 | 45.42 – 60.88 |
+| High → Cut, Carry | 68.01 | 36.03 – 51.71 | .10 – 11.97 | 36.74 – 53.18 |
+| High → Cut, Trick | 68.81 | 37.62 – 54.28 | .00 – 11.87 | 38.36 – 55.07 |
+
+These are logical bounds, NOT confidence intervals. Even the
+best consistent pairing for fixed offsets (Timer) falls short
+of the worst for Clerk in all four comparisons. Counterdesk does
+not need forward valuation here. The mechanism with the appropriate
+memory responds much more often; prompt recovery is still false.
+Recalculate directly from the published cells: `python -B -S -m transfer.twins exchange`. Use optional
+`--from-open EXCHANGE_DIRECTORY` to count actual action pairs.
+
+If prices **never** change, comparing Low and High on these
+same questions gives Clerk 64.67–76.72% and 67.97–81.68% on
+both worlds. These **lower** bounds exceed either corresponding
+**upper** bound when prices change.
+
+Apply the same check to P79 (`python -B -S -m transfer.twins spread`).
+Spend when Narrow and decline when Wide on the very same opening.
+1,106 (Carry) or 1,099 (Trick) matched opportunities.
+
+| Method | Carry both % | Trick both % |
+|---|---:|---:|
+| Clerk | 66.51–80.11 | 66.68–78.52 |
+| Alone | 66.41–80.01 | 67.49–79.33 |
+| Ranked | 8.64–23.10 | 4.69–18.67 |
+| Counterdesk | 6.09–19.07 | 2.57–15.88 |
+
+In **each** of the 16 calendars under each law Clerk's minimum
+exceeds both simpler opponents' maxima, by at least 6.06 points
+(up to rounding), not Alone's. These are not action pairs under
+identical histories. What stays fixed is the economic question.
+
+The runner returned. A standard-library Python check matched
+the public calculation, then reading the original action logs
+for Spread and Exchange (0.89 and 1.47 s elapsed) gave actual
+both-correct rates. On P77 they equal the listed **lower** bounds
+to the shown precision for all four triples, also both static Clerk
+comparisons. On P79, Carry / Trick: Clerk 66.51 / 66.68%, Alone
+66.41 / 67.49%, Ranked 9.05 / 5.28%, Counterdesk 6.09 / 2.57%.
+Shared exploration coins can couple errors; these are paired
+outcomes on these tapes, not independent marginal probabilities.
+
+### A lower limit on adaptation time, not on the observed tapes
+
+Consider the **probability model** of Exchange, with independent
+hidden payment coins, conditional on a schedule. Not a claim
+about PRNG internals or accuracy on 12 previously seen calendars.
+Compare no change vs reversal at a possible date, equal prior.
+Give an ideal observer the date, the two laws, the initial state,
+physical state up to the current decision and past commands, but
+no payment coins or future outcome. Fix the decision time by the
+external schedule, not by observed bills or success in reaching it.
+Only the paid bill distribution differs. At a fixed opening
+where the optimal command must flip, answering correctly in
+expectation over these two hypotheses requires telling them apart.
+This does NOT bound the score on the changed case alone.
+
+Time t means the command t steps after the potential change.
+The price in a command at t=0 first affects the bill at 2, which
+reaches the agent at 3. The second term arrives at 9 and can
+first be used at 10. Thus u=min(7,max(0,t−2)) mixed bills and
+v=max(0,t−9) bills with both terms subject to change are visible.
+
+Here is an explicit **more informative** experiment. Independent
+draws, ordered outcomes, entries in hundredths. Rows are the
+unchanged and changed hypotheses:
+
+| Period | Earlier price | Unchanged | Changed |
+|---|---|---|---|
+| Mixed | 21→25 | 46,50,4 | 50,50,0 |
+| Mixed | 25→21 | 54,42,4 | 50,42,8 |
+| Later | either | 46,54 | 54,46 |
+
+Why an upper bound? For any shared history and next chosen
+command, let x and y be the two already-issued signed exposures
+(−1, 0, +1), in settlement order. Earlier price a, later b,
+a+b=46. Before any change the bill probability in hundredths
+is p=50+ax+by. Under change it is q=50+bx+by during the mixed
+interval and q=50+bx+ay thereafter. For mixed x=1, convert
+the three outcomes into success with probabilities 1, (p−r)/s,
+0, using the first two entries r,s of the unchanged row.
+For x=−1 use the complement rule on −x,−y; for zero use p/100.
+For later bills choose two probabilities whose sum is
+(p+q)/100 and difference (q−p)/8. All are in [0,1] in all 36
+cases, reproducing p and q with the **same** rule for both
+hypotheses. Apply this construction sequentially, including
+actions based on earlier replies. A policy could be simulated
+using the stronger channel, not vice versa.
+
+For these ideal draws with equal priors, take the more likely
+hypothesis for every outcome string. Group by counts: best
+accuracy = 1 − ½ sum of the minimum string probabilities.
+Integer arithmetic; [calculation](ceiling.py).
+
+| Elapsed steps | Earlier price rises | Earlier price falls |
+|---:|---:|---:|
+| 2 | 50.00% | 50.00% |
+| 3 | 52.00% | 52.00% |
+| 16 | 65.36% | 62.24% |
+| 32 | 70.32% | 67.29% |
+| 64 | 76.41% | 73.82% |
+| 128 | 83.60% | 81.72% |
+| 512 | 96.88% | 96.50% |
+
+Even this observer cannot reach **80%** before 92 or 111
+elapsed commands respectively; for 90%, 232 or 257. Necessary,
+not sufficient. This does not explain all of Clerk's delay:
+the ceiling grows loose by 512. Do not demand instantaneous
+recognition or infer a universal limit on learning.
+
+### Tightening the ceiling on the actual opening schedules
+
+The preceding result ignores whether the prices can even
+contribute to a bill. A further arithmetic check was committed
+to outside the checkout at 00:43 UTC: reconstruct the exposed
+schedules, require exact support, keep only if the mean 80%
+crossing shifts by ten or more steps. No new agent or paid life.
+Observed bills and commands do **not** enter the bound.
+
+The other service is available exactly when it was queued two
+steps before. The first is either controllable (always grant
+availability in this relaxation), or fixed by the exogenous
+switches, orientation and spare bits. See [available](supplylimit.py).
+At each mixed bill the later exposure has not changed yet.
+With both terms possible keep the stronger channel above. With
+the early term alone, use its 71/75 Bernoulli comparison (or
+75/71 if it falls). A negative charge complements both answers;
+absence can be simulated independently. With only the late
+term during that period, there is no information. After both
+can change, keep 46/54 when both are possible, the appropriate
+71/75 or 75/71 when only one can occur, and no draw when neither
+can occur. Conditioning on schedules, not on future success,
+is essential. This is still an intentionally generous channel.
+
+Rebuilt the twelve schedules independently and checked the
+1,191 openings with incompatible targets, local counts, both
+wiring and price assignments against the original cells.
+Numerical search followed by exact **integer** verification of
+both sides of each proposed crossing. The information can only
+increase by seeing another draw. Earliest step when the resulting
+upper bound on equal-prior accuracy can reach 80%:
+
+| Early contributor | Any ticks assumed active | Min / mean / max of the 12 crossings |
+|---|---:|---:|
+| rises | 92 | 146 / 168.08 / 182 |
+| falls | 111 | 169 / 183.17 / 195 |
+
+This is an average of times, not the time at which an average
+crosses. Run `python -B -m transfer.supplylimit` with
+`PYTHONPATH=development:.`. Exact certificate verification took
+3.48 s wall. 21,600 small direct comparisons with brute-force
+overlap also agreed. An independent mathematical check confirmed
+the preceding schedule-free channel and first 80/90% crossings,
+not this additional calculation. All bounds are for fresh random
+bill coins under the specified probability law. A fixed seed
+or an outcome-dependent choice of the question is not covered.
