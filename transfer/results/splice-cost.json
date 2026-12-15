@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "insist": 1.0911488368770712,
+      "preview": 0.9366977970858482,
+      "priority": 1.0920873468202532,
+      "serial": 0.1444932163899739
+    },
+    "cap_s": 1200,
+    "elapsed_s": 226.36759044499922,
+    "end": "2026-12-15T04:07:56.832555+00:00",
+    "generated_steps": 1351680,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "insist": 1.0911488368770712,
+          "preview": 0.9366977970858482,
+          "priority": 1.0920873468202532,
+          "serial": 0.1444932163899739
+        },
+        "elapsed_s": 176.88472557699424,
+        "end": "2026-12-15T04:07:07.333752+00:00",
+        "generated_steps": 1081344,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 123.71924061700022,
+        "repeated": 0,
+        "repriced_steps": 1081344,
+        "revision": "5b2cc8d37857e678c91e24348d3ae0e306264fd6",
+        "start": "2026-12-15T04:04:10.449274+00:00",
+        "study": "splice",
+        "summary_sha256": "68a5ccae53f032b942139b628e50ef4a905631472eabfc28343be7616059c14a"
+      },
+      {
+        "approx_ms_per_step": {
+          "insist": 1.1030396073626898,
+          "preview": 0.953663701097893,
+          "priority": 1.1009256166844223,
+          "serial": 0.14415244100674718
+        },
+        "elapsed_s": 49.48286486800498,
+        "end": "2026-12-15T04:07:56.832555+00:00",
+        "generated_steps": 270336,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 31.087201038999996,
+        "repeated": 24,
+        "repriced_steps": 1081344,
+        "revision": "5b2cc8d37857e678c91e24348d3ae0e306264fd6",
+        "start": "2026-12-15T04:07:07.349830+00:00",
+        "study": "splice",
+        "summary_sha256": "68a5ccae53f032b942139b628e50ef4a905631472eabfc28343be7616059c14a"
+      }
+    ],
+    "probe_cpu_s": 154.80644165600023,
+    "repeated": 24,
+    "repriced_steps": 1081344,
+    "repricing_passes": 2,
+    "revision": "5b2cc8d37857e678c91e24348d3ae0e306264fd6",
+    "stage": "splice-checked@5b2cc8d37857e678c91e24348d3ae0e306264fd6",
+    "start": "2026-12-15T04:04:10.449274+00:00",
+    "study": "splice",
+    "summary_sha256": "68a5ccae53f032b942139b628e50ef4a905631472eabfc28343be7616059c14a",
+    "watch_cpu_s": 1275.167973,
+    "watch_wall_s": 226.77005709499645
+  }
+]

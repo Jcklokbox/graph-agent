@@ -12,7 +12,7 @@ from transfer.overlay import consider,LogOverride
 from transfer.reassign import Search
 
 
-def preview(mapping,unary=False):
+def preview(mapping,unary=False,action=False):
     result=[]
     for j,table in enumerate(mapping.edges):
         if not table or j in mapping.notes:
@@ -20,7 +20,7 @@ def preview(mapping,unary=False):
         word=table[0][0]
         if unary and word.bit_count()!=1:
             continue
-        if not word or word>>(2*mapping.width):
+        if not word or (not action and word>>(2*mapping.width)):
             continue
         if len(table)!=1<<word.bit_count() or len({value for _,value in table})!=2:
             continue
@@ -31,6 +31,7 @@ def preview(mapping,unary=False):
 
 
 class PreviewSearch(Search):
+    action=False
     unary=False
     budget_only=False
 
@@ -39,7 +40,7 @@ class PreviewSearch(Search):
         if len(self.rows)<=3*(self.horizon-1):
             return pair
         data=describe(self.rows,self.horizon)
-        return consider(data,pair,self.width,True,preview(self.mapping,self.unary),self.budget_only)
+        return consider(data,pair,self.width,True,preview(self.mapping,self.unary,self.action),self.budget_only)
 
 
 class CheapSearch(PreviewSearch):

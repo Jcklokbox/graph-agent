@@ -9,12 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:02 UTC
+## Where to resume · 15 December, 04:08 UTC
 
-P123: the forward-looking effect survived direct intervention. P124:
-compare short support and the same forecast in one life. Check most
-recent job, exact remote and the remaining time before any launch.
-No product change.
+P124: Priority protects both short blocks but misses the old fast-change criterion. P125: test command-dependent forecasts. Latest sealed job 0147. Agency checked is a planned profile, not a completion receipt. Before any launch, check for an active or missing tail with the coordinator and live jobs as well as the remote tip.
 
 ### Evidence by question
 
@@ -167,3 +164,67 @@ return, no loss >.20 per 100 in the market itself. Require total
 expected income ≥.5 over each single account. Report the other
 unprotected failures too. These are additional integration vetoes,
 not replacements for P122. Splice checked; cap 1,200 s.
+
+### P124 result · useful integration, still slow to change
+
+[96 lives](results/splice.json), 1,081,344 paid actions. [Cost](results/splice-cost.json).
+Priority clears the **additional** integration gates. Short
+expected pay per 100 is 64.24 before and 63.73 after the market,
+vs Preview 51.93 and 51.95, Serial 64.02 and 63.37. All three laws
+agree on these rounded short means (one common lead; not three
+replications). Short hit rates include resource 74.61 and 75.00 vs
+Serial 76.17 and 75.78. Insist fails: 61.10 in the tail vs 63.37,
+gap 78.12 vs 97.66%, resource 63.67 vs 75.78. The delay between
+a change and earning the right to override can be expensive.
+
+Long late conflicts 71.57 and 75.81% vs Preview 73.03 and 78.31.
+Paired cue edits 50 and 75% both right. Late global replacement
+76.30%, late return 85.16 and 85.68, stable late 87.37. But
+offers 49–112 after replacement score 52.93 vs Preview 57.62;
+**both miss** the earlier ≥60 P122 criterion here. Neither this
+nor an interval reaching −7.50 pp in the second conflict contrast
+supports full preservation. Short hidden improvement remains weak.
+One permutation of tasks per draw; 128-step segments; no interleaving.
+
+Lifetime expected pay 61.47, 61.34 and 61.33 for unchanged, positive
+and negative vs Preview 59.40, 59.26, 59.26 and Serial 52.26, 52.24,
+52.25. On positive, vs Preview +2.08 [1.82, 2.34] (paired schedule
+mean ±2 SE), of which only +.19 [+.04,+.35] per market 100 is in
+the market rate itself. Cost about 1.09 vs .94 or .14 ms per paid
+step including study costs. Retain Priority as a candidate, not
+a deployment. Next isolate the nature of the forecast in Preview
+before combining anything further.
+
+## P125 · can the agent use a condition it itself will cause?
+
+A way to exploit the last success: test a case **excluded** from
+the useful shortlist by construction. Keep the mirrored cue encoded
+with the preceding k. In a passive world tomorrow's indicator is c.
+In a physically controlled world it is c times today's signed action.
+Both rules operate from birth. Money uses this indicator only on
+joint offers and only in the middle 224. No intervention period or
+position supplied. Before that, even the controlled sign is free to
+learn. Knowing a true wire is not knowing if it will matter.
+
+To buy requires command p. Hence under control it is c*p that will
+select which of k,u gets paid when the service is open. On conflicting
+offers k ≠ u the correct command is independent of p: the factor p
+appears twice. With equal signs it still has to invert. Measure both
+from a single copied history. Under the passive law p always reverses
+the correct decision. Changing p affects no other observed bit. The
+unconditional law keeps k under both physical mappings. New paired
+schedules; the two physical displays may diverge as soon as actions
+occur, the hidden price laws may not diverge before a bill does.
+
+Compare Preview, Cheap and [Reach](agency.py): permit complete
+physical tables with a command as well as sensor arguments in the
+existing shortlist. No new prediction or price operator. Keep all
+absolute P116 criteria on each conditional law in each physical
+task, including the weaker *effective* cue side. Also require ≥65%
+correct in each edited conflict, ≥60% of paired flips of the
+opening sign to give two correct decisions on agreements and
+conflicts, and ≤20% excess changes where the answer should be
+invariant. Need ≥10 pp over Preview on each controlled conflict
+mean, no >5 pp loss vs Cheap, no >5 pp loss on passive conflicts
+or late return vs Preview. Report income and CPU and state whether
+full search was as good. Agency checked; cap 1,200 s.
