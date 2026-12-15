@@ -304,6 +304,7 @@ METHODS.update(teller=Teller,window=Window)
 METHODS.update(reroute=Reroute,silence=Silence)
 METHODS.update(cleared=Cleared,persuaded=Persuaded,uncertain=Uncertain)
 PLANS = {
+    "retention":dict(RECAST_FAMILY,methods=("retarget","cleared","persuaded")),
     "cleared":dict(TIDE_FAMILY,methods=("retarget","uncertain","persuaded","cleared"),monitor=True),
     "reroute":dict(TIDE_FAMILY,methods=("retarget","silence","reroute"),overlay=("retarget",)),
     "tide":dict(TIDE_FAMILY,methods=("retarget","window","teller")),

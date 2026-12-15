@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cleared": 0.9755539891242981,
+      "persuaded": 0.9694483119869236,
+      "retarget": 0.9742484216747276,
+      "uncertain": 0.9766114464740752
+    },
+    "cap_s": 1500,
+    "elapsed_s": 416.7234505050001,
+    "end": "2026-12-15T01:55:48.071161+00:00",
+    "generated_steps": 2359296,
+    "made": 256,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cleared": 0.9755539891242981,
+          "persuaded": 0.9694483119869236,
+          "retarget": 0.9742484216747276,
+          "uncertain": 0.9766114464740752
+        },
+        "elapsed_s": 361.51106401500147,
+        "end": "2026-12-15T01:54:52.845771+00:00",
+        "generated_steps": 2097152,
+        "made": 256,
+        "mode": "make",
+        "probe_cpu_s": 61.94575310399987,
+        "repeated": 0,
+        "repriced_steps": 2097152,
+        "revision": "d2e5a815acc2337260973274c0cfc3445ec43ead",
+        "start": "2026-12-15T01:48:51.334797+00:00",
+        "study": "cleared",
+        "summary_sha256": "4de8ebb1d29ce33ebcfc5a919c7f90dbe58456ccc8b294d3f052c7114bc6b2ae"
+      },
+      {
+        "approx_ms_per_step": {
+          "cleared": 0.9670843856811523,
+          "persuaded": 0.9636954109802246,
+          "retarget": 0.9766013303222655,
+          "uncertain": 0.9858647683258053
+        },
+        "elapsed_s": 55.21238648999861,
+        "end": "2026-12-15T01:55:48.071161+00:00",
+        "generated_steps": 262144,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 7.557304123000012,
+        "repeated": 32,
+        "repriced_steps": 2097152,
+        "revision": "d2e5a815acc2337260973274c0cfc3445ec43ead",
+        "start": "2026-12-15T01:54:52.858792+00:00",
+        "study": "cleared",
+        "summary_sha256": "4de8ebb1d29ce33ebcfc5a919c7f90dbe58456ccc8b294d3f052c7114bc6b2ae"
+      }
+    ],
+    "probe_cpu_s": 69.50305722699989,
+    "repeated": 32,
+    "repriced_steps": 2097152,
+    "repricing_passes": 2,
+    "revision": "d2e5a815acc2337260973274c0cfc3445ec43ead",
+    "stage": "cleared-checked@d2e5a815acc2337260973274c0cfc3445ec43ead",
+    "start": "2026-12-15T01:48:51.334797+00:00",
+    "study": "cleared",
+    "summary_sha256": "4de8ebb1d29ce33ebcfc5a919c7f90dbe58456ccc8b294d3f052c7114bc6b2ae",
+    "watch_cpu_s": 2412.430363,
+    "watch_wall_s": 417.0781547639999
+  }
+]
