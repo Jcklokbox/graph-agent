@@ -42,6 +42,7 @@ from transfer.menu import Menu,Footnote,Cautious
 from transfer.letter import Read,Brief,Sift,Cheerful,Untaxed,Timed
 from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
+from transfer.quotes import Clerk,Alone,Counter as ClerkCounter
 from transfer.postal import Postal,Envelope,Clock,Present
 from transfer.postmark import Postmark,PLAN as POSTMARK_FAMILY,verify_postmark
 from transfer.form import Formed,Lean,Address,Matched,Hard,FlatKey
@@ -266,7 +267,10 @@ LEDGERS=dict(FLAGS,methods=PENS,meters=INK)
 METHODS.update(postal=Postal,envelope=Envelope,clocked=Clock,present=Present)
 MAIL=dict(MAIL_FAMILY,methods=("allrows","present","clocked","envelope","postal"))
 POSTCHECK=dict(MAIL,tasks=("letter",),methods=("postal",),diagnose_mail=True)
+METHODS.update(clerk=Clerk,alone=Alone,counterdesk=ClerkCounter)
+QUOTES=dict(MAIL,methods=("postal","alone","clerk","counterdesk"))
 PLANS = {
+    "quotes":QUOTES,
     "postcheck":POSTCHECK,
     "mail":MAIL,
     "letters":LETTERS,"ledgers":LEDGERS,

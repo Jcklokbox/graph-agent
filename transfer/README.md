@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:59 UTC
+## Where to resume · 15 December, 00:01 UTC
 
-On the Letter task a remembered sign guides purchases. Saving fails
-the registered criterion. Replay postcheck with edited reads before
-assigning the loss to memory, prices or forecasts.
+Nearly every refusal used the correct pair of readings, but a
+third reversed their strength. Test the same two explanations on
+the same actual bill; retain the simpler comparison.
 
 ### Evidence by question
 
@@ -244,3 +244,48 @@ the competing menu. If retrieval is responsible, the edit
 should flip ≥50% of Deep commands and the unrelated edit ≤5%.
 A broad test or tuning is not justified on that diagnosis
 alone. postcheck checked, cap 300 s, no new calendars.
+
+### P75 · the right terms at the wrong relative price · 00:01 UTC
+
+[Postcheck](results/postcheck.json) reproduced all 16 P74 Letter
+tapes and 65,536 paid steps, with four repeats. No missing edit
+on either law. Here pool opportunities *within* each law (not
+calendar means). On 393/387 Deep decisions the edited source
+flipped 75.06/76.74% of commands, the same bit at the most recent
+unlit reading flipped none. On 516/530 Buy steps the paid choice
+was right on 77.52/76.79%; no projected gain, 38.18/41.89%.
+In contrast Save is unchanged at 61.84/61.78% of 532/518 decisions.
+
+Both signed and gated price terms, including delays, were right
+on **99.81/98.46% of Save steps**. Conditional on both, the sign
+worth 25 rather than 21 had the larger estimated price just
+64.60/64.71% of the time. Re-estimate the charges, not the memory.
+This diagnostic does not show that any different estimator can
+afford to separate the prices.
+
+### P76 · quotes on the same bill
+
+[One change](quotes.py): keep the randomized price search,
+window, links, forecast and exploration. Re-estimate amplitudes
+on the same settled bills, aligning each selected contributor by
+its estimated delay. Use observed commands (the innovation has
+the same sign) on their actual exposure instead of the exploration
+innovation alone. Center both series, add unit ridge. Compare
+**Clerk**, the two selected terms fitted together, to Alone,
+one centered slope per term. Counterdesk does the same joint
+fit as Clerk without a forward model. No unchosen rewards,
+downstream prices or world coordinates. A missed or spurious
+contributor, selection bias, passive correlations and nonstationary
+prices all pose risks. This does not prove causal identification.
+
+Same P74 calendars and clocks. Reject Clerk if P74 Letter guards
+still fail, if either Letter Save is <7 pp above Postal, if Buy
+fails to beat Counterdesk by 15 pp, or if mean income loses >.5
+on any of the six cases. Recheck both actions on Now and Recent,
+and the complete first sets separately. Do not let a large Buy
+gain hide a lost refusal. If both solve this and Alone is within
+2 pp on Buy and Save and .15 income in every case, prefer it.
+No rearranging the primary. The economic roles of signs, rates
+of retrieval and delayed payments must change before any wider
+claim. Four synthetic tests including two fractional contributors
+to the same bill at different delays. quotes checked, cap 900 s.
