@@ -27,7 +27,7 @@ MEASURES=tuple(k+"_"+v for k in SWITCH for v in COLUMNS)+(
 PLAN=dict(BASE,domain="recall",fields=(*BASE["fields"],*MEASURES))
 
 
-def fork(w,kind,actor=None,tape=None):
+def fork(w,kind,actor=None,tape=None,signals=None):
     n=SPAN+max(w.delays)
     if n>w.cut or (tape is None)==(actor is None):
         raise ValueError("Need one actual actor or one audit tape, before the joint event")
@@ -49,7 +49,8 @@ def fork(w,kind,actor=None,tape=None):
             raise ValueError("Invalid command")
         a=2*cmd-1
         g,h=state[0],state[4]
-        u,v=x*g*w.stream[j][0][0]*first,y*h*w.targets[j]*second
+        s,t=(w.stream[j][0][0],w.targets[j]) if signals is None else signals[j]
+        u,v=x*g*s*first,y*h*t*second
         for lag,z in zip(w.delays,(u,v),strict=True):
             if j+lag<n:
                 prices[j+lag]+=a*z
@@ -108,8 +109,8 @@ def summarize(outputs):
     return score
 
 
-def check_prefix(outputs):
-    for x,y in combinations(REAL,2):
+def check_prefix(outputs,kinds=REAL):
+    for x,y in combinations(kinds,2):
         a,b=outputs[x][0],outputs[y][0]
         n=next((i+1 for i,(p,q) in enumerate(zip(a[1],b[1],strict=True)) if p!=q),len(a[1]))
         if a[0][:n]!=b[0][:n]:

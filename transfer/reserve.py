@@ -63,6 +63,9 @@ class Reserve(Recurrent):
             value=item.last if self.always else item.offer(log(2*self.capacity))
             if value is not None:
                 choices.append(value)
+        return self.select(choices,occupied)
+
+    def select(self,choices,occupied):
         accepted=[]
         for q in sorted(choices,key=lambda t:-t.strength):
             if len(occupied)>=self.ledger.limit:

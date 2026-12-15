@@ -1,0 +1,1461 @@
+{
+  "cap_s": 600,
+  "cpu_s": 263.89906900000005,
+  "data": {
+    "conditional": 66944,
+    "original": 33472,
+    "prefix": 167936,
+    "results": {
+      "carry_memory": {
+        "changed_accurate": [
+          75.7811,
+          70.9588,
+          80.6033
+        ],
+        "changed_direct": [
+          58.9379,
+          47.6276,
+          70.2482
+        ],
+        "changed_direct_net": [
+          43.7907,
+          34.2373,
+          53.3442
+        ],
+        "changed_first_accurate": [
+          64.3049,
+          54.7857,
+          73.8242
+        ],
+        "changed_first_direct": [
+          33.8047,
+          22.4054,
+          45.2039
+        ],
+        "changed_first_direct_net": [
+          23.818,
+          17.2943,
+          30.3416
+        ],
+        "changed_first_fix": [
+          24.6729,
+          17.9491,
+          31.3967
+        ],
+        "changed_first_harm": [
+          0.8333,
+          -1.1375,
+          2.8042
+        ],
+        "changed_first_isolated": [
+          75.0,
+          43.3964,
+          106.6036
+        ],
+        "changed_first_isolated_net": [
+          17.9398,
+          6.6046,
+          29.275
+        ],
+        "changed_first_keep_now": [
+          40.4654,
+          31.9965,
+          48.9343
+        ],
+        "changed_first_off_now": [
+          50.7221,
+          41.1637,
+          60.2805
+        ],
+        "changed_first_old": [
+          40.72,
+          32.6134,
+          48.8266
+        ],
+        "changed_first_original": [
+          64.3049,
+          54.7857,
+          73.8242
+        ],
+        "changed_fix": [
+          45.5815,
+          36.6129,
+          54.55
+        ],
+        "changed_harm": [
+          0.2728,
+          -0.17,
+          0.7157
+        ],
+        "changed_isolated": [
+          73.24,
+          54.4915,
+          91.9885
+        ],
+        "changed_isolated_net": [
+          36.1047,
+          24.7955,
+          47.414
+        ],
+        "changed_keep_now": [
+          30.4724,
+          22.6673,
+          38.2776
+        ],
+        "changed_late_accurate": [
+          79.9606,
+          74.219,
+          85.7023
+        ],
+        "changed_late_direct": [
+          62.5714,
+          42.1316,
+          83.0111
+        ],
+        "changed_late_direct_net": [
+          45.2168,
+          28.2273,
+          62.2064
+        ],
+        "changed_late_fix": [
+          48.4988,
+          33.379,
+          63.6186
+        ],
+        "changed_late_harm": [
+          0.1923,
+          -0.2625,
+          0.6471
+        ],
+        "changed_late_isolated": [
+          71.7121,
+          47.762,
+          95.6621
+        ],
+        "changed_late_isolated_net": [
+          41.1442,
+          23.1521,
+          59.1362
+        ],
+        "changed_late_keep_now": [
+          31.6541,
+          19.9165,
+          43.3917
+        ],
+        "changed_late_off_now": [
+          56.892,
+          50.0225,
+          63.7614
+        ],
+        "changed_late_old": [
+          33.3666,
+          18.575,
+          48.1582
+        ],
+        "changed_late_original": [
+          79.9606,
+          74.219,
+          85.7023
+        ],
+        "changed_off_now": [
+          53.8329,
+          47.8592,
+          59.8066
+        ],
+        "changed_old": [
+          32.0195,
+          22.627,
+          41.412
+        ],
+        "changed_original": [
+          75.7811,
+          70.9588,
+          80.6033
+        ],
+        "faithful": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "gain": [
+          11.9265,
+          9.0096,
+          14.8434
+        ],
+        "held_accurate": [
+          60.4795,
+          55.4105,
+          65.5485
+        ],
+        "held_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_accurate": [
+          51.6808,
+          44.4464,
+          58.9152
+        ],
+        "held_first_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_fix": [
+          0.2016,
+          -0.2752,
+          0.6784
+        ],
+        "held_first_harm": [
+          0.1302,
+          -0.1777,
+          0.4382
+        ],
+        "held_first_isolated": [
+          75.0,
+          43.3964,
+          106.6036
+        ],
+        "held_first_isolated_net": [
+          0.0714,
+          -0.532,
+          0.6748
+        ],
+        "held_first_keep_now": [
+          51.6094,
+          44.3665,
+          58.8522
+        ],
+        "held_first_off_now": [
+          48.6462,
+          40.5721,
+          56.7203
+        ],
+        "held_first_old": [
+          50.8625,
+          44.2765,
+          57.4485
+        ],
+        "held_first_original": [
+          51.6808,
+          44.4464,
+          58.9152
+        ],
+        "held_fix": [
+          0.0969,
+          -0.0531,
+          0.2469
+        ],
+        "held_harm": [
+          0.0488,
+          -0.0667,
+          0.1643
+        ],
+        "held_isolated": [
+          74.1902,
+          56.6984,
+          91.682
+        ],
+        "held_isolated_net": [
+          0.0481,
+          -0.0656,
+          0.1618
+        ],
+        "held_keep_now": [
+          60.4315,
+          55.3809,
+          65.482
+        ],
+        "held_late_accurate": [
+          62.7652,
+          54.8771,
+          70.6534
+        ],
+        "held_late_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_fix": [
+          0.1136,
+          -0.1551,
+          0.3824
+        ],
+        "held_late_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_isolated": [
+          72.477,
+          49.2067,
+          95.7473
+        ],
+        "held_late_isolated_net": [
+          0.1136,
+          -0.1551,
+          0.3824
+        ],
+        "held_late_keep_now": [
+          62.6516,
+          54.6752,
+          70.628
+        ],
+        "held_late_off_now": [
+          47.5346,
+          43.4919,
+          51.5774
+        ],
+        "held_late_old": [
+          59.2508,
+          53.6537,
+          64.848
+        ],
+        "held_late_original": [
+          62.7652,
+          54.8771,
+          70.6534
+        ],
+        "held_off_now": [
+          49.0567,
+          45.7584,
+          52.355
+        ],
+        "held_old": [
+          59.5614,
+          56.5661,
+          62.5568
+        ],
+        "held_original": [
+          60.4795,
+          55.4105,
+          65.5485
+        ],
+        "locked": [
+          58.7222,
+          57.4935,
+          59.9509
+        ],
+        "old": [
+          46.7957,
+          43.9093,
+          49.682
+        ],
+        "original": [
+          58.7222,
+          57.4935,
+          59.9509
+        ],
+        "present": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "carry_visible": {
+        "changed_accurate": [
+          65.6873,
+          62.5461,
+          68.8286
+        ],
+        "changed_direct": [
+          33.9932,
+          24.1926,
+          43.7939
+        ],
+        "changed_direct_net": [
+          24.5319,
+          16.312,
+          32.7519
+        ],
+        "changed_first_accurate": [
+          57.8034,
+          52.3773,
+          63.2295
+        ],
+        "changed_first_direct": [
+          13.5862,
+          3.9346,
+          23.2378
+        ],
+        "changed_first_direct_net": [
+          10.0849,
+          2.3471,
+          17.8227
+        ],
+        "changed_first_fix": [
+          12.4917,
+          5.1999,
+          19.7834
+        ],
+        "changed_first_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_first_isolated": [
+          75.0,
+          43.3964,
+          106.6036
+        ],
+        "changed_first_isolated_net": [
+          11.822,
+          4.3608,
+          19.2832
+        ],
+        "changed_first_keep_now": [
+          45.3118,
+          34.4125,
+          56.2111
+        ],
+        "changed_first_off_now": [
+          52.2928,
+          44.8878,
+          59.6978
+        ],
+        "changed_first_old": [
+          43.7493,
+          32.1843,
+          55.3142
+        ],
+        "changed_first_original": [
+          57.8034,
+          52.3773,
+          63.2295
+        ],
+        "changed_fix": [
+          28.176,
+          19.347,
+          37.005
+        ],
+        "changed_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_isolated": [
+          65.4777,
+          47.0766,
+          83.8788
+        ],
+        "changed_isolated_net": [
+          24.4135,
+          15.6595,
+          33.1674
+        ],
+        "changed_keep_now": [
+          37.5113,
+          31.0676,
+          43.955
+        ],
+        "changed_late_accurate": [
+          69.0662,
+          62.2585,
+          75.8738
+        ],
+        "changed_late_direct": [
+          40.846,
+          25.0791,
+          56.613
+        ],
+        "changed_late_direct_net": [
+          29.0821,
+          16.951,
+          41.2132
+        ],
+        "changed_late_fix": [
+          32.3341,
+          18.879,
+          45.7892
+        ],
+        "changed_late_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_late_isolated": [
+          55.1433,
+          36.6494,
+          73.6373
+        ],
+        "changed_late_isolated_net": [
+          25.1987,
+          10.6062,
+          39.7913
+        ],
+        "changed_late_keep_now": [
+          36.7321,
+          28.7667,
+          44.6975
+        ],
+        "changed_late_off_now": [
+          53.3776,
+          50.9416,
+          55.8136
+        ],
+        "changed_late_old": [
+          30.9096,
+          26.6037,
+          35.2154
+        ],
+        "changed_late_original": [
+          69.0662,
+          62.2585,
+          75.8738
+        ],
+        "changed_off_now": [
+          51.7058,
+          48.9547,
+          54.457
+        ],
+        "changed_old": [
+          33.5412,
+          27.4282,
+          39.6541
+        ],
+        "changed_original": [
+          65.6873,
+          62.5461,
+          68.8286
+        ],
+        "faithful": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "gain": [
+          5.4448,
+          3.7405,
+          7.1491
+        ],
+        "held_accurate": [
+          71.4454,
+          65.3977,
+          77.493
+        ],
+        "held_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_accurate": [
+          58.6245,
+          49.2601,
+          67.9889
+        ],
+        "held_first_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_fix": [
+          2.1193,
+          -1.1625,
+          5.401
+        ],
+        "held_first_harm": [
+          0.4239,
+          -0.2325,
+          1.0802
+        ],
+        "held_first_isolated": [
+          75.0,
+          43.3964,
+          106.6036
+        ],
+        "held_first_isolated_net": [
+          1.6954,
+          -0.93,
+          4.3208
+        ],
+        "held_first_keep_now": [
+          56.9291,
+          47.0939,
+          66.7643
+        ],
+        "held_first_off_now": [
+          50.0169,
+          41.1238,
+          58.9101
+        ],
+        "held_first_old": [
+          57.8153,
+          49.0319,
+          66.5987
+        ],
+        "held_first_original": [
+          58.6245,
+          49.2601,
+          67.9889
+        ],
+        "held_fix": [
+          0.7909,
+          -0.2123,
+          1.7941
+        ],
+        "held_harm": [
+          0.6235,
+          -0.3169,
+          1.5639
+        ],
+        "held_isolated": [
+          66.1608,
+          46.7785,
+          85.5431
+        ],
+        "held_isolated_net": [
+          0.2628,
+          -0.3027,
+          0.8283
+        ],
+        "held_keep_now": [
+          71.278,
+          65.3051,
+          77.2508
+        ],
+        "held_late_accurate": [
+          73.7431,
+          66.3972,
+          81.0891
+        ],
+        "held_late_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_fix": [
+          0.3777,
+          -0.3246,
+          1.0801
+        ],
+        "held_late_harm": [
+          0.6017,
+          -0.3911,
+          1.5946
+        ],
+        "held_late_isolated": [
+          57.5813,
+          38.9994,
+          76.1632
+        ],
+        "held_late_isolated_net": [
+          -0.0191,
+          -0.341,
+          0.3029
+        ],
+        "held_late_keep_now": [
+          73.9671,
+          66.6025,
+          81.3318
+        ],
+        "held_late_off_now": [
+          52.1607,
+          46.6445,
+          57.6769
+        ],
+        "held_late_old": [
+          75.8162,
+          69.6109,
+          82.0215
+        ],
+        "held_late_original": [
+          73.7431,
+          66.3972,
+          81.0891
+        ],
+        "held_off_now": [
+          50.5896,
+          44.6237,
+          56.5555
+        ],
+        "held_old": [
+          72.7572,
+          67.324,
+          78.1905
+        ],
+        "held_original": [
+          71.4454,
+          65.3977,
+          77.493
+        ],
+        "locked": [
+          58.7971,
+          57.8138,
+          59.7804
+        ],
+        "old": [
+          53.3523,
+          51.5712,
+          55.1334
+        ],
+        "original": [
+          58.7971,
+          57.8138,
+          59.7804
+        ],
+        "present": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "trick_memory": {
+        "changed_accurate": [
+          74.6357,
+          69.6342,
+          79.6372
+        ],
+        "changed_direct": [
+          55.9638,
+          43.8568,
+          68.0708
+        ],
+        "changed_direct_net": [
+          39.922,
+          31.2413,
+          48.6026
+        ],
+        "changed_first_accurate": [
+          61.9208,
+          53.0301,
+          70.8115
+        ],
+        "changed_first_direct": [
+          31.8303,
+          21.3876,
+          42.273
+        ],
+        "changed_first_direct_net": [
+          23.1826,
+          14.7646,
+          31.6005
+        ],
+        "changed_first_fix": [
+          23.1826,
+          14.7646,
+          31.6005
+        ],
+        "changed_first_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_first_isolated": [
+          81.25,
+          59.6125,
+          102.8875
+        ],
+        "changed_first_isolated_net": [
+          21.2886,
+          13.5297,
+          29.0476
+        ],
+        "changed_first_keep_now": [
+          38.7382,
+          27.8021,
+          49.6744
+        ],
+        "changed_first_off_now": [
+          50.0162,
+          40.4004,
+          59.6321
+        ],
+        "changed_first_old": [
+          38.6961,
+          27.8849,
+          49.5073
+        ],
+        "changed_first_original": [
+          61.9208,
+          53.0301,
+          70.8115
+        ],
+        "changed_fix": [
+          41.2362,
+          31.5172,
+          50.9552
+        ],
+        "changed_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_isolated": [
+          78.2547,
+          58.5259,
+          97.9834
+        ],
+        "changed_isolated_net": [
+          38.1623,
+          29.1391,
+          47.1854
+        ],
+        "changed_keep_now": [
+          33.3995,
+          26.0879,
+          40.7111
+        ],
+        "changed_late_accurate": [
+          79.4007,
+          76.0453,
+          82.7562
+        ],
+        "changed_late_direct": [
+          60.3223,
+          42.9357,
+          77.7088
+        ],
+        "changed_late_direct_net": [
+          40.3192,
+          30.9115,
+          49.7269
+        ],
+        "changed_late_fix": [
+          42.9297,
+          31.0932,
+          54.7662
+        ],
+        "changed_late_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_late_isolated": [
+          71.8042,
+          48.3865,
+          95.2219
+        ],
+        "changed_late_isolated_net": [
+          40.5728,
+          29.0747,
+          52.0709
+        ],
+        "changed_late_keep_now": [
+          36.4711,
+          25.4674,
+          47.4747
+        ],
+        "changed_late_off_now": [
+          58.6459,
+          51.6838,
+          65.6079
+        ],
+        "changed_late_old": [
+          35.2116,
+          21.6155,
+          48.8077
+        ],
+        "changed_late_original": [
+          79.4007,
+          76.0453,
+          82.7562
+        ],
+        "changed_off_now": [
+          54.6378,
+          49.58,
+          59.6955
+        ],
+        "changed_old": [
+          31.4955,
+          23.2485,
+          39.7425
+        ],
+        "changed_original": [
+          74.6357,
+          69.6342,
+          79.6372
+        ],
+        "faithful": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "gain": [
+          12.7073,
+          9.8588,
+          15.5557
+        ],
+        "held_accurate": [
+          61.8132,
+          57.5701,
+          66.0564
+        ],
+        "held_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_accurate": [
+          52.1834,
+          46.0753,
+          58.2915
+        ],
+        "held_first_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_fix": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_isolated": [
+          81.25,
+          59.6125,
+          102.8875
+        ],
+        "held_first_isolated_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_keep_now": [
+          52.1834,
+          46.0753,
+          58.2915
+        ],
+        "held_first_off_now": [
+          49.9901,
+          43.9666,
+          56.0136
+        ],
+        "held_first_old": [
+          51.8225,
+          45.9214,
+          57.7235
+        ],
+        "held_first_original": [
+          52.1834,
+          46.0753,
+          58.2915
+        ],
+        "held_fix": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_isolated": [
+          79.2613,
+          59.3132,
+          99.2094
+        ],
+        "held_isolated_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_keep_now": [
+          61.8132,
+          57.5701,
+          66.0564
+        ],
+        "held_late_accurate": [
+          65.8556,
+          58.9405,
+          72.7707
+        ],
+        "held_late_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_fix": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_isolated": [
+          72.9164,
+          49.706,
+          96.1267
+        ],
+        "held_late_isolated_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_keep_now": [
+          65.8556,
+          58.9405,
+          72.7707
+        ],
+        "held_late_off_now": [
+          48.4344,
+          44.4592,
+          52.4096
+        ],
+        "held_late_old": [
+          59.3836,
+          51.6193,
+          67.1479
+        ],
+        "held_late_original": [
+          65.8556,
+          58.9405,
+          72.7707
+        ],
+        "held_off_now": [
+          49.9042,
+          47.8482,
+          51.9602
+        ],
+        "held_old": [
+          60.0149,
+          55.3953,
+          64.6345
+        ],
+        "held_original": [
+          61.8132,
+          57.5701,
+          66.0564
+        ],
+        "locked": [
+          58.6655,
+          57.4349,
+          59.8961
+        ],
+        "old": [
+          45.9583,
+          43.282,
+          48.6345
+        ],
+        "original": [
+          58.6655,
+          57.4349,
+          59.8961
+        ],
+        "present": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "trick_visible": {
+        "changed_accurate": [
+          64.8186,
+          59.1293,
+          70.5078
+        ],
+        "changed_direct": [
+          39.0655,
+          25.8117,
+          52.3193
+        ],
+        "changed_direct_net": [
+          28.4089,
+          18.3401,
+          38.4777
+        ],
+        "changed_first_accurate": [
+          56.6752,
+          51.4964,
+          61.854
+        ],
+        "changed_first_direct": [
+          17.7569,
+          2.1025,
+          33.4113
+        ],
+        "changed_first_direct_net": [
+          12.1093,
+          1.657,
+          22.5615
+        ],
+        "changed_first_fix": [
+          14.327,
+          4.6398,
+          24.0143
+        ],
+        "changed_first_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_first_isolated": [
+          81.25,
+          59.6125,
+          102.8875
+        ],
+        "changed_first_isolated_net": [
+          14.327,
+          4.6398,
+          24.0143
+        ],
+        "changed_first_keep_now": [
+          42.3482,
+          32.9597,
+          51.7368
+        ],
+        "changed_first_off_now": [
+          51.0952,
+          45.4598,
+          56.7306
+        ],
+        "changed_first_old": [
+          41.1969,
+          31.1546,
+          51.2392
+        ],
+        "changed_first_original": [
+          56.6752,
+          51.4964,
+          61.854
+        ],
+        "changed_fix": [
+          30.4142,
+          20.8817,
+          39.9468
+        ],
+        "changed_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_isolated": [
+          75.0152,
+          51.5181,
+          98.5122
+        ],
+        "changed_isolated_net": [
+          26.7639,
+          14.6478,
+          38.8799
+        ],
+        "changed_keep_now": [
+          34.4044,
+          29.1226,
+          39.6861
+        ],
+        "changed_late_accurate": [
+          67.8393,
+          61.2268,
+          74.4517
+        ],
+        "changed_late_direct": [
+          44.4066,
+          33.3144,
+          55.4989
+        ],
+        "changed_late_direct_net": [
+          32.3003,
+          23.1521,
+          41.4486
+        ],
+        "changed_late_fix": [
+          33.7143,
+          23.998,
+          43.4306
+        ],
+        "changed_late_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_late_isolated": [
+          68.4668,
+          39.1334,
+          97.8002
+        ],
+        "changed_late_isolated_net": [
+          27.6137,
+          13.5606,
+          41.6667
+        ],
+        "changed_late_keep_now": [
+          34.125,
+          29.8814,
+          38.3686
+        ],
+        "changed_late_off_now": [
+          52.5043,
+          48.4366,
+          56.572
+        ],
+        "changed_late_old": [
+          31.7375,
+          25.2981,
+          38.1769
+        ],
+        "changed_late_original": [
+          67.7333,
+          61.0294,
+          74.4372
+        ],
+        "changed_off_now": [
+          50.4708,
+          47.8859,
+          53.0558
+        ],
+        "changed_old": [
+          32.839,
+          26.8725,
+          38.8054
+        ],
+        "changed_original": [
+          64.7669,
+          59.0023,
+          70.5315
+        ],
+        "faithful": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "gain": [
+          6.3904,
+          4.3599,
+          8.4209
+        ],
+        "held_accurate": [
+          73.4003,
+          66.9181,
+          79.8825
+        ],
+        "held_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_accurate": [
+          60.6379,
+          49.9845,
+          71.2913
+        ],
+        "held_first_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_fix": [
+          1.2931,
+          -1.7651,
+          4.3513
+        ],
+        "held_first_harm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_first_isolated": [
+          81.25,
+          59.6125,
+          102.8875
+        ],
+        "held_first_isolated_net": [
+          1.2931,
+          -1.7651,
+          4.3513
+        ],
+        "held_first_keep_now": [
+          59.3448,
+          50.1654,
+          68.5242
+        ],
+        "held_first_off_now": [
+          51.9074,
+          43.0538,
+          60.7609
+        ],
+        "held_first_old": [
+          58.4254,
+          49.0589,
+          67.7918
+        ],
+        "held_first_original": [
+          60.6379,
+          49.9845,
+          71.2913
+        ],
+        "held_fix": [
+          0.5335,
+          -0.1279,
+          1.1949
+        ],
+        "held_harm": [
+          0.3446,
+          -0.0288,
+          0.7179
+        ],
+        "held_isolated": [
+          75.7597,
+          53.1025,
+          98.4168
+        ],
+        "held_isolated_net": [
+          0.2367,
+          -0.4668,
+          0.9401
+        ],
+        "held_keep_now": [
+          73.2113,
+          66.9958,
+          79.4269
+        ],
+        "held_late_accurate": [
+          75.6458,
+          69.2534,
+          82.0382
+        ],
+        "held_late_direct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_direct_net": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "held_late_fix": [
+          0.4884,
+          -0.1103,
+          1.0871
+        ],
+        "held_late_harm": [
+          0.69,
+          -0.0517,
+          1.4318
+        ],
+        "held_late_isolated": [
+          69.4918,
+          40.9813,
+          98.0023
+        ],
+        "held_late_isolated_net": [
+          -0.0992,
+          -0.3338,
+          0.1354
+        ],
+        "held_late_keep_now": [
+          75.8475,
+          69.5467,
+          82.1482
+        ],
+        "held_late_off_now": [
+          51.8982,
+          42.6462,
+          61.1502
+        ],
+        "held_late_old": [
+          74.8176,
+          69.3436,
+          80.2916
+        ],
+        "held_late_original": [
+          75.6458,
+          69.2534,
+          82.0382
+        ],
+        "held_off_now": [
+          50.4064,
+          43.3854,
+          57.4273
+        ],
+        "held_old": [
+          71.1634,
+          65.707,
+          76.6199
+        ],
+        "held_original": [
+          73.4003,
+          66.9181,
+          79.8825
+        ],
+        "locked": [
+          59.1748,
+          57.7866,
+          60.5631
+        ],
+        "old": [
+          52.7844,
+          51.1752,
+          54.3937
+        ],
+        "original": [
+          59.1692,
+          57.7722,
+          60.5662
+        ],
+        "present": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "stage": "frozen-readout@911b5ff55aed5177222468f6d4df6b267a2be517",
+  "wall_s": 49.5535693310012
+}
