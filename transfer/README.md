@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:04 UTC
+## Where to resume · 15 December, 00:09 UTC
 
-Repricing improved refusals but simpler separate refits were
-competitive. Exchange reduces the frequency of the source light,
-reverses relative value, and changes it within the same life.
+Static reversal passed, within-life change was slow. Run the
+independent cheap challenge on frozen evidence: cross a stored
+read with the competing offer, before the last price control.
 
 ### Evidence by question
 
@@ -366,3 +366,63 @@ Primary Clerk, unchanged. Postal and Alone, Counterdesk
 in place of events). Price and action clocks stay separate.
 Twelve synthetic checks, including both sides of the
 unsignalled change. Exchange checked, cap 1,200 s.
+
+### P77 · can reverse priority; cannot quickly change it · 00:09 UTC
+
+[Exchange](results/exchange.json), 480 lives / 1,966,080
+decisions + 7,680 probes; 40 repeats. Both 240 physical and
+240 price pairs matched through first exposure, 619,138
+commands in the price prefixes, none indistinguishable forever.
+No missing critical subsets. .90% of post openings lacked a
+lit sign in the past 16. Clerk, Carry / Trick (%):
+
+| Prices | Buy | Save | 512 early Save | 640 late Save | Post joint |
+|---|---:|---:|---:|---:|---:|
+| Memory 21 | 81/86 | 81/85 | 85/75 | 77/91 | 84.62/85.94 |
+| Memory 25 | 75/74 | 83/83 | 87/85 | 81/81 | 84.13/84.25 |
+| 21→25 | 82/81 | 58/59 | 33/32 | 78/77 | 78.03/79.69 |
+| 25→21 | 82/86 | 51/55 | 25/18 | 74/84 | 77.37/77.98 |
+
+Static test passes. Agreement 86.72%, Deep 87%. Across
+static cases, Buy +60.52 [55.55,65.49] / +60.71 [54.86,66.57]
+pp vs Counterdesk. Deep +37.54 [33.65,41.44] / +36.60
+[34.27,38.93] vs Timer. No income loss to either. Yet only
++.087/.107 expected cents vs Counterdesk, at .517 vs .104 ms.
+Complete first probes on Carry 11/12 low, 7/12 high; Trick
+0/12 on both. Alone is within .015 income on every case.
+
+**Reject adaptation.** Late recovery satisfies the guard,
+but →25 loses 6.10/4.56 pp on post joint and →21 loses
+7.25/7.96, including 29.97 [19.43,40.52] / 30.24 [19.07,41.40]
+pp on Save. The unchanged or changed verdict concerns price
+order, not sensor identity. Learning two close rates fast is
+not the same as identifying the useful signal.
+
+### P78 · independent objection: one switch can mimic this
+
+An outside read of the original protocol before the next choice
+(~80 s, no new lives) gave the exact shortcut for P74: if Q is
+off and the purchase command equals S, take S. Else take the
+stored T. No arithmetic. P77 changes the order of prices;
+a priority switch between sources can *also* change its order.
+This is not sufficient evidence for general planning.
+
+First check the actual conjunction. [Latecross](latecross.py)
+uses only P76 Letter, Clerk and Counterdesk. Rebuild the same
+32 lives. In each of four consecutive windows of 160 steps
+at the end, use the first opening whose source was 2–16 steps
+ago. Freeze earlier payments, actions, estimates and coin.
+For each S and the matching purchase command, cross T* at its
+retrieval with Q now. The desired action is S if Q=0 else T*.
+Necessity, not just accuracy: eight answers correct, none
+changed by editing the more recent unlit T instead of doing
+anything else, compare to disabling projection only. Edits
+apply to the stored words at readout; not training.
+
+Ask for ≥40% complete tables on each physical law and ≥30 pp
+over no projection, plus ≥95% unchanged tables for the
+unrelated edit. Compare rate of flips when Q=1 vs Q=0.
+If this fails, narrow the behavioral claim. Whether or not
+it passes, preserve the cheap price-threshold discriminator
+as the final challenge here. No more variants of the price fit.
+latecross checked, cap 300 s.

@@ -271,7 +271,9 @@ POSTCHECK=dict(MAIL,tasks=("letter",),methods=("postal",),diagnose_mail=True)
 METHODS.update(clerk=Clerk,alone=Alone,counterdesk=ClerkCounter,timer=Timer)
 QUOTES=dict(MAIL,methods=("postal","alone","clerk","counterdesk"))
 EXCHANGE=dict(EXCHANGE_FAMILY,methods=("postal","alone","timer","counterdesk","clerk"))
+LATECROSS=dict(MAIL,tasks=("letter",),methods=("clerk","counterdesk"),late_cross=True)
 PLANS = {
+    "latecross":LATECROSS,
     "exchange":EXCHANGE,
     "quotes":QUOTES,
     "postcheck":POSTCHECK,
@@ -427,6 +429,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if plan.get("late_cross"):
+            from transfer.latecross import crossed
+            return crossed(world,method,METHODS[method])
         if plan.get("diagnose_mail"):
             from transfer.postcheck import meter
             return meter(world,method,METHODS[method])

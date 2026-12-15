@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "alone": 0.5195620096003214,
+      "clerk": 0.5168880802637738,
+      "counterdesk": 0.10361627241516112,
+      "postal": 0.5144343193359376,
+      "timer": 0.4770050528717042
+    },
+    "cap_s": 1200,
+    "elapsed_s": 181.29303136999806,
+    "end": "2026-12-15T00:08:57.739108+00:00",
+    "generated_steps": 2129920,
+    "made": 480,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5195620096003214,
+          "clerk": 0.5168880802637738,
+          "counterdesk": 0.10361627241516112,
+          "postal": 0.5144343193359376,
+          "timer": 0.4770050528717042
+        },
+        "elapsed_s": 160.0420652110006,
+        "end": "2026-12-15T00:08:36.477974+00:00",
+        "generated_steps": 1966080,
+        "made": 480,
+        "mode": "make",
+        "probe_cpu_s": 67.28855273700006,
+        "repeated": 0,
+        "repriced_steps": 1966080,
+        "revision": "9113bd659f9eff671d78b19c5f645dda21dd26e4",
+        "start": "2026-12-15T00:05:56.435940+00:00",
+        "study": "exchange",
+        "summary_sha256": "b9745c1ca2a6b534f5a55fe36d189e2745a5892b381e18e744d8572733677302"
+      },
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5085343819580079,
+          "clerk": 0.5092823269958495,
+          "counterdesk": 0.10257538806152355,
+          "postal": 0.5061090071105958,
+          "timer": 0.47037958767700216
+        },
+        "elapsed_s": 21.25096615899747,
+        "end": "2026-12-15T00:08:57.739108+00:00",
+        "generated_steps": 163840,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 5.282853707999996,
+        "repeated": 40,
+        "repriced_steps": 1966080,
+        "revision": "9113bd659f9eff671d78b19c5f645dda21dd26e4",
+        "start": "2026-12-15T00:08:36.488157+00:00",
+        "study": "exchange",
+        "summary_sha256": "b9745c1ca2a6b534f5a55fe36d189e2745a5892b381e18e744d8572733677302"
+      }
+    ],
+    "probe_cpu_s": 72.57140644500005,
+    "repeated": 40,
+    "repriced_steps": 1966080,
+    "repricing_passes": 2,
+    "revision": "9113bd659f9eff671d78b19c5f645dda21dd26e4",
+    "stage": "exchange-checked@9113bd659f9eff671d78b19c5f645dda21dd26e4",
+    "start": "2026-12-15T00:05:56.435940+00:00",
+    "study": "exchange",
+    "summary_sha256": "b9745c1ca2a6b534f5a55fe36d189e2745a5892b381e18e744d8572733677302",
+    "watch_cpu_s": 1015.7894160000001,
+    "watch_wall_s": 181.60444886099867
+  }
+]
