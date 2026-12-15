@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:50 UTC
+## Where to resume · 15 December, 04:57 UTC
 
-P131 fixed histories examined. Last settled 0154. P132 is the last planned test, not proof of execution. Check the active clock and outside witness first; no launch in reserve.
+P132 complete. No further scientific launches. Sealed attempts through 0155. Reconcile with external confirmation before any recovery. Pending final evidence index and closure only.
 
 ### Evidence by question
 
@@ -628,3 +628,39 @@ A ceiling on prediction is not a proof of use. This question was
 set while the fixed-history analysis was running. No further tuning
 on this series. Admission checked; 450 s or remaining authorization
 before reserve, whichever comes first.
+
+### P132 result · correct predictions can survive a new price fit
+
+[Admission](results/admission.json) and [paired changes](results/admission-matched.json).
+192 lives, 8 new calendars, 24 sampled again; 322.845 s wall.
+Same order as P130. On real conflicts in the first 64 renewed offers
+Admit reached 83.96/77.93/72.94/79.01%, gains +14.21/+12.51/+15.86/
++14.57 pp from NearMap. On the next 96:
+
+| Shift | NearMap | Admit | Paired gain in pp, ±2 SE | Expected pay gain /100, whole life |
+|---|---:|---:|---|---:|
+| gained control + | 53.85 | 69.24 | +15.39 [5.41,25.36] | +0.035 |
+| gained control − | 53.02 | 71.86 | +18.84 [10.93,26.74] | +0.025 |
+| lost control + | 55.86 | 78.14 | +22.27 [12.61,31.94] | +0.034 |
+| lost control − | 59.06 | 77.07 | +18.01 [16.16,19.86] | +0.035 |
+
+The late physical reading was available for both commands, 100% correct
+in each case under both learners. Use of that reading as a pricing
+condition rose 10.73→66.13, 9.66→66.88, 22.33→81.63, 19.47→75.50%.
+All 48 unchanged and 16 physically changed but irrelevant matched
+pairs agreed on **all** paid actions, bills and edited choices.
+On the other 32, 1,113 paid actions differed, and in 28 late conflict
+accuracy rose (also 28 positive expected-income differences).
+These are paired comparisons, not 32 independent replications.
+Approximate process cost 0.888→0.890 ms/step in this run.
+
+**Do not accept the whole claim.** No effect at all through the first
+actual return or on its edits vs NearMap. On loss of control, both
+prices still gave only 12/32 (37.5%) simultaneous correct first
+disputed answers, below 40%; on gain of control, 50 and 56.25%.
+Each side individually ≥68.75%, agreeing answers changed ≤4.17%.
+Pre-change conflict ≥67.04%, post-gap unchanged early and late
+≥69.50%, pure/cash/irrelevant controls ≥81.25%. Keep the sustained
+effect, record both failed paired floors. No threshold revision.
+This is a restricted class with deterministic laws and observable
+changes, not autonomous experimentation or a product qualification.
