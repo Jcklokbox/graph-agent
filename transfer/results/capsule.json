@@ -1,0 +1,117 @@
+{
+  "cap_s": 480,
+  "cpu_s": 141.018848,
+  "data": {
+    "batched": 8,
+    "cases": 40,
+    "command_only_replays": 2,
+    "first": {
+      "batched": false,
+      "case": [
+        "short",
+        0,
+        "drift",
+        "return",
+        "amendment"
+      ],
+      "commands": "80b6b8aeb4afb1b1d5b01b5f4f6612884a34351c2f228e60c16cb2171a803115",
+      "example": [
+        {
+          "access": 0.11294675835341457,
+          "action": 1,
+          "chance_of_one": 0.875,
+          "current": 0.0,
+          "payment_sensor": 4,
+          "terms": [
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2609171052764124,
+              "reading": "sensor[2] at last prior sensor[8]=1 (16 frames)",
+              "together": null,
+              "when": "sensor[1]=1"
+            },
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2509927963409213,
+              "reading": "sensor[6] at now",
+              "together": null,
+              "when": "sensor[3]=0"
+            }
+          ],
+          "tick": 3740,
+          "total": 0.11294675835341457
+        },
+        {
+          "access": 0.0,
+          "action": 0,
+          "chance_of_one": 0.5,
+          "current": 0.0,
+          "payment_sensor": 4,
+          "terms": [
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.269259507128091,
+              "reading": "sensor[2] at last prior sensor[8]=1 (16 frames)",
+              "together": null,
+              "when": "sensor[1]=1"
+            },
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": "sensor[1]=1",
+              "price": -0.2369183802732397,
+              "reading": "sensor[6] at now",
+              "replacement": "sensor[9] at now",
+              "together": -0.2369183802732397,
+              "when": "sensor[3]=0"
+            }
+          ],
+          "tick": 4867,
+          "total": 0.0
+        },
+        {
+          "access": 0.1129847879751655,
+          "action": 1,
+          "chance_of_one": 0.875,
+          "current": 0.0,
+          "payment_sensor": 4,
+          "terms": [
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.26284162410049083,
+              "reading": "sensor[2] at last prior sensor[8]=1 (16 frames)",
+              "together": null,
+              "when": "sensor[1]=1"
+            },
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.25107730661147887,
+              "reading": "sensor[6] at now",
+              "together": null,
+              "when": "sensor[3]=0"
+            }
+          ],
+          "tick": 5994,
+          "total": 0.1129847879751655
+        }
+      ],
+      "receipt": "4ddb545bccc5c64a4b657971661122216ef235acd64e9e31dbcd8753654ec590",
+      "steps": 7680,
+      "stream": "d2f1812fdb48963449eb1730928a5cfd312d1f1c154ca742b2438db4f3480dfd"
+    },
+    "matched": "8bfb05e1272593fc606b2cbcb1b5617c8eb4994bc57da9c83b718d8dca82f41f",
+    "paid": 307200
+  },
+  "stage": "capsule-readout@61fde17efb456158694122ca3765a7c9441f8bbc",
+  "wall_s": 42.994843728003616
+}

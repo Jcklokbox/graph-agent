@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:48 UTC
+## Where to resume · 15 December, 03:51 UTC
 
-P120: the two-input case passed but its raw code may be a clue.
-P121: package a smaller controller and verify actual rehabilitation
-of one old result. Then remove the clue in a single-life test.
-Confirm current job status before any launch. No promotion.
+P121: stream replay and audit matched; no qualification. P122
+Passage: a stable fact becomes necessary, then conditionally
+useful, then irrelevant in one paid stream. Preserve this latest
+ref as the launch boundary. Inspect the journal before resuming.
 
 ### Evidence by question
 
@@ -198,3 +198,57 @@ the 113th offer of each span; replay all commands twice from the raw
 sensor and bill stream alone, without the evaluator. Expose the
 recipe, not the raw observations. No new scientific evidence.
 Diagnostic capsule; cap 480 s.
+
+### P121 · the stream replayed; the explanation was not always decisive · 03:51 UTC
+
+[Capsule](results/capsule.json), 61fde17. 32 histories and 8
+batched replays, 307,200 paid commands checked against the old
+evidence root, no discrepancies. 42.99 s wall / 141.02 CPU.
+Two further stream-only replays matched all 7,680 commands each.
+[Instructions](WORKER.md) and [portable playback](playback.py).
+
+On the three registered offers (ticks 3740, 4867, 5994), the
+short-delay question reads port 6, then port 9 if both are
+available, then port 6 again. The long-delay question keeps
+port 2 from the last port-8 marker. The immediate bids were
+all zero; forecast bids +.113, zero, +.113. In the middle offer
+the current policy actually tossed a fair coin. Explaining the
+chosen argument is not proof of a successful plan on that offer.
+The file is a reproducibility example, not a new qualification.
+
+## P122 · tell time from the occasion, without restarting
+
+[Passage](passage.py). New 16 schedules; a different key.
+On k ≠ u the correct argument is ±c*k, exactly the previous raw
+wire up to sign. To break that shortcut, now multiply c by the
+reading from the preceding k instead. Both factors are observed.
+Keep one actor for 9,472 actions. It first sees separate offers. On
+joint offers: 160 normal, 160 with a **global** replacement of k by
+u, 224 with replacement only on a fresh positive (or negative) cue,
+then back to normal. In two controls keep the global replacement
+until the return or keep k throughout. This makes the **new default**
+the argument previously used only as the exception. No clocks,
+changes or periods supplied. Spot edits after each of the first
+three spans and on the 160th offer after return. Keep extra return
+offers in the lifetime bill, not in the fixed decision windows.
+Check histories until the first distinguishing receipt and the edits
+before each split; the two conditional variants agree even through
+the earlier replacement.
+
+Compare two previously tested policies unchanged: LastVotes (32
+latest joint exposures) and Preview (simple exception based on a
+previous physical prediction). Crossover tries that short correction
+first, then one exception, not knowing the target. Do we really need
+both? Keep the smaller policy if it meets the same conditions.
+
+Require ≥70% in the last 64 initial, ≥60% at offers 49–112 after
+global replacement and return, ≥70% in each subsequent 48, ≥65%
+on conflicts in those 48, ≥65% on the two corresponding edited
+conflicts; on all four laws. For each switch use the P116 primary
+absolute thresholds, including both cue sides and edits, and ≥10 pp
+over LastVotes on late conflicts. For each constant middle require
+≥70% late, ≥65% on conflicts and ≤20% mistaken cue flips. Cash
+and single ≥70% throughout. Do not average away one failed phase.
+Report lifetime income, matched uncertainty and cost. This is a
+narrow integration test on 13 anonymous signs, not the earlier
+many-task stream. Passage checked; cap 1,200 s.

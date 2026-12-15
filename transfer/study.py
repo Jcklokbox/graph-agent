@@ -52,6 +52,7 @@ from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.exchangeback import ExchangeBack,paired as verify_exchangeback,PLAN as EXCHANGEBACK_FAMILY
+from transfer.passage import Passage,PLAN as PASSAGE_FAMILY
 from transfer.encoded import Encoded,PLAN as ENCODED_FAMILY
 from transfer.switchboard import Switchboard,paired as verify_switchboard,PLAN as SWITCHBOARD_FAMILY
 from transfer.pivot import Pivot as PivotWorld,paired as verify_pivot,PLAN as PIVOT_FAMILY
@@ -70,6 +71,7 @@ from transfer.forkprice import ForkPrice,ForkFree
 from transfer.overlay import Override,LogOverride
 from transfer.visible import Preview,Cheap
 from transfer.encoded import Wire
+from transfer.passage import Crossover
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -344,7 +346,9 @@ METHODS.update(forkprice=ForkPrice,forkfree=ForkFree)
 METHODS.update(override=Override,logoverride=LogOverride)
 METHODS.update(preview=Preview,cheap=Cheap)
 METHODS.update(wire=Wire)
+METHODS.update(crossover=Crossover)
 PLANS = {
+    "passage":dict(PASSAGE_FAMILY,methods=("lastvotes","preview","crossover")),
     "encoded":dict(ENCODED_FAMILY,methods=("borrow","preview","wire","cheap")),
     "preview":dict(SWITCHBOARD_FAMILY,methods=("logoverride","preview","cheap")),
     "overlay":dict(SWITCHBOARD_FAMILY,methods=("borrow","override","logoverride")),
@@ -431,6 +435,7 @@ PLANS = {
 }
 WORLDS = {
     "exchangeback":ExchangeBack,
+    "passage":Passage,
     "encoded":Encoded,
     "switchboard":Switchboard,
     "pivot":PivotWorld,
@@ -499,7 +504,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot","exchangeback","switchboard","encoded"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot","exchangeback","switchboard","encoded","passage"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -756,6 +761,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_tour(root,plan,key)
     if plan.get("domain")=="exchangeback":
         result["pairs"]=verify_exchangeback(root,plan,key)
+    if plan.get("domain")=="passage":
+        result["pairs"]=verify_switchboard(root,plan,key,Passage)
     if plan.get("domain")=="encoded":
         result["pairs"]=verify_switchboard(root,plan,key,Encoded)
     if plan.get("domain")=="switchboard":

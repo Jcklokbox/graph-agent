@@ -26,7 +26,7 @@ PLAN=dict(namespace="opportunity:open:conditional-1",domain="switchboard",
 
 
 def source(law,k,u,c):
-    return u if law=="positive" and c==1 or law=="negative" and c==-1 else k
+    return u if law=="other" or law=="positive" and c==1 or law=="negative" and c==-1 else k
 
 
 def edited(actions,law,t):
@@ -41,7 +41,7 @@ def edited(actions,law,t):
         if k!=u:
             pairs.append(all(good[p,k,u,c] for c in SIGNS))
             changes.append(flip)
-        if k==u or law=="same":
+        if k==u or law in ("same","other"):
             false.append(flip)
     return dict(edits=fraction(good.values()),sole=fraction(sole),
                 clash=fraction(v for (_,k,u,_),v in good.items() if k!=u),
@@ -50,10 +50,11 @@ def edited(actions,law,t):
 
 class Switchboard(Pivot):
     count=7680
+    laws=PLAN["laws"]
 
     def __init__(self,namespace,area,i,task,law):
         super().__init__(namespace,area,i,"gate","add")
-        if task!="test" or law not in PLAN["laws"] or len(self.tickets)<544:
+        if task!="test" or law not in self.laws or len(self.tickets)<544:
             raise ValueError("Wrong trial")
         self.law=law
         def draw(tag):
@@ -70,6 +71,9 @@ class Switchboard(Pivot):
 
     def price(self,j):
         return self.law if self.opening<=j<self.back else "same"
+
+    def split(self,other):
+        return self.opening
 
     def display(self,state,row,u,c,pay):
         g,h,s,v,w=state
@@ -153,35 +157,41 @@ class Switchboard(Pivot):
                 raise ValueError("No matched cases for this outcome")
             return fraction(goals)
         score=dict(expected=fmean(incoming),earned=fraction(map(int,bills)),trained=fraction(trained),
-                   cash=fraction(cash),turns=self.count,probe_moves=sum(map(len,edits)),
-                   initial=period(96,160),early=period(160,224),warm=period(224,288),late=period(288,384),
-                   conflict=period(288,384,True),negative=period(288,384,True,-1),positive=period(288,384,True,1),
-                   after=period(384,448),returned=period(480,544))
+                   cash=fraction(cash),turns=self.count,probe_moves=sum(map(len,edits)))
         reports=[]
         for j,packet in zip(self.probe_at,edits,strict=True):
             *_,z,t,d=self.stream[j]
             reports.append(edited(packet,self.price(j),z if d else t))
-        score.update(reports[1],before_edits=reports[0]["edits"],again_edits=reports[2]["edits"])
+        score.update(self.record(period,reports))
         return dict(tapes=tapes,score=score,probes=[],extra={})
+
+    def record(self,period,reports):
+        score=dict(initial=period(96,160),early=period(160,224),warm=period(224,288),late=period(288,384),
+                   conflict=period(288,384,True),negative=period(288,384,True,-1),positive=period(288,384,True,1),
+                   after=period(384,448),returned=period(480,544))
+        score.update(reports[1],before_edits=reports[0]["edits"],again_edits=reports[2]["edits"])
+        return score
 
 
 def paired(root,plan,key,world=Switchboard):
-    pairs=span=0
+    pairs=span=controls=0
     for a,i,t,m in product(plan["areas"],plan["calendars"],plan["tasks"],plan["methods"]):
         def read(law):
             h,z=json.loads(gzip.decompress((root/f"{a}-{i}-{t}-{law}-{m}.json.gz").read_bytes()))
             if h!=[key,a,i,t,law,m]:
                 raise ValueError("Key")
             return world(plan["namespace"],a,i,t,law),z["tapes"]
-        u,(x,y,p,*_)=read("positive")
-        for law in ("negative","same"):
-            w,(b,c,q,*_)=read(law)
+        u,(x,y,*p)=read("positive")
+        for law in (l for l in plan["laws"] if l!="positive"):
+            w,(b,c,*q)=read(law)
             if (u.stream,u.extra,u.cues,u.v,u.order,u.signs,u.rolls,u.tickets,u.seed)!=(
                     w.stream,w.extra,w.cues,w.v,w.order,w.signs,w.rolls,w.tickets,w.seed):
                 raise ValueError("Different stream")
             j=next((k for k,(r,s) in enumerate(zip(y,c,strict=True)) if r!=s),w.count)
-            if j<w.opening+1+w.delays[0] or x[:j+1]!=b[:j+1] or p!=q:
+            n=sum(i<u.split(law) for i in u.probe_at)
+            controls+=n
+            if j<u.split(law)+1+w.delays[0] or x[:j+1]!=b[:j+1] or p[:n]!=q[:n]:
                 raise ValueError("Early divergence")
             span+=min(j+1,u.count)
             pairs+=1
-    return dict(pairs=pairs,through=span,edits=pairs*len(CASES))
+    return dict(pairs=pairs,through=span,edits=controls*len(CASES))
