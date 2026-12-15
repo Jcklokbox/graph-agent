@@ -265,7 +265,9 @@ LETTERS=dict(POSTMARK,methods=PENS,meters=INK)
 LEDGERS=dict(FLAGS,methods=PENS,meters=INK)
 METHODS.update(postal=Postal,envelope=Envelope,clocked=Clock,present=Present)
 MAIL=dict(MAIL_FAMILY,methods=("allrows","present","clocked","envelope","postal"))
+POSTCHECK=dict(MAIL,tasks=("letter",),methods=("postal",),diagnose_mail=True)
 PLANS = {
+    "postcheck":POSTCHECK,
     "mail":MAIL,
     "letters":LETTERS,"ledgers":LEDGERS,
     "flags":FLAGS,
@@ -417,6 +419,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if plan.get("diagnose_mail"):
+            from transfer.postcheck import meter
+            return meter(world,method,METHODS[method])
         if method in plan.get("meters",()):
             from transfer.meter import metered
             return metered(world,method,METHODS[method])

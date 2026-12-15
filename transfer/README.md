@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 14 December, 23:55 UTC
+## Where to resume · 14 December, 23:59 UTC
 
-P74 is ready on the open branch: a single remembered sign must set
-a delayed price **and** affect a purchase. Run mail, check both
-buying and refusing, then isolate any surprising result.
+On the Letter task a remembered sign guides purchases. Saving fails
+the registered criterion. Replay postcheck with edited reads before
+assigning the loss to memory, prices or forecasts.
 
 ### Evidence by question
 
@@ -186,3 +186,61 @@ consequences and exhaustive choice comparison. One artificial life
 and tape reprice per method. No real panel read before registration.
 Use one BLAS thread (OPENBLAS_NUM_THREADS=1), NumPy 2.4.6,
 CPython 3.11.18. 240 lives plus 30 repeats, wall cap 1,200 s.
+
+### P74 · relevant memory, weak refusal · 23:59 UTC
+
+[Mail](results/mail.json): 240 complete lives, 983,040 turns,
+3,840 extra fork commands, 30 repeats. All 120 paired prefixes
+including the early probes agree. Calendar means for Letter,
+Carry then Trick. Deep: only the second offer is open, its
+sign opposite to both the present and the previous sign.
+These ordinary opportunities are on the policy's own path;
+the joint opportunities do not depend on earlier actions.
+
+| Account | Strong alone | Deep | Buy | Save | Joint | Income |
+|---|---:|---:|---:|---:|---:|---:|
+| AllRows | 50/51 | 47/51 | 86/88 | 13/11 | 59/60 | 58.44/58.50 |
+| Present | 51/51 | 48/50 | 86/88 | 13/11 | 59/60 | 58.42/58.46 |
+| Clocked | 57/57 | 35/32 | 85/87 | 14/12 | 61/61 | 58.76/58.82 |
+| Envelope | 88/88 | 87/86 | 37/31 | 64/72 | 73/74 | 62.77/62.82 |
+| Postal | 88/88 | 87/85 | 78/77 | **62/61** | 80/79 | 62.91/62.89 |
+
+Deep support ≥37 each calendar. Deep +52.35 [44.39,60.30] /
++53.24 [43.38,63.10] pp vs Clocked. Buy +40.37 [23.95,56.79] /
++45.52 [34.24,56.79] vs Envelope. Agreement 87.17%. Postal
+meets both Strong protections on Now and Recent (87–89%).
+On Now it loses .45 and .47 cents to AllRows. On Recent it
+loses .09 and .10 to Clocked. On Letter, +4.15 and +4.08 cents
+vs Clocked but **+.138 [.102,.173] / +.075 [.001,.150]** vs
+Envelope. Forward valuation changes behavior; it explains
+little of the income here. .493 ms/step vs .099 without it.
+
+For each of Now, Recent and Letter, **5/8** complete 16-answer
+first tables on Carry, none on Trick. First paid Letter: 8/8
+and 5/8; these are not contradictory because many openings do
+not require knowledge of wiring. One Letter calendar (short 2)
+saved only 13.64/15.79%. The 65% Save guard fails on both laws
+and Recent Trick (60.83%). Do not promote.
+
+### P75 · isolate the refusal failure
+
+Use **only** the sixteen existing Postal Letter histories.
+[Shadow](postcheck.py) restores each action's coin, changes
+a read without retraining, changing prior charges or asking
+for unchosen outcomes. Check exact tapes against P74. Count
+exact recovery of each generating quote (sign, input, gate,
+polarity, delay), the ordering of both prices, and same-coin
+orders after ignoring projected gains. At retrieval flip T at
+the most recent lit frame or the most recent *unlit* frame,
+not all instances of a matching value. Denominators and
+absences matter. This asks whether a command depends on a
+past read, not what would have happened in another history.
+
+If the raw inputs are right on ≥90% of Save steps but the
+order of prices often inverts (≥15% of joint-quote Save),
+test pricing error before changing the physics. If turning
+off the projection alone restores Save by ≥10 pp, investigate
+the competing menu. If retrieval is responsible, the edit
+should flip ≥50% of Deep commands and the unrelated edit ≤5%.
+A broad test or tuning is not justified on that diagnosis
+alone. postcheck checked, cap 300 s, no new calendars.
