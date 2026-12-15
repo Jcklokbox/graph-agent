@@ -9,11 +9,22 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:24 UTC
+## Read-only rescue snapshot · 15 December, 00:39 UTC
 
-Freight misses one of its short protections despite better pay.
-Finish the preregistered other half: are messages on a discarded
-sensory channel still recoverable?
+**Do not run a study on this side branch.** Primary line
+research/transfer at ad5e60282c6e7f19d3740fb4a329b6f79530c494
+has 101 sealed job receipts. Access to the runner was lost
+while admitting Fastletter. Whether job 102 actually started,
+finished or lost work is unknown. Do not infer absence from
+the remote manifest. No duplicate issued. Reconcile externally
+first, on the primary line with its original clock. No new
+period, running permission or extension here.
+
+[Rescue notes](rescue/README.md) preserve new arithmetic on
+published results and an inert draft for a possible later test.
+The arithmetic was evaluated separately using the published
+cells. The Python translation and new test harness are **not
+yet run**. Do not claim a result on Fastletter or the draft.
 
 ### Evidence by question
 
