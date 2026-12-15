@@ -51,7 +51,7 @@ from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FA
 from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
-from transfer.pivot import Pivot,paired as verify_pivot,PLAN as PIVOT_FAMILY
+from transfer.pivot import Pivot as PivotWorld,paired as verify_pivot,PLAN as PIVOT_FAMILY
 from transfer.lesson import Lesson,paired as verify_lesson,PLAN as LESSON_FAMILY
 from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
 from transfer.prospect import Prospect,Snapshot,Pocket
@@ -330,7 +330,7 @@ METHODS.update(localprice=LocalPrice)
 METHODS.update(learnscope=Scope,percase=PerCase)
 METHODS.update(borrow=Borrow,peercheck=ExchangeOnly,attill=AtTill)
 PLANS = {
-    "pivot":dict(PIVOT_FAMILY,methods=("longlist","learnscope","borrow","peercheck","attill")),
+    "pivoted":dict(PIVOT_FAMILY,methods=("longlist","learnscope","borrow","peercheck","attill")),
     "scope":dict(LESSON_FAMILY,methods=("longlist","localprice","learnscope","percase")),
     "lesson":dict(LESSON_FAMILY,methods=("pocket","longlist","localprice")),
     "coherent":dict(INVITE_FAMILY,methods=("jointprice","coherent","longlist","flexiblelist")),
@@ -408,7 +408,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
-    "pivot":Pivot,
+    "pivot":PivotWorld,
     "lesson":Lesson,
     "invite":Invite,
     "chime":Chime,
@@ -448,6 +448,22 @@ FIELDS = ("earned","hold","pre","post_use","other_hold","delay","joint")
 
 def canonical(x):
     return (json.dumps(x, sort_keys=True, allow_nan=False, separators=(",",":"))+"\n").encode()
+
+
+def check_worlds():
+    """Reject a policy imported over a world before creating even the lock."""
+    from inspect import signature
+    for name,cls in WORLDS.items():
+        try:
+            signature(cls).bind("example","area",0,"task","law")
+        except (TypeError,ValueError) as exc:
+            raise ValueError(f"Invalid world constructor for {name}: {cls}") from exc
+    for key,plan in PLANS.items():
+        if plan.get("domain","mirror") not in WORLDS:
+            raise ValueError(f"Unknown domain for {key}")
+
+
+check_worlds()
 
 
 def environment(plan):

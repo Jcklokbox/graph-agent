@@ -9,10 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:02 UTC
+## Where to resume · 15 December, 03:04 UTC
 
-P110: targeted late recovery, but a simpler substitution may explain it.
-P111: test a genuinely different price source. [P109 worker](WORKER.md) stays fixed.
+P111 initial assembly failed before any paid case. Retry as pivoted with the same plan and explicit world guard. [Small worker](WORKER.md).
 
 ### Evidence by question
 
@@ -162,3 +161,19 @@ last ticket edit p, k and u independently from the same history
 and coin. No inspection of a real use of these cases before
 registration. If it fails, ask whether the argument was absent,
 under-sampled or unused. Pivot checked; cap 1,200 s.
+
+### P111 · stopped at construction · 03:04 UTC
+
+Attempt 133, c98dd2f, failed before any case could be made:
+0.366 s elapsed / 0.364 child CPU. Registry imported an older
+policy also named Pivot *after* the new world. Thus the runner
+tried to construct a two-action policy with five world parameters.
+I ran the model-specific tests but missed the existing registry
+uniqueness test on the last edit. No paid unit was saved.
+The initial directory contains **only** its lock
+`596e197496541a969f457f74283c8a0b3e0ccfea9beaae02baad8382ea635eb7`.
+Preserve the failed attempt. Alias the new world, retain the old
+policy, check that every world accepts the five required arguments
+before writing a study lock and run the registry checks. Retry
+as **pivoted** with the same namespace, cases, methods, criteria
+and cap. It has a new code fingerprint; do not merge directories.
