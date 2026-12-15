@@ -4,7 +4,7 @@ Fit every destination together from the most recent observed
 transitions. No specified index, trigger from the evaluator, or
 access to the distribution of visits in the future.
 """
-from transfer.agency import Reach
+from transfer.visible import Reach
 from transfer.affine import Parity
 
 

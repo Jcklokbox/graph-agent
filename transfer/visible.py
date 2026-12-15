@@ -57,3 +57,11 @@ class Preview(LogOverride):
 
 class Cheap(Preview):
     bank=CheapSearch
+
+
+class ReachSearch(PreviewSearch):
+    action=True
+
+
+class Reach(Preview):
+    bank=ReachSearch

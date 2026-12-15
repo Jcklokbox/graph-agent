@@ -1,0 +1,63 @@
+[
+  {
+    "approx_ms_per_step": {
+      "nearmap": 0.8299152343104124,
+      "reach": 0.7342748369269807
+    },
+    "cap_s": 1500,
+    "elapsed_s": 532.3502049160015,
+    "end": "2026-12-15T04:33:19.953310+00:00",
+    "generated_steps": 3290112,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "nearmap": 0.8299152343104124,
+          "reach": 0.7342748369269807
+        },
+        "elapsed_s": 491.3209452470037,
+        "end": "2026-12-15T04:32:38.906956+00:00",
+        "generated_steps": 3096576,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 428.52879214999797,
+        "repeated": 0,
+        "repriced_steps": 3096576,
+        "revision": "b81b6d8adce4f7c513f7f4ca8b45c05f9dcdab78",
+        "start": "2026-12-15T04:24:27.586213+00:00",
+        "study": "renovate",
+        "summary_sha256": "25550af72731c2cc85aa7bd76198a237883f7640a8d2d6c37425f9e5067c9ca9"
+      },
+      {
+        "approx_ms_per_step": {
+          "nearmap": 0.8124184279720568,
+          "reach": 0.716514275235615
+        },
+        "elapsed_s": 41.02925966899784,
+        "end": "2026-12-15T04:33:19.953310+00:00",
+        "generated_steps": 193536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 26.12433880800003,
+        "repeated": 24,
+        "repriced_steps": 3096576,
+        "revision": "b81b6d8adce4f7c513f7f4ca8b45c05f9dcdab78",
+        "start": "2026-12-15T04:32:38.924151+00:00",
+        "study": "renovate",
+        "summary_sha256": "25550af72731c2cc85aa7bd76198a237883f7640a8d2d6c37425f9e5067c9ca9"
+      }
+    ],
+    "probe_cpu_s": 454.653130957998,
+    "repeated": 24,
+    "repriced_steps": 3096576,
+    "repricing_passes": 2,
+    "revision": "b81b6d8adce4f7c513f7f4ca8b45c05f9dcdab78",
+    "stage": "renovate-checked@b81b6d8adce4f7c513f7f4ca8b45c05f9dcdab78",
+    "start": "2026-12-15T04:24:27.586213+00:00",
+    "study": "renovate",
+    "summary_sha256": "25550af72731c2cc85aa7bd76198a237883f7640a8d2d6c37425f9e5067c9ca9",
+    "watch_cpu_s": 3071.782102,
+    "watch_wall_s": 532.7741040149995
+  }
+]

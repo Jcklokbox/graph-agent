@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:22 UTC
+## Where to resume · 15 December, 04:34 UTC
 
-P127: with no relevant new charge a local forecast restored the first decision, in a copy only. P128: use it throughout new lives. Last settled 0150. A planned profile is not a receipt; check the clock, external confirmation and live tip before any restart.
+P128 first edited query passes, sustained use fails. Last settled 0151. P129 public replay planned, not a receipt: check local jobs and external confirmation before restart.
 
 ### Evidence by question
 
@@ -410,3 +410,54 @@ loss >.2 expected income per 100 on any law and task. The two policies
 may generate different histories even before the changed physics;
 that is the intended cost of using the rule rather than just testing
 a readout. Report computing cost. Renovate checked; cap 1,500 s.
+
+### P128 result · a correct answer can expire
+
+[Renovate](results/renovate.json), 384 lives, 16 schedules, 24 sampled
+again. NearMap from birth passes the first edited dispute: on the
+four directions × prices, 76.56/71.88/73.44/76.56% whether changed
+or not. Reach on changes: 23.44/28.13/26.56/23.44%. Each numerator
+comes from four dependent edits × sixteen schedules. Simultaneous
+success on the opposing pair: 43.75–53.13% vs zero; ≤3.13% changed
+choices on agreeing edits. These are the first edited queries, **not**
+the first 64 paid offers. There the conflict gains after change
+are +11.80/+8.39/+6.90/+11.11 pp, but only one of four clears 65%;
+on the next 96 all four fail (54.17–59.69%, Reach 54.26–60.95%).
+Unchanged early and late conflict minima 70.11% and 73.65%.
+Irrelevant conflict ≥84.26%, pure and cash controls ≥85.58%.
+No substantive change in total income. NearMap 0.830 vs Reach
+0.734 ms per step in this run. Reject sustained use; separate
+tracking the physical transition from keeping its indicator in
+the candidate set. The short forecast merits an isolated readout,
+not a replacement.
+
+P125 precision note: the low fee was computed by the same formula,
+not necessarily on the same number of candidates. Cheap counts the
+passive-only screen; Reach includes command inputs. 'All' in the
+small-fee controls means all current signals once the shortlist
+contains a test. Do not infer an exact fee match from those results.
+
+## P129 · bring the last policy back to one public entrance
+
+The new consequence reader is only useful if its actions survive
+outside the formal runner. [Frontier](frontier.py) wraps the NearMap
+policy from P128, chosen before the results of P128. Same
+one-call protocol as [Worker](WORKER.md). Detach transition selection
+from the evaluator imports. Explain each conditional branch and the
+forecasts that actually entered its one-step comparison. No access
+to lamps by label, targets, cases, pending settlements or a clock.
+
+[Highlight](highlight.py). Rebuild every NearMap history of the first
+two schedules per lag order, both initial physical arrangements and
+all six price/motion combinations. Require exact paid tape, edit,
+price and summary entry agreement for all 48. Additionally replay
+two default paired cases with batched physical inference. The
+illustration is always short delay first, index zero, initially
+passive, positive law, **first** renewed invitation, with/without the
+physical switch. Show the paid query and a fixed edited dispute,
+whether or not the indicator or decisions are useful. Neither is a
+fresh datum. Check the debt, pending decision, known payment port,
+action probability and readable sign forecast. Separate evaluator
+from the policy. Save the unchanged input frames for the two examples
+outside Git, replay both with the reference and batched readers and
+require all command hashes and both decision notes to agree. Diagnostic highlight; cap 480 s.

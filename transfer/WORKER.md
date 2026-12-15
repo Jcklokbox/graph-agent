@@ -105,3 +105,54 @@ not a simulated world: if a policy changes, old future inputs may stop
 making sense. Use the full checkout for decisions about new research.
 For a broader audit use `python -B -m transfer.capsule --audit` in
 the full checkout with the environment variables above.
+
+## One physical rule can change before its price does
+
+[Frontier](frontier.py) is the P128 NearMap policy with the same
+checked one-tick interface as Worker. It has no evaluator imports.
+Use it to inspect a **hypothesis** about a future reading that can
+depend on the present command. It is not the packaged P115 example
+above, a deployment, or a new default. A local affine forecast can
+be correct long before a slow price estimator agrees to use it.
+
+```python
+from transfer.frontier import Frontier
+
+learner = Frontier(n_inputs=14, n_actions=2, value_index=4, seed=7)
+action = learner([0] * 4 + [0.5] + [0] * 9)
+print(learner.decision())
+```
+
+For a conditional price, `switch` is the learned physical port;
+`cases` are the arguments and signed coefficients for its 0/1
+readings. `next` gives the old and actual forecasts (`long`, `used`)
+in command order **0 then 1**. An unknown reading is null, and null
+for the whole field means this comparison was never reached. Not all
+decisions have a conditional term. Reading a forecast is not proof
+of reliance: for a counterfactual see [P123](lens.py).
+
+Public replay in the full checkout with the environment above:
+
+```sh
+python -B -m transfer.highlight --example
+```
+
+No extra data needed. This runs two matching fresh-at-birth policies
+on **old** open schedules, NOT a persistent task. At the first
+renewed offer inspect the paid choice and one fixed dispute before
+its bill. The separate evaluator field knows which choice would be
+better. The policy never receives it. Omit `--example` for the 50
+registered replays, including two with the optional batched builder.
+Compare against [the record](results/highlight.json) once published.
+
+To rebuild the two **input** records outside the checkout for the
+small worked example:
+
+```sh
+python -B -m transfer.highlight --example --write ../new-frames
+python -B -m transfer.coupled --folder ../new-frames
+```
+
+The destination must be new. Playback knows the command digest but
+no sequence of recommended commands. An edited record is inspected
+on a copy and is never used as a new source of bills.

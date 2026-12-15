@@ -8,7 +8,7 @@ from itertools import product
 
 from transfer.invite import SIGNS,fraction
 from transfer.switchboard import Switchboard,PLAN as ORIGINAL
-from transfer.visible import Preview,PreviewSearch
+from transfer.visible import Reach
 
 
 NEW=("paired_agree","paired_conflict","changed_conflict")
@@ -38,11 +38,3 @@ class Agency(Switchboard):
             if k!=u:
                 flips.append(answers[(1,*keys[0])]!=answers[(1,*keys[1])])
         return dict(zip(NEW,map(fraction,[*both,flips]),strict=True))
-
-
-class ReachSearch(PreviewSearch):
-    action=True
-
-
-class Reach(Preview):
-    bank=ReachSearch
