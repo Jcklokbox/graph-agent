@@ -58,6 +58,7 @@ from transfer.meeting import Meet,CashOnly,DirectMeet
 from transfer.joint import Joint,JointFresh,JointLinear
 from transfer.coherent import Coherent,LongList,FlexibleList
 from transfer.limited import LocalPrice
+from transfer.relative import Scope,PerCase
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -324,7 +325,9 @@ METHODS.update(meet=Meet,cashonly=CashOnly,directmeet=DirectMeet)
 METHODS.update(jointprice=Joint,jointfresh=JointFresh,jointlinear=JointLinear)
 METHODS.update(coherent=Coherent,longlist=LongList,flexiblelist=FlexibleList)
 METHODS.update(localprice=LocalPrice)
+METHODS.update(learnscope=Scope,percase=PerCase)
 PLANS = {
+    "scope":dict(LESSON_FAMILY,methods=("longlist","localprice","learnscope","percase")),
     "lesson":dict(LESSON_FAMILY,methods=("pocket","longlist","localprice")),
     "coherent":dict(INVITE_FAMILY,methods=("jointprice","coherent","longlist","flexiblelist")),
     "jointprice":dict(INVITE_FAMILY,methods=("pocket","jointprice","jointfresh","jointlinear","directmeet")),

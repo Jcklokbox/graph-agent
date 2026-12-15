@@ -1,0 +1,149 @@
+{
+  "cap_s": 480,
+  "cpu_s": 240.95695700000002,
+  "data": {
+    "batched": 24,
+    "cases": 125,
+    "first": [
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "same",
+          "add",
+          "longlist"
+        ],
+        "decision": {
+          "access": -0.10290127650520564,
+          "action": 0,
+          "chance_of_one": 0.125,
+          "current": 0.0,
+          "payment_sensor": 3,
+          "terms": [
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2286695033449014,
+              "reading": "sensor[0] at now",
+              "together": null,
+              "when": "sensor[6]=0"
+            },
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2515029921101827,
+              "reading": "sensor[5] at last prior sensor[8]=0 (16 frames)",
+              "together": null,
+              "when": "sensor[4]=0"
+            }
+          ],
+          "tick": 3976,
+          "total": -0.10290127650520564
+        },
+        "digest": "9113e4cf0bf29789203885b956a6c51785556796719ee93334af7bc6ec896f2e",
+        "edited_new": 100.0,
+        "first_correct": true,
+        "paid": 5248,
+        "study": "lesson",
+        "withheld_new": 100.0
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "same",
+          "cross",
+          "longlist"
+        ],
+        "decision": {
+          "access": 0.08952786448448001,
+          "action": 1,
+          "chance_of_one": 0.875,
+          "current": 0.0,
+          "payment_sensor": 3,
+          "terms": [
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2721961837338564,
+              "reading": "sensor[5] at last prior sensor[8]=0 (16 frames)",
+              "together": null,
+              "when": "sensor[4]=0"
+            },
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": "sensor[4]=0",
+              "price": -0.19895080996551115,
+              "reading": "sensor[0] at now",
+              "together": 0.19895080996551115,
+              "when": "sensor[6]=0"
+            }
+          ],
+          "tick": 3976,
+          "total": 0.08952786448448001
+        },
+        "digest": "e7f63a5dda4e9abf7c6c3dd8e1ddc7c9a850afb7f2e9421d89dcc7e272fdccad",
+        "edited_new": 100.0,
+        "first_correct": true,
+        "paid": 5248,
+        "study": "lesson",
+        "withheld_new": 0.0
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "same",
+          "local",
+          "longlist"
+        ],
+        "decision": {
+          "access": 0.08952786448448001,
+          "action": 1,
+          "chance_of_one": 0.875,
+          "current": 0.0,
+          "payment_sensor": 3,
+          "terms": [
+            {
+              "delay": 11,
+              "offered": 0.0,
+              "partner": null,
+              "price": -0.2721961837338564,
+              "reading": "sensor[5] at last prior sensor[8]=0 (16 frames)",
+              "together": null,
+              "when": "sensor[4]=0"
+            },
+            {
+              "delay": 3,
+              "offered": 0.0,
+              "partner": "sensor[4]=0",
+              "price": -0.19895080996551115,
+              "reading": "sensor[0] at now",
+              "together": 0.19895080996551115,
+              "when": "sensor[6]=0"
+            }
+          ],
+          "tick": 3976,
+          "total": 0.08952786448448001
+        },
+        "digest": "1bf88f821a5104daeb82369ffa27e20bd06a4696ce841b187befb134e6d1ac92",
+        "edited_new": 0.0,
+        "first_correct": false,
+        "paid": 5248,
+        "study": "lesson",
+        "withheld_new": 100.0
+      }
+    ],
+    "paid": 659742,
+    "vector": "ee493f2730889319fe0a9822f305ff5bef74c25c2bd832e01c9c94293a2ce781"
+  },
+  "stage": "exhibit-readout@889b4a03cc6e2ae0500d94b8538f8af54a1e6d1a",
+  "wall_s": 60.78195350599708
+}

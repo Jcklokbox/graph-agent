@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:55 UTC
+## Where to resume · 15 December, 02:58 UTC
 
-P108: lower CPU at substantial transient memory cost, opt-in only.
-P109: [small research interface](WORKER.md) with no evaluator imports.
-Verify archived actions on this layout before any further experiment.
+P109: [seven-module worker and replay](WORKER.md) verified against 125 complete records.
+P110 asks when the worker can limit a bad extrapolation. Open earlier schedules only.
 
 ### Evidence by question
 
@@ -335,3 +334,57 @@ family. Check the words and payouts through their canonical
 digests, not average metrics. Only after equivalence is verified
 consider the separate problem of learning which extrapolations to
 retire. No production changes or global usefulness claim.
+
+### P109 · a compact worker with an exact public replay · 02:58 UTC
+
+[Verification](results/exhibit.json) on 889b4a0. **All 125
+checks matched**, including all 96 P107 LongList trajectories, 24
+additional batched recomputations, both Pocket and Retarget pairs
+and the old P37 case. 659,742 reconstructed paid decisions (some
+deliberate repeats), 60.78 s elapsed / 240.96 child CPU. The
+latest guide and two-life witness: [Worker](WORKER.md). Not a
+claim of exact equivalence on arbitrary new inputs.
+
+On Short 0 Same, first new relationship at command **3,976**.
+For Cross and Local the two active price definitions had zero
+immediate bids. Forecast +.089528, action 1 probability 7/8;
+it chose 1 in both. At delay 3, sensor 0 has price −.198951
+when sensor 6 is off, but +.198951 when sensor 4 is also off.
+All 16 new edits passed on Cross and none on Local. Withhold
+the extrapolation and these counts exchange. A current control
+does not tell this worker when the extrapolation is no longer
+legitimate. The old production controller was not replaced.
+
+## P110 · can it learn when its extrapolation stops working?
+
+LongList has a structural defect on Local: even perfect parameter
+estimates cannot generally retain both old and new correct prices.
+[Scope](relative.py) may now price the two directions of a relative
+sign differently. Ordinary candidate discovery, eight menu choices,
+issue-time learning and physical model unchanged. Compare a common
+sign transformation (no correction free, otherwise log 4) to a
+pair of different ones (log 16). For a missing argument, use the
+correction only where both alternatives agree. PerCase permits
+exactly the same 16 hypotheses but pays a separate log 4 for each
+nontrivial transformation, so a never-observed relation has no
+automatic license. Both see only the learner's own signs and bills.
+
+This is deliberately tailored to a known hole. Do not call it
+a newly invented interaction. Reuse all P107 cases. Reproduce
+LongList and LocalPrice; compare the two new rules. Require:
+
+* Local late ≥65% on the last 64 and last 32 of **each** relation,
+  ≥10 pp over LongList late. Report both training directions.
+* For Add and Cross keep ≥65% in each of the old/new first edit
+  cells, fresh and held new halves and late 64, ≤5 pp loss to
+  LongList on first old and new, single controls, pre-training,
+  cash and late 64. First new Cross ≥10 pp over PerCase and the
+  same-state no-extrapolation control.
+* Report whole-life income and cost. Do not call a positive
+  early transfer a whole-life advantage over a cheap local rival.
+  The opposite first result on Local remains mathematically tied
+  to the first result on Cross.
+
+If successful, challenge the scope on a *different* source of
+locality. If not, inspect the true reason rather than adjusting
+the fee. Scope checked, cap 1,200 s.
