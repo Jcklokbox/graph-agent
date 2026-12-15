@@ -9,11 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:16 UTC
+## Where to resume · 15 December, 00:22 UTC
 
-One quick address test on the old screens before investing in
-a combined controller. Count previous visits jointly with
-today's reading, including when an address has changed.
+Test one fixed short-and-long policy on the exposed panels:
+physical visits with distracting signs, then an earlier message
+on the identical display. Compare actual decisions and failed
+guards before more long work.
 
 ### Evidence by question
 
@@ -144,3 +145,90 @@ adds and what remains vs the other methods. Reject a failed
 target; do not tune the key for a single display. Count the
 cost against .7 ms/decision. Repeated past open examples.
 rekey checked, cap 600 s.
+
+### P80 · two repairs, one veto · 00:22 UTC
+
+[Rekey](results/rekey.json): 414,720 charged steps across
+216 bundles, 54 repeats. 72 exact overlaps with each of
+Shape and Ledgers. Results on Rain, percent of live decisions
+in the test part; expected income across all 15 lives:
+
+| Address | Gap | Route | Resource | Silent | Swap | Expected |
+|---|---:|---:|---:|---:|---:|---:|
+| Lean | 72.40 | 81.25 | 70.83 | 76.78 | 71.32 | 63.35 |
+| Refile | 76.56 | 85.94 | 78.39 | 71.14 | 68.05 | 64.26 |
+| NextKey | 90.10 | 85.42 | 78.91 | 76.78 | 68.14 | 63.44 |
+| Serial | 95.83 | 95.83 | 84.38 | 71.14 | 68.05 | 64.41 |
+| Brief | 89.58 | 63.54 | 47.14 | 50.61 | 48.55 | 60.85 |
+
+Serial vs Lean [paired](results/rekey-matched.json): Gap
++23.44 pp [18.31,28.57], Route +14.58 [5.70,23.47].
+The extra time model alone, not revisiting records, already
+buys +17.71 pp on Gap. Silent loses 5.64 pp [−20.28,+9.00],
+outside the allowed 5. **Reject the full target**; the loss
+is uncertain and the point criterion was not. Income +1.06
+[.58,1.55] here, +1.40 and +1.02 on Blink and Still.
+Serial costs .168 ms/step vs Lean .152, Brief .730.
+
+Coverage Still/Blink/Rain 7/6/5. The null resource refuses
+alternation too seldom at 68.49 and 68.75% correct in the last
+two, and Swap falls short of 70% on Rain. These are exposed
+examples. Keep this as a component for an interference test,
+not a new winner.
+
+**Replay correction.** A historical short name was reused.
+After registering P76's price calculator, a fresh launch of
+the earlier Receipt study from current sources would have got
+the wrong Clerk. The original P43 result was made before
+that change; the source-pinned replays remain authoritative.
+Make Receipt's Clerk local, reject duplicate declarations in
+tests. In an isolated checkout one old Receipt and one Spread
+case reproduced actions, forks, prices and other fields from
+their original locked tapes, 4,982 and 4,096 decisions in
+1.56 and 2.15 CPU s. This is a case check, not proof that an
+entire old run is replayable from a different source hash.
+
+## P81 · one decision, two timescales
+
+Keep the short return ledger of Serial and the long quotes and
+physical map of Clerk. [Freight](freight.py) reuses the same
+chosen actions, memory and payment store to propose a present
+offer conditioned on the sign at the last occurrence of any
+literal. This includes the value of a fair coin at that time,
+even if absent from the local address. Fit all proposals every
+eight steps on 128 payments. Compare with command bias, base
+pay and passive sensor pay on exactly the same rows. Fees like
+Letters, not all gate choices charged. The strongest eligible
+notice must also cover any deficit in its actual past ability
+to predict pay vs the local book (discount .98). Evaluate even
+rejected notices. FullFare adds the gate charge. Unrated drops
+this score, PlainFare the notices. All four still have long
+terms, even though on these 128-step tests the first long fit
+cannot affect any command. In particular PlainFare MUST match
+every Serial action. One bill, one forecast error, one real
+decision; never use an unchosen reward.
+
+Active quick estimates replace the zero-delay term only.
+Delayed estimates and physical gain enter the same half
+contrast. No chosen world, recognition of a setting, supplied
+episode length or prompt. A short zero-lag update can mediate
+action effects on longer returns, a limitation. The fast
+control is unlikely to interfere by itself with Spread: replaying
+Serial's quote on the four actual P79 Clerk Carry histories at
+index zero with the command fixed (both areas and price pairs)
+it was active once in 16,384 steps, never at an opening.
+1.81 CPU s including checking the source tapes. A proposed
+immediate sign may be much more disruptive.
+
+First test fastglass checked (600 s). On the P80 screens keep
+Gap and Route within five pp of Serial, all live and non-fair
+null protections within five on Rain, income within one on
+all three displays, under 1 ms/step. Test fastletter checked
+(600 s) separately at the same settings on all P70 displays.
+Require ≥76% each on Known, Stamp and Recent, within 40–60%
+on Idle, ≥15 pp on Stamp vs PlainFare. Show the simple LastMark
+comparison, visibility and costs. Report failures instead of
+selecting the winning charge. This is one short/long interference
+question on previously used calendars, not a fresh benchmark.
+Continue to a short veto on real long cases if Stamp is at least
+70% and most short protections survive. No further custom worlds.

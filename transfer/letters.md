@@ -405,7 +405,7 @@ sets, same ordering of prices; different optimal answers.
 Against the nonplanning Counterdesk on Narrow: +62.38 pp
 [56.94,67.81] Carry and +64.68 [59.06,70.29] Trick. Against
 Ranked on Wide: +61.96 [55.36,68.57] and +67.45
-[62.30,72.60]. [Paired intervals](results/spread-paired.json)
+[62.30,72.60]. [Paired intervals](results/spread-matched.json)
 are descriptive. Expected pay +.16 and +.13 per 100 vs
 Counterdesk on Narrow, +.15 and +.11 vs Ranked on Wide.
 The other halves do not improve: Counterdesk already refuses
@@ -418,3 +418,8 @@ First complete tables 9/16 and **0/16** on Narrow, both 12/16
 on Wide. No rescue of P77 or of the initial reversed wiring.
 This excludes the stated priority shortcut, not a learner
 of a narrower threshold. Stop price experiments.
+
+Verified private evidence: `graph-agent-transfer-evidence-32.zip`
+(650,782 bytes), SHA-256
+`488c52522af861aa3e85ba6cde6995e7ed6360dc4b0236e17309456df4afd1f9`.
+See [recovery](../docs/RECOVERY.md).

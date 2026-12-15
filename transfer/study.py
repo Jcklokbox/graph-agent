@@ -34,7 +34,7 @@ from transfer.stock import Stock,LAWS as STKLAWS,FIELDS as STKFIELDS
 from transfer.rotation import Rotation, LAWS as ROTALAWS, FIELDS as ROTAFIELDS
 from transfer.carry import Hold, HoldNow, HoldNext
 from transfer.induct import DirectOrder, Induct, ReuseQuestion, Dictate
-from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk,PrivateClerk
+from transfer.receivable import Invoice,PrivateInvoice,CopyInvoice,Longer,Clerk as ReceiptClerk,PrivateClerk
 from transfer.bargain import Bargain,verify_bargain,PLAN as BARGAIN_FAMILY
 from transfer.subset import TwoSides,ThreeSides,OneTable,ShortTable
 from transfer.correction import Revise,Retreat,Wait,Horizon
@@ -44,6 +44,7 @@ from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
 from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
 from transfer.rankquote import Ranked
+from transfer.freight import Freight,Plain as PlainFreight,Unchecked,Toll as TollFreight
 from transfer.rekey import Refile,Serial,NextKey
 from transfer.exchange import Exchange,crossed as check_exchange,PLAN as EXCHANGE_FAMILY
 from transfer.quotes import Clerk,Alone,Timer,Counter as ClerkCounter
@@ -218,7 +219,7 @@ UNION=dict(QUESTIONS,methods=("foldcart","concord","totals","ballot","copy","own
 METHODS.update(two_lags=LagBook,one_lag=OneLag)
 PULSE=dict(PULSE_FAMILY,methods=("one_lag","two_lags","foldcart","foldbear"))
 METHODS.update(invoice=Invoice,receipt=PrivateInvoice,pooled=CopyInvoice,
-               longer=Longer,clerk=Clerk,privateclerk=PrivateClerk)
+               longer=Longer,privateclerk=PrivateClerk)
 RECEIPT=dict(UNION,areas=("later",),
              methods=("concord","receipt","invoice","pooled","longer","clerk","privateclerk"))
 METHODS.update(all_bids=AllBids,wake=Wake,shortcut=Shortcut,only_next=OnlyNext,voucher=Voucher)
@@ -279,7 +280,13 @@ METHODS.update(ranked=Ranked)
 SPREAD=dict(SPREAD_FAMILY,methods=("clerk","alone","counterdesk","ranked"))
 METHODS.update(refile=Refile,serial=Serial,nextkey=NextKey)
 REKEY=dict(GLASS,methods=("lean","together","brief","refile","nextkey","serial"),meters=())
+METHODS.update(freight=Freight,plainfare=PlainFreight,unrated=Unchecked,fullfare=TollFreight)
+SKIFF=("freight","plainfare","unrated","fullfare")
+FASTGLASS=dict(GLASS,methods=("serial",*SKIFF),meters=SKIFF)
+FASTLETTER=dict(POSTMARK,methods=("lastmark","serial",*SKIFF),meters=SKIFF)
 PLANS = {
+    "fastglass":FASTGLASS,
+    "fastletter":FASTLETTER,
     "rekey":REKEY,
     "spread":SPREAD,
     "latecross":LATECROSS,
@@ -426,9 +433,19 @@ def generate(world, method, probing):
     return dict(tapes=tapes, score=row, probes=world.details, extra=extra)
 
 
+def roster(study):
+    """Old receipt labels are local to the study, not global identifiers.
+
+    Preserve the historical tapes and headers for both uses of 'clerk'.
+    New registrations must not silently change old experiments.
+    """
+    return {**METHODS,"clerk":ReceiptClerk} if study=="receipt" else METHODS
+
+
 def work(task):
     study, mode, root, key, case, sample = task
     plan = PLANS[study]
+    factories = roster(study)
     area, i, task, law, method = case
     marker = [key, *case]
     path = root / ("-".join(map(str, case))+".json.gz")
@@ -441,20 +458,20 @@ def work(task):
     def create():
         if plan.get("late_cross"):
             from transfer.latecross import crossed
-            return crossed(world,method,METHODS[method])
+            return crossed(world,method,factories[method])
         if plan.get("diagnose_mail"):
             from transfer.postcheck import meter
-            return meter(world,method,METHODS[method])
+            return meter(world,method,factories[method])
         if method in plan.get("meters",()):
             from transfer.meter import metered
-            return metered(world,method,METHODS[method])
+            return metered(world,method,factories[method])
         if isinstance(world,(Shelves,Orchard,Challenge)):
-            return world.external(method,METHODS)
+            return world.external(method,factories)
         if isinstance(world,Yard):
             if method in plan.get("readout",()):
                 from collections import Counter
                 usage=Counter()
-                class Track(METHODS[method]):
+                class Track(factories[method]):
                     def __init__(self,*args,**kw):
                         super().__init__(*args,**kw)
                         self.changes=0
@@ -480,9 +497,9 @@ def work(task):
                 output["extra"]={k:usage[k] for k in (*reasons,"changed","affected","lives")}
                 return output
             if method not in ("bridge","veil"):
-                return world.external(method,METHODS)
+                return world.external(method,factories)
             activated = []
-            class Count(METHODS[method]):
+            class Count(factories[method]):
                 def __init__(self,*args):
                     super().__init__(*args)
                     self.ordinal = len(activated)
@@ -513,7 +530,7 @@ def work(task):
     seconds = process_time() - cpu
     # All receipts are repriced, including the ones surviving a restart.
     if isinstance(world,(Yard,Shelves,Orchard,Challenge)):
-        score = world.external(method,METHODS,saved=data["tapes"])["score"]
+        score = world.external(method,factories,saved=data["tapes"])["score"]
     else:
         _, score = world.pair(saved=data["tapes"])
     if canonical(data["score"]) != canonical(score):
