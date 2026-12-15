@@ -9,10 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:48 UTC
+## Where to resume · 15 December, 02:52 UTC
 
-P106: late Cross recovered on spent schedules. Do not call this general transfer.
-Now test whether the inferred joint price transfers to a relative polarity not yet seen together.
+P107 transferred the signed amendment to an unseen relation, sharply failed
+the local alternative. P108 measures a remaining engineering cost before
+a standalone replay. Then test whether the scope of transfer can be revised.
 
 ### Evidence by question
 
@@ -230,3 +231,59 @@ realized income. Local late ≥65% separately for recovery, not
 a condition for fixed-law extrapolation. A preference for
 equal-magnitude reversal would remain a strong prior about the
 task. No unlabelled successes. Lesson checked, cap 1,200 s.
+
+### P107 · the correction itself travelled once · 02:51 UTC
+
+[Lesson](results/lesson.json), 6494a73. 288 lives (1,511,424
+paid decisions), 18 repeats, 100.79 s elapsed / 570.78 child CPU.
+Cross and Local matched through 389,306 commands and 7,680
+edit answers in all 96 pairs. [Calendar scores](results/lesson-matched.json).
+LongList, %; 32 cases per law, 16 schedule clusters:
+
+| Law | Real first | Old relation | New relation | New withheld | Single | Late 64 |
+|---|---:|---:|---:|---:|---:|---:|
+| Add | 87.50 | 87.50 | 87.50 | 87.50 | 87.50 | 88.77 |
+| Cross | 81.25 | 84.38 | 84.38 | 15.62 | 87.50 | 85.40 |
+| Local | 18.75 | 84.38 | 15.62 | 84.38 | 87.50 | 49.76 |
+
+**Pass on the two fixed laws**. Both halves of the new relation
+had the reported same mean, old untouched by withdrawal. On Cross
++68.75 [45.85,91.65] pp on the unseen relation vs both local
+controls. Same-polarity training opened 36.38/128 meetings;
+new 87.50%. Opposed training opened 73.50; new 81.25%. All 32
+edits right on 22/32 paired Cross cases, no complete success for
+LocalPrice. The old and new tail 32/32 means respectively:
+Add 88.67/88.67, Cross 85.35/85.35, Local 57.23/43.16.
+LocalPrice paid histories already differed from LongList before
+the new ticket in 5/32 Cross cases. The same-state control avoids
+that confound and all its edited answers matched LocalPrice.
+
+This was not a large cumulative gain over the local restriction.
+Cross expected income +1.21 [1.08,1.34] per 100 vs Pocket, but
+only **+0.029 [0.020,0.038]** vs LocalPrice. The latter catches
+up once it gets examples. And **fail on Local**: −0.030 per 100
+vs LocalPrice, with neither version able to keep using a local
+amendment in the last 64. A restriction on applying a fitted change
+is weaker than estimating two local effects. This is prediction
+within a supplied interaction family, not discovery of an arbitrary
+law. The next scientific question is whether the new information
+can keep or retire the extrapolation itself.
+
+## P108 · check memory before adopting the faster estimator
+
+[Fit memory](fitmemory.py). At 9 inputs, recheck two complete
+P100 Pocket lives (Short 0 Add, Long 3 Cross) by their ordered
+[public digests](results/invite-digests.json). Reverse order
+of implementations. Require every raw life hash and every ordered
+physical table to agree; report single-process CPU time including
+evaluator, probes and initial fits. Also compare cold and warm
+peak allocations of one complete isolated fit on generated
+1,024-row frames at d=3,9,13,16. Check that NumPy allocations are
+observed. Traced Python allocations are not process RSS, all
+native scratch space, a worst case or a production limit.
+Keep the acceleration optional regardless of outcome. Consider
+an explicit opt-in for a later standalone research interface
+only if this completes, the 9-input mean fit improves ≥1.5× on
+each life and the 16-input peak remains below 32 MiB on the
+sample. No behavioral improvement can be attributed to it.
+Cap 240 s.

@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "localprice": 0.21558990064270508,
+      "longlist": 0.21254326999968226,
+      "pocket": 0.2104094555425877
+    },
+    "cap_s": 1200,
+    "elapsed_s": 100.45591959000012,
+    "end": "2026-12-15T02:51:15.373769+00:00",
+    "generated_steps": 1605888,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "localprice": 0.21558990064270508,
+          "longlist": 0.21254326999968226,
+          "pocket": 0.2104094555425877
+        },
+        "elapsed_s": 91.15274565599975,
+        "end": "2026-12-15T02:51:06.062029+00:00",
+        "generated_steps": 1511424,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 199.2879182370002,
+        "repeated": 0,
+        "repriced_steps": 1511424,
+        "revision": "6494a733347be499ac47a8bf1d8ec8d8a58a19af",
+        "start": "2026-12-15T02:49:34.909332+00:00",
+        "study": "lesson",
+        "summary_sha256": "8a3eeb54057b3ea35ad94fd2b1a371cc918f6ee248bf795fce9ab78318d34a09"
+      },
+      {
+        "approx_ms_per_step": {
+          "localprice": 0.23155075374745937,
+          "longlist": 0.21184177318343494,
+          "pocket": 0.21106714907266266
+        },
+        "elapsed_s": 9.30317393400037,
+        "end": "2026-12-15T02:51:15.373769+00:00",
+        "generated_steps": 94464,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 12.050984446000001,
+        "repeated": 18,
+        "repriced_steps": 1511424,
+        "revision": "6494a733347be499ac47a8bf1d8ec8d8a58a19af",
+        "start": "2026-12-15T02:51:06.070617+00:00",
+        "study": "lesson",
+        "summary_sha256": "8a3eeb54057b3ea35ad94fd2b1a371cc918f6ee248bf795fce9ab78318d34a09"
+      }
+    ],
+    "probe_cpu_s": 211.3389026830002,
+    "repeated": 18,
+    "repriced_steps": 1511424,
+    "repricing_passes": 2,
+    "revision": "6494a733347be499ac47a8bf1d8ec8d8a58a19af",
+    "stage": "lesson-checked@6494a733347be499ac47a8bf1d8ec8d8a58a19af",
+    "start": "2026-12-15T02:49:34.909332+00:00",
+    "study": "lesson",
+    "summary_sha256": "8a3eeb54057b3ea35ad94fd2b1a371cc918f6ee248bf795fce9ab78318d34a09",
+    "watch_cpu_s": 570.784128,
+    "watch_wall_s": 100.7872471169976
+  }
+]
