@@ -28,7 +28,7 @@ def evidence(outcomes,current,deltas,log_score):
     return y*np.log(new/old)+(1-y)*np.log((1-new)/(1-old))
 
 
-def consider(data,pair,width,log_score):
+def consider(data,pair,width,log_score,shortlist=None,budget_only=False):
     import numpy as np
     if len(pair)!=2 or any(not isinstance(q,Term) or not q.sign or not q.polarity for q in pair):
         return pair
@@ -41,17 +41,21 @@ def consider(data,pair,width,log_score):
         at,u,actions,old=rows[j]
         if not at.any() or q.price==0.:
             continue
-        tests=sorted(set(range(width))-{q.gate,q.partner})
+        charged=set(range(width) if shortlist is None else shortlist)
+        tests=sorted(charged-{q.gate,q.partner})
         if not tests:
             continue
-        ids=sorted(set(range(width))|{q.column,pair[1-j].column})
+        ids=sorted(charged|{q.column,pair[1-j].column})
+        cost=log(8*len(tests)*len(ids))
+        if budget_only:
+            tests=sorted(set(range(width))-{q.gate,q.partner})
+            ids=sorted(set(range(width))|{q.column,pair[1-j].column})
         words=u[at]
         gates=words[:,tests]
         mask=np.concatenate((gates<0,gates>0),axis=1).T.astype(float)
         signs=words[:,ids]*(q.price*actions[at,None])
         diff=np.concatenate((signs,-signs),axis=1)-old[at,None]
         gain=mask@evidence(y[at],base[at],diff,log_score)
-        cost=log(2*len(mask)*diff.shape[1])
         gain[mask.sum(axis=1)==len(words),:]=-np.inf
         i,k=map(int,np.unravel_index(gain.argmax(),gain.shape))
         score=float(gain[i,k])-cost

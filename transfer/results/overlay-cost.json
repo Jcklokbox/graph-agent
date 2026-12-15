@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "borrow": 0.7037226811279301,
+      "logoverride": 0.7150797480088978,
+      "override": 0.7086739342746309
+    },
+    "cap_s": 1200,
+    "elapsed_s": 184.0928614259974,
+    "end": "2026-12-15T03:37:36.846940+00:00",
+    "generated_steps": 1244160,
+    "made": 144,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.7037226811279301,
+          "logoverride": 0.7150797480088978,
+          "override": 0.7086739342746309
+        },
+        "elapsed_s": 161.03674212400074,
+        "end": "2026-12-15T03:37:13.775503+00:00",
+        "generated_steps": 1105920,
+        "made": 144,
+        "mode": "make",
+        "probe_cpu_s": 144.36541186299988,
+        "repeated": 0,
+        "repriced_steps": 1105920,
+        "revision": "edbe3a91c99cbccbdb68fb93b6b91ccd47a9907a",
+        "start": "2026-12-15T03:34:32.738927+00:00",
+        "study": "overlay",
+        "summary_sha256": "a6d6e9047d7c848f59c49eeb7ea61a430ddfc4d430ca82196988c4b7a3f0786a"
+      },
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.6917599799913194,
+          "logoverride": 0.6931141452039931,
+          "override": 0.6947254820963542
+        },
+        "elapsed_s": 23.05611930199666,
+        "end": "2026-12-15T03:37:36.846940+00:00",
+        "generated_steps": 138240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 17.867937204999993,
+        "repeated": 18,
+        "repriced_steps": 1105920,
+        "revision": "edbe3a91c99cbccbdb68fb93b6b91ccd47a9907a",
+        "start": "2026-12-15T03:37:13.790895+00:00",
+        "study": "overlay",
+        "summary_sha256": "a6d6e9047d7c848f59c49eeb7ea61a430ddfc4d430ca82196988c4b7a3f0786a"
+      }
+    ],
+    "probe_cpu_s": 162.23334906799988,
+    "repeated": 18,
+    "repriced_steps": 1105920,
+    "repricing_passes": 2,
+    "revision": "edbe3a91c99cbccbdb68fb93b6b91ccd47a9907a",
+    "stage": "overlay-checked@edbe3a91c99cbccbdb68fb93b6b91ccd47a9907a",
+    "start": "2026-12-15T03:34:32.738927+00:00",
+    "study": "overlay",
+    "summary_sha256": "a6d6e9047d7c848f59c49eeb7ea61a430ddfc4d430ca82196988c4b7a3f0786a",
+    "watch_cpu_s": 1058.2481980000002,
+    "watch_wall_s": 184.46420910100278
+  }
+]

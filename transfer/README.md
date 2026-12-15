@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:33 UTC
+## Where to resume · 15 December, 03:37 UTC
 
-P117 the three known laws are distinguishable on the very same commands. P118 spend less on finding a condition under which the activated price changes.
+P118 one exception is not a general solution. P119 try a prior from the learned physical forecast before spending more on joint-price search.
 
 ### Evidence by question
 
@@ -292,3 +292,45 @@ the common Borrow cells. A positive result would apply to spent
 cases only. If it still fails, prefer isolating the missing evidence
 or rejecting this local exception to adjusting its threshold.
 Overlay checked; cap 1,200 s.
+
+### P118 · a partial correction still missed the cue · 03:38 UTC
+
+[Overlay](results/overlay.json), edbe3a9. 144 lives, 1,105,920
+paid steps, 18 repeats, 184.46 s / 1,058.25 CPU. All 48 P116
+overlaps reproduced. [Matched](results/overlay-matched.json).
+
+Squaring residuals and allowing only one new leaf raised late
+conflict scores to 60.96 / 61.00%. Log score to 68.77 / 67.19%,
+up +18.83 [11.05,26.60] and +17.52 [10.14,24.90] pp over Borrow.
+The weaker cue sides reached 59.32 and 55.96%, both below 60%.
+On edited conflicts 71.88 / 67.19%, both choices correct in
+43.75 / 34.38% of pairs (second below the 40% floor).
+**Not a pass** despite clear evidence of a change on the conflicts.
+Income gain +.008 [−.009,.026] and −.004 [−.015,.008] per 100.
+No score or income change when the cue has no role. Separate the
+size of the search from whether the inputs can be forecast at all.
+
+## P119 · what could I know in time to use it?
+
+Try a prior that can be computed before any special bill appears.
+At the previous physical fit, which inputs were predictable one
+step ahead under either command? Use complete nonconstant tables
+without an action coordinate or outstanding corrections. Shortlist
+these destinations only for the **new conditions and arguments**
+of a conditional exception; keep the two nominated price arguments.
+Do not censor the underlying search for a normal price.
+[Preview](visible.py) uses this prior and the P118 log score.
+Cheap tests the full set but undercharges it at exactly the
+shortlist rate. This is intentionally generous to the broad search.
+A win over the full-cost model alone cannot show the shortlist helped
+for any reason other than lowering the fee. Keep LogOverride as an
+overlap control. Every controller keeps its own actual payments.
+
+Require the same absolute P116 criteria and ≥10 pp over global
+Borrow on each conflict mean (matched saved P116 baseline). To
+attribute an advantage to focusing require ≥5 pp over Cheap on
+both conflict means with no loss >5 pp on the useless control or
+the return and no loss >.10 income per hundred in any law. Cases
+are spent. A newly focused search must later face fresh sensory
+wiring, not only a new random assignment of bit positions.
+Preview checked; cap 1,200 s.
