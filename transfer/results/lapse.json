@@ -1,0 +1,458 @@
+{
+  "cap_s": 240,
+  "cpu_s": 37.320702,
+  "data": {
+    "calendars": [
+      [
+        "short",
+        0,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 51,
+          "pooled": 64,
+          "pooled_hit": 51,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        0,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 60,
+          "n": 64,
+          "one": 64,
+          "paid": 60,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        1,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 58,
+          "pooled": 64,
+          "pooled_hit": 58,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        1,
+        "cross",
+        {
+          "absent": 18,
+          "absent_hit": 11,
+          "flipped": 37,
+          "flipped_hit": 30,
+          "n": 64,
+          "one": 46,
+          "paid": 42,
+          "pooled": 9,
+          "pooled_hit": 1,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        2,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 54,
+          "pooled": 64,
+          "pooled_hit": 54,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        2,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 56,
+          "n": 64,
+          "one": 64,
+          "paid": 56,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        3,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 57,
+          "pooled": 64,
+          "pooled_hit": 57,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        3,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 26,
+          "n": 64,
+          "one": 0,
+          "paid": 26,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        4,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 55,
+          "pooled": 64,
+          "pooled_hit": 55,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        4,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 26,
+          "n": 64,
+          "one": 0,
+          "paid": 26,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        5,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 56,
+          "pooled": 64,
+          "pooled_hit": 56,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        5,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 34,
+          "n": 64,
+          "one": 0,
+          "paid": 34,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        6,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 55,
+          "pooled": 64,
+          "pooled_hit": 55,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        6,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 54,
+          "n": 64,
+          "one": 64,
+          "paid": 54,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        7,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 59,
+          "pooled": 64,
+          "pooled_hit": 59,
+          "two": 64
+        }
+      ],
+      [
+        "short",
+        7,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 52,
+          "n": 64,
+          "one": 64,
+          "paid": 52,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        0,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 56,
+          "pooled": 64,
+          "pooled_hit": 56,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        0,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 56,
+          "n": 64,
+          "one": 64,
+          "paid": 56,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        1,
+        "add",
+        {
+          "absent": 27,
+          "absent_hit": 15,
+          "n": 64,
+          "one": 37,
+          "paid": 49,
+          "pooled": 37,
+          "pooled_hit": 34,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        1,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 28,
+          "n": 64,
+          "one": 0,
+          "paid": 28,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        2,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 55,
+          "pooled": 64,
+          "pooled_hit": 55,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        2,
+        "cross",
+        {
+          "flipped": 64,
+          "flipped_hit": 59,
+          "n": 64,
+          "one": 64,
+          "paid": 59,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        3,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 55,
+          "pooled": 64,
+          "pooled_hit": 55,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        3,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 31,
+          "n": 64,
+          "one": 0,
+          "paid": 31,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        4,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 58,
+          "pooled": 64,
+          "pooled_hit": 58,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        4,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 29,
+          "n": 64,
+          "one": 0,
+          "paid": 29,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        5,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 51,
+          "pooled": 64,
+          "pooled_hit": 51,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        5,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 38,
+          "n": 64,
+          "one": 0,
+          "paid": 38,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        6,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 58,
+          "pooled": 64,
+          "pooled_hit": 58,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        6,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 33,
+          "n": 64,
+          "one": 0,
+          "paid": 33,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        7,
+        "add",
+        {
+          "n": 64,
+          "one": 64,
+          "paid": 59,
+          "pooled": 64,
+          "pooled_hit": 59,
+          "two": 64
+        }
+      ],
+      [
+        "long",
+        7,
+        "cross",
+        {
+          "absent": 64,
+          "absent_hit": 31,
+          "n": 64,
+          "one": 0,
+          "paid": 31,
+          "two": 64
+        }
+      ]
+    ],
+    "counts": {
+      "add": {
+        "absent": 27,
+        "absent_hit": 15,
+        "n": 1024,
+        "one": 997,
+        "paid": 886,
+        "pooled": 997,
+        "pooled_hit": 871,
+        "two": 1024
+      },
+      "cross": {
+        "absent": 594,
+        "absent_hit": 287,
+        "flipped": 421,
+        "flipped_hit": 367,
+        "n": 1024,
+        "one": 430,
+        "paid": 655,
+        "pooled": 9,
+        "pooled_hit": 1,
+        "two": 1024
+      }
+    },
+    "replayed": 32,
+    "source": "c7d01759a90fdebb82b8ee35fc87f81dcb9780deaff0d48c4f75db10efaf9481"
+  },
+  "stage": "lapse-readout@e0c69ae949131240ebc5eaa3019c79eecef10522",
+  "wall_s": 9.69098104499426
+}

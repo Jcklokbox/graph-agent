@@ -55,6 +55,7 @@ from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
 from transfer.prospect import Prospect,Snapshot,Pocket
 from transfer.meeting import Meet,CashOnly,DirectMeet
 from transfer.joint import Joint,JointFresh,JointLinear
+from transfer.coherent import Coherent,LongList,FlexibleList
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -319,7 +320,9 @@ METHODS.update(openvote=Open,duet=Duet,ordinaryvote=Ordinary,balancevote=Balance
 METHODS.update(prospect=Prospect,snapshot=Snapshot,pocket=Pocket)
 METHODS.update(meet=Meet,cashonly=CashOnly,directmeet=DirectMeet)
 METHODS.update(jointprice=Joint,jointfresh=JointFresh,jointlinear=JointLinear)
+METHODS.update(coherent=Coherent,longlist=LongList,flexiblelist=FlexibleList)
 PLANS = {
+    "coherent":dict(INVITE_FAMILY,methods=("jointprice","coherent","longlist","flexiblelist")),
     "jointprice":dict(INVITE_FAMILY,methods=("pocket","jointprice","jointfresh","jointlinear","directmeet")),
     "meeting":dict(INVITE_FAMILY,methods=("pocket","meet","cashonly","directmeet")),
     "invite":dict(INVITE_FAMILY,methods=("retarget","snapshot","prospect","pocket","teller")),
