@@ -1,0 +1,75 @@
+[
+  {
+    "approx_ms_per_step": {
+      "balancevote": 0.9964021357155527,
+      "cleared": 0.939287873455257,
+      "duet": 0.9962694215997864,
+      "openvote": 0.9789902625710251,
+      "ordinaryvote": 0.9997821744406956,
+      "purse": 0.16700483409090935
+    },
+    "cap_s": 1200,
+    "elapsed_s": 291.8404159279962,
+    "end": "2026-12-15T02:17:39.052285+00:00",
+    "generated_steps": 1520640,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "balancevote": 0.9964021357155527,
+          "cleared": 0.939287873455257,
+          "duet": 0.9962694215997864,
+          "openvote": 0.9789902625710251,
+          "ordinaryvote": 0.9997821744406956,
+          "purse": 0.16700483409090935
+        },
+        "elapsed_s": 241.42454587699467,
+        "end": "2026-12-15T02:16:48.622937+00:00",
+        "generated_steps": 1351680,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 160.43401612799946,
+        "repeated": 0,
+        "repriced_steps": 1351680,
+        "revision": "513d6b33ee876a51685715058bb1e8f1cfddf5f7",
+        "start": "2026-12-15T02:12:47.198409+00:00",
+        "study": "chime",
+        "summary_sha256": "34648e1b255a277322548ab67e0f1657a24674ea0e1b284a7516001fdbe0f7b1"
+      },
+      {
+        "approx_ms_per_step": {
+          "balancevote": 0.982030478231533,
+          "cleared": 0.9286855144176133,
+          "duet": 0.9703850279119314,
+          "openvote": 0.9587487486505684,
+          "ordinaryvote": 0.9755668073153411,
+          "purse": 0.16698693043323826
+        },
+        "elapsed_s": 50.41587005100155,
+        "end": "2026-12-15T02:17:39.052285+00:00",
+        "generated_steps": 168960,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 19.364628816000053,
+        "repeated": 48,
+        "repriced_steps": 1351680,
+        "revision": "513d6b33ee876a51685715058bb1e8f1cfddf5f7",
+        "start": "2026-12-15T02:16:48.636433+00:00",
+        "study": "chime",
+        "summary_sha256": "34648e1b255a277322548ab67e0f1657a24674ea0e1b284a7516001fdbe0f7b1"
+      }
+    ],
+    "probe_cpu_s": 179.7986449439995,
+    "repeated": 48,
+    "repriced_steps": 1351680,
+    "repricing_passes": 2,
+    "revision": "513d6b33ee876a51685715058bb1e8f1cfddf5f7",
+    "stage": "chime-checked@513d6b33ee876a51685715058bb1e8f1cfddf5f7",
+    "start": "2026-12-15T02:12:47.198409+00:00",
+    "study": "chime",
+    "summary_sha256": "34648e1b255a277322548ab67e0f1657a24674ea0e1b284a7516001fdbe0f7b1",
+    "watch_cpu_s": 1546.682546,
+    "watch_wall_s": 292.2054915110057
+  }
+]

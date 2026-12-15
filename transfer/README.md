@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:11 UTC
+## Where to resume · 15 December, 02:17 UTC
 
-P96: a tip cost Nominal 21.86 pp when paid roles changed, but
-its mirror missed the 10 pp mark. No small-price solution. P97
-now tests one new anonymous sign as noise and information on
-matched histories. Open only, no product or release change.
+P97: no full pass on the same light with and without a price.
+The best direct dependence on the stored mark under rhythm
+came from a cheaper cash-only policy, not the multitask one.
+Check 98 is a public replay and price check, not a new panel.
 
 ### Evidence by question
 
@@ -180,3 +180,62 @@ after both changed. Report losses even on apparent matches of
 aggregate income. Prefer the simple Purse here if within 3 pp.
 Cap 1,200 s, target 1.5 ms per command excluding probes. Chime
 checked; these are eight new **open** slots, not a blind test.
+
+### P97 · good actions, weaker use of the right memory · 02:17 UTC
+
+[Chime](results/chime.json), 513d6b3. 384 lives, 1,351,680 actions;
+48 repeats, 576 prefix comparisons, 3,072 controlled sites. 292.21 s
+wall / 1,546.68 child CPU. [Pairs](results/chime-matched.json).
+[Edits](results/chime-meter.json) are calendar means in P94 format.
+
+| Beat % | No new pay¹ | Both¹ | Both late | Back¹ | Mark paid² |
+|---|---:|---:|---:|---:|---:|
+| Cleared | 83.05 | 42.38 | 67.57 | 42.19 | 17.19 |
+| OpenVote | 58.06 | 48.14 | 53.06 | 67.09 | 9.38 |
+| Duet | 83.05 | 51.97 | 75.03 | 61.94 | 50.00 |
+| OrdinaryVote | 83.44 | 60.91 | 78.13 | 68.00 | 51.56 |
+| BalanceVote | 82.93 | 63.50 | 79.44 | 65.85 | 51.56 |
+| Purse | 84.48 | 61.67 | 88.33 | 54.49 | 64.06 |
+
+¹ First 512 disputed, back after both changed. ² All edit conditions
+correct when the remembered reading matters (Then and Both). On
+these **same** sites BalanceVote was factually correct 79.69% and
+Purse 85.94%. Factual accuracy does not imply use of the earlier
+frame. No method passes the full screen.
+
+Duet beat Cleared on the first swap of both roles: +25.28
+[19.09,31.47] pp Free, +9.59 [3.43,15.75] Beat, cost ≤0.87 pp
+when neither changed. But Free return 58.91%, Free current edit
+57.81% and Beat stored edit 50.00%. BalanceVote at full prices
+was a better early contender (+34.83 / +21.12 pp over Cleared)
+but both Beat edits failed (56.25 / 51.56%). The cheap Purse
+passed all edit gates with worst 64.06% but missed **both**
+returns (59.45 / 54.49%). It costs 0.167 vs 0.94–1.00 ms per
+action. Late success here is not evidence of physical planning.
+Next, expose the earlier long prototype for direct inspection.
+
+P95–96. Verified private evidence: `graph-agent-transfer-evidence-39.zip`
+(938,830 bytes), SHA-256
+`10594675fb18f3ce32fd20cceb4cbbf9a4b94df4f8c71bd86980d272b8fefa1f`.
+See [recovery](../docs/RECOVERY.md).
+
+## Check 98 · a concrete choice and its running cost
+
+Two public tests. First run the P87 paid life and P88 signed
+intervention check described above. Then, on P91 Short 0 Flat
+Carry, reproduce **all** 8,192 choices, probes, bills and scores
+of Retarget and Teller against the original hash list, using
+the new [one-frame interface](stream.py) for Retarget. Count
+occasions when projected access contests the cash bid, reverses
+it and that reversal is actually followed. Show the first such
+case with named reading dates or report none. This does not
+infer that the decision was correct.
+
+[Weigh](weigh.py): single process, per-call CPU including
+updates, separate the 128-tick refit calls. Time only real
+commands; no probes, snapshots, evaluator or terminal learning.
+Sample unique reachable Python objects in the actor after
+1/128/512/1,024/2,048/4,096/8,192 calls. Exclude the monitor,
+class-wide data and code. Not a peak, RSS measure or bound.
+Require exact choices before quoting costs. No new test slots,
+new policy or permission. Cap 180 s.
