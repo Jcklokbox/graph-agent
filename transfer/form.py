@@ -31,7 +31,7 @@ class Relation:
         self.row.visit(a^self.flag,r,retention)
 
 
-def projection(rows,weak=True):
+def projection(rows,weak=True,extra=None):
     """Choose frequent addresses by compression of the raw history.
 
     One stationary bias or flip rate may already save many bits vs
@@ -46,7 +46,8 @@ def projection(rows,weak=True):
         return log_marginal(count,total)+total*log(2)
     def score(w):
         changes=((w^(w>>1))&((1<<(n-1))-1)).bit_count()
-        return max(gain(w.bit_count(),n),gain(changes,n-1))
+        q=max(gain(w.bit_count(),n),gain(changes,n-1))
+        return max(q,extra(w,n)) if extra is not None else q
     scores=[score(w) for w in words]
     hard={i for i,q in enumerate(scores) if q>fee+n*log(2)/3}
     if not hard or not weak:

@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "alone": 0.5089116820869448,
+      "clerk": 0.5118500124282839,
+      "counterdesk": 0.10518188558197007,
+      "ranked": 0.5097511540527346
+    },
+    "cap_s": 900,
+    "elapsed_s": 88.34603125899957,
+    "end": "2026-12-15T00:14:19.510160+00:00",
+    "generated_steps": 1114112,
+    "made": 256,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5089116820869448,
+          "clerk": 0.5118500124282839,
+          "counterdesk": 0.10518188558197007,
+          "ranked": 0.5097511540527346
+        },
+        "elapsed_s": 80.83273123399704,
+        "end": "2026-12-15T00:14:11.988930+00:00",
+        "generated_steps": 1048576,
+        "made": 256,
+        "mode": "make",
+        "probe_cpu_s": 33.151514509999906,
+        "repeated": 0,
+        "repriced_steps": 1048576,
+        "revision": "fe73661abf7639fc1f8a57a64841845209f7b118",
+        "start": "2026-12-15T00:12:51.156212+00:00",
+        "study": "spread",
+        "summary_sha256": "1b109882d29a687feba798c237da5e2fc2abaf231971b2dfd6cc5ddb32f2081f"
+      },
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5181047352294921,
+          "clerk": 0.5042855731811524,
+          "counterdesk": 0.10690202496337892,
+          "ranked": 0.5040613798217775
+        },
+        "elapsed_s": 7.513300025002536,
+        "end": "2026-12-15T00:14:19.510160+00:00",
+        "generated_steps": 65536,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 2.1122000939999994,
+        "repeated": 16,
+        "repriced_steps": 1048576,
+        "revision": "fe73661abf7639fc1f8a57a64841845209f7b118",
+        "start": "2026-12-15T00:14:11.996874+00:00",
+        "study": "spread",
+        "summary_sha256": "1b109882d29a687feba798c237da5e2fc2abaf231971b2dfd6cc5ddb32f2081f"
+      }
+    ],
+    "probe_cpu_s": 35.26371460399991,
+    "repeated": 16,
+    "repriced_steps": 1048576,
+    "repricing_passes": 2,
+    "revision": "fe73661abf7639fc1f8a57a64841845209f7b118",
+    "stage": "spread-checked@fe73661abf7639fc1f8a57a64841845209f7b118",
+    "start": "2026-12-15T00:12:51.156212+00:00",
+    "study": "spread",
+    "summary_sha256": "1b109882d29a687feba798c237da5e2fc2abaf231971b2dfd6cc5ddb32f2081f",
+    "watch_cpu_s": 505.430558,
+    "watch_wall_s": 88.70231440700081
+  }
+]

@@ -44,6 +44,7 @@ from transfer.lagmark import LagMark,LastMark
 from transfer.mail import Mail,verify_mail,PLAN as MAIL_FAMILY
 from transfer.spread import Spread,PLAN as SPREAD_FAMILY,verify_spread
 from transfer.rankquote import Ranked
+from transfer.rekey import Refile,Serial,NextKey
 from transfer.exchange import Exchange,crossed as check_exchange,PLAN as EXCHANGE_FAMILY
 from transfer.quotes import Clerk,Alone,Timer,Counter as ClerkCounter
 from transfer.postal import Postal,Envelope,Clock,Present
@@ -276,7 +277,10 @@ EXCHANGE=dict(EXCHANGE_FAMILY,methods=("postal","alone","timer","counterdesk","c
 LATECROSS=dict(MAIL,tasks=("letter",),methods=("clerk","counterdesk"),late_cross=True)
 METHODS.update(ranked=Ranked)
 SPREAD=dict(SPREAD_FAMILY,methods=("clerk","alone","counterdesk","ranked"))
+METHODS.update(refile=Refile,serial=Serial,nextkey=NextKey)
+REKEY=dict(GLASS,methods=("lean","together","brief","refile","nextkey","serial"),meters=())
 PLANS = {
+    "rekey":REKEY,
     "spread":SPREAD,
     "latecross":LATECROSS,
     "exchange":EXCHANGE,
