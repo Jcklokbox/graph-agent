@@ -54,6 +54,7 @@ from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
 from transfer.prospect import Prospect,Snapshot,Pocket
 from transfer.meeting import Meet,CashOnly,DirectMeet
+from transfer.joint import Joint,JointFresh,JointLinear
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -317,7 +318,9 @@ METHODS.update(centered=Centered,adjusted=CenteredDebate)
 METHODS.update(openvote=Open,duet=Duet,ordinaryvote=Ordinary,balancevote=Balance,purse=Purse)
 METHODS.update(prospect=Prospect,snapshot=Snapshot,pocket=Pocket)
 METHODS.update(meet=Meet,cashonly=CashOnly,directmeet=DirectMeet)
+METHODS.update(jointprice=Joint,jointfresh=JointFresh,jointlinear=JointLinear)
 PLANS = {
+    "jointprice":dict(INVITE_FAMILY,methods=("pocket","jointprice","jointfresh","jointlinear","directmeet")),
     "meeting":dict(INVITE_FAMILY,methods=("pocket","meet","cashonly","directmeet")),
     "invite":dict(INVITE_FAMILY,methods=("retarget","snapshot","prospect","pocket","teller")),
     "port":dict(CONFIRM,namespace="field:open:port-20261215-a",areas=tuple(f"river{i}" for i in range(8)),methods=("context","two","main","serial","retarget"),meters=()),

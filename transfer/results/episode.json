@@ -1,0 +1,68 @@
+{
+  "cap_s": 240,
+  "cpu_s": 76.111323,
+  "data": {
+    "counts": {
+      "meet": {
+        "add": {
+          "active": 0,
+          "complete_first": 14,
+          "current_add": 810,
+          "current_cross": 201,
+          "first_add": 842,
+          "first_cross": 179,
+          "joint": 813,
+          "n": 1024,
+          "one": 813,
+          "paid": 810,
+          "two": 1024
+        },
+        "cross": {
+          "active": 20,
+          "complete_first": 14,
+          "current_add": 512,
+          "current_cross": 540,
+          "first_add": 184,
+          "first_cross": 847,
+          "joint": 21,
+          "n": 1024,
+          "one": 21,
+          "paid": 514,
+          "two": 1024
+        }
+      },
+      "pocket": {
+        "add": {
+          "active": 0,
+          "complete_first": 14,
+          "current_add": 810,
+          "current_cross": 201,
+          "first_add": 842,
+          "first_cross": 179,
+          "joint": 813,
+          "n": 1024,
+          "one": 813,
+          "paid": 810,
+          "two": 1024
+        },
+        "cross": {
+          "active": 0,
+          "complete_first": 14,
+          "current_add": 504,
+          "current_cross": 550,
+          "first_add": 184,
+          "first_cross": 847,
+          "joint": 40,
+          "n": 1024,
+          "one": 40,
+          "paid": 504,
+          "two": 1024
+        }
+      }
+    },
+    "replayed": 64,
+    "source": "d7fa9caf297a00602bfd58f90037c1352957847f6ea1b8af83296592f4631443"
+  },
+  "stage": "episode-readout@dd31d170ed25f19962504530b417db919e3635ce",
+  "wall_s": 19.473133663006593
+}

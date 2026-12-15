@@ -9,10 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:36 UTC
+## Where to resume · 15 December, 02:39 UTC
 
-P102 failed: a local reversal left late purchases at 50% on Cross.
-P103 diagnostic on those same receipts next. No extra cohorts.
+P103 found that joint pricing lost its first premise on Cross.
+P104 next: retain at most one ordered menu by measured fit;
+compare retention and splitting separately on already open lives.
 
 ### Evidence by question
 
@@ -353,3 +354,50 @@ answers. If the current menu suffices, investigate the estimator
 of the correction itself. This uses the test boundary and laws,
 so it may direct research but cannot earn a capability.
 Cap 240 s, four workers.
+
+### P103 · the correction lost its address · 02:38 UTC
+
+[Fixed-history intervention](results/episode.json) at dd31d17.
+All 64 P102 receipts reproduced. 19.47 s elapsed, 76.11 child CPU.
+At first, both structural addresses were present in 14/16 schedules.
+Per 1,024 late decisions (16 calendars), both were still present
+in 813 on Add. On Cross:
+
+| Worker | First term | Second | Live flag | Actual correct | Flip now | First menu + flip |
+|---|---:|---:|---:|---:|---:|---:|
+| Pocket | 40 | 1024 | 0 | 504 | 550 | 847 |
+| Meet | 21 | 1024 | 20 | 514 | 540 | 847 |
+
+Giving Meet the opposing joint projection only raises this to
+52.73%. Returning the **initial menu and the opposing projection**
+raises it to 82.71%. Returning the first menu alone leaves only
+184/1,024 right on Cross. Thus a correction is worth learning but
+its own discovery can erase one of its premises. This is not a
+proof of why each term was lost or that identifying the first
+menu without the test boundary will work.
+
+## P104 · let the value of keeping a question depend on its split answers
+
+[Joint](joint.py). Compare only the ordinary nominee and one
+previously selected two-part menu on the same recent chosen
+exposures, not old payoffs. Pay the same fee per fitted column.
+The alternatives are a linear sum and the same fit plus, for
+each contributor, a correction when the other gate also applied
+**at issue**, not at its settlement date. Fit magnitudes, not an
+assumed inversion. The score is twice the ridge reduction of
+squared error minus half log(n) per coefficient. It is a bias
+toward small models, not a calibrated hypothesis test. This
+uses actual purchases and is vulnerable to biased selection.
+No supplied law, sign, identity of a cut or role of a port.
+
+JointFresh cannot retain a menu. JointLinear may retain it but
+cannot split. Repeat Pocket and DirectMeet as receipt controls.
+Same already spent P100 schedules and P102 late, cash, initial
+and trained thresholds. Require ≥10 pp late Cross over each
+ablation to call both operations necessary on this contrast.
+If a cheaper competitor fits, prefer it. If it works, test one
+new combination rather than simply repeating the same joint
+cases. An independent criticism applies: forecasting the sum
+of two estimated contributions does not show that the worker
+has learned a law that transfers between joint conditions.
+Jointprice checked, cap 1,200 s.
