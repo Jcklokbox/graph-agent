@@ -1,0 +1,166 @@
+{
+  "cap_s": 180,
+  "cpu_s": 28.905594,
+  "data": {
+    "recall": {
+      "case": [
+        "short",
+        0,
+        "narrow",
+        "carry",
+        "reserve"
+      ],
+      "frozen_inventory": {
+        "memory": {
+          "first": {
+            "actual": 1,
+            "column": 110,
+            "correct": true,
+            "current": 0.278703,
+            "gate": 6,
+            "lag": 11,
+            "old_sign": 0,
+            "ordinary": false,
+            "polarity": -1,
+            "remove": 0,
+            "step": 73,
+            "stored": -0.091962
+          },
+          "fixes": 66,
+          "harms": 0
+        },
+        "visible": {
+          "first": {
+            "actual": 1,
+            "column": 7,
+            "correct": true,
+            "current": -0.244115,
+            "gate": 9,
+            "lag": 3,
+            "old_sign": 0,
+            "ordinary": false,
+            "polarity": -1,
+            "remove": 0,
+            "step": 82,
+            "stored": 0.24501
+          },
+          "fixes": 54,
+          "harms": 0
+        }
+      },
+      "paid": 9344,
+      "prefix": 5248,
+      "prices_per_100": {
+        "both": 62.32,
+        "memory": 58.531,
+        "same": 58.754,
+        "visible": 57.695
+      },
+      "sha256": "36db92e5f4a14649967d31a31c322934585c1b67efad47b166f9a116b650f27d"
+    },
+    "retarget": {
+      "case": [
+        "short",
+        0,
+        "flat",
+        "carry",
+        "retarget"
+      ],
+      "conflicts": 315,
+      "first_followed": {
+        "access": -0.1025012337817598,
+        "action": 0,
+        "chance_of_one": 0.125,
+        "current": 0,
+        "current_source": "long",
+        "delayed": 0.002044607158947831,
+        "delayed_offers": [
+          {
+            "delay": 11,
+            "offered": 0.2551340732867498,
+            "origin": "long",
+            "price": 0.2551340732867498,
+            "reading": "sensor[10] at last prior sensor[9]=0 (16 frames)",
+            "when": "sensor[1]=1"
+          },
+          {
+            "delay": 3,
+            "offered": -0.253089466127802,
+            "origin": "long",
+            "price": -0.253089466127802,
+            "reading": "sensor[2] at now",
+            "when": "sensor[3]=0"
+          }
+        ],
+        "payment_sensor": 7,
+        "tick": 3846,
+        "total": -0.10045662662281198
+      },
+      "followed": 112,
+      "ns": {
+        "maximum": 100752320,
+        "mean": 926640,
+        "median": 178755,
+        "n": 8192,
+        "p95": 1075627,
+        "p99": 3607534
+      },
+      "reachable_bytes": {
+        "1": 39513,
+        "1024": 1062511,
+        "128": 236324,
+        "2048": 1079022,
+        "4096": 1079574,
+        "512": 609191,
+        "8192": 1079782
+      },
+      "refresh_ns": {
+        "maximum": 100752320,
+        "mean": 77810209,
+        "median": 79250516,
+        "n": 63,
+        "p95": 91520732,
+        "p99": 100752320
+      },
+      "reversed": 127,
+      "sha256": "cee3dc578c3237fbd995919bc85f483278d7880d8b96bbacb84118734e7d4c9b"
+    },
+    "teller": {
+      "case": [
+        "short",
+        0,
+        "flat",
+        "carry",
+        "teller"
+      ],
+      "ns": {
+        "maximum": 22509000,
+        "mean": 117505,
+        "median": 29684,
+        "n": 8192,
+        "p95": 42553,
+        "p99": 119036
+      },
+      "reachable_bytes": {
+        "1": 34109,
+        "1024": 605804,
+        "128": 103012,
+        "2048": 621831,
+        "4096": 621743,
+        "512": 336876,
+        "8192": 621743
+      },
+      "refresh_ns": {
+        "maximum": 22509000,
+        "mean": 11221611,
+        "median": 11562281,
+        "n": 63,
+        "p95": 12533343,
+        "p99": 22509000
+      },
+      "sha256": "a7d1387a59200af175abd12a37a76decbed457f7aae1f12a9136584d1e3169d4"
+    }
+  },
+  "stage": "weigh-readout@dc6f68aa3bd9bad79bc7cd7dc6c58543fe930e03",
+  "wall_s": 28.98350222100271
+}

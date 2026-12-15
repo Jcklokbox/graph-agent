@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:17 UTC
+## Where to resume · 15 December, 02:20 UTC
 
-P97: no full pass on the same light with and without a price.
-The best direct dependence on the stored mark under rhythm
-came from a cheaper cash-only policy, not the multitask one.
-Check 98 is a public replay and price check, not a new panel.
+P98: three full public replays matched, callable binary prototype
+verified. Retarget spikes to 101 ms CPU on a refresh. Next, P99
+on new open Field cohorts before claiming breadth. No change to
+the default or any closed evaluation.
 
 ### Evidence by question
 
@@ -239,3 +239,76 @@ Sample unique reachable Python objects in the actor after
 class-wide data and code. Not a peak, RSS measure or bound.
 Require exact choices before quoting costs. No new test slots,
 new policy or permission. Cap 180 s.
+
+### Check 98 · the average concealed a 101 ms CPU spike · 02:20 UTC
+
+[Measured](results/weigh.json) on dc6f68a. All three action-level
+replays matched. The Recall digest began 36db92e5, 9,344 root
+commands. Under P88's locked-nomination intervention, the first
+affected marked-sign vote reversed command 0 to 1 on step 73
+after the break (66 fixes, no harms here); visible sign step 82,
+54 fixes and no harms on these qualifying sites **in this life**.
+
+Retarget's first followed reversal on Tide: command **3846**.
+Reading 10 from when reading 9 last showed zero supported
++0.255134 at delay 11 if sensor 1 was on. Current reading 2
+supported −0.253089 at delay 3 if sensor 3 was off. Immediate
+quote zero. Net cash +0.002045; projected access −0.102501.
+Total −0.100457. Chance of one 12.5%; chosen **zero**.
+Zero-based sensor indices including payment port 7. 315 conflicts,
+127 reversals, 112 followed. These are half-differences of
+estimates, not observed rewards or proof of optimality.
+
+| 8,192 commands | Median ms | p95 | p99 | Max | Mean | Retained bytes at end |
+|---|---:|---:|---:|---:|---:|---:|
+| Retarget | 0.179 | 1.076 | 3.608 | 100.75 | 0.927 | 1,079,782 |
+| Teller | 0.030 | 0.043 | 0.119 | 22.51 | 0.118 | 621,743 |
+
+63 calls including a refit, median 79.25 / 11.56 ms. Warm
+process after Recall; 28.98 s wall, 28.91 CPU for all checks.
+**Not** a constant per-frame budget. Reproduce with
+`PYTHONPATH=development OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m transfer.weigh`.
+The timings will differ. For an unrelated binary stream:
+
+```python
+from transfer.stream import Stream
+subject = Stream(n_inputs=4, value_index=2, seed=7)
+first = subject([1, 0, .5, 1])     # act once; initial payment ignored
+second = subject([0, 0, .8, 1])    # .8 paid once for the real first choice
+print(subject.decision())          # the second choice, before its payment
+```
+
+Keep calling with the next observation. For finite histories ending
+with feedback only, use the regular Retarget.step / learn contract
+instead. Not installed as part of graph_agent or its default policy.
+
+P97. Verified private evidence: `graph-agent-transfer-evidence-40.zip`
+(836,428 bytes), SHA-256
+`af181489e95e352f56fe78c145924be71944bada916093eb452cd1b16389c262`.
+See [recovery](../docs/RECOVERY.md).
+
+## P99 · same binary version on new open runs of Field Panel 1.0
+
+Do not defend the new narrow test by forgetting earlier abilities.
+[Repeat](repeat.py) preserves every official decision per cohort and
+also returns a **diagnostic**, not official, pooled amount. Eight new
+cohorts of 12 matched bundles, 15 lives each per bundle including the
+nulls. Keep all horizons and pairings. Primary: individual coverage out
+of seven for each of eight cohorts; no best-run selection. Also report
+pooled seven rows and expected income per 100 with equal cohort weights
+and approximate ±2 SE over eight paired cohort differences.
+
+No parameter, port or representation change. The default is verified
+against the fixed [source list](yard.py); older Context and TwoStep
+are the practical prior and a strong short-memory competitor. Retarget
+is the long reference. Compare Serial (same short book without the delayed front end).
+A practical successor should earn ≥6/7 in six of eight, lose ≤1/100
+vs Context, improve ≥1 over TwoStep, and lose ≤5 pp in *each* pooled
+live and control response vs Serial (distance from 50% on fair controls). Show a failure even if covered
+by other rows. The long search cannot affect these 128-command lives: its first
+refresh follows command 128. Cleared and Duet have identical decisions
+to Retarget up to then; a cash-only Purse has no prices and only tosses
+a coin. Check that reasoning on a synthetic prefix rather than spend
+three more full panels to count the same absence. Cost target below the default.
+No use of the 22-task three-command panel: binary learners do not
+support that contract. Port checked, 1,200 s cap.

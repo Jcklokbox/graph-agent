@@ -313,6 +313,7 @@ METHODS.update(debate=Debate,opinion=Opinion,nominal=Nominal)
 METHODS.update(centered=Centered,adjusted=CenteredDebate)
 METHODS.update(openvote=Open,duet=Duet,ordinaryvote=Ordinary,balancevote=Balance,purse=Purse)
 PLANS = {
+    "port":dict(CONFIRM,namespace="field:open:port-20261215-a",areas=tuple(f"river{i}" for i in range(8)),methods=("context","two","main","serial","retarget"),meters=()),
     "chime":dict(CHIME_FAMILY,methods=("cleared","openvote","duet","ordinaryvote","balancevote","purse")),
     "stipend":dict(STIPEND_FAMILY,methods=("reroute","debate","nominal","centered","adjusted")),
     "debate":dict(HARBOR_FAMILY,methods=("reroute","opinion","debate","nominal")),
