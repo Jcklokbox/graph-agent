@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "freight": 0.3705372991464119,
+      "fullfare": 0.3617233720196759,
+      "plainfare": 0.32727356521990736,
+      "serial": 0.18744233508391206,
+      "unrated": 0.3732972696469909
+    },
+    "cap_s": 600,
+    "elapsed_s": 25.798417242996948,
+    "end": "2026-12-15T00:24:44.511320+00:00",
+    "generated_steps": 432000,
+    "made": 180,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "freight": 0.3705372991464119,
+          "fullfare": 0.3617233720196759,
+          "plainfare": 0.32727356521990736,
+          "serial": 0.18744233508391206,
+          "unrated": 0.3732972696469909
+        },
+        "elapsed_s": 19.89291864599727,
+        "end": "2026-12-15T00:24:38.598636+00:00",
+        "generated_steps": 345600,
+        "made": 180,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 345600,
+        "revision": "d9c1e049c1d3f1123490ccf71e0d7a9702dd129b",
+        "start": "2026-12-15T00:24:18.705736+00:00",
+        "study": "fastglass",
+        "summary_sha256": "83e38646dc597a36ca640d83b566aea32024dc7ff1b40d5828e74af94c94178c"
+      },
+      {
+        "approx_ms_per_step": {
+          "freight": 0.3561000760416667,
+          "fullfare": 0.35986590543981484,
+          "plainfare": 0.3096106349537036,
+          "serial": 0.1697932756365741,
+          "unrated": 0.38186945219907414
+        },
+        "elapsed_s": 5.905498596999678,
+        "end": "2026-12-15T00:24:44.511320+00:00",
+        "generated_steps": 86400,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 45,
+        "repriced_steps": 345600,
+        "revision": "d9c1e049c1d3f1123490ccf71e0d7a9702dd129b",
+        "start": "2026-12-15T00:24:38.605962+00:00",
+        "study": "fastglass",
+        "summary_sha256": "83e38646dc597a36ca640d83b566aea32024dc7ff1b40d5828e74af94c94178c"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 45,
+    "repriced_steps": 345600,
+    "repricing_passes": 2,
+    "revision": "d9c1e049c1d3f1123490ccf71e0d7a9702dd129b",
+    "stage": "fastglass-checked@d9c1e049c1d3f1123490ccf71e0d7a9702dd129b",
+    "start": "2026-12-15T00:24:18.705736+00:00",
+    "study": "fastglass",
+    "summary_sha256": "83e38646dc597a36ca640d83b566aea32024dc7ff1b40d5828e74af94c94178c",
+    "watch_cpu_s": 143.542679,
+    "watch_wall_s": 26.14369315300064
+  }
+]

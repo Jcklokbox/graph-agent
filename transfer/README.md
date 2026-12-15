@@ -9,12 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:22 UTC
+## Where to resume · 15 December, 00:24 UTC
 
-Test one fixed short-and-long policy on the exposed panels:
-physical visits with distracting signs, then an earlier message
-on the identical display. Compare actual decisions and failed
-guards before more long work.
+Freight misses one of its short protections despite better pay.
+Finish the preregistered other half: are messages on a discarded
+sensory channel still recoverable?
 
 ### Evidence by question
 
@@ -232,3 +231,24 @@ selecting the winning charge. This is one short/long interference
 question on previously used calendars, not a fresh benchmark.
 Continue to a short veto on real long cases if Stamp is at least
 70% and most short protections survive. No further custom worlds.
+
+### P81a · pay improved, one protection just lost · 00:24 UTC
+
+[Fastglass](results/fastglass.json) 345,600 actions, 45 bundle
+repeats. 36 historical cases reproduced. PlainFare reproduced
+every Serial action as required. Freight used a notice on
+10.37 / 10.95 / 13.43% of the actual decisions (Still/Blink/Rain),
+costing .371 ms overall vs .187 for Serial. Its accuracy on Gap
+moves 97.92→92.71 / 97.92→94.27 / 95.83→91.15%.
+The first change is **−5.21 pp [−8.93,−1.49]**, fails the
+five-point guard. Coverage 7/7/5 vs 7/6/5 is not a rescue.
+
+[Paired](results/fastglass-matched.json) expected income
++0.24 / +0.30 / +0.19 per 100. On Rain, live Cue +5.56 pp,
+Route even, Resource −.26, Swap −2.63, Silent −1.12.
+The weak resource control (67.97%) and Swap (65.43%) remain.
+Unrated called notices on 22.37%, now Route and resource 82.29
+and 76.56% rather than 95.83 and 84.11. FullFare costs
+.362 ms, hardly ever calls a notice on Still (4.35%), and
+only drops Gap by .52 points there. Is there any remaining
+benefit on a message the compressed address cannot keep?
