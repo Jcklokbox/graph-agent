@@ -9,13 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:28 UTC
+## Where to resume · 15 December, 02:33 UTC
 
-P100: on first additive invitations Prospect passed. Smaller
-Pocket did better, including 12/16 complete sets. No adaptation
-on Cross. First P101, a timing check on previously exposed data
-with exact intermediate-table and action equality required.
-Then ask if a joint price exception can be learned.
+P101 passed on two archived streams. Leave the faster solver optional.
+P102 next: check whether a locally learned exception repairs P100
+without undoing the useful additive price. Meeting, open evidence only.
 
 ### Evidence by question
 
@@ -260,3 +258,57 @@ faster mean action on both. Measure temporary memory and try a
 different width before preferring a faster version. Cap 180 s.
 
 Separate transport check: [single live fetch](../ops/TRIAL.md#one-live-fetch-instead-of-two-live-reads). Keep the independent upstream read; remove a redundant second one only for a confirmed connector child. No change to the ordinary launch gate.
+
+### P101 · exact on two open lives, faster in bursts · 02:32 UTC
+
+[Clock](results/clockcost.json) at e9a5bf1, 26.34 s elapsed /
+26.28 s child CPU, NumPy 2.4.6. Same full receipts for both
+implementations, 16,384 paid decisions apiece, all 128 ordered
+physical maps identical. Each cell below is CPU ms for one call.
+
+| P91 case | Mean fit old → batched | Mean command | Peak command |
+|---|---:|---:|---:|
+| Short 0 | 60.19 → 12.40 | .880 → .508 | 93.14 → 42.36 |
+| Long 3 | 60.34 → 12.26 | .973 → .601 | 111.23 → 46.31 |
+
+Passed on these two cases only. Fit 4.85× / 4.92×; command 1.73× /
+1.62×. Medians nearly unchanged or worse: .171 → .172 and
+.186 → .190. This addresses a spike, not per-tick overhead.
+Test a different width and memory cost before using it elsewhere;
+do not rewrite old runs. The first live direct-child handoff
+also succeeded: 9.09 s between entering the fresh-fetch command
+and receiving the checked revision. This is not the full cost
+of publication or a controlled estimate of savings.
+
+P100. Verified private evidence: `graph-agent-transfer-evidence-42.zip`
+(343,312 bytes), SHA-256
+`ad6a32ad74827ffc4236254de96272201352c07006eb1c1854da2fa77e68f8f5`.
+See [recovery](../docs/RECOVERY.md).
+
+## P102 · can the worker repair a bad joint projection?
+
+[Meet](meeting.py) adds a bounded exception to Pocket. When two
+nominated terms both apply, book the signed evidence for each at
+its own estimated delay. Only use ordered terms with distinct
+present gates. A large opposite score changes the term's sign
+**in the joint case**, both in today's price and in a projection.
+Use up to eight ordered addresses with 128 payments each. The
+address names the first term and the other activation condition,
+not the other price. That pooling can be wrong. No settlement tags.
+This is a specific bias toward two-term sign interactions, not a
+newly discovered general language for nonlinear reward. No changes
+to the earlier nomination step, so an exception may disappear
+together with its original terms.
+
+On the same 16 already seen P100 schedules retain first behavior
+(≤5 pp lost on first Add table, halves, single and trained). Require
+≥65% late in each law, ≥10 pp gain vs Pocket late Cross, ≤5 pp
+loss late Add and on subsequent cash commands. Confirm a planning
+contribution only for ≥10 pp over CashOnly (exception for current
+cash but not projection). Test DirectMeet with ordinary chosen
+action instead of the innovation, no preference for complexity
+without evidence. Report paired uncertainty, reuse full additive
+and incompatible laws, no selected calendars. Observe whether
+Pocket repeats. For failure diagnose nomination vs application;
+do not change the threshold after observing outcomes.
+Meeting checked, cap 1,200 s.
