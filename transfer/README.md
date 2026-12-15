@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:14 UTC
+## Where to resume · 15 December, 03:19 UTC
 
-P112: use Borrow instead of two amendments here, but not without loss. P113 continuous exchange of relevance vs an irrelevant rhythm. [Small worker](WORKER.md).
+P113 no full pass. Test P112 tied explanations on copies of the same memories. Next: can adaptation preserve stable skills, and can an unpaid instruction choose the relevant reading per ticket?
 
 ### Evidence by question
 
@@ -280,3 +280,52 @@ intermediate 64 after the switch and after return, cash ≥75%;
 evaluate laws and rhythms separately. Show the price, especially
 if a more recent rule looks better on fast change. No balance
 requirement on first 48. ExchangeBack checked, cap 1,200 s.
+
+### P113 · recovered both times but too late on the way out · 03:19 UTC
+
+[ExchangeBack](results/exchangeback.json), 165bd0c. 288 open
+lives, 2,211,840 paid steps, 18 repeats; 174.20 s elapsed,
+964.85 child CPU s. Matched 192 pairs through 927,303 commands
+and 4,608 original interventions before any money could differ.
+[Calendar results](results/exchangeback-matched.json).
+
+| k-u-k % | First 48 | Next 64 | Last 48 | Late conflicts | Table / unused changed |
+|---|---|---|---|---|---|
+| Borrow outward, plain | 51.43 | 59.08 | 80.60 | 77.19 | 90.62 / 0 |
+| Borrow outward, drift | 49.35 | 57.42 | 81.51 | 79.60 | 90.62 / 0 |
+| ShortTrial outward, plain | 53.39 | 63.67 | 67.32 | 65.52 | 81.25 / 12.5 |
+| ShortTrial outward, drift | 50.13 | 65.14 | 59.77 | 52.56 | 71.88 / 37.5 |
+| Borrow back, plain | 49.09 | 69.82 | 86.59 | 87.03 | 87.50 / 0 |
+| Borrow back, drift | 50.00 | 69.82 | 86.59 | 87.03 | 87.50 / 0 |
+
+**No pass**. Borrow missed the intermediate 60% on the outward
+switch only; k-u-u has the same outward experience. No change of
+price: even with drift late accuracy 86.46 in the middle and 86.59
+at the end. ShortTrial reclaimed speed on the way back (+13.96
+[7.33,20.60] pp on the next 64 with drift), but failed late;
+when u remained relevant its expected income fell by .419
+[.354,.484] per 100 under drift. ShortMemory .218 vs .417 ms/step
+but only 60.55% late in the middle with drift.
+
+Independent objection: the last phase has 320–347 tickets rather
+than 160. Additional, post hoc check from the original actions:
+on return, Borrow with drift scored 84.51% at tickets 113–160,
+85.19% where the signals differed. With no drift 84.77 and 85.67%.
+Not proof of retrieving prior knowledge: a sliding window can
+relearn the law instead. A stronger challenge is relevance that
+changes **on each ticket**, not once per thousand steps.
+
+## P114 · price evidence or computer arithmetic?
+
+[Audit](roundoff.py) the 32 paid Cross histories each of PeerCheck
+and Borrow in P112. Predict that the narrower search sometimes
+chooses the replacement rather than a constant sign despite
+**exactly equal signed design columns**, due to a positive score
+difference below 1e-9. The two fits use different arithmetic.
+At each first unfamiliar ticket, only on a copy of the same worker,
+substitute the constant sign if and only if those two conditions
+are met. Reproduce all original tapes and probes; do not refit
+earlier choices. Count any change in old and one-service controls.
+If none or only a small part of the early difference disappears,
+look elsewhere. Don't treat a tie as new evidence either way.
+Readout only; cap 240 s.

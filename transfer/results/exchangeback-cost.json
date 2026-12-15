@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "borrow": 0.4173424063815645,
+      "shortmemory": 0.21839005129801442,
+      "shorttrial": 0.41741901566569
+    },
+    "cap_s": 1200,
+    "elapsed_s": 173.8364503030025,
+    "end": "2026-12-15T03:18:28.031559+00:00",
+    "generated_steps": 2350080,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.4173424063815645,
+          "shortmemory": 0.21839005129801442,
+          "shorttrial": 0.41741901566569
+        },
+        "elapsed_s": 156.00447053099924,
+        "end": "2026-12-15T03:18:10.187543+00:00",
+        "generated_steps": 2211840,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 103.75621156200016,
+        "repeated": 0,
+        "repriced_steps": 2211840,
+        "revision": "165bd0c348be8d7253c3cfb72bd7853b8bd3c4fc",
+        "start": "2026-12-15T03:15:34.183143+00:00",
+        "study": "exchangeback",
+        "summary_sha256": "4c94bffaa0398c67fec36b5a567339eea1360ecfb2eb36b6ddcb7ae12dae59d2"
+      },
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.4222500937717015,
+          "shortmemory": 0.21722600583767362,
+          "shorttrial": 0.417138311610243
+        },
+        "elapsed_s": 17.83197977200325,
+        "end": "2026-12-15T03:18:28.031559+00:00",
+        "generated_steps": 138240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 6.3365403199999975,
+        "repeated": 18,
+        "repriced_steps": 2211840,
+        "revision": "165bd0c348be8d7253c3cfb72bd7853b8bd3c4fc",
+        "start": "2026-12-15T03:18:10.199629+00:00",
+        "study": "exchangeback",
+        "summary_sha256": "4c94bffaa0398c67fec36b5a567339eea1360ecfb2eb36b6ddcb7ae12dae59d2"
+      }
+    ],
+    "probe_cpu_s": 110.09275188200016,
+    "repeated": 18,
+    "repriced_steps": 2211840,
+    "repricing_passes": 2,
+    "revision": "165bd0c348be8d7253c3cfb72bd7853b8bd3c4fc",
+    "stage": "exchangeback-checked@165bd0c348be8d7253c3cfb72bd7853b8bd3c4fc",
+    "start": "2026-12-15T03:15:34.183143+00:00",
+    "study": "exchangeback",
+    "summary_sha256": "4c94bffaa0398c67fec36b5a567339eea1360ecfb2eb36b6ddcb7ae12dae59d2",
+    "watch_cpu_s": 964.8536799999999,
+    "watch_wall_s": 174.2016594930028
+  }
+]
