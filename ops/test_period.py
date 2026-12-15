@@ -195,3 +195,30 @@ class Rehearsal(TestCase):
             watch.save(job/"end.json",dict(status="ok",code=0,end_s=1.,wall_s=1.))
             with self.assertRaisesRegex(ValueError,"conflicting"):
                 period.check_attempts(folder)
+
+    def test_concise_and_unknown_status(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/"clock"
+            watch.begin(p,120,None)
+            plan = watch.digest(watch.read(p/"plan.json"))
+            for i in range(20):
+                job = p/f"job-{i+1:04d}"
+                job.mkdir()
+                watch.save(job/"start.json",dict(start_s=i,plan=plan,stage=f"example-{i}"))
+                with self.assertRaisesRegex(ValueError,"do not start a duplicate"):
+                    period.summary(p,period.ZERO)
+                watch.save(job/"end.json",dict(status="ok",code=0,wall_s=1.,cpu_s=2.,end_s=i+1.))
+            s = StringIO()
+            with redirect_stdout(s):
+                tip=period.summary(p,period.ZERO)
+            self.assertEqual(tip,period.check_attempts(p))
+            self.assertLessEqual(len(s.getvalue().splitlines()),4)
+            self.assertIn("40.00s child CPU",s.getvalue())
+            self.assertNotIn("example-0",s.getvalue())
+            s = StringIO()
+            with redirect_stdout(s):
+                period.summary(p,tip,True)
+            self.assertIn("example-0",s.getvalue())
+            self.assertIn("example-19",s.getvalue())

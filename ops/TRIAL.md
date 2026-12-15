@@ -139,3 +139,20 @@ The archive pointer now distinguishes the historical anchor from
 current decisions. For new important comparisons save the paired
 open calendar **aggregates** needed to check the interval without
 raw purchases. This is not proof of blind outside validation.
+
+### 15 Dec · the running display did not scale
+
+By attempt 104 a normal status emitted over a hundred job
+lines, called a retired interruption open until a later
+clarification, inherited an irrelevant legacy first-probe
+message, and ended in a missing-file error during a run.
+Do not use that error as a signal to retry.
+
+Keep the same complete validation and receipt digest; show
+the tally and last entry, measured totals and retired attempts.
+Use `python -B -m ops.period status --verbose` to list every
+attempt. An unresolved end is still an error, now with an
+explicit anti-duplication instruction. A synthetic 20-attempt
+check agreed with the previous tip, 19 operations tests passed.
+The isolated reader also detected the live, unresolved attempt
+107 without moving the prefix or blocking that job.

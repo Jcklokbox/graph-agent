@@ -213,7 +213,7 @@ def result(place, request, pending):
     return end
 
 
-def check_attempts(folder, sealed=ZERO, pending=None):
+def check_attempts(folder, sealed=ZERO, pending=None, observed=None):
     """Check execution records independently of the scientific outputs."""
     plan = watch.read(folder / "plan.json")
     prior = folder / "after.json"
@@ -226,10 +226,42 @@ def check_attempts(folder, sealed=ZERO, pending=None):
         if request["plan"] != watch.digest(plan):
             raise ValueError("Mismatched clock")
         end = result(place, request, pending)
+        if observed is not None:
+            observed.append((place.name, request, end))
         tip = dict(number=tip["number"]+1, sha=watch.digest([tip, request, end]))
         found |= tip == sealed
     if not found:
         raise ValueError("Local attempts do not extend the saved receipt; reconcile before dispatch")
+    return tip
+
+
+def summary(folder, sealed, verbose=False):
+    """Show a short, verified clock view. Absence of an end is not success."""
+    from collections import Counter
+    rows = []
+    try:
+        tip = check_attempts(folder, sealed, observed=rows)
+    except FileNotFoundError as err:
+        path = Path(err.filename) if err.filename else None
+        if not path or path.name != "end.json":
+            raise
+        raise ValueError(f"{path.parent.name}: open or interrupted; do not start a duplicate. "
+                         "Check the lock, processes, remote ref and coordinator before reconciliation.") from None
+    plan = watch.read(folder / "plan.json")
+    if watch.boot() == plan["boot"]:
+        print(f"Local clock remaining: {watch.remaining(plan):.1f}s")
+    else:
+        print("Boot mismatch: clock cannot establish permission to continue")
+    if rows:
+        tally = Counter(r["status"] for _, _, r in rows)
+        wall = sum(r.get("wall_s", 0.) for _, _, r in rows)
+        cpu = sum(r.get("cpu_s") or 0. for _, _, r in rows)
+        print("Local attempts:", dict(tally), f"| recorded {wall:.2f}s wall, {cpu:.2f}s child CPU")
+        for name, start, end in (rows if verbose else rows[-1:]):
+            print(name, start.get("stage","unknown"), end["status"])
+        lost = [n for n, _, r in rows if r["status"] == "interrupted"]
+        if lost:
+            print("Retired without an end; unknown outcome and runtime:", ", ".join(lost))
     return tip
 
 
@@ -292,6 +324,7 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     view = sub.add_parser("status")
     view.add_argument("--remote", action="store_true", help="read the live repository, not a local tracking ref")
+    view.add_argument("--verbose", action="store_true", help="show individual attempts as well")
     save = sub.add_parser("checkpoint", help="bind the known receipt prefix in the local manifest before saving")
     save.add_argument("--study", help="also verify and collect a new checked study before editing sources")
     loss = sub.add_parser("reconcile", help="retire an externally verified interrupted last attempt")
@@ -323,12 +356,9 @@ def main():
             return 0
         print("Last saved execution prefix in this checkout:", p.get("settled", ZERO))
         if (ROOT / ".run" / p["id"]).exists():
-            watch.status(ROOT / ".run" / p["id"])
             folder = ROOT / ".run" / p["id"]
-            local = check_attempts(folder, p.get("settled", ZERO))
+            local = summary(folder, p.get("settled", ZERO), a.verbose)
             print("Local:",local)
-            for marker in sorted(folder.glob("job-*/lost.json")):
-                print(marker.parent.name, "retired: no end; runtime and outcome unknown")
             if local != p.get("settled",ZERO):
                 print("CHECKPOINT DUE: unsealed local attempts, even if Git is clean")
         else:

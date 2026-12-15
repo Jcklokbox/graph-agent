@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "recurrent": 0.8548460010601724,
+      "reserve": 0.8600265748474959,
+      "yesterday": 0.8628181997404747
+    },
+    "cap_s": 900,
+    "elapsed_s": 164.71109198600243,
+    "end": "2026-12-15T01:09:20.603764+00:00",
+    "generated_steps": 1009152,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "recurrent": 0.8548460010601724,
+          "reserve": 0.8600265748474959,
+          "yesterday": 0.8628181997404747
+        },
+        "elapsed_s": 145.48578230100247,
+        "end": "2026-12-15T01:09:01.366480+00:00",
+        "generated_steps": 897024,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 89.1086910090001,
+        "repeated": 0,
+        "repriced_steps": 897024,
+        "revision": "3880653250370f6c5c8fc3ff22b9139559582677",
+        "start": "2026-12-15T01:06:35.880829+00:00",
+        "study": "arrival",
+        "summary_sha256": "819114812aef8e413ecaea88628fc4afab8bd2c8376f507a9c8589f87283fc3b"
+      },
+      {
+        "approx_ms_per_step": {
+          "recurrent": 0.8470286978007279,
+          "reserve": 0.8504966297891694,
+          "yesterday": 0.8507823005672089
+        },
+        "elapsed_s": 19.225309684999957,
+        "end": "2026-12-15T01:09:20.603764+00:00",
+        "generated_steps": 112128,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 11.015642604999995,
+        "repeated": 12,
+        "repriced_steps": 897024,
+        "revision": "3880653250370f6c5c8fc3ff22b9139559582677",
+        "start": "2026-12-15T01:09:01.378475+00:00",
+        "study": "arrival",
+        "summary_sha256": "819114812aef8e413ecaea88628fc4afab8bd2c8376f507a9c8589f87283fc3b"
+      }
+    ],
+    "probe_cpu_s": 100.1243336140001,
+    "repeated": 12,
+    "repriced_steps": 897024,
+    "repricing_passes": 2,
+    "revision": "3880653250370f6c5c8fc3ff22b9139559582677",
+    "stage": "arrival-checked@3880653250370f6c5c8fc3ff22b9139559582677",
+    "start": "2026-12-15T01:06:35.880829+00:00",
+    "study": "arrival",
+    "summary_sha256": "819114812aef8e413ecaea88628fc4afab8bd2c8376f507a9c8589f87283fc3b",
+    "watch_cpu_s": 979.6884379999999,
+    "watch_wall_s": 165.05342394999752
+  }
+]

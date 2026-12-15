@@ -113,6 +113,8 @@ class Playback:
 
 
 class Tour(Yard):
+    home_kind=Spread
+
     def __init__(self,namespace,area,i,task,law):
         if namespace!=PLAN["namespace"] or i not in PLAN["calendars"]:
             raise ValueError("Wrong calendar")
@@ -121,7 +123,7 @@ class Tour(Yard):
         self.probe_cpu=0.
         self.i=i
         self.out=Spread(namespace,area,i,task,law)
-        self.home=Spread(namespace,area,i+4,task,law)
+        self.home=self.home_kind(namespace,area,i+4,task,law)
         if (self.out.sign,self.out.orientation)!=(self.home.sign,self.home.orientation):
             raise ValueError("Price or wiring drift")
         for k in ("order","offset","v"):
