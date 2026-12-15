@@ -165,14 +165,14 @@ class Switchboard(Pivot):
         return dict(tapes=tapes,score=score,probes=[],extra={})
 
 
-def paired(root,plan,key):
+def paired(root,plan,key,world=Switchboard):
     pairs=span=0
     for a,i,t,m in product(plan["areas"],plan["calendars"],plan["tasks"],plan["methods"]):
         def read(law):
             h,z=json.loads(gzip.decompress((root/f"{a}-{i}-{t}-{law}-{m}.json.gz").read_bytes()))
             if h!=[key,a,i,t,law,m]:
                 raise ValueError("Key")
-            return Switchboard(plan["namespace"],a,i,t,law),z["tapes"]
+            return world(plan["namespace"],a,i,t,law),z["tapes"]
         u,(x,y,p,*_)=read("positive")
         for law in ("negative","same"):
             w,(b,c,q,*_)=read(law)
