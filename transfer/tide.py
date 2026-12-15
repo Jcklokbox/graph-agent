@@ -70,6 +70,11 @@ class Tide(Spread):
 
     def report(self,tapes,rates):
         result=super().report(tapes,rates)
+        result.update(self.windows(tapes))
+        return result
+
+    def windows(self,tapes):
+        result={}
         state=reverse=self.start
         rows=[]
         for j in range(self.off+512):
@@ -94,7 +99,7 @@ class Tide(Spread):
 
 
 def paired(root,plan,key):
-    out=verify_mail(root,plan,key,Tide)
+    out={} if plan["domain"]=="harbor" else verify_mail(root,plan,key,Tide)
     paid=timing=0
     for area,i in product(plan["areas"],plan["calendars"]):
         w=Tide(plan["namespace"],area,i,"flat","carry")

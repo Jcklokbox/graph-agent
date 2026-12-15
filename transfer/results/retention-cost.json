@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "cleared": 0.6403941065122005,
+      "persuaded": 0.6445786760554891,
+      "retarget": 0.6335480852886881
+    },
+    "cap_s": 1200,
+    "elapsed_s": 219.3670114340057,
+    "end": "2026-12-15T02:01:25.250676+00:00",
+    "generated_steps": 1009152,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "cleared": 0.6403941065122005,
+          "persuaded": 0.6445786760554891,
+          "retarget": 0.6335480852886881
+        },
+        "elapsed_s": 194.05675262200384,
+        "end": "2026-12-15T02:00:59.890506+00:00",
+        "generated_steps": 897024,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 562.9247100480003,
+        "repeated": 0,
+        "repriced_steps": 897024,
+        "revision": "9c32468d0acde8ad9f6fd1f7b83c4d69c72fdaf7",
+        "start": "2026-12-15T01:57:45.834256+00:00",
+        "study": "retention",
+        "summary_sha256": "92a2e74185165ed3bf3112e3c3f3c0d5e08f5b7d190ed264c3ed1381bd10a6c3"
+      },
+      {
+        "approx_ms_per_step": {
+          "cleared": 0.5967612962863869,
+          "persuaded": 0.6058692203820634,
+          "retarget": 0.5985845264875861
+        },
+        "elapsed_s": 25.310258812001848,
+        "end": "2026-12-15T02:01:25.250676+00:00",
+        "generated_steps": 112128,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 74.419760025,
+        "repeated": 12,
+        "repriced_steps": 897024,
+        "revision": "9c32468d0acde8ad9f6fd1f7b83c4d69c72fdaf7",
+        "start": "2026-12-15T02:00:59.940348+00:00",
+        "study": "retention",
+        "summary_sha256": "92a2e74185165ed3bf3112e3c3f3c0d5e08f5b7d190ed264c3ed1381bd10a6c3"
+      }
+    ],
+    "probe_cpu_s": 637.3444700730003,
+    "repeated": 12,
+    "repriced_steps": 897024,
+    "repricing_passes": 2,
+    "revision": "9c32468d0acde8ad9f6fd1f7b83c4d69c72fdaf7",
+    "stage": "retention-checked@9c32468d0acde8ad9f6fd1f7b83c4d69c72fdaf7",
+    "start": "2026-12-15T01:57:45.834256+00:00",
+    "study": "retention",
+    "summary_sha256": "92a2e74185165ed3bf3112e3c3f3c0d5e08f5b7d190ed264c3ed1381bd10a6c3",
+    "watch_cpu_s": 1294.9585880000002,
+    "watch_wall_s": 219.724830647996
+  }
+]

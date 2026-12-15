@@ -9,9 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:56 UTC
+## Where to resume · 15 December, 02:02 UTC
 
-P94 restored the unpaid rhythm control by listening to a paid forecast while keeping exploration. Silent swaps remain poor. P94b checks what broke on previous skills; both public demonstrations above need no raw logs.
+P94b failed a retention veto. Keep Retarget. Next: P95, a direct
+contest over disputed prices, **without** that new rhythm policy.
+Open panels only; not a release candidate.
 
 ### Evidence by question
 
@@ -211,3 +213,66 @@ Deep, and critical Narrow / Wide on each long leg. Prefer a simpler
 successful alternative. Target ≤1.5 ms per command, excluding
 conditional continuations as before. Stop on a short veto rather
 than retune confidence. Retention checked, 1,200 s cap.
+
+### P94b · the regression budget just failed · 02:02 UTC
+
+[Retention](results/retention.json) at 9c32468. Exact match for
+all 32 common P90 cases incl alternate continuations. 96 lives,
+897,024 main commands, 12 repeats, 219.72 s wall / 1,294.96 s
+child CPU; 0.63–0.65 ms per main command (alternate work
+included). [Pairs](results/retention-matched.json).
+
+**Do not replace the old policy.** Cleared lost 1.094/100
+[−2.913,+0.725] on the Trick exchange of both signs, outside
+the 1-point budget even though this small panel does not resolve
+the direction. No other registered point veto for it. Middle
+61.13→60.64 Carry and 60.83→60.51 Trick; active Resource
++5.47/+4.30 pp, but Cue −2.34/−1.17 and Stamp −3.52/−0.39.
+Other price losses within 0.76/100. Narrow buy on return −1.86
+and −2.36 pp. Following the old direction without lowering
+confidence (Persuaded) failed on Carry Stamp (−5.47 pp);
+also watch the unguarded Carry swap (−11.18 pp). No retry with
+another confidence. The rhythm result is **local**.
+
+## P95 · let a live price lose an argument
+
+P92's correct substitute often arrived only after hundreds of
+missed opportunities. It was asked to support a price **in
+isolation**. To challenge old, compare only what the proposals
+dispute. Here keep the original Retarget clock policy; the
+target is Tide's silent switch, not a combined intervention.
+
+[Debate](debate.py) tracks alternative signs and paid arguments
+within each *currently nominated* role. Fixed short list: both
+directions for each archived signal and the current one, same
+time-of-observation, gate and lag. Reallocate 1/1024 to a uniform
+vote each tick. At issue, record predicted signed contributions
+c (capped at ±.5) with the chosen action surprise a−m. When the
+bill arrives, multiply support by exp(4·c·(a−m)·(bill−½)) and
+normalize. Equal predictions earn equal credit: they cannot tilt
+the vote. At strict majority (ties to machine precision retain
+old), one opposed term can replace the old cash direction. No
+candidate can change its magnitude, create a role or affect
+planning directly. This is a discounted decision statistic,
+not a Bayesian guarantee. No assumed switch window. Only fixed
+alternatives already issued can use a just-received bill; the
+broad search still waits out its quarantine.
+
+Opinion keeps only the current argument, allowing sign reversal.
+Nominal uses a, not a−m; it may be faster and **confounded**.
+Ordinary Reroute remains the practical comparator. [Harbor](harbor.py)
+replays Tide from birth for 3,520 paid commands (same seed and
+whole future generator, only Carry, no reset). Includes every
+scored price decision and its settlements before the first joint
+offer. Require exact matched Reroute actions, bills and every
+window against P92. The screen cannot measure Deep or later
+purchases and does not earn them by inheritance.
+
+On **each** silent change, require ≥60% disputed accuracy,
+≥75% in the last 128 and ≥2/100 over both Reroute and Opinion.
+Do not lose >1/100 in any stable or rhythm-only window against
+Reroute. Report the synchronized shift, the first 128, and
+the stronger simple rival even if it wins. Predict Nominal
+faster in the first 128 but do not rely on passive associations:
+before considering it for general use test an action-independent
+payment. Target ≤1.5 ms/step. Debate checked, cap 900 s.
