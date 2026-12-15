@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:22 UTC
+## Where to resume · 15 December, 03:27 UTC
 
-P114 a tie explains a minority, not the entire failure. P115 test a local clock on the same continuous histories; next an anonymous cue may switch relevance on each opportunity.
+P115 both adaptations passed on the spent shift. P116 use a new per-ticket conditional cue, not a slow phase. Keep the current signal even if its rhythm suggests noise.
 
 ### Evidence by question
 
@@ -147,3 +147,63 @@ cash and late performance within 5 pp, expected pay within .10 per 100
 in every law and rhythm. Recovering speed by forgetting where a signal
 now matters is not enough. Record either outcome and do not tune
 window lengths here. Exposureclock checked, cap 1,200 s.
+
+### P115 · most of the gain fits in 32 relevant observations · 03:27 UTC
+
+[Exposureclock](results/exposureclock.json), c50a83e, 288 lives,
+2,211,840 paid steps, 18 repeats, 208.04 s elapsed, 1,176.77 child
+CPU s. All 96 common Borrow histories reproduced.
+[Calendar results](results/exposureclock-matched.json).
+
+| % | Out, next 64 | Out, late | Back, next 64 | Back, late |
+|---|---|---|---|---|
+| Borrow | 59.08 / 57.42 | 80.60 / 81.51 | 69.82 / 69.82 | 86.59 / 86.59 |
+| LastVotes | 68.85 / 72.07 | 83.59 / 84.90 | 74.22 / 72.66 | 85.81 / 85.81 |
+| Amendment | 72.56 / 74.02 | 85.16 / 83.46 | 75.98 / 74.71 | 86.59 / 86.59 |
+
+Plain / changing rhythm. **Both adjustments passed on these
+spent cases**. Outward change: Amendment over Borrow +13.48
+[6.97,19.98] and +16.60 [9.49,23.72] pp. LastVotes +9.77 and
++14.65 pp. This is not immediate, even Amendment made just
+51.56% correct in the first 48 under drift. With return and drift,
+gain for the whole life +.037 [.016,.057] per 100; constant
+law −.015 [−.036,.007]. Roughly .427 ms/step vs .422 original.
+Faster reaction on these delayed questions, very little financial
+difference and no clear need to infer a precise date of change.
+Do not tune the 32 or extrapolate beyond this schedule.
+
+## P116 · which fact matters, on THIS occasion?
+
+An external reader challenged the slow change itself. The previous
+study was inside the supplied class and a thousand recent frames
+can displace a law, without understanding an occasion. In
+[Switchboard](switchboard.py) an anonymous advance cue c predicts
+a fresh sign exactly as u predicts v. During separate service and
+160 initial joint offers it has no effect on price. During the next
+224 offers the 24-unit service on a meeting may use u instead of k
+on positive cues, on negative cues, or never. From then on, k again.
+The same signals, positions, changes of sign and draws for matched
+commands under the three laws. Sixteen new open calendars as before;
+no law, time, role, or edit supplied to the policy.
+
+Borrow is unmodified: predict close to half where k and u conflict
+if change is per-ticket. As a **simple statistical rival** add one
+regression stump to one learned joint term. Search every current bit
+as split and a single signed current or nominated input per leaf.
+Either reuse the price magnitude or fit it per leaf with ridge.
+Subtract the forecast for the other contribution, use an in-sample
+search fee. No specific test, sign or pair programmed, but the
+stump family itself covers the exact switch. Up to eight unresolved
+arguments in joint projection, previously five.
+
+Primary: on each conditional law, require ≥65% late on conflicting
+offers, ≥60% on each cue sign within them, ≥10 pp over Borrow
+on conflicts, ≥65% on edited conflicts and ≥40% of opposing pairs
+both right when only the cue changes. Measure the last 96 conditional
+offers and all 16 edits of p,k,u,c at the last one. With a useless
+cue require ≥70% late, ≤20% false flips; with equal signs ≤20%
+false flips throughout those edits. Require ≥70% on initial and
+returned decisions (last 64 of 160 each), single controls, and cash.
+Report cost and weak spots. Don't average across easy and hard cells
+or present a fitted stump as the discovery of a general principle.
+Switchboard checked; cap 1,200 s.

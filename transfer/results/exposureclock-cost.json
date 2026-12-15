@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "amendment": 0.42676952546929237,
+      "borrow": 0.4221054813435869,
+      "lastvotes": 0.4302988716430661
+    },
+    "cap_s": 1200,
+    "elapsed_s": 207.67475654300506,
+    "end": "2026-12-15T03:26:25.199598+00:00",
+    "generated_steps": 2350080,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "amendment": 0.42676952546929237,
+          "borrow": 0.4221054813435869,
+          "lastvotes": 0.4302988716430661
+        },
+        "elapsed_s": 189.1803236370033,
+        "end": "2026-12-15T03:26:06.690934+00:00",
+        "generated_steps": 2211840,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 137.11922074600028,
+        "repeated": 0,
+        "repriced_steps": 2211840,
+        "revision": "c50a83e62d6eb563e5619d8a33d302463ac66398",
+        "start": "2026-12-15T03:22:57.510677+00:00",
+        "study": "exposureclock",
+        "summary_sha256": "643ade752d28bc87782d2e38d1417dd6eac02acdb47bb9133be3eaf49567e174"
+      },
+      {
+        "approx_ms_per_step": {
+          "amendment": 0.4208248279513888,
+          "borrow": 0.41681323148871535,
+          "lastvotes": 0.41958439583333323
+        },
+        "elapsed_s": 18.494432906001748,
+        "end": "2026-12-15T03:26:25.199598+00:00",
+        "generated_steps": 138240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 8.305463578000005,
+        "repeated": 18,
+        "repriced_steps": 2211840,
+        "revision": "c50a83e62d6eb563e5619d8a33d302463ac66398",
+        "start": "2026-12-15T03:26:06.705260+00:00",
+        "study": "exposureclock",
+        "summary_sha256": "643ade752d28bc87782d2e38d1417dd6eac02acdb47bb9133be3eaf49567e174"
+      }
+    ],
+    "probe_cpu_s": 145.42468432400028,
+    "repeated": 18,
+    "repriced_steps": 2211840,
+    "repricing_passes": 2,
+    "revision": "c50a83e62d6eb563e5619d8a33d302463ac66398",
+    "stage": "exposureclock-checked@c50a83e62d6eb563e5619d8a33d302463ac66398",
+    "start": "2026-12-15T03:22:57.510677+00:00",
+    "study": "exposureclock",
+    "summary_sha256": "643ade752d28bc87782d2e38d1417dd6eac02acdb47bb9133be3eaf49567e174",
+    "watch_cpu_s": 1176.7679930000002,
+    "watch_wall_s": 208.0379632569966
+  }
+]

@@ -15,8 +15,8 @@ from transfer.station import Archive,Fixed,Raw,Station
 def best(links,columns,known):
     """Expected value of choosing after reading a partially predicted word."""
     missing=tuple(i for i,v in enumerate(known) if v is None)
-    if len(missing)>5:
-        raise ValueError("At most two quotes with one optional replacement reading")
+    if len(missing)>8:
+        raise ValueError("At most two quotes, one optional split, one replacement")
     bits=dict(zip(columns,known,strict=True))
     total=0.
     for signs in product((-1,1),repeat=len(missing)):
