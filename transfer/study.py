@@ -51,6 +51,8 @@ from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FA
 from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
+from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
+from transfer.prospect import Prospect,Snapshot,Pocket
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -312,7 +314,9 @@ METHODS.update(cleared=Cleared,persuaded=Persuaded,uncertain=Uncertain)
 METHODS.update(debate=Debate,opinion=Opinion,nominal=Nominal)
 METHODS.update(centered=Centered,adjusted=CenteredDebate)
 METHODS.update(openvote=Open,duet=Duet,ordinaryvote=Ordinary,balancevote=Balance,purse=Purse)
+METHODS.update(prospect=Prospect,snapshot=Snapshot,pocket=Pocket)
 PLANS = {
+    "invite":dict(INVITE_FAMILY,methods=("retarget","snapshot","prospect","pocket","teller")),
     "port":dict(CONFIRM,namespace="field:open:port-20261215-a",areas=tuple(f"river{i}" for i in range(8)),methods=("context","two","main","serial","retarget"),meters=()),
     "chime":dict(CHIME_FAMILY,methods=("cleared","openvote","duet","ordinaryvote","balancevote","purse")),
     "stipend":dict(STIPEND_FAMILY,methods=("reroute","debate","nominal","centered","adjusted")),
@@ -384,6 +388,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "invite":Invite,
     "chime":Chime,
     "stipend":Stipend,
     "harbor":Harbor,
@@ -431,7 +436,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -686,6 +691,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=check_exchange(root,plan,key)
     if plan.get("domain") in ("tour","arrival","recall","recast"):
         result["pairs"]=verify_tour(root,plan,key)
+    if plan.get("domain")=="invite":
+        result["pairs"]=verify_invite(root,plan,key)
     if plan.get("domain")=="chime":
         result["pairs"]=verify_chime(root,plan,key)
     if plan.get("domain")=="stipend":

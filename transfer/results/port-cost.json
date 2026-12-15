@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "context": 0.2258225895616319,
+      "main": 2.7749305990776905,
+      "retarget": 0.1424305507703989,
+      "serial": 0.10287082441948771,
+      "two": 0.006379993006727052
+    },
+    "cap_s": 1200,
+    "elapsed_s": 133.7993681290027,
+    "end": "2026-12-15T02:24:56.874790+00:00",
+    "generated_steps": 1152000,
+    "made": 480,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "context": 0.2258225895616319,
+          "main": 2.7749305990776905,
+          "retarget": 0.1424305507703989,
+          "serial": 0.10287082441948771,
+          "two": 0.006379993006727052
+        },
+        "elapsed_s": 104.9056974730047,
+        "end": "2026-12-15T02:24:27.971172+00:00",
+        "generated_steps": 921600,
+        "made": 480,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 921600,
+        "revision": "668b35e434de7840ce96bbc238d67de9eaebe37f",
+        "start": "2026-12-15T02:22:43.065492+00:00",
+        "study": "port",
+        "summary_sha256": "1593ba334611de3e16cc04ccdc1d260179893651f494d44860bbc004e73d8f21"
+      },
+      {
+        "approx_ms_per_step": {
+          "context": 0.21921235149739596,
+          "main": 2.5632727040147567,
+          "retarget": 0.1417858165147569,
+          "serial": 0.10187924765625003,
+          "two": 0.005568176562500107
+        },
+        "elapsed_s": 28.893670655997994,
+        "end": "2026-12-15T02:24:56.874790+00:00",
+        "generated_steps": 230400,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 120,
+        "repriced_steps": 921600,
+        "revision": "668b35e434de7840ce96bbc238d67de9eaebe37f",
+        "start": "2026-12-15T02:24:27.981250+00:00",
+        "study": "port",
+        "summary_sha256": "1593ba334611de3e16cc04ccdc1d260179893651f494d44860bbc004e73d8f21"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 120,
+    "repriced_steps": 921600,
+    "repricing_passes": 2,
+    "revision": "668b35e434de7840ce96bbc238d67de9eaebe37f",
+    "stage": "port-checked@668b35e434de7840ce96bbc238d67de9eaebe37f",
+    "start": "2026-12-15T02:22:43.065492+00:00",
+    "study": "port",
+    "summary_sha256": "1593ba334611de3e16cc04ccdc1d260179893651f494d44860bbc004e73d8f21",
+    "watch_cpu_s": 749.852768,
+    "watch_wall_s": 134.16419839300215
+  }
+]

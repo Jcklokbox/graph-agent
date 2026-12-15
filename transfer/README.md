@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:20 UTC
+## Where to resume · 15 December, 02:25 UTC
 
-P98: three full public replays matched, callable binary prototype
-verified. Retarget spikes to 101 ms CPU on a refresh. Next, P99
-on new open Field cohorts before claiming breadth. No change to
-the default or any closed evaluation.
+P99 did not clear short retention on a new cohort panel.
+Next: a known memory in a future price. P100 registers a new
+joint opportunity and an opposite continuation indistinguishable
+until payment. Neither the product nor a closed test is in play.
 
 ### Evidence by question
 
@@ -41,6 +41,7 @@ the default or any closed evaluation.
 | [P83–88](continuity.md) | Delayed prices interfere with short decisions. Revaluing the same two terms after a long interruption worked, at some expense to the stable side. Old signs alone failed. |
 | [P89–93](channels.md) | Old roles can take new arguments after a break. Without the break, even one unpaid rhythm destroyed the earlier skill. A replacement came late. Separate the two losses. |
 | [P94–96](estimates.md) | Repairing an irrelevant rhythm cost a regression elsewhere. An ordinary vote won on balanced changes; do not confuse a passive transfer with a price. |
+| [P97–99](readings.md) | Factual accuracy overestimated direct sign use. A shorter cash table competed. A callable prototype replays its long action trace; the old short panel cannot exercise its long forecasts. |
 
 [Cost and source receipts](results/) pin CPython 3.11.18 and the
 revision for each open study. Replay in a clean separate directory at
@@ -127,188 +128,67 @@ The earliest disagreement is illustrative; do not count it as
 an independent trial. `--help` selects another of the 32 histories.
 No tapes are needed. Neither demonstration is a qualification.
 
-## P97 · the very same moving light can be required
+## P100 · is another paying opportunity always worth opening?
 
-A useful clock experiment must not reward the rule "ignore the
-clock". [Chime](chime.py), eight new open slots, two matched
-displays. The extra bit remains a fair coin (Free), or temporarily
-flips with probability 15/16 each tick during the middle interval
-(Beat). Independent orientation. Four uses under each display:
-none, paid current bit only, paid bit at the previous marked frame
-only, or both. Preserve the other argument when only one changes.
-No tip. Identical schedules, no announced changes. For each
-display require equality under prescribed actions, and identical
-choices before the first differing actual payment for each pair.
-Measure all disputed cases including after the reversal. Same
-3,520-command screen as P95, no claim about physical planning.
+A different test of relevance. Yesterday's treatment of unknown
+future inputs is inappropriate if an old observation **will**
+determine the price of a future opportunity. The next command
+can read current memory. Can this change the decision **now**,
+on the first occasion two previously separate skills are needed
+together?
 
-**Can a claimed difference be traced to this particular signal?**
-Last 512 before restoration, first four disputed opportunities
-per role, mark age 2..16. On the same paid prefix and action coin,
-individually flip (i) the received current bit at learn AND step,
-(ii) that bit in the stored frame at the last mark or (iii) its
-more recent unmarked neighbor. The latter two edit just the stored
-frame, not past actions, cash, physical learning or any other book.
-Sham clones must match. Require simultaneously the correct actual
-choice and a correct response to the target edit, no response to
-either other edit. New pay: flip on the relevant edit; old pay:
-ignore it. No branch trains the actor. These checks are paired
-consequences of eight schedules, not independent trials.
+[Invitation](invite.py). Nine anonymous signs and one scalar
+bill. Write r for an opportunity to buy, p for the instruction
+that opens its gate, b for arrival of the other service. A signed
+command a at time j makes g' = r [a=p]. The other gate h'=b. A
+visible advance signal k becomes the next reading s'=k. A marker
+D writes z into t for the next time, else t is the reading of z
+at its most recent **previous** mark. Orientations are random,
+not labels. An ordinary command issues 24 a g s and 26 a h t to
+different settlement delays 3 and 11 (also exchanged), summed
+with 50 into a single Bernoulli payment. The model sees neither
+these variables nor a score for declined actions.
 
-[Duet](duet.py): allow any sign to compete in Debate within a
-live delayed role. Keep the old restricted search for an absent
-slot. Use Cleared's route for returning control to a sufficiently
-supported long ledger. Charge that ledger for its **actual** signed
-offers, corrected or not. OpenVote has the competitors but no
-control handback, Cleared the opposite. OrdinaryVote casts the
-same ballot without propensity correction, and BalanceVote is the
-same ordinary comparison centered as in P96. Purse has no local
-claims, forecasts or recurrence: direct delayed votes and
-template ledger alone. Same anonymous observations, history,
-actions and delayed settlement in each comparison.
+Until an unannounced cut near 3,072, r and b have never been on
+together. Now, at an empty opportunity, both are on. The next
+frame cannot open a further gate. In Add the two price terms
+continue; in Cross only the 24-term reverses on joint service.
+No observation can distinguish these laws at this first decision.
+For the additive continuation, opening while k=t' raises the next
+best payoff from 76 to 100, but **drops it to 52 if they differ**.
+The winning command next time is always t'. Therefore today's
+action should invert when the relevant marked sign in that
+comparison changes. In Cross the two opening decisions are
+complementary, not both learnable before the first shared bill.
 
-Predict that widening the vocabulary hastens learning of the
-new role without spending away either old role. Versus Cleared
-require ≥5 pp higher disputed accuracy on each first 512 when
-**both** roles change, with ≤3 pp loss if neither does. For a
-useful skill require ≥70% in **each** of the two role-specific
-late disputes for every display and monetary use; ≥60% joint
-action/edit success, averaged over schedules and the two
-applicable uses, separately by role, display and presence of
-that role in pay. Require ≥60% disputed accuracy on restoration
-after both changed. Report losses even on apparent matches of
-aggregate income. Prefer the simple Purse here if within 3 pp.
-Cap 1,200 s, target 1.5 ms per command excluding probes. Chime
-checked; these are eight new **open** slots, not a blind test.
+[Prospect](prospect.py) differs from Retarget only in which
+inputs are treated as known when valuing the alternatives one
+frame ahead. It uses actual current memory at that time for
+every ordinary price term. Later forecasts deliberately ignore
+future memories, as before. Snapshot instead substitutes today's
+latest value; Pocket retains the same new forecast without
+local accounts, notices or reactivated questions. Teller has
+no physical look-ahead. No actor receives the evaluator.
 
-### P97 · good actions, weaker use of the right memory · 02:17 UTC
+At the cut require exact paired histories until the first differing
+paid bill. Score 32 edits: both directions of p and k, old and new
+z, and both marker values. For the old z edit **only** its coordinate
+in the previously stored frame, not learned coefficients or cash.
+All other changes are to the actual anonymous current observation
+(both learn and step). Same action coin, no feedback to the real life.
+The unedited fork must match the real choice. Eight b=0 controls,
+without the other service, should favor opening for either k.
+Evaluate 16 open schedules, counting the mean and the **entire**
+paired set, not 512 independent trials.
 
-[Chime](results/chime.json), 513d6b3. 384 lives, 1,351,680 actions;
-48 repeats, 576 prefix comparisons, 3,072 controlled sites. 292.21 s
-wall / 1,546.68 child CPU. [Pairs](results/chime-matched.json).
-[Edits](results/chime-meter.json) are calendar means in P94 format.
-
-| Beat % | No new pay¹ | Both¹ | Both late | Back¹ | Mark paid² |
-|---|---:|---:|---:|---:|---:|
-| Cleared | 83.05 | 42.38 | 67.57 | 42.19 | 17.19 |
-| OpenVote | 58.06 | 48.14 | 53.06 | 67.09 | 9.38 |
-| Duet | 83.05 | 51.97 | 75.03 | 61.94 | 50.00 |
-| OrdinaryVote | 83.44 | 60.91 | 78.13 | 68.00 | 51.56 |
-| BalanceVote | 82.93 | 63.50 | 79.44 | 65.85 | 51.56 |
-| Purse | 84.48 | 61.67 | 88.33 | 54.49 | 64.06 |
-
-¹ First 512 disputed, back after both changed. ² All edit conditions
-correct when the remembered reading matters (Then and Both). On
-these **same** sites BalanceVote was factually correct 79.69% and
-Purse 85.94%. Factual accuracy does not imply use of the earlier
-frame. No method passes the full screen.
-
-Duet beat Cleared on the first swap of both roles: +25.28
-[19.09,31.47] pp Free, +9.59 [3.43,15.75] Beat, cost ≤0.87 pp
-when neither changed. But Free return 58.91%, Free current edit
-57.81% and Beat stored edit 50.00%. BalanceVote at full prices
-was a better early contender (+34.83 / +21.12 pp over Cleared)
-but both Beat edits failed (56.25 / 51.56%). The cheap Purse
-passed all edit gates with worst 64.06% but missed **both**
-returns (59.45 / 54.49%). It costs 0.167 vs 0.94–1.00 ms per
-action. Late success here is not evidence of physical planning.
-Next, expose the earlier long prototype for direct inspection.
-
-P95–96. Verified private evidence: `graph-agent-transfer-evidence-39.zip`
-(938,830 bytes), SHA-256
-`10594675fb18f3ce32fd20cceb4cbbf9a4b94df4f8c71bd86980d272b8fefa1f`.
-See [recovery](../docs/RECOVERY.md).
-
-## Check 98 · a concrete choice and its running cost
-
-Two public tests. First run the P87 paid life and P88 signed
-intervention check described above. Then, on P91 Short 0 Flat
-Carry, reproduce **all** 8,192 choices, probes, bills and scores
-of Retarget and Teller against the original hash list, using
-the new [one-frame interface](stream.py) for Retarget. Count
-occasions when projected access contests the cash bid, reverses
-it and that reversal is actually followed. Show the first such
-case with named reading dates or report none. This does not
-infer that the decision was correct.
-
-[Weigh](weigh.py): single process, per-call CPU including
-updates, separate the 128-tick refit calls. Time only real
-commands; no probes, snapshots, evaluator or terminal learning.
-Sample unique reachable Python objects in the actor after
-1/128/512/1,024/2,048/4,096/8,192 calls. Exclude the monitor,
-class-wide data and code. Not a peak, RSS measure or bound.
-Require exact choices before quoting costs. No new test slots,
-new policy or permission. Cap 180 s.
-
-### Check 98 · the average concealed a 101 ms CPU spike · 02:20 UTC
-
-[Measured](results/weigh.json) on dc6f68a. All three action-level
-replays matched. The Recall digest began 36db92e5, 9,344 root
-commands. Under P88's locked-nomination intervention, the first
-affected marked-sign vote reversed command 0 to 1 on step 73
-after the break (66 fixes, no harms here); visible sign step 82,
-54 fixes and no harms on these qualifying sites **in this life**.
-
-Retarget's first followed reversal on Tide: command **3846**.
-Reading 10 from when reading 9 last showed zero supported
-+0.255134 at delay 11 if sensor 1 was on. Current reading 2
-supported −0.253089 at delay 3 if sensor 3 was off. Immediate
-quote zero. Net cash +0.002045; projected access −0.102501.
-Total −0.100457. Chance of one 12.5%; chosen **zero**.
-Zero-based sensor indices including payment port 7. 315 conflicts,
-127 reversals, 112 followed. These are half-differences of
-estimates, not observed rewards or proof of optimality.
-
-| 8,192 commands | Median ms | p95 | p99 | Max | Mean | Retained bytes at end |
-|---|---:|---:|---:|---:|---:|---:|
-| Retarget | 0.179 | 1.076 | 3.608 | 100.75 | 0.927 | 1,079,782 |
-| Teller | 0.030 | 0.043 | 0.119 | 22.51 | 0.118 | 621,743 |
-
-63 calls including a refit, median 79.25 / 11.56 ms. Warm
-process after Recall; 28.98 s wall, 28.91 CPU for all checks.
-**Not** a constant per-frame budget. Reproduce with
-`PYTHONPATH=development OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m transfer.weigh`.
-The timings will differ. For an unrelated binary stream:
-
-```python
-from transfer.stream import Stream
-subject = Stream(n_inputs=4, value_index=2, seed=7)
-first = subject([1, 0, .5, 1])     # act once; initial payment ignored
-second = subject([0, 0, .8, 1])    # .8 paid once for the real first choice
-print(subject.decision())          # the second choice, before its payment
-```
-
-Keep calling with the next observation. For finite histories ending
-with feedback only, use the regular Retarget.step / learn contract
-instead. Not installed as part of graph_agent or its default policy.
-
-P97. Verified private evidence: `graph-agent-transfer-evidence-40.zip`
-(836,428 bytes), SHA-256
-`af181489e95e352f56fe78c145924be71944bada916093eb452cd1b16389c262`.
-See [recovery](../docs/RECOVERY.md).
-
-## P99 · same binary version on new open runs of Field Panel 1.0
-
-Do not defend the new narrow test by forgetting earlier abilities.
-[Repeat](repeat.py) preserves every official decision per cohort and
-also returns a **diagnostic**, not official, pooled amount. Eight new
-cohorts of 12 matched bundles, 15 lives each per bundle including the
-nulls. Keep all horizons and pairings. Primary: individual coverage out
-of seven for each of eight cohorts; no best-run selection. Also report
-pooled seven rows and expected income per 100 with equal cohort weights
-and approximate ±2 SE over eight paired cohort differences.
-
-No parameter, port or representation change. The default is verified
-against the fixed [source list](yard.py); older Context and TwoStep
-are the practical prior and a strong short-memory competitor. Retarget
-is the long reference. Compare Serial (same short book without the delayed front end).
-A practical successor should earn ≥6/7 in six of eight, lose ≤1/100
-vs Context, improve ≥1 over TwoStep, and lose ≤5 pp in *each* pooled
-live and control response vs Serial (distance from 50% on fair controls). Show a failure even if covered
-by other rows. The long search cannot affect these 128-command lives: its first
-refresh follows command 128. Cleared and Duet have identical decisions
-to Retarget up to then; a cash-only Purse has no prices and only tosses
-a coin. Check that reasoning on a synthetic prefix rather than spend
-three more full panels to count the same absence. Cost target below the default.
-No use of the 22-task three-command panel: binary learners do not
-support that contract. Port checked, 1,200 s cap.
+On Add require ≥70% in the first disputed table, ≥65% in each half
+(new mark / stored), all 32 correct on ≥6 of 16 schedules, and ≥70%
+in the single-service control. Require ≥15 pp over Retarget on the
+full table, ≥10 pp over Snapshot on held memory, ≤5 pp loss vs
+Retarget on trained pre-cut prices and actual following cash choices.
+Report first real purchase, late 64, expected payment and conditional
+cost on both laws. Prefer Pocket if within 3 pp on both halves and
+the controls. Do not credit the Cross challenge on first transfer;
+require ≥65% on the late 64 in each law to claim adaptation. If a
+narrow result is promising, try a cheaper rival or first failure
+analysis before expanding the claim. Invite checked, cap 1,200 s.
