@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:25 UTC
+## Where to resume · 15 December, 01:29 UTC
 
-P89 passed the swap of two paid signs vs exact stored addresses,
-not the claim that restricting candidates is always better. Check
-the same claim against two cheaper explanations in P90. No new
-data or default changes.
+P90: fast search alone was insufficient; a compact price table
+kept much of the return behavior but failed cheap future purchases.
+P91 freezes both rivals and the same Retarget on new open schedules.
+Can a paid signal change roles **without a long absence**?
 
 ### Evidence by question
 
@@ -194,3 +194,76 @@ Window's own cost is a result, not an excuse to skip it.
 Require exact recovery of the reference Recast histories.
 One screening run, not new evidence of generality or a parameter
 search. Desk checked, cap 1,200 s.
+
+### P90 · the cheap table almost kept the return · 01:29 UTC
+
+[Desk](results/desk.json) at 47265f6. All 32 reference lives,
+probes and scores matched. 897,024 main actions and 251,040
+conditional commands, 12 repeats. 166.43 s wall, 929.09 child CPU.
+
+| Carry / Trick | Retarget | Window | Teller |
+|---|---:|---:|---:|
+| Same | 59.26 / 58.19 | 53.22 / 53.05 | 57.95 / 57.87 |
+| Reverse | 59.51 / 59.78 | 54.27 / 54.88 | 58.09 / 58.00 |
+| Both arguments exchanged | 58.27 / 59.32 | 53.56 / 54.07 | 57.53 / 57.03 |
+| Both, conflict % | 67.19 / 69.96 | 58.69 / 57.94 | 66.22 / 65.04 |
+| Four right % | 27.65 / 27.09 | 9.01 / 9.62 | 23.92 / 23.32 |
+| Nine short legs | 61.13 / 60.83 | 61.28 / 60.86 | 51.52 / 51.64 |
+| Narrow, buy on return % | 76.74 / 78.82 | 75.53 / 77.28 | 18.92 / 15.99 |
+| Wide, decline % | 82.44 / 84.53 | 81.21 / 82.62 | 86.46 / 87.13 |
+| Approx root ms/command | 0.607 | 0.612 | 0.064 |
+
+[Paired](results/desk-matched.json). Frequent uncued search
+falls behind by at least 4.72 income on the three tariffs, but
+on one active Resource leg Window was **7.43 pp better**.
+Do not mistake recall for mastery. Teller missed the ≤1 margin
+on four of six tariff/wiring cells, but stayed within 5 pp on
+all three conflict scores. On exchange its income deficit was
+0.74 [−1.05,2.53] / 2.29 [0.38,4.19]. For much of this behavior
+simple delayed price tables really are enough. No replacement:
+losing 9.61 / 9.19 on the short tasks and over 57 pp on these
+purchases for a roughly ninefold speedup is not an acceptable
+trade. Teller retains the template operation, not a memoryless
+rule. Now test a different weakness: an occupied old slot.
+
+## P91 · no vacation, no warning
+
+A frozen open transfer test, not another view of the same schedules
+or a qualification attempt. [Tide](tide.py), 8,192 actual commands,
+eight new calendar slots, two delay orders (four each), Narrow on
+even slots and Wide on odd slots in each area. All variants keep
+the old event law, 3/11 delays, individual mapping, payment port
+and genuine one-bill settlements. Add one anonymous irrelevant
+coin at a random position. The learner starts from birth. There
+is no injected boundary and no other task between old and new.
+
+Per slot, draw two independent switch times in [1300,1530] and
+[2600,2960], not synchronized to the 128-step update. Between
+them, either keep the two paid arguments, or swap as in P89.
+Independently either keep the distractor's fair coins or replace
+them by alternation in the same interval. Thus a visible change
+sometimes matters and sometimes does not. No other display change,
+no tariff on this bit. Pay the **originally contracted** contribution
+of commands issued before each cut even if settled later. Verify
+matching untreated prefixes and first informative bills on both
+displays, and Carry/Trick agreement up to the first physical
+conjunction (the price test precedes it; do not count it twice).
+
+Record expected income and accuracy at sole opportunities where
+old and swapped commands disagree. Four 512-command windows:
+immediately before, immediately after, just before restoration,
+just after it. Also first and last 128 separately. The learner
+might profit from old templates, from scanning frequently, or from
+neither when old slots are still occupied. Use unchanged Retarget,
+Window and Teller. Compare on all four schedules. Reserve the
+joint physical task and Deep as independent guardrails later.
+
+For Retarget require ≥60% conflict accuracy in the first 512 after
+each switch (silent and synchronized separately), ≥70% in their
+last 128, +2/100 over Window after both changes and no more than
+1/100 worse than the cash-only control. ≤2/100 loss from noise
+alone vs unchanged, ≥65% later critical decisions on each spread
+and ≥70% Deep on both wirings. Target ≤1.5 ms per paid command.
+If failures coincide with a large delayed recovery, inspect
+stale commitments before adding any more roles. One sample
+cannot qualify the policy. Tide checked, cap 1,500 s.

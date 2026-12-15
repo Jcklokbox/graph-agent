@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "retarget": 0.6074106345482393,
+      "teller": 0.06405729031330279,
+      "window": 0.6121350543697823
+    },
+    "cap_s": 1200,
+    "elapsed_s": 166.0865865179985,
+    "end": "2026-12-15T01:29:29.887324+00:00",
+    "generated_steps": 1009152,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "retarget": 0.6074106345482393,
+          "teller": 0.06405729031330279,
+          "window": 0.6121350543697823
+        },
+        "elapsed_s": 140.96821036599795,
+        "end": "2026-12-15T01:29:04.755715+00:00",
+        "generated_steps": 897024,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 425.87706658900004,
+        "repeated": 0,
+        "repriced_steps": 897024,
+        "revision": "47265f68f12f93238c8219d2c1522985e72b41e7",
+        "start": "2026-12-15T01:26:43.787515+00:00",
+        "study": "desk",
+        "summary_sha256": "8056d820691bd84b8509ab100f3749ce676735b22b7a041fd00580c888b0e73f"
+      },
+      {
+        "approx_ms_per_step": {
+          "retarget": 0.5864012432844609,
+          "teller": 0.056596362211044464,
+          "window": 0.594751014046447
+        },
+        "elapsed_s": 25.118376152000565,
+        "end": "2026-12-15T01:29:29.887324+00:00",
+        "generated_steps": 112128,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 57.13994777999998,
+        "repeated": 12,
+        "repriced_steps": 897024,
+        "revision": "47265f68f12f93238c8219d2c1522985e72b41e7",
+        "start": "2026-12-15T01:29:04.768963+00:00",
+        "study": "desk",
+        "summary_sha256": "8056d820691bd84b8509ab100f3749ce676735b22b7a041fd00580c888b0e73f"
+      }
+    ],
+    "probe_cpu_s": 483.01701436900004,
+    "repeated": 12,
+    "repriced_steps": 897024,
+    "repricing_passes": 2,
+    "revision": "47265f68f12f93238c8219d2c1522985e72b41e7",
+    "stage": "desk-checked@47265f68f12f93238c8219d2c1522985e72b41e7",
+    "start": "2026-12-15T01:26:43.787515+00:00",
+    "study": "desk",
+    "summary_sha256": "8056d820691bd84b8509ab100f3749ce676735b22b7a041fd00580c888b0e73f",
+    "watch_cpu_s": 929.0893619999999,
+    "watch_wall_s": 166.42833647899897
+  }
+]
