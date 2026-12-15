@@ -1,0 +1,1068 @@
+{
+  "charges": [
+    {
+      "cpu": 850.26437,
+      "stage": "mirror-pilot@9994c4851cf8c56e43127d6216cb73284ed593f7",
+      "status": "ok",
+      "study": "pilot",
+      "wall": 143.53620526400005
+    },
+    {
+      "cpu": 210.661288,
+      "stage": "mirror-sample@9994c4851cf8c56e43127d6216cb73284ed593f7",
+      "status": "ok",
+      "study": "pilot",
+      "wall": 39.690627451999944
+    },
+    {
+      "cpu": 680.788031,
+      "stage": "mirror-screen@b7077fb1ef035b7450ea9f1c618593f935eef445",
+      "status": "ok",
+      "study": "screen",
+      "wall": 126.67334777299993
+    },
+    {
+      "cpu": 185.877424,
+      "stage": "screen-sample@b7077fb1ef035b7450ea9f1c618593f935eef445",
+      "status": "ok",
+      "study": "screen",
+      "wall": 39.27276588300015
+    },
+    {
+      "cpu": 828.055453,
+      "stage": "folio-make@52124e86834b8d07186aec2d619a262b74b66170",
+      "status": "ok",
+      "study": "folio",
+      "wall": 143.43593633499995
+    },
+    {
+      "cpu": 119.522167,
+      "stage": "folio-sample@52124e86834b8d07186aec2d619a262b74b66170",
+      "status": "ok",
+      "study": "folio",
+      "wall": 23.74190869699987
+    },
+    {
+      "cpu": 271.235772,
+      "stage": "factor-make@bc5c83e82f7abdb2b83c2c8f144c7250f7003ccb",
+      "status": "ok",
+      "study": "factor",
+      "wall": 46.31320642399987
+    },
+    {
+      "cpu": 44.088195,
+      "stage": "factor-sample@bc5c83e82f7abdb2b83c2c8f144c7250f7003ccb",
+      "status": "ok",
+      "study": "factor",
+      "wall": 8.390877332999935
+    },
+    {
+      "cpu": 2005.7089589999998,
+      "stage": "codes-make@452532077e35fca6b55fbd4e8e216e9767569ec4",
+      "status": "ok",
+      "study": "codes",
+      "wall": 339.18614316899993
+    },
+    {
+      "cpu": 229.405626,
+      "stage": "codes-sample@452532077e35fca6b55fbd4e8e216e9767569ec4",
+      "status": "ok",
+      "study": "codes",
+      "wall": 43.608298850999745
+    },
+    {
+      "cpu": 505.69918399999995,
+      "stage": "patience-make@426ced6a982049d0327dad01118876492872ddec",
+      "status": "ok",
+      "study": "patience",
+      "wall": 85.66732806599975
+    },
+    {
+      "cpu": 87.566034,
+      "stage": "patience-sample@426ced6a982049d0327dad01118876492872ddec",
+      "status": "ok",
+      "study": "patience",
+      "wall": 15.119873454999833
+    },
+    {
+      "cpu": 1482.800762,
+      "stage": "cycle-make@637a7fafcf02a0ad5760f108cfe7df0c05a69fd5",
+      "status": "ok",
+      "study": "cycle",
+      "wall": 254.8177771189994
+    },
+    {
+      "cpu": 419.49595300000004,
+      "stage": "cycle-sample@637a7fafcf02a0ad5760f108cfe7df0c05a69fd5",
+      "status": "ok",
+      "study": "cycle",
+      "wall": 91.61570890199982
+    },
+    {
+      "cpu": 422.424296,
+      "stage": "cells-make@72bce48cba8194eb7162b7e12a18781bba2c3b10",
+      "status": "ok",
+      "study": "cells",
+      "wall": 74.66652362500008
+    },
+    {
+      "cpu": 105.48131099999999,
+      "stage": "cells-sample@72bce48cba8194eb7162b7e12a18781bba2c3b10",
+      "status": "ok",
+      "study": "cells",
+      "wall": 21.63663985600033
+    },
+    {
+      "cpu": 121.226903,
+      "stage": "yard-make@874c3c3f3a0ae5da4789db769f03efb8a5f99746",
+      "status": "ok",
+      "study": "yard",
+      "wall": 23.64292883500002
+    },
+    {
+      "cpu": 43.882436,
+      "stage": "yard-sample@874c3c3f3a0ae5da4789db769f03efb8a5f99746",
+      "status": "ok",
+      "study": "yard",
+      "wall": 16.213881824000055
+    },
+    {
+      "cpu": 621.353252,
+      "stage": "services-make@874c3c3f3a0ae5da4789db769f03efb8a5f99746",
+      "status": "ok",
+      "study": "services",
+      "wall": 148.74052962899987
+    },
+    {
+      "cpu": 357.437293,
+      "stage": "services-sample@874c3c3f3a0ae5da4789db769f03efb8a5f99746",
+      "status": "ok",
+      "study": "services",
+      "wall": 117.0613692879997
+    },
+    {
+      "cpu": 251.88307500000002,
+      "stage": "direct-checked@781d7d4dcc13a9b6d28fb648f707842c7480f606",
+      "status": "ok",
+      "study": "direct",
+      "wall": 57.469684436000534
+    },
+    {
+      "stage": "bridge-checked@919056d43ec2c6da2b3de204426f13627785c924",
+      "status": "interrupted"
+    },
+    {
+      "cpu": 485.678382,
+      "stage": "bridge-retry@60a5768b6ac5fed513ae2f3566628ed929f2cf2b",
+      "status": "ok",
+      "study": "bridge",
+      "wall": 95.15423823099991
+    },
+    {
+      "cpu": 1085.4832809999998,
+      "stage": "bridge-repeat@60a5768b6ac5fed513ae2f3566628ed929f2cf2b",
+      "status": "ok",
+      "study": "bridge",
+      "wall": 187.48699672400016
+    },
+    {
+      "cpu": 20.945867,
+      "stage": "oldfield-checked@438e7625a9533bbdbf3586c5997e251c78943ce5",
+      "status": "ok",
+      "study": "oldfield",
+      "wall": 4.426950939000562
+    },
+    {
+      "cpu": 340.56204099999997,
+      "stage": "oldtown-checked@438e7625a9533bbdbf3586c5997e251c78943ce5",
+      "status": "ok",
+      "study": "oldtown",
+      "wall": 62.75251985200066
+    },
+    {
+      "cpu": 311.917543,
+      "stage": "shelves-checked@d1853643daad7aef1cf55cc6b3795526c38e11be",
+      "status": "ok",
+      "study": "shelves",
+      "wall": 54.631825464999565
+    },
+    {
+      "cpu": 525.6368829999999,
+      "stage": "cross-checked@bb1c58e6b2379ddbcea01680324e1274c9c281cf",
+      "status": "ok",
+      "study": "cross",
+      "wall": 92.26148202299919
+    },
+    {
+      "cpu": 388.694461,
+      "stage": "gate-checked@5128cd0d1001473cb3fb179feed27085f437cf5b",
+      "status": "ok",
+      "study": "gate",
+      "wall": 67.22769112900096
+    },
+    {
+      "cpu": 70.532326,
+      "stage": "dissent-checked@2c5706794dc73d06fa3319de37f898015bc56aac",
+      "status": "ok",
+      "study": "dissent",
+      "wall": 12.75948573900132
+    },
+    {
+      "cpu": 375.653974,
+      "stage": "flip-checked@c2b9e51023bdb3972c54f2d5baa34c371f4e322a",
+      "status": "ok",
+      "study": "flip",
+      "wall": 65.64105903100062
+    },
+    {
+      "cpu": 73.902249,
+      "stage": "anchor-checked@5229be2ff25575ccb3bb260f04174e061f3ba2fd",
+      "status": "ok",
+      "study": "anchor",
+      "wall": 13.669016144000125
+    },
+    {
+      "cpu": 77.169124,
+      "stage": "orchard-checked@310017689e1150075a22d48a2700ef2d3c0c67f3",
+      "status": "ok",
+      "study": "orchard",
+      "wall": 13.903426524000679
+    },
+    {
+      "cpu": 6.850407000000001,
+      "stage": "yoke-checked@e89c6de3a58eecbfac47009fc44dd584fbe99ea2",
+      "status": "ok",
+      "study": "yoke",
+      "wall": 1.4699946260006982
+    },
+    {
+      "cpu": 13.53153,
+      "stage": "age-checked@e1dc7dd9346c3d88f90032918ce4e29191ed6163",
+      "status": "ok",
+      "study": "age",
+      "wall": 2.874833171999853
+    },
+    {
+      "cpu": 193.016836,
+      "stage": "seasons-checked@1e9c89c2cd54231c7b7ce1039cfc5d85684de228",
+      "status": "ok",
+      "study": "seasons",
+      "wall": 33.67694993999976
+    },
+    {
+      "cpu": 339.49339200000003,
+      "stage": "grove-checked@8442bec2b02183957b0b43897af25801aa3c3dd3",
+      "status": "ok",
+      "study": "grove",
+      "wall": 59.58163446400067
+    },
+    {
+      "cpu": 68.375502,
+      "stage": "parts-checked@6fecaf3f5e67d151eb5979998b77788ee02d17bd",
+      "status": "ok",
+      "study": "parts",
+      "wall": 11.756409360999896
+    },
+    {
+      "cpu": 127.014623,
+      "stage": "cold-checked@7a4a2fd9408da385c7b3db0a32dd03e85c9ac432",
+      "status": "ok",
+      "study": "cold",
+      "wall": 24.497284850998767
+    },
+    {
+      "cpu": 25.031826,
+      "stage": "bills-checked@8f173c2f2c361fc3faca2c95fcc16319f1a238c0",
+      "status": "ok",
+      "study": "bills",
+      "wall": 4.576721288000044
+    },
+    {
+      "cpu": 51.95488999999999,
+      "stage": "import-checked@46e2b807c5d6acfd46963c4575c3cb0f2528afa3",
+      "status": "ok",
+      "study": "import",
+      "wall": 8.994738235000113
+    },
+    {
+      "cpu": 374.36847900000004,
+      "stage": "swap-checked@bf7bcb581f8958edae4ac7ca42de487b57176429",
+      "status": "ok",
+      "study": "swap",
+      "wall": 68.37569019799957
+    },
+    {
+      "cpu": 734.4357130000001,
+      "stage": "parcel-checked@b8532ead84eef83c37650c9b339d213f89225a2b",
+      "status": "ok",
+      "study": "parcel",
+      "wall": 128.66645466999944
+    },
+    {
+      "cpu": 142.776154,
+      "stage": "reply-checked@a7dbd55c3899241d489e398af6fc597199f81e75",
+      "status": "ok",
+      "study": "reply",
+      "wall": 26.79344454800048
+    },
+    {
+      "cpu": 59.451341,
+      "stage": "parcel-dissection@7b13494a655f8a594dccb591a243033f093c2d34",
+      "status": "ok",
+      "wall": 15.411592119000488
+    },
+    {
+      "cpu": 151.593575,
+      "stage": "vow-checked@d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+      "status": "ok",
+      "study": "vow",
+      "wall": 28.195114198000738
+    },
+    {
+      "cpu": 629.557805,
+      "stage": "branches-checked@d1b649b179a0cbcdea16c6cb3865c2970a299d04",
+      "status": "ok",
+      "study": "branches",
+      "wall": 122.26339732700035
+    },
+    {
+      "cpu": 272.179779,
+      "stage": "press-checked@d9104e60b095d07966bd71100508f5b081e04fdf",
+      "status": "ok",
+      "study": "press",
+      "wall": 46.10448556499978
+    },
+    {
+      "cpu": 512.917349,
+      "stage": "rotate-checked@f3fd390a88e329af286769d7040c2e25d266940d",
+      "status": "ok",
+      "study": "rotate",
+      "wall": 86.12218232099985
+    },
+    {
+      "cpu": 800.951947,
+      "stage": "crown-checked@f6afdd30b0f1b31bdd86439af9751c0d6ff40a1f",
+      "status": "ok",
+      "study": "crown",
+      "wall": 134.37816771899998
+    },
+    {
+      "cpu": 764.034103,
+      "stage": "stock-checked@0dc6d85f784d23ec9612e2ec0997fbaa2601a984",
+      "status": "ok",
+      "study": "stock",
+      "wall": 128.2629150490011
+    },
+    {
+      "cpu": 1406.428963,
+      "stage": "current-checked@c7d59f9b3a0546de75631fb58a083530695f4e29",
+      "status": "ok",
+      "study": "current",
+      "wall": 240.73017548000098
+    },
+    {
+      "cpu": 3199.1567800000003,
+      "stage": "drill-checked@2b7f85b6051382940430f87acafb01bf2e68c017",
+      "status": "ok",
+      "study": "drill",
+      "wall": 535.5371802850004
+    },
+    {
+      "cpu": 1958.197351,
+      "stage": "market-checked@12bbbd3d629357125f4810874fe47dd751beea14",
+      "status": "ok",
+      "study": "market",
+      "wall": 338.1403710150007
+    },
+    {
+      "cpu": 150.41518399999998,
+      "stage": "turnover@9a351bbe7d93f914c615a24c22f6aa125ceaec26",
+      "status": "ok",
+      "wall": 150.64259603600294
+    },
+    {
+      "cpu": 19.388139,
+      "stage": "widefield-checked@5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+      "status": "ok",
+      "study": "widefield",
+      "wall": 4.578075263998471
+    },
+    {
+      "cpu": 393.37444400000004,
+      "stage": "widevisit-checked@5d4c0e0d9bccadd37ccc3bfc31fad21436aa683e",
+      "status": "ok",
+      "study": "widevisit",
+      "wall": 92.44166053000299
+    },
+    {
+      "cpu": 3082.2444339999997,
+      "stage": "union-checked@e9d853e488e1d5b31222ba44394f714729c676a4",
+      "status": "ok",
+      "study": "union",
+      "wall": 525.1784109190012
+    },
+    {
+      "cpu": 185.152477,
+      "stage": "riddle@d185eb1b78a167f443880fcb6d82a070aa601635",
+      "status": "ok",
+      "wall": 44.06610665400149
+    },
+    {
+      "cpu": 642.404514,
+      "stage": "pulse-checked@fec3b789c47372bf4dad73061668bb80d5078964",
+      "status": "ok",
+      "study": "pulse",
+      "wall": 121.63577640800213
+    },
+    {
+      "cpu": 1044.547586,
+      "stage": "receipt-checked@c5c02192e871c170bd9f82efa7a6d8d4c88d23e4",
+      "status": "ok",
+      "study": "receipt",
+      "wall": 177.64896810100254
+    },
+    {
+      "cpu": 261.32577000000003,
+      "stage": "sluice-checked@9101eb9fbcb25a8d900fa1b2f8f5fb49bcd66dbc",
+      "status": "ok",
+      "study": "sluice",
+      "wall": 46.56240940000134
+    },
+    {
+      "cpu": 717.222829,
+      "stage": "junction-checked@b932f2eff5c7cda07fafa9b14a0556a5a0722b80",
+      "status": "ok",
+      "study": "junction",
+      "wall": 126.87601446600092
+    },
+    {
+      "cpu": 42.998476000000004,
+      "stage": "contact@26c8ec8d3e8b2a70e0ba7c5cddcf5475aeafe905",
+      "status": "ok",
+      "wall": 9.54889789599838
+    },
+    {
+      "cpu": 17.699108000000003,
+      "stage": "risk-checked@5abfddf5ff024d580affa317adb3c5241302b618",
+      "status": "failed",
+      "study": "risk",
+      "wall": 3.5254376429984404
+    },
+    {
+      "cpu": 143.095937,
+      "stage": "riskretry-checked@f320ac6b316dccfeaa031f5b6fd352c2824c2890",
+      "status": "ok",
+      "study": "riskretry",
+      "wall": 29.155916317002266
+    },
+    {
+      "cpu": 1029.8508530000001,
+      "stage": "stake-checked@89db66178e36b66dce276e2515fefe1702e11776",
+      "status": "ok",
+      "study": "stake",
+      "wall": 178.12238303900085
+    },
+    {
+      "cpu": 42.484805,
+      "stage": "fault@586071b75d67b8733d5b39f2d6b9965a735ccb5e",
+      "status": "ok",
+      "wall": 9.44285967000178
+    },
+    {
+      "cpu": 221.79348799999997,
+      "stage": "spark-checked@0f853ba88377850706a7fe549a517ee94f5393ec",
+      "status": "ok",
+      "study": "spark",
+      "wall": 42.44981756799825
+    },
+    {
+      "cpu": 576.5711719999999,
+      "stage": "mosaic-checked@eba53ad5331ae5128fe53adf60722d0600e7c9e3",
+      "status": "ok",
+      "study": "mosaic",
+      "wall": 101.16112749800232
+    },
+    {
+      "cpu": 460.93572600000005,
+      "stage": "bargain-checked@914472d8b522d046a9b1625ec7e5353106036f14",
+      "status": "ok",
+      "study": "bargain",
+      "wall": 82.91116913399674
+    },
+    {
+      "cpu": 154.057162,
+      "stage": "escrow@508304f86d8fc8bd7baa6e758404aaae79d45924",
+      "status": "ok",
+      "wall": 26.44565028699799
+    },
+    {
+      "cpu": 472.21011300000004,
+      "stage": "mosaicfix-checked@70f93d450d0824892c7c46d4cdb37cbaa740fce2",
+      "status": "ok",
+      "study": "mosaicfix",
+      "wall": 83.55925619700065
+    },
+    {
+      "cpu": 662.938919,
+      "stage": "repair-checked@cf8f13babfcc15ee0608a423cc58cc355909b8b3",
+      "status": "ok",
+      "study": "repair",
+      "wall": 119.68654646900177
+    },
+    {
+      "cpu": 548.011876,
+      "stage": "rethink-checked@f9bb7627f73b11e877b480b14a64c6c19b3e6aab",
+      "status": "ok",
+      "study": "rethink",
+      "wall": 97.29972069499854
+    },
+    {
+      "cpu": 435.988796,
+      "stage": "retell-checked@e94968eda106411f4b826dab74d9f0c33d7cb33a",
+      "status": "ok",
+      "study": "retell",
+      "wall": 77.15834311700019
+    },
+    {
+      "cpu": 270.807818,
+      "stage": "relight-checked@9b7fc8e574012048037c34ddb36915e52bd2011b",
+      "status": "ok",
+      "study": "relight",
+      "wall": 50.56565435799712
+    },
+    {
+      "cpu": 20.564991,
+      "stage": "breadth-checked@00ba0f75e9c18d628cc9c88fc6131ad6abc145cb",
+      "status": "ok",
+      "study": "breadth",
+      "wall": 5.336648889999196
+    },
+    {
+      "cpu": 492.376265,
+      "stage": "consensus-checked@d7225104a0c7745f9468b7cab4aaced7c334cf83",
+      "status": "ok",
+      "study": "consensus",
+      "wall": 85.6351022020026
+    },
+    {
+      "cpu": 234.655644,
+      "stage": "synapse-checked@f8412abe21f4d90dd593d41ae05680b97378428f",
+      "status": "ok",
+      "study": "synapse",
+      "wall": 43.035902471001464
+    },
+    {
+      "cpu": 220.282942,
+      "stage": "stitch-checked@8d3ffe06811e8eaf7b49323efaefa477e9cc283d",
+      "status": "ok",
+      "study": "stitch",
+      "wall": 40.581945423000434
+    },
+    {
+      "cpu": 24.505188999999998,
+      "stage": "return-checked@b8a1294b7120967b76bd25e3353400126d222769",
+      "status": "ok",
+      "study": "return",
+      "wall": 5.3290133670016075
+    },
+    {
+      "cpu": 355.37142800000004,
+      "stage": "dual-checked@1f0774bb89a8a56bb98137bd34597c15543cc2b7",
+      "status": "ok",
+      "study": "dual",
+      "wall": 64.54115018099765
+    },
+    {
+      "cpu": 837.4028020000001,
+      "stage": "confirm-checked@a67e225739ea82b7963e1f2f866281334e113318",
+      "status": "ok",
+      "study": "confirm",
+      "wall": 152.6636880119986
+    },
+    {
+      "cpu": 67.007939,
+      "stage": "glass-checked@df490c01dc9c7d45f17ac4f554ffa3959340fa12",
+      "status": "ok",
+      "study": "glass",
+      "wall": 13.060975123997196
+    },
+    {
+      "cpu": 199.07152499999998,
+      "stage": "shape-checked@bf3de813503e56cc8b613dcc72ef400a7798b318",
+      "status": "ok",
+      "study": "shape",
+      "wall": 35.90880860500329
+    },
+    {
+      "cpu": 24.332095000000002,
+      "stage": "project-checked@4a25eecad8f89acd760f6b434f3cefbc866a680b",
+      "status": "failed",
+      "study": "project",
+      "wall": 4.576872010999068
+    },
+    {
+      "cpu": 327.415009,
+      "stage": "projectretry-checked@0a870b562c001d0d8c464f18f5ffe97bec6ca079",
+      "status": "ok",
+      "study": "projectretry",
+      "wall": 62.571019848001015
+    },
+    {
+      "cpu": 625.4009169999999,
+      "stage": "span-checked@47aa3b153525aa51e7262145911f7cfc2960b484",
+      "status": "ok",
+      "study": "span",
+      "wall": 109.82595123300052
+    },
+    {
+      "cpu": 45.57611,
+      "stage": "postmark-checked@bb7dbc08ab0212342f7f72c1fec23b2e13da0ee3",
+      "status": "ok",
+      "study": "postmark",
+      "wall": 8.137171725000371
+    },
+    {
+      "cpu": 118.04810299999998,
+      "stage": "flags-checked@b6b2ebfb5ee8abc5d5fb74087b8b3f48448cc60a",
+      "status": "ok",
+      "study": "flags",
+      "wall": 22.781485468000028
+    },
+    {
+      "cpu": 153.73302099999998,
+      "stage": "letters-checked@150ee4c9ccd6e0fb7b3e25501044db702229e839",
+      "status": "ok",
+      "study": "letters",
+      "wall": 26.245251076001296
+    },
+    {
+      "cpu": 572.039901,
+      "stage": "ledgers-checked@ae02b1c19aba05d106759c3edd7725351edb03f5",
+      "status": "ok",
+      "study": "ledgers",
+      "wall": 100.14573324999947
+    },
+    {
+      "cpu": 517.484843,
+      "stage": "mail-checked@4b7a7cbcbde52d55233b6eaddb386a19e5fb2b25",
+      "status": "ok",
+      "study": "mail",
+      "wall": 90.77082854100081
+    },
+    {
+      "cpu": 49.643263,
+      "stage": "postcheck-checked@524ab294df6c5c28159a959b6e2251207068f53d",
+      "status": "ok",
+      "study": "postcheck",
+      "wall": 10.499806356998306
+    },
+    {
+      "cpu": 396.45072799999997,
+      "stage": "quotes-checked@6e2de3a54c46ee0cc1aa216ac5cd9bd9e4ffbff8",
+      "status": "ok",
+      "study": "quotes",
+      "wall": 68.71137723999709
+    },
+    {
+      "cpu": 1015.7894160000001,
+      "stage": "exchange-checked@9113bd659f9eff671d78b19c5f645dda21dd26e4",
+      "status": "ok",
+      "study": "exchange",
+      "wall": 181.60444886099867
+    },
+    {
+      "cpu": 56.945461,
+      "stage": "latecross-checked@752df7aa3be5e353c185e3fb7587e5d29b0a841a",
+      "status": "ok",
+      "study": "latecross",
+      "wall": 11.603798104999441
+    },
+    {
+      "cpu": 505.430558,
+      "stage": "spread-checked@fe73661abf7639fc1f8a57a64841845209f7b118",
+      "status": "ok",
+      "study": "spread",
+      "wall": 88.70231440700081
+    },
+    {
+      "cpu": 149.602639,
+      "stage": "rekey-checked@489cf7f8dd7931c3c1c4e1c2683121f2ced1b3c5",
+      "status": "ok",
+      "study": "rekey",
+      "wall": 29.851574806001736
+    },
+    {
+      "cpu": 143.542679,
+      "stage": "fastglass-checked@d9c1e049c1d3f1123490ccf71e0d7a9702dd129b",
+      "status": "ok",
+      "study": "fastglass",
+      "wall": 26.14369315300064
+    },
+    {
+      "cpu": 48.19832,
+      "stage": "fastletter-checked@ad5e60282c6e7f19d3740fb4a329b6f79530c494",
+      "status": "ok",
+      "study": "fastletter",
+      "wall": 8.488720781999291
+    },
+    {
+      "cpu": 399.54503900000003,
+      "stage": "fastlong-checked@c63368341902db6d47c58486441a64b44f21e156",
+      "status": "ok",
+      "study": "fastlong",
+      "wall": 70.70349929499935
+    },
+    {
+      "cpu": 1169.09047,
+      "stage": "tour-checked@320a3e17c671fd5e449607ec8c95127dfc9a37c8",
+      "status": "ok",
+      "study": "tour",
+      "wall": 203.58896427999935
+    },
+    {
+      "cpu": 178.506966,
+      "stage": "shadow-readout@23de9d250b38642c2b53710472b602f54c653660",
+      "status": "ok",
+      "wall": 33.41775143999985
+    },
+    {
+      "cpu": 999.6349069999999,
+      "stage": "express-checked@c64be2794f8003e3baad42520dacda6252148ef4",
+      "status": "ok",
+      "study": "express",
+      "wall": 168.8980661650021
+    },
+    {
+      "cpu": 979.6884379999999,
+      "stage": "arrival-checked@3880653250370f6c5c8fc3ff22b9139559582677",
+      "status": "ok",
+      "study": "arrival",
+      "wall": 165.05342394999752
+    },
+    {
+      "cpu": 1256.321708,
+      "stage": "recall-checked@4e1cceaf1e5278379108e9f7fd81e76e5071790b",
+      "status": "ok",
+      "study": "recall",
+      "wall": 212.03011936500116
+    },
+    {
+      "cpu": 263.89906900000005,
+      "stage": "frozen-readout@911b5ff55aed5177222468f6d4df6b267a2be517",
+      "status": "ok",
+      "wall": 49.5535693310012
+    },
+    {
+      "cpu": 1265.552432,
+      "stage": "recast-checked@82a121e3f64db4d69bfd70b0126b6253e3b6e7de",
+      "status": "ok",
+      "study": "recast",
+      "wall": 214.2466518609981
+    },
+    {
+      "cpu": 929.0893619999999,
+      "stage": "desk-checked@47265f68f12f93238c8219d2c1522985e72b41e7",
+      "status": "ok",
+      "study": "desk",
+      "wall": 166.42833647899897
+    },
+    {
+      "cpu": 1313.541597,
+      "stage": "tide-checked@cb1c11c6e80eaf40bfe50de9d5e594a86a67eadd",
+      "status": "ok",
+      "study": "tide",
+      "wall": 231.79043755400198
+    },
+    {
+      "cpu": 1838.9392460000001,
+      "stage": "reroute-checked@23285add7a9486ee1a582f7fb8d749ba475e4b41",
+      "status": "ok",
+      "study": "reroute",
+      "wall": 315.45749765800065
+    },
+    {
+      "cpu": 271.42495299999996,
+      "stage": "rhythm-readout@6e91200573efc030799dcc246fc5ebacca76c97c",
+      "status": "ok",
+      "wall": 48.37124583100376
+    },
+    {
+      "cpu": 2412.430363,
+      "stage": "cleared-checked@d2e5a815acc2337260973274c0cfc3445ec43ead",
+      "status": "ok",
+      "study": "cleared",
+      "wall": 417.0781547639999
+    },
+    {
+      "cpu": 1294.9585880000002,
+      "stage": "retention-checked@9c32468d0acde8ad9f6fd1f7b83c4d69c72fdaf7",
+      "status": "ok",
+      "study": "retention",
+      "wall": 219.724830647996
+    },
+    {
+      "cpu": 496.340443,
+      "stage": "debate-checked@7753cb3be5e1d94acb7aabd6fac07728227034f8",
+      "status": "ok",
+      "study": "debate",
+      "wall": 86.70913211099833
+    },
+    {
+      "cpu": 1141.5773680000002,
+      "stage": "stipend-checked@01edf7ef9ba73ac25126c84c0a6762f9c8dbd81b",
+      "status": "ok",
+      "study": "stipend",
+      "wall": 195.47879809499864
+    },
+    {
+      "cpu": 1546.682546,
+      "stage": "chime-checked@513d6b33ee876a51685715058bb1e8f1cfddf5f7",
+      "status": "ok",
+      "study": "chime",
+      "wall": 292.2054915110057
+    },
+    {
+      "cpu": 28.905594,
+      "stage": "weigh-readout@dc6f68aa3bd9bad79bc7cd7dc6c58543fe930e03",
+      "status": "ok",
+      "wall": 28.98350222100271
+    },
+    {
+      "cpu": 749.852768,
+      "stage": "port-checked@668b35e434de7840ce96bbc238d67de9eaebe37f",
+      "status": "ok",
+      "study": "port",
+      "wall": 134.16419839300215
+    },
+    {
+      "cpu": 278.162111,
+      "stage": "invite-checked@7ef15a4dd5e573ad4ccf9981d303731fc94d908b",
+      "status": "ok",
+      "study": "invite",
+      "wall": 50.060626853999565
+    },
+    {
+      "cpu": 26.284867,
+      "stage": "clockcost-readout@e9a5bf15c5884f21fb7b500e2051609126ee0e4d",
+      "status": "ok",
+      "wall": 26.344062101998134
+    },
+    {
+      "cpu": 184.771923,
+      "stage": "meeting-checked@9d215425a55255c76732354c6412c6289922c805",
+      "status": "ok",
+      "study": "meeting",
+      "wall": 34.08736063600372
+    },
+    {
+      "cpu": 76.111323,
+      "stage": "episode-readout@dd31d170ed25f19962504530b417db919e3635ce",
+      "status": "ok",
+      "wall": 19.473133663006593
+    },
+    {
+      "cpu": 219.11774599999998,
+      "stage": "jointprice-checked@0aa528d1081546fc6074a442c0ecacef230b2d49",
+      "status": "ok",
+      "study": "jointprice",
+      "wall": 39.972397484001704
+    },
+    {
+      "cpu": 37.320702,
+      "stage": "lapse-readout@e0c69ae949131240ebc5eaa3019c79eecef10522",
+      "status": "ok",
+      "wall": 9.69098104499426
+    },
+    {
+      "cpu": 175.165908,
+      "stage": "coherent-checked@b89a9865e1a146a36a361fd35eb6fcbc0bbc2d18",
+      "status": "ok",
+      "study": "coherent",
+      "wall": 32.25950909999665
+    },
+    {
+      "cpu": 570.784128,
+      "stage": "lesson-checked@6494a733347be499ac47a8bf1d8ec8d8a58a19af",
+      "status": "ok",
+      "study": "lesson",
+      "wall": 100.7872471169976
+    },
+    {
+      "cpu": 12.038153,
+      "stage": "fitmemory-readout@a239220b768d29e4f5ecffba27061df6809d723f",
+      "status": "ok",
+      "wall": 12.048680774998502
+    },
+    {
+      "cpu": 240.95695700000002,
+      "stage": "exhibit-readout@889b4a03cc6e2ae0500d94b8538f8af54a1e6d1a",
+      "status": "ok",
+      "wall": 60.78195350599708
+    },
+    {
+      "cpu": 779.6859619999999,
+      "stage": "scope-checked@f0e2a3f21ecfa3d2c93386b90129713e39df7477",
+      "status": "ok",
+      "study": "scope",
+      "wall": 136.33773514399945
+    },
+    {
+      "cpu": 0.3638089999999999,
+      "stage": "pivot-checked@c98dd2fb6962977653d77465470cf8c481009bb3",
+      "status": "failed",
+      "study": "pivot",
+      "wall": 0.3658812130015576
+    },
+    {
+      "cpu": 529.432004,
+      "stage": "pivoted-checked@122240171656ee662e208a988bfbb64103b97f6d",
+      "status": "ok",
+      "study": "pivoted",
+      "wall": 94.17802336900058
+    },
+    {
+      "cpu": 785.0041470000001,
+      "stage": "legacies-checked@2a0786df946dc370150779aa11b601ff4124be26",
+      "status": "ok",
+      "study": "legacies",
+      "wall": 137.66342446000635
+    },
+    {
+      "cpu": 964.8536799999999,
+      "stage": "exchangeback-checked@165bd0c348be8d7253c3cfb72bd7853b8bd3c4fc",
+      "status": "ok",
+      "study": "exchangeback",
+      "wall": 174.2016594930028
+    },
+    {
+      "cpu": 137.770485,
+      "stage": "roundoff-readout@f71f4cad04607816ad3adb0d13390eb87dee2be1",
+      "status": "ok",
+      "wall": 35.31997329300066
+    },
+    {
+      "cpu": 1176.7679930000002,
+      "stage": "exposureclock-checked@c50a83e62d6eb563e5619d8a33d302463ac66398",
+      "status": "ok",
+      "study": "exposureclock",
+      "wall": 208.0379632569966
+    },
+    {
+      "cpu": 1063.0442110000001,
+      "stage": "switchboard-checked@2eef12c375f1f0f444699345ac60b265127a4b04",
+      "status": "ok",
+      "study": "switchboard",
+      "wall": 184.13559702299972
+    },
+    {
+      "cpu": 4.608296999999999,
+      "stage": "privilege-readout@ebe963b3e392981c6e90d794974dfa0773debfd1",
+      "status": "ok",
+      "wall": 4.628991896002844
+    },
+    {
+      "cpu": 1058.2481980000002,
+      "stage": "overlay-checked@edbe3a91c99cbccbdb68fb93b6b91ccd47a9907a",
+      "status": "ok",
+      "study": "overlay",
+      "wall": 184.46420910100278
+    },
+    {
+      "cpu": 1106.1029549999998,
+      "stage": "preview-checked@24fa45ee6f5add76c9a2b097eb9e788f40fc0729",
+      "status": "ok",
+      "study": "preview",
+      "wall": 192.12866295999993
+    },
+    {
+      "cpu": 1453.0534269999998,
+      "stage": "encoded-checked@2b684460e584a25f00faa8aff271f018c6384b3d",
+      "status": "ok",
+      "study": "encoded",
+      "wall": 251.59505257200362
+    },
+    {
+      "cpu": 141.018848,
+      "stage": "capsule-readout@61fde17efb456158694122ca3765a7c9441f8bbc",
+      "status": "ok",
+      "wall": 42.994843728003616
+    },
+    {
+      "cpu": 1901.420246,
+      "stage": "passage-checked@a62c6170b2c8944d7150bc393a55877f3442164d",
+      "status": "ok",
+      "study": "passage",
+      "wall": 327.6460055209973
+    },
+    {
+      "cpu": 742.998702,
+      "stage": "lens-readout@157ad3ed4831ff8c5edb02a2eed09bc10eb1fa78",
+      "status": "ok",
+      "wall": 127.40640750199964
+    },
+    {
+      "cpu": 1275.167973,
+      "stage": "splice-checked@5b2cc8d37857e678c91e24348d3ae0e306264fd6",
+      "status": "ok",
+      "study": "splice",
+      "wall": 226.77005709499645
+    },
+    {
+      "cpu": 1984.4409569999998,
+      "stage": "agency-checked@14fb44506bbb8dc2449874b4211e5201812c542e",
+      "status": "ok",
+      "study": "agency",
+      "wall": 343.4876973809951
+    },
+    {
+      "cpu": 618.3505140000001,
+      "stage": "transplant-readout@74fb9864f8b1eb3d204d6fb8097d53de301a0135",
+      "status": "ok",
+      "wall": 103.91970469999796
+    },
+    {
+      "cpu": 698.0321299999999,
+      "stage": "freewalk-readout@527a44a380c31c192b0539817380843fca27a7c4",
+      "status": "ok",
+      "wall": 117.24437963600212
+    },
+    {
+      "cpu": 3071.782102,
+      "stage": "renovate-checked@b81b6d8adce4f7c513f7f4ca8b45c05f9dcdab78",
+      "status": "ok",
+      "study": "renovate",
+      "wall": 532.7741040149995
+    },
+    {
+      "cpu": 428.923431,
+      "stage": "highlight-readout@7fcfd8b3eb3ce349c1875ad762732e07ee087ee8",
+      "status": "ok",
+      "wall": 74.5991500529999
+    },
+    {
+      "cpu": 2515.679666,
+      "stage": "pruning-checked@c668950cd69111c6ecb00e7be7bb58208dccd8cd",
+      "status": "ok",
+      "study": "pruning",
+      "wall": 435.4212096839983
+    },
+    {
+      "cpu": 816.310314,
+      "stage": "axes-readout@cd950d5fe52db12a41625c533867af04eaa8fbb1",
+      "status": "ok",
+      "wall": 140.5248731890024
+    },
+    {
+      "cpu": 1873.051798,
+      "stage": "admission-checked@40076f6926ea0b20cb391873c8371e86361d34f4",
+      "status": "ok",
+      "study": "admission",
+      "wall": 322.8446527220003
+    }
+  ],
+  "period": "transfer-20261214",
+  "settled": {
+    "number": 155,
+    "sha": "0d3879992595477ce9e434702bd597125c5e83f5b3b4f4508ab546ece9583aa0"
+  }
+}

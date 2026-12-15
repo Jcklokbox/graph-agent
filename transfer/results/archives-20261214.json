@@ -1,0 +1,389 @@
+{
+  "archive": {
+    "01": {
+      "name": "graph-agent-transfer-evidence-01.zip",
+      "sha256": "426a9d387858ff369367b2d7176c132531a6a1754d73606265ff181d8c89397f",
+      "size": 1596148
+    },
+    "02": {
+      "name": "graph-agent-transfer-evidence-02.zip",
+      "sha256": "b918300c0ec5fa660391d17bed1b74a31c59678c62de88ad1d3b78d4d29d4856",
+      "size": 3593258
+    },
+    "03": {
+      "name": "graph-agent-transfer-evidence-03.zip",
+      "sha256": "69d061c4fd6602853dd7526dc7d1dbcc51233a59ee1e1492d05010fccd77f80a",
+      "size": 683641
+    },
+    "04": {
+      "name": "graph-agent-transfer-evidence-04.zip",
+      "sha256": "43cf41fa4960328e8e627e5c5f90b41deec5439d9c9689fc58574809b1debb8f",
+      "size": 477056
+    },
+    "05": {
+      "name": "graph-agent-transfer-evidence-05.zip",
+      "sha256": "2cad5a1384237b73aa81dabbb419bf4405ba70a23aa59fba4e73a59ccffd271d",
+      "size": 760788
+    },
+    "06": {
+      "name": "graph-agent-transfer-evidence-06.zip",
+      "sha256": "15af357bf2c4a26254853b5555d8d86a1994c354c7d5d0a322502c3e8f337a22",
+      "size": 3093663
+    },
+    "07": {
+      "name": "graph-agent-transfer-evidence-07.zip",
+      "sha256": "ebf07f9859480ba57779bab32672dc20c4be603aa6bf930dd23081d05a80e0d2",
+      "size": 983583
+    },
+    "08": {
+      "name": "graph-agent-transfer-evidence-08.zip",
+      "sha256": "e2045e5ac21ec4608ce4192c1b3432c19f93d66c86a284e132f8fb49cb59cd54",
+      "size": 3167514
+    },
+    "09": {
+      "name": "graph-agent-transfer-evidence-09.zip",
+      "sha256": "8e14e55a702321bb244c18793f38eeae538ad89c3317a25a485202004645aa92",
+      "size": 1923876
+    },
+    "10": {
+      "name": "graph-agent-transfer-evidence-10.zip",
+      "sha256": "3768c46e6eb4f9f8ab2f366839bf63ffbf11c533a81af71438cbace8bcc8167b",
+      "size": 934588
+    },
+    "11": {
+      "name": "graph-agent-transfer-evidence-11.zip",
+      "sha256": "bfd0e44fdbcd3a77fe0ba8abc7a22fb43493d726d0f1d15ddb48f2881ad9d7ac",
+      "size": 2352024
+    },
+    "12": {
+      "name": "graph-agent-transfer-evidence-12.zip",
+      "sha256": "a3b1acf777086d925c0c3b584e51212c4caeb7731b0672e0feaf1046481ba08e",
+      "size": 3507253
+    },
+    "13": {
+      "name": "graph-agent-transfer-evidence-13.zip",
+      "sha256": "f4486e524aba2631d8e5cf81379e63b48143f5ce8f3bf98cd5c43241a48f3edd",
+      "size": 2621350
+    },
+    "14": {
+      "name": "graph-agent-transfer-evidence-14.zip",
+      "sha256": "5333bc55c5cbe07ef51da1872f75d2f987a41b4aef84957b7280113f35a46192",
+      "size": 5215284
+    },
+    "15": {
+      "name": "graph-agent-transfer-evidence-15.zip",
+      "sha256": "36ab8e2206a56155e63dcbaf304c36c623ede0cc40e1eb8f6519f3c531a0433f",
+      "size": 3698051
+    },
+    "16": {
+      "name": "graph-agent-transfer-evidence-16.zip",
+      "sha256": "43b787e75873619583bbab1b2cc2b1fdee56a2520c392fcd5af0e9c9d2047d6d",
+      "size": 1218727
+    },
+    "17": {
+      "name": "graph-agent-transfer-evidence-17.zip",
+      "sha256": "5ede59f9ed5a9dfaa42251bd736517597cef5e6a9a3d6511e312d16277eb5a0a",
+      "size": 292413
+    },
+    "18": {
+      "name": "graph-agent-transfer-evidence-18.zip",
+      "sha256": "b46b95a9cee3a2ec665fba67802e356c6a4faa8cbd8f1ba62939010669eba63e",
+      "size": 1817773
+    },
+    "19": {
+      "name": "graph-agent-transfer-evidence-19.zip",
+      "sha256": "79d2c1dc8968ea583472061a34d2613c806c1795bd2eb6e5971c05fea90a63f8",
+      "size": 273239
+    },
+    "20": {
+      "name": "graph-agent-transfer-evidence-20.zip",
+      "sha256": "fa28905a7ca9fe118ff03b9572ad8d81cc742d39a921a14b75c14f180143fbc7",
+      "size": 671158
+    },
+    "21": {
+      "name": "graph-agent-transfer-evidence-21.zip",
+      "sha256": "e90f4ad2cca42b10eee3876b9e9fcc3ddaf51b9790c86bd92bdef4556b946c5e",
+      "size": 817557
+    },
+    "22": {
+      "name": "graph-agent-transfer-evidence-22.zip",
+      "sha256": "9d2eb8a7503a50d98b9f2edc1006f9bf91f56fc03ba9d45680ee0c4e36acdc82",
+      "size": 790708
+    },
+    "23": {
+      "name": "graph-agent-transfer-evidence-23.zip",
+      "sha256": "94d0e93e744e3b7dfefc6d60a9ceb5fd89f37e97858c77d5a84111a55ed5e9cd",
+      "size": 1061597
+    },
+    "24": {
+      "name": "graph-agent-transfer-evidence-24.zip",
+      "sha256": "0b2aede769dd7f59bc118eb8d46db846259e3448d0f8cb6680d5ae89af8f1df3",
+      "size": 611312
+    },
+    "25": {
+      "name": "graph-agent-transfer-evidence-25.zip",
+      "sha256": "80754c657184b6fd8f46bb6f5d4615244d5ed09c61e88632ffba5b434c53b30b",
+      "size": 757543
+    },
+    "26": {
+      "name": "graph-agent-transfer-evidence-26.zip",
+      "sha256": "912440a3a150716e02c365a7c9306621a4a84778565779b1b5802d555ee318ab",
+      "size": 1482082
+    },
+    "27": {
+      "name": "graph-agent-transfer-evidence-27.zip",
+      "sha256": "5bcc4882400a6a72f0f5b6956b252e17403514f7a4d7634e88c0ba3c1bdc4c06",
+      "size": 818134
+    },
+    "28": {
+      "name": "graph-agent-transfer-evidence-28.zip",
+      "sha256": "043a18b27ad15bbaefaaf2c6111bc2eb852c9a87c4de043beca9da15f3c40187",
+      "size": 1920459
+    },
+    "29": {
+      "name": "graph-agent-transfer-evidence-29.zip",
+      "sha256": "2c6a320d7ada4d6f8a4829a56d1a533f58ccc6d1ee1bc97792191e765a81b026",
+      "size": 2056915
+    },
+    "30": {
+      "name": "graph-agent-transfer-evidence-30.zip",
+      "sha256": "bf8476a85813f1fd925f19f983c28a36811e753f35b8b958ee638276d581f3b1",
+      "size": 1586967
+    },
+    "31": {
+      "name": "graph-agent-transfer-evidence-31.zip",
+      "sha256": "6633bcbf0077622a87124f467fba9e3452101005e54da0fd343b284b03b4f74f",
+      "size": 2167406
+    },
+    "32": {
+      "name": "graph-agent-transfer-evidence-32.zip",
+      "sha256": "488c52522af861aa3e85ba6cde6995e7ed6360dc4b0236e17309456df4afd1f9",
+      "size": 650782
+    },
+    "33": {
+      "name": "graph-agent-transfer-evidence-33.zip",
+      "sha256": "33ac3d53ce85af6bc2f27148d69d272f273a5f65726aec7a744f41a24f87a091",
+      "size": 952028
+    },
+    "34": {
+      "name": "graph-agent-transfer-evidence-34.zip",
+      "sha256": "1a803fe4c7fd08523c7fa229817a4fa88f3da3c96203f25af1151ce7ee014c9f",
+      "size": 949624
+    },
+    "35": {
+      "name": "graph-agent-transfer-evidence-35.zip",
+      "sha256": "b9f887a1e1c41337edc20e8d2a297b20c5063d05882bfafb1c9fbdddc871f887",
+      "size": 1397121
+    },
+    "36": {
+      "name": "graph-agent-transfer-evidence-36.zip",
+      "sha256": "eccc4213a5b1acd2bd7fd88b9d6ab7bdba3f4594a0009a3d06f99114d2dece4a",
+      "size": 1143219
+    },
+    "37": {
+      "name": "graph-agent-transfer-evidence-37.zip",
+      "sha256": "accf15dd2541412777db4c09c8d44128d6fe42b5b31253d26930564ba6a5ee44",
+      "size": 1519141
+    },
+    "38": {
+      "name": "graph-agent-transfer-evidence-38.zip",
+      "sha256": "d4e91bf5ed1225eaccf572b493cd8b8945759c7a8484300fe1d7873927125da0",
+      "size": 1615793
+    },
+    "39": {
+      "name": "graph-agent-transfer-evidence-39.zip",
+      "sha256": "10594675fb18f3ce32fd20cceb4cbbf9a4b94df4f8c71bd86980d272b8fefa1f",
+      "size": 938830
+    },
+    "40": {
+      "name": "graph-agent-transfer-evidence-40.zip",
+      "sha256": "af181489e95e352f56fe78c145924be71944bada916093eb452cd1b16389c262",
+      "size": 836428
+    },
+    "41": {
+      "name": "graph-agent-transfer-evidence-41.zip",
+      "sha256": "40b526af5041ed8934eab1c7553a262210851e732202b2f07f9a21cdaa996928",
+      "size": 668507
+    },
+    "42": {
+      "name": "graph-agent-transfer-evidence-42.zip",
+      "sha256": "ad6a32ad74827ffc4236254de96272201352c07006eb1c1854da2fa77e68f8f5",
+      "size": 343312
+    },
+    "43": {
+      "name": "graph-agent-transfer-evidence-43.zip",
+      "sha256": "d52d11896aa29aec2e12b7ccf6775ddf0d739d72162d01dd43b607ff7bb08745",
+      "size": 622115
+    },
+    "44": {
+      "name": "graph-agent-transfer-evidence-44.zip",
+      "sha256": "79f54fbda0269e8e3b6353af062cab3ada97d4f85f28d0679a8b74c559d57ffc",
+      "size": 993198
+    },
+    "45": {
+      "name": "graph-agent-transfer-evidence-45.zip",
+      "sha256": "fcd288fe85e70b2c0a07b2443deedd5f9713f16683c29a23cb6eb91144b9ef35",
+      "size": 1487469
+    },
+    "46": {
+      "name": "graph-agent-transfer-evidence-46.zip",
+      "sha256": "7031655dac5db2b20e6e7f66e96b58541490bcdbddf9fbfc4f48a637af6dc035",
+      "size": 1923179
+    },
+    "47": {
+      "name": "graph-agent-transfer-evidence-47.zip",
+      "sha256": "91d64d14f4ac57d6371b1530a8266d7ad5580799d90779a935d6e91314180583",
+      "size": 1463516
+    },
+    "48": {
+      "name": "graph-agent-transfer-evidence-48.zip",
+      "sha256": "266f1993529c52b8c43dbbc580dcbb36531b13bd19927331793b07b91b73cfb2",
+      "size": 984412
+    },
+    "49": {
+      "name": "graph-agent-transfer-evidence-49.zip",
+      "sha256": "2003e71bf4f41389878c64e6c9e2d1b409e69d7b64a71b5778ebec8407e0fe02",
+      "size": 1425753
+    },
+    "50": {
+      "name": "graph-agent-transfer-evidence-50.zip",
+      "sha256": "2d6a0255421bec222738c1658026cd33cd0b711ab0b9989b4789dcede16e9c40",
+      "size": 1462393
+    },
+    "51": {
+      "name": "graph-agent-transfer-evidence-51.zip",
+      "sha256": "5421429bd7ccc296dcd1a7d352c143badc0be32842f3bdfbe06212f1d9df5cf7",
+      "size": 1332054
+    },
+    "52": {
+      "name": "graph-agent-transfer-evidence-52.zip",
+      "sha256": "bbdf5bbc21a3a5cc038999d4d30564169515f446a86fdee55b5723d17145675f",
+      "size": 1033427
+    },
+    "53": {
+      "name": "graph-agent-transfer-evidence-53.zip",
+      "sha256": "bfd7a84ac4ad5f96ad91b80681f3a9bcd6f39b0b988598bc6e665a998180d36e",
+      "size": 694413
+    }
+  },
+  "entries_verified": 41019,
+  "study": {
+    "admission": "53",
+    "age": "08",
+    "agency": "50",
+    "anchor": "06",
+    "arrival": "35",
+    "bargain": "25",
+    "bills": "10",
+    "branches": "12",
+    "breadth": "27",
+    "bridge": "04",
+    "cells": "02",
+    "chime": "40",
+    "cleared": "38",
+    "codes": "02",
+    "coherent": "44",
+    "cold": "10",
+    "confirm": "28",
+    "consensus": "27",
+    "cross": "05",
+    "crown": "14",
+    "current": "15",
+    "cycle": "02",
+    "debate": "39",
+    "desk": "36",
+    "direct": "03",
+    "dissent": "06",
+    "drill": "15",
+    "dual": "28",
+    "encoded": "49",
+    "exchange": "31",
+    "exchangeback": "46",
+    "exposureclock": "47",
+    "express": "35",
+    "factor": "01",
+    "fastglass": "33",
+    "fastletter": "33",
+    "fastlong": "34",
+    "flags": "30",
+    "flip": "06",
+    "folio": "01",
+    "gate": "06",
+    "glass": "28",
+    "grove": "09",
+    "import": "10",
+    "invite": "42",
+    "jointprice": "43",
+    "junction": "22",
+    "latecross": "32",
+    "ledgers": "30",
+    "legacies": "46",
+    "lesson": "44",
+    "letters": "30",
+    "mail": "31",
+    "market": "16",
+    "meeting": "43",
+    "mosaic": "24",
+    "mosaicfix": "25",
+    "oldfield": "04",
+    "oldtown": "04",
+    "orchard": "07",
+    "overlay": "48",
+    "parcel": "11",
+    "parts": "09",
+    "passage": "49",
+    "patience": "02",
+    "pilot": "01",
+    "pivoted": "45",
+    "port": "41",
+    "postcheck": "31",
+    "postmark": "30",
+    "press": "13",
+    "preview": "48",
+    "projectretry": "29",
+    "pruning": "52",
+    "pulse": "19",
+    "quotes": "31",
+    "recall": "35",
+    "recast": "36",
+    "receipt": "20",
+    "rekey": "33",
+    "relight": "26",
+    "renovate": "51",
+    "repair": "26",
+    "reply": "12",
+    "reroute": "37",
+    "retell": "26",
+    "retention": "38",
+    "rethink": "26",
+    "return": "28",
+    "riskretry": "23",
+    "rotate": "13",
+    "scope": "45",
+    "screen": "01",
+    "seasons": "08",
+    "services": "03",
+    "shape": "29",
+    "shelves": "05",
+    "sluice": "21",
+    "span": "29",
+    "spark": "24",
+    "splice": "50",
+    "spread": "32",
+    "stake": "23",
+    "stipend": "39",
+    "stitch": "27",
+    "stock": "14",
+    "swap": "11",
+    "switchboard": "47",
+    "synapse": "27",
+    "tide": "37",
+    "tour": "34",
+    "union": "18",
+    "vow": "12",
+    "widefield": "17",
+    "widevisit": "17",
+    "yard": "03",
+    "yoke": "07"
+  }
+}

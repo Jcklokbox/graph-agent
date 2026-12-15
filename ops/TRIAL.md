@@ -228,3 +228,36 @@ worker and **both** tips before deciding to resume. If already
 synchronized, use ordinary run without this option; that path
 still performs ls-remote. The optional shortcut only removes a
 redundant round trip in this specific handoff.
+
+### Last settled does not mean idle
+
+A third cold read at P124 correctly found the decision but could not
+infer whether the planned command had started. Neither a profile
+called `checked`, a fresh fetch, nor the sealed prefix proves that.
+Each resume needs all three:
+
+1. Identify the last settled number and hash from the **live** tip.
+2. Inspect the actual runner and the clock after that prefix. Ask the
+   external coordinator for the last observed launch, interruption or
+   handoff. If one source is unavailable, treat the unseen tail as
+   unknown, not a clean slate. No duplicate while reconciling.
+3. Check the present external authority and the reserve. A closed
+   period only allows reading its results. Start with a new mandate
+   and [renewal](renew.py) directly on the confirmed closure commit.
+
+After this pilot, prefer one independent draw over repeated checkpoints
+for consent. Check the fraction of eligible reviews arriving before
+the next investment, any change to that investment, delayed decisions,
+and total review cost. A late or missed review must stay visible. If
+the scheduler is unavailable, record the absence rather than claiming
+voluntary reviews are independent. A cheaper review is a reason to
+ask a better question, not to lower the standard for a result.
+
+At closure, after resolving every job, seal the clock with
+`python -B -m ops.period checkpoint`. Before starting another period,
+recheck this one's public accounting in the closing checkout via
+`python -B -S -m ops.cost`. The file binds the recorded durations to
+the individual study receipts. It excludes external scouts, network
+gates, packaging and work not launched through that clock. Do not
+count CPU as elapsed time, a generated step as independent evidence,
+or unrecorded time as idleness.

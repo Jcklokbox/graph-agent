@@ -8,7 +8,7 @@
   "reserve_seconds": 1800,
   "save_seconds": 2100,
   "exposure": "open-only",
-  "state": "active",
+  "state": "closed",
   "record": "transfer/README.md",
   "blocks": [
     "A",
