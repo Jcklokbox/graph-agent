@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:01 UTC
+## Where to resume · 15 December, 00:04 UTC
 
-Nearly every refusal used the correct pair of readings, but a
-third reversed their strength. Test the same two explanations on
-the same actual bill; retain the simpler comparison.
+Repricing improved refusals but simpler separate refits were
+competitive. Exchange reduces the frequency of the source light,
+reverses relative value, and changes it within the same life.
 
 ### Evidence by question
 
@@ -289,3 +289,80 @@ No rearranging the primary. The economic roles of signs, rates
 of retrieval and delayed payments must change before any wider
 claim. Four synthetic tests including two fractional contributors
 to the same bill at different delays. quotes checked, cap 900 s.
+
+### P76 · pricing corrected, joint fit not necessary here · 00:04 UTC
+
+[Quotes](results/quotes.json), 192 lives, 786,432 paid ticks,
+24 repeats, 96 paired prefixes, all 48 Postal tapes exact.
+On the exposed Letter challenge, Carry/Trick:
+
+| Method | Buy | Save | Deep | Joint | Income | ms/tick |
+|---|---:|---:|---:|---:|---:|---:|
+| Postal | 77.50/76.85 | 62.03/60.88 | 87/85 | 80/79 | 62.91/62.89 | .505 |
+| Alone | 84.05/80.98 | 79.70/72.76 | 87/86 | 85/83 | 63.05/62.99 | .503 |
+| Clerk | 82.63/83.93 | 79.70/71.87 | 87/86 | 85/83 | 63.05/62.98 | .503 |
+| No forward model | 27.07/28.91 | 75.14/72.77 | 87/86 | 75/74 | 62.89/62.86 | .109 |
+
+Clerk passes this local hurdle. Save +17.67 [8.30,27.03] /
++10.99 [1.47,20.51] vs Postal. Buy +55.56 [39.83,71.29] /
++55.02 [35.29,74.74] vs Counterdesk, but total income
++.156/.127. Now and Recent Buy 71–80%, Save 76–78%.
+Income difference vs Postal +.055 to +.136 across all six.
+Full first intervention sets on Now, Recent, Letter: 6/8,
+6/8 and 7/8; **none on Trick**, as with Alone. Still
+15.79% Save on short 2 Trick Letter. Not a guarantee.
+
+A cheaper explanation is still live. Alone differs by
+>2 pp in some cells (+4.05 Buy on Now Trick, −2.96 Buy on
+Letter Trick), so it missed the narrow tie rule, but income
+changes ≤.028. The important contrast appears to be the
+amplitude estimate, not synchronizing all contributions.
+Keep both and the negative control.
+
+### P77 · must the stored sign always win?
+
+[Exchange](exchange.py). Fresh junction:open:reversal-2,
+two placements of 2- and 9-step delays, six calendars each.
+Source light probability .25, not .5. Both delays, sensor
+order, answers and source roles remain unlabelled. Each law
+runs in each of four price regimes. Total amplitude always 46.
+
+* High: S now 21, remembered T 25. Low: S 25, memory 21.
+* Raised: Low then High. Cut: High then Low. A single
+  unannounced change at a random step 2,440–2,680. Check
+  actual choices through the first different **paid** bill
+  against the unchanged twin; retain absent differences.
+* P74's first joint opening precedes the price switch; early
+  behavior tests stationary recombination, not detection.
+  Both physical laws remain identical through those probes.
+
+On disagreement, switching away from the current favorite
+costs eight. Buying future supply when no other offer arrives
+pays 21 or 25. Buying when another offer already arrives pays
+zero or four. Therefore the same rule for buying survives
+the price reversal; the command worth giving up changes.
+
+Strong still names the second service even when it is cheaper.
+After the change date report correct agreeing opens (rest),
+Buy (yes) and Save (no) at actual sacrifices, their first
+512 and last 640 paid ticks, plus every disagreement with
+the other service coming (premium). Income by settlement
+date includes mixed bills. Require support in every category.
+Aggregate the twelve calendar means.
+
+Predict static price discrimination but costly adaptation.
+Keep 65% Buy and Save on both unchanged tasks and both
+physical laws, ≥75% agreement and ≥70% Deep. Require ≥15 pp
+in Buy over no planning, ≥15 Deep over fixed time, separately
+by wiring averaged across the two static tasks. No income
+loss >.75 against those controls. Do NOT call it adaptive
+unless both late actions also meet 65% under each change
+and wiring, with ≤5 pp lost on full post-change joint answers
+vs the static endpoint. Inspect the first 512 even if later
+answers pass. Not a closed confirmation.
+
+Primary Clerk, unchanged. Postal and Alone, Counterdesk
+(no model) and Timer (same refit and model, fixed offsets
+in place of events). Price and action clocks stay separate.
+Twelve synthetic checks, including both sides of the
+unsignalled change. Exchange checked, cap 1,200 s.

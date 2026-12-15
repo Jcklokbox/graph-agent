@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "alone": 0.5028545638427735,
+      "clerk": 0.5029469623311361,
+      "counterdesk": 0.10921992475891118,
+      "postal": 0.5051837187550864
+    },
+    "cap_s": 900,
+    "elapsed_s": 68.39108009299889,
+    "end": "2026-12-15T00:04:17.062340+00:00",
+    "generated_steps": 884736,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5028545638427735,
+          "clerk": 0.5029469623311361,
+          "counterdesk": 0.10921992475891118,
+          "postal": 0.5051837187550864
+        },
+        "elapsed_s": 59.545944634999614,
+        "end": "2026-12-15T00:04:08.209333+00:00",
+        "generated_steps": 786432,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 24.961710064000016,
+        "repeated": 0,
+        "repriced_steps": 786432,
+        "revision": "6e2de3a54c46ee0cc1aa216ac5cd9bd9e4ffbff8",
+        "start": "2026-12-15T00:03:08.663464+00:00",
+        "study": "quotes",
+        "summary_sha256": "ad045acfc3f574847dcc78cbbde80cc05182e6c6cb13389d662ed79aeddd76b6"
+      },
+      {
+        "approx_ms_per_step": {
+          "alone": 0.5018080731201172,
+          "clerk": 0.5009667984212238,
+          "counterdesk": 0.10285541459147135,
+          "postal": 0.49328353169759104
+        },
+        "elapsed_s": 8.845135457999277,
+        "end": "2026-12-15T00:04:17.062340+00:00",
+        "generated_steps": 98304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 3.0202898479999996,
+        "repeated": 24,
+        "repriced_steps": 786432,
+        "revision": "6e2de3a54c46ee0cc1aa216ac5cd9bd9e4ffbff8",
+        "start": "2026-12-15T00:04:08.217223+00:00",
+        "study": "quotes",
+        "summary_sha256": "ad045acfc3f574847dcc78cbbde80cc05182e6c6cb13389d662ed79aeddd76b6"
+      }
+    ],
+    "probe_cpu_s": 27.981999912000017,
+    "repeated": 24,
+    "repriced_steps": 786432,
+    "repricing_passes": 2,
+    "revision": "6e2de3a54c46ee0cc1aa216ac5cd9bd9e4ffbff8",
+    "stage": "quotes-checked@6e2de3a54c46ee0cc1aa216ac5cd9bd9e4ffbff8",
+    "start": "2026-12-15T00:03:08.663464+00:00",
+    "study": "quotes",
+    "summary_sha256": "ad045acfc3f574847dcc78cbbde80cc05182e6c6cb13389d662ed79aeddd76b6",
+    "watch_cpu_s": 396.45072799999997,
+    "watch_wall_s": 68.71137723999709
+  }
+]

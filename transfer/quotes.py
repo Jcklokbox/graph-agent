@@ -10,7 +10,7 @@ only differences between the two actions enter the policy.
 from dataclasses import replace
 
 from transfer.postal import Postal
-from transfer.station import Station
+from transfer.station import Station,Fixed
 
 
 def exposures(rows,horizon,links):
@@ -76,3 +76,7 @@ class Alone(Clerk):
 
 class Counter(Clerk):
     planning=False
+
+
+class Timer(Clerk):
+    memory=Fixed

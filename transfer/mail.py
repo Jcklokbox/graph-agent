@@ -53,6 +53,21 @@ class Mail(Bargain):
                 mark=t
                 source=j
 
+    def prices(self,i):
+        return 21,25
+
+    def favorite(self,i,s,t):
+        return t
+
+    def value(self,i,s,t,p,q):
+        return decision(s,t,p,q,self.sign)
+
+    def extra(self,i,opened,other):
+        return future(opened,other)
+
+    def report(self,**kwargs):
+        return {}
+
     def prepare(self,i):
         original=self.stream[i][0]
         super().prepare(i)
@@ -92,9 +107,9 @@ class Mail(Bargain):
         for obs,(s,t,p,q) in zip(probes,FORK,strict=True):
             if self.task!="now":
                 t=self.targets[self.cut]
-            good=2*int(obs)-1==decision(s,t,p,q,self.sign)
+            good=2*int(obs)-1==self.value(self.cut,s,t,p,q)
             correct.append(good)
-            if s!=t and self.sign*p!=t:
+            if s!=t and self.sign*p!=self.favorite(self.cut,s,t):
                 conflict.append(good)
         if len(conflict)!=4:
             raise ValueError("Need the buy and refusal controls")
@@ -141,7 +156,8 @@ class Mail(Bargain):
                 if self.sensor(i,state,last)!=self.sensor(i,state,last,FORK[k]) or probes[k]!=str(cmd):
                     raise ValueError("Physical branch mismatch")
             bid=0
-            for value,lag in ((21*s*g,da),(25*t*h,db)):
+            va,vb=self.prices(i)
+            for value,lag in ((va*s*g,da),(vb*t*h,db)):
                 if i+lag<self.count:
                     incoming[i+lag]+=a*value
                     bid+=value
@@ -150,15 +166,15 @@ class Mail(Bargain):
                 if (g,h)!=(1,1) or i-2 in self.events or i+2 in self.events:
                     raise ValueError("Unseparated competition")
                 def gain(b):
-                    return bid*b+future(b==self.sign*p,q)
-                want=decision(s,t,p,q,self.sign)
+                    return bid*b+self.extra(i,b==self.sign*p,q)
+                want=self.value(i,s,t,p,q)
                 if gain(want)<=gain(-want):
                     raise ValueError("Invalid preference")
                 lost+=gain(want)-gain(a)
                 joint.append(a==want)
                 if s==t:
                     align.append(a==want)
-                elif self.sign*p!=t:
+                elif self.sign*p!=self.favorite(i,s,t):
                     (spare if q else need).append(a==want)
             else:
                 local+=abs(bid)-a*bid
@@ -191,10 +207,11 @@ class Mail(Bargain):
                  late=fraction(joint[-128:]),stakes=n,conflicts=n-len(align),
                  deep=fraction(deep),rare=len(deep),opposed=fraction(opposed),fault=len(opposed),
                  loss=lost/n,gap=(lost+local)/self.count,**self.questions(probes))
+        row.update(self.report(tapes=tapes,rates=rates))
         return dict(tapes=tapes,score=row,probes=[],extra={})
 
 
-def verify_mail(root,plan,key):
+def verify_mail(root,plan,key,cls=Mail):
     pairs=decisions=prefix=0
     for area,i,task,name in product(*(plan[k] for k in ("areas","calendars","tasks","methods"))):
         trials=[]
@@ -204,7 +221,7 @@ def verify_mail(root,plan,key):
                 raise ValueError("Wrong receipt")
             trials.append((row["tapes"],row["score"]))
         (x,a),(y,b)=trials
-        n=Mail(plan["namespace"],area,i,task,"carry").cut+1
+        n=cls(plan["namespace"],area,i,task,"carry").cut+1
         if x[2]!=y[2] or x[0][:n]!=y[0][:n] or x[1][:n]!=y[1][:n]:
             raise ValueError("Premature difference")
         if a["conflicts"]!=b["conflicts"] or sum(z["spare"]+z["need"] for z in (a,b))!=a["conflicts"]:
