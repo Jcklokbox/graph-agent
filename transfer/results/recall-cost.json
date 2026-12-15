@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "recurrent": 0.6231046318560041,
+      "reserve": 0.6273532995204143,
+      "yesterday": 0.6191128492883138
+    },
+    "cap_s": 1200,
+    "elapsed_s": 211.69372416999977,
+    "end": "2026-12-15T01:14:52.587018+00:00",
+    "generated_steps": 1009152,
+    "made": 96,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "recurrent": 0.6231046318560041,
+          "reserve": 0.6273532995204143,
+          "yesterday": 0.6191128492883138
+        },
+        "elapsed_s": 187.63041377300033,
+        "end": "2026-12-15T01:14:28.509546+00:00",
+        "generated_steps": 897024,
+        "made": 96,
+        "mode": "make",
+        "probe_cpu_s": 547.5270756079998,
+        "repeated": 0,
+        "repriced_steps": 897024,
+        "revision": "4e1cceaf1e5278379108e9f7fd81e76e5071790b",
+        "start": "2026-12-15T01:11:20.879210+00:00",
+        "study": "recall",
+        "summary_sha256": "dfe72083020bffe810d0d019f074959f62c95195202e639345906686ad324403"
+      },
+      {
+        "approx_ms_per_step": {
+          "recurrent": 0.5822295719178081,
+          "reserve": 0.5846625059396405,
+          "yesterday": 0.5923750256581763
+        },
+        "elapsed_s": 24.06331039699944,
+        "end": "2026-12-15T01:14:52.587018+00:00",
+        "generated_steps": 112128,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 68.900966352,
+        "repeated": 12,
+        "repriced_steps": 897024,
+        "revision": "4e1cceaf1e5278379108e9f7fd81e76e5071790b",
+        "start": "2026-12-15T01:14:28.523729+00:00",
+        "study": "recall",
+        "summary_sha256": "dfe72083020bffe810d0d019f074959f62c95195202e639345906686ad324403"
+      }
+    ],
+    "probe_cpu_s": 616.4280419599997,
+    "repeated": 12,
+    "repriced_steps": 897024,
+    "repricing_passes": 2,
+    "revision": "4e1cceaf1e5278379108e9f7fd81e76e5071790b",
+    "stage": "recall-checked@4e1cceaf1e5278379108e9f7fd81e76e5071790b",
+    "start": "2026-12-15T01:11:20.879210+00:00",
+    "study": "recall",
+    "summary_sha256": "dfe72083020bffe810d0d019f074959f62c95195202e639345906686ad324403",
+    "watch_cpu_s": 1256.321708,
+    "watch_wall_s": 212.03011936500116
+  }
+]

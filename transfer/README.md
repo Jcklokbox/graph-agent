@@ -9,10 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:09 UTC
+## Where to resume · 15 December, 01:15 UTC
 
-An old answer is as useful as an old question on a literal return.
-Distinguish them with partial contradictions from the same memory.
+P87 passed a four-way return contrast but flexibility cost early
+accuracy on the unchanged side. Next P88: challenge the old
+sign at equal evidence, with and without downstream learning.
+Use the verified Recall tapes, not a new calendar. Default
+Agent unchanged.
 
 ### Evidence by question
 
@@ -431,3 +434,59 @@ restricts the claim to what survived; no threshold rescue.
 If the frozen rival also recovers, ask what was actually
 remembered. No promotion or independence implied. recall
 checked, 1,200 s cap.
+
+### P87 · keeping the question passed this contrast · 01:15 UTC
+
+[Recall](results/recall.json) at 4e1ccea, [pairs](results/recall-matched.json).
+All 96 main histories, earlier probes and scores except the enlarged
+probe count matched Arrival. 897,024 main actions, 251,040 further
+conditional commands on five extra continuations, 4,224 ordinary
+probes; 12 repeats, 212.03 s wall / 1,256.32 s child CPU.
+
+| Carry / Trick, 512 | Recurrent | Yesterday | Reserve |
+|---|---:|---:|---:|
+| No change | 52.10 / 52.41 | 59.29 / 60.09 | 59.21 / 58.97 |
+| Current sign changes value | 52.77 / 52.00 | 49.28 / 51.93 | 58.80 / 59.17 |
+| Remembered sign changes value | 53.05 / 52.61 | 51.65 / 48.60 | 58.72 / 58.67 |
+| Both change | 53.60 / 54.30 | 41.37 / 41.10 | 59.54 / 59.22 |
+| Sole changed, % | 56.31 / 55.20 | 27.90 / 30.21 | 70.73 / 69.76 |
+| Sole held, % | 53.57 / 52.84 | 75.72 / 72.85 | 66.03 / 67.72 |
+| All four late, % | 14.01 / 13.69 | 4.58 / 4.01 | 32.23 / 32.06 |
+
+All stated point thresholds pass; eight paired slots, not
+confidence guarantees. On both flipped, Reserve over Yesterday
++18.18 [16.46,19.90] / +18.12 [15.59,20.65]. Erasing the store
+once costs 6.68 / 6.36 unchanged, 5.51 / 4.47 flipped. The sham
+is exactly inert. The price of flexibility: ~4–6/100 in the first
+128 when unchanged, 9.69 / 5.13 pp fewer held choices right than
+Yesterday. The visible sign is still harder (16.73 / 17.10% right
+in all four throughout vs 39.26 / 38.71 remembered). No new
+sensor address here. Yesterday can receive new nominations, and
+erased actors can relearn. The result alone does not isolate the
+sign change inside an old question.
+
+## P88 · change only the sign at equal confidence
+
+A causal diagnostic prompted by a fresh read of P87. On the
+32 Reserve roots, [reproduce both single flips](frozen.py)
+including every action and bill. In two new clones for each,
+close **only** further nominations to the stored set just before
+the first home frame. Keep training every old question, regular
+screen, short bids and physical forecasts. Compare normal use to
+forcing the last nominated sign on each borrowed price while
+keeping the fitted magnitude, fee, selection and availability.
+Each pays its own bills, so post-choice contexts can differ.
+
+Also intervene once per actual locked choice, with that history
+and exploration coin fixed. Count corrections and harms on the
+changed and held sole offers, first 128, last 256, and throughout.
+Isolate direct corrections where the *only* active borrowed term
+has the right column, gate, polarity and lag, a faithful old sign
+and the new opposite sign (net pp over **all** changed sole offers).
+Separately report cases without any selected ordinary term.
+No evaluator information reaches the policy. Same eight slots;
+descriptive paired intervals as before. Look for ≥4/100 more
+income and ≥10 pp net direct corrections on each flip and wiring;
+show harm on the held side, not just pooled gains. Otherwise do not
+credit the sign intervention for a clear effect in all cases.
+No extra calendars. 600 s cap, frozen-readout.

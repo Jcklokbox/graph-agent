@@ -47,6 +47,7 @@ class Reserve(Recurrent):
     capacity=8
     span=128
     always=False
+    locked=False  # intervention only: close nominations, not observations
 
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
@@ -80,7 +81,7 @@ class Reserve(Recurrent):
         super().learn(y)
         for item in self.saved.values():
             item.observe(self.ledger.rows,self.steps,self.horizon-1)
-        if self.steps%self.refresh==0:
+        if not self.locked and self.steps%self.refresh==0:
             for q in self.links:
                 if q.lag:
                     key=signature(q)
