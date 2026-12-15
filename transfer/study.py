@@ -51,11 +51,13 @@ from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FA
 from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
+from transfer.lesson import Lesson,paired as verify_lesson,PLAN as LESSON_FAMILY
 from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
 from transfer.prospect import Prospect,Snapshot,Pocket
 from transfer.meeting import Meet,CashOnly,DirectMeet
 from transfer.joint import Joint,JointFresh,JointLinear
 from transfer.coherent import Coherent,LongList,FlexibleList
+from transfer.limited import LocalPrice
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -321,7 +323,9 @@ METHODS.update(prospect=Prospect,snapshot=Snapshot,pocket=Pocket)
 METHODS.update(meet=Meet,cashonly=CashOnly,directmeet=DirectMeet)
 METHODS.update(jointprice=Joint,jointfresh=JointFresh,jointlinear=JointLinear)
 METHODS.update(coherent=Coherent,longlist=LongList,flexiblelist=FlexibleList)
+METHODS.update(localprice=LocalPrice)
 PLANS = {
+    "lesson":dict(LESSON_FAMILY,methods=("pocket","longlist","localprice")),
     "coherent":dict(INVITE_FAMILY,methods=("jointprice","coherent","longlist","flexiblelist")),
     "jointprice":dict(INVITE_FAMILY,methods=("pocket","jointprice","jointfresh","jointlinear","directmeet")),
     "meeting":dict(INVITE_FAMILY,methods=("pocket","meet","cashonly","directmeet")),
@@ -397,6 +401,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "lesson":Lesson,
     "invite":Invite,
     "chime":Chime,
     "stipend":Stipend,
@@ -445,7 +450,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -700,6 +705,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=check_exchange(root,plan,key)
     if plan.get("domain") in ("tour","arrival","recall","recast"):
         result["pairs"]=verify_tour(root,plan,key)
+    if plan.get("domain")=="lesson":
+        result["pairs"]=verify_lesson(root,plan,key)
     if plan.get("domain")=="invite":
         result["pairs"]=verify_invite(root,plan,key)
     if plan.get("domain")=="chime":

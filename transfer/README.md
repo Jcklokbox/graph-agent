@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:45 UTC
+## Where to resume · 15 December, 02:48 UTC
 
-P105: 307/369 Cross errors came without the first address.
-P106 compare longer question retention with a restricted sign prior.
-Next, transfer between two relations rather than another sweep here.
+P106: late Cross recovered on spent schedules. Do not call this general transfer.
+Now test whether the inferred joint price transfers to a relative polarity not yet seen together.
 
 ### Evidence by question
 
@@ -157,3 +156,77 @@ late Cross of a passing restricted fit. Show where earlier prices
 fail rather than claiming a generally superior method. Confirm
 Joint matches P104. Then a different relation, not another search
 on these schedules. Coherent checked, cap 1,200 s.
+
+### P106 · both restrictions help on the exposed reversal · 02:48 UTC
+
+[Coherent](results/coherent.json) at b89a986. 128 lives, 524,288
+steps, 16 repeats. 32.26 s elapsed / 175.17 child CPU. Joint
+matched all 32 P104 receipts. [Scores](results/coherent-matched.json).
+
+| % | Late Add | Late Cross | Cash Cross | Initial Add edits |
+|---|---:|---:|---:|---:|
+| Joint | 86.52 | 63.96 | 85.24 | 93.75 |
+| Coherent | 86.52 | 79.49 | 85.45 | 93.75 |
+| FlexibleList | 87.40 | 79.49 | 84.99 | 93.75 |
+| LongList | 87.40 | 86.33 | 85.40 | 93.75 |
+
+**Pass for this family**; choose LongList by the announced
+thresholds, not on grounds of general superiority. Over Pocket
+late Cross +37.11 [33.43,40.79] pp, expected income +0.74
+[0.59,0.89] per 100. All 16 schedules ≥65%. Over both remaining
+successful versions +6.84 pp; ranges [−0.80,14.47] vs Coherent and
+[2.01,11.66] vs FlexibleList. No loss on the earlier controls.
+Still **6.25%** on first Cross edits: good additive transfer has
+the exact opposing cost, and no role tells this learner which
+law will hold. The final choice has a strong bias for one of the
+four constant-magnitude combinations. Do not carry over exposure
+claims from a direct comparison on already seen worlds.
+
+## P107 · can changing a price teach a second, unseen combination?
+
+An earlier external challenge: maybe adding quotes is useful
+but only the summed form was provided. Learn an interaction from
+some natural payouts, then try it where it has not yet been paid.
+Do not count guesses before information. This still uses the **same
+two gates**, not a new commodity, an unseen sensor set or a newly
+invented concept. The transfer is to a new relation between
+arguments of these gates.
+
+[Second invitation](lesson.py). New stream draws. Separate
+premiums as in P100, then 128 opportunities to have both, but
+only with the two instructions equal (or only opposed). The worker
+still decides which meetings occur. The first actual offer with
+the other relative polarity then tests generalization. No signal
+of either boundary. The later opportunities include both kinds.
+Two orderings of 3/11 and 16 matched schedules, both training
+directions per schedule. Distinct regimes:
+
+* Add: always sum the two original prices.
+* Cross: the first contribution reverses whenever both apply.
+* Local: reverse only for the familiar relation. Matched to
+  Cross through the first receipt that can reveal the new rule.
+  Winning on the new Cross case costs exactly as much on Local
+  before that information. Enforce that bound, do not claim
+  to have picked the right law in advance.
+
+Compare Pocket, LongList and [LocalPrice](limited.py). Same
+search and split estimate as LongList; withhold the amendment
+outside the relative polarities actually activated in its paid
+window. Also withdraw it just at the final choice in copies of
+the **same** real LongList state. This same-state withdrawal
+keeps history, coins and coefficient estimates even if competing
+policies led to different experiences.
+
+Score the 16 unfamiliar and 16 familiar edits at that first
+new ticket, and eight single-service controls, as in P100. Do
+not call 16 copies independent. Require ≥65% on old and new,
+on both halves of new (fresh and stored), and on the last 64
+actual invitations, on Add and Cross. Require ≥10 pp on the
+new Cross relation over both local controls, ≤5 pp loss on
+old Cross vs the same-state control and on singles vs Pocket.
+Report both training directions, actual first choices and
+last 32 offers of each relation. Check earlier controls and
+realized income. Local late ≥65% separately for recovery, not
+a condition for fixed-law extrapolation. A preference for
+equal-magnitude reversal would remain a strong prior about the
+task. No unlabelled successes. Lesson checked, cap 1,200 s.
