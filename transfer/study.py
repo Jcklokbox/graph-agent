@@ -52,6 +52,7 @@ from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.exchangeback import ExchangeBack,paired as verify_exchangeback,PLAN as EXCHANGEBACK_FAMILY
+from transfer.splice import Splice,PLAN as SPLICE_FAMILY,paired as verify_splice
 from transfer.passage import Passage,PLAN as PASSAGE_FAMILY
 from transfer.encoded import Encoded,PLAN as ENCODED_FAMILY
 from transfer.switchboard import Switchboard,paired as verify_switchboard,PLAN as SWITCHBOARD_FAMILY
@@ -72,6 +73,7 @@ from transfer.overlay import Override,LogOverride
 from transfer.visible import Preview,Cheap
 from transfer.encoded import Wire
 from transfer.passage import Crossover
+from transfer.blend import Priority,Insist
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -347,7 +349,9 @@ METHODS.update(override=Override,logoverride=LogOverride)
 METHODS.update(preview=Preview,cheap=Cheap)
 METHODS.update(wire=Wire)
 METHODS.update(crossover=Crossover)
+METHODS.update(priority=Priority,insist=Insist)
 PLANS = {
+    "splice":dict(SPLICE_FAMILY,methods=("preview","serial","priority","insist")),
     "passage":dict(PASSAGE_FAMILY,methods=("lastvotes","preview","crossover")),
     "encoded":dict(ENCODED_FAMILY,methods=("borrow","preview","wire","cheap")),
     "preview":dict(SWITCHBOARD_FAMILY,methods=("logoverride","preview","cheap")),
@@ -435,6 +439,7 @@ PLANS = {
 }
 WORLDS = {
     "exchangeback":ExchangeBack,
+    "splice":Splice,
     "passage":Passage,
     "encoded":Encoded,
     "switchboard":Switchboard,
@@ -500,7 +505,7 @@ def environment(plan):
     root = Path(__file__).resolve().parents[1]
     files = {}
     folders = ("transfer","development/graph_agent","context","occasion","journey","revisit")
-    if plan.get("domain") in ("yard","repeat","screened","postmark","tour","arrival","recall","recast"):
+    if plan.get("domain") in ("yard","repeat","screened","postmark","tour","arrival","recall","recast","splice"):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
@@ -761,6 +766,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_tour(root,plan,key)
     if plan.get("domain")=="exchangeback":
         result["pairs"]=verify_exchangeback(root,plan,key)
+    if plan.get("domain")=="splice":
+        result["pairs"]=verify_splice(root,plan,key)
     if plan.get("domain")=="passage":
         result["pairs"]=verify_switchboard(root,plan,key,Passage)
     if plan.get("domain")=="encoded":

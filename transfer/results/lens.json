@@ -1,0 +1,2796 @@
+{
+  "cap_s": 600,
+  "cpu_s": 742.998702,
+  "data": {
+    "lives": 96,
+    "paid": 823296,
+    "rows": [
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 49,
+          "paid": 45,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 23
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 19,
+          "harmed": 19,
+          "hidden": 25,
+          "invert": 17,
+          "n": 47,
+          "paid": 36,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 20
+        },
+        "index": 0,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 49,
+          "paid": 45,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 8
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 13,
+          "harmed": 13,
+          "hidden": 21,
+          "invert": 15,
+          "n": 47,
+          "paid": 28,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 17
+        },
+        "index": 0,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 49,
+          "paid": 45,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 43,
+          "invert": 43,
+          "n": 47,
+          "paid": 43,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 0,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 44,
+          "paid": 36,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 30,
+          "invert": 30,
+          "n": 52,
+          "paid": 30,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 1,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 44,
+          "paid": 36,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 28
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 30,
+          "harmed": 30,
+          "hidden": 27,
+          "invert": 12,
+          "n": 52,
+          "paid": 42,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 40
+        },
+        "index": 1,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 44,
+          "paid": 36,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 47,
+          "invert": 47,
+          "n": 52,
+          "paid": 47,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 1,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 41,
+          "invert": 41,
+          "n": 46,
+          "paid": 41,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 17
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 17,
+          "harmed": 17,
+          "hidden": 23,
+          "invert": 14,
+          "n": 50,
+          "paid": 31,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 25
+        },
+        "index": 2,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 41,
+          "invert": 41,
+          "n": 46,
+          "paid": 41,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 28
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 22,
+          "harmed": 22,
+          "hidden": 21,
+          "invert": 13,
+          "n": 50,
+          "paid": 35,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 33
+        },
+        "index": 2,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 41,
+          "invert": 41,
+          "n": 46,
+          "paid": 41,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 43,
+          "invert": 43,
+          "n": 50,
+          "paid": 43,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 2,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 52,
+          "invert": 52,
+          "n": 57,
+          "paid": 52,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 57
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 26,
+          "harmed": 26,
+          "hidden": 21,
+          "invert": 8,
+          "n": 39,
+          "paid": 34,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 39
+        },
+        "index": 3,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 52,
+          "invert": 52,
+          "n": 57,
+          "paid": 52,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 25
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 12,
+          "harmed": 12,
+          "hidden": 18,
+          "invert": 13,
+          "n": 39,
+          "paid": 25,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 18
+        },
+        "index": 3,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 52,
+          "invert": 52,
+          "n": 57,
+          "paid": 52,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 31,
+          "invert": 31,
+          "n": 39,
+          "paid": 31,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 3,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 7,
+          "harmed": 4,
+          "hidden": 35,
+          "invert": 33,
+          "n": 48,
+          "paid": 34,
+          "predicted": 48,
+          "saved": 3,
+          "selected": 39
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 14,
+          "harmed": 14,
+          "hidden": 24,
+          "invert": 13,
+          "n": 48,
+          "paid": 27,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 37
+        },
+        "index": 4,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 48,
+          "paid": 37,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 48
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 31,
+          "harmed": 31,
+          "hidden": 22,
+          "invert": 8,
+          "n": 48,
+          "paid": 39,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 48
+        },
+        "index": 4,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 48,
+          "paid": 37,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 38,
+          "invert": 38,
+          "n": 48,
+          "paid": 38,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 4,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 2,
+          "harmed": 0,
+          "hidden": 31,
+          "invert": 32,
+          "n": 44,
+          "paid": 30,
+          "predicted": 44,
+          "saved": 2,
+          "selected": 34
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 32,
+          "harmed": 32,
+          "hidden": 31,
+          "invert": 13,
+          "n": 52,
+          "paid": 45,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 43
+        },
+        "index": 5,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 44,
+          "paid": 34,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 44
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 37,
+          "harmed": 37,
+          "hidden": 25,
+          "invert": 5,
+          "n": 52,
+          "paid": 42,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 52
+        },
+        "index": 5,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 44,
+          "paid": 34,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 52,
+          "paid": 46,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 5,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 50,
+          "paid": 46,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 50
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 38,
+          "harmed": 38,
+          "hidden": 24,
+          "invert": 4,
+          "n": 46,
+          "paid": 42,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 46
+        },
+        "index": 6,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 2,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 50,
+          "paid": 40,
+          "predicted": 50,
+          "saved": 2,
+          "selected": 41
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 25,
+          "harmed": 25,
+          "hidden": 17,
+          "invert": 8,
+          "n": 46,
+          "paid": 33,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 37
+        },
+        "index": 6,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 50,
+          "paid": 46,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 43,
+          "invert": 43,
+          "n": 46,
+          "paid": 43,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 6,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 14,
+          "harmed": 7,
+          "hidden": 31,
+          "invert": 33,
+          "n": 52,
+          "paid": 33,
+          "predicted": 52,
+          "saved": 7,
+          "selected": 18
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 23,
+          "harmed": 23,
+          "hidden": 23,
+          "invert": 13,
+          "n": 44,
+          "paid": 36,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 9
+        },
+        "index": 7,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 18,
+          "harmed": 10,
+          "hidden": 31,
+          "invert": 32,
+          "n": 52,
+          "paid": 34,
+          "predicted": 52,
+          "saved": 8,
+          "selected": 43
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 31,
+          "harmed": 31,
+          "hidden": 25,
+          "invert": 7,
+          "n": 44,
+          "paid": 38,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 36
+        },
+        "index": 7,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 44,
+          "invert": 44,
+          "n": 52,
+          "paid": 44,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 44,
+          "paid": 40,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 7,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 10,
+          "harmed": 3,
+          "hidden": 43,
+          "invert": 44,
+          "n": 55,
+          "paid": 40,
+          "predicted": 55,
+          "saved": 7,
+          "selected": 44
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 20,
+          "harmed": 20,
+          "hidden": 18,
+          "invert": 8,
+          "n": 41,
+          "paid": 28,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 34
+        },
+        "index": 0,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 50,
+          "invert": 50,
+          "n": 55,
+          "paid": 50,
+          "predicted": 55,
+          "saved": 0,
+          "selected": 39
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 22,
+          "harmed": 22,
+          "hidden": 23,
+          "invert": 11,
+          "n": 41,
+          "paid": 33,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 31
+        },
+        "index": 0,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 50,
+          "invert": 50,
+          "n": 55,
+          "paid": 50,
+          "predicted": 55,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 41,
+          "paid": 36,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 0,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 44,
+          "paid": 37,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 44
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 44,
+          "harmed": 44,
+          "hidden": 29,
+          "invert": 2,
+          "n": 52,
+          "paid": 46,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 52
+        },
+        "index": 1,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 44,
+          "paid": 37,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 34
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 35,
+          "harmed": 35,
+          "hidden": 23,
+          "invert": 11,
+          "n": 52,
+          "paid": 46,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 43
+        },
+        "index": 1,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 44,
+          "paid": 37,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 49,
+          "invert": 49,
+          "n": 52,
+          "paid": 49,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 1,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 1,
+          "harmed": 1,
+          "hidden": 31,
+          "invert": 30,
+          "n": 36,
+          "paid": 31,
+          "predicted": 36,
+          "saved": 0,
+          "selected": 36
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 39,
+          "harmed": 39,
+          "hidden": 27,
+          "invert": 10,
+          "n": 60,
+          "paid": 49,
+          "predicted": 60,
+          "saved": 0,
+          "selected": 60
+        },
+        "index": 2,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 30,
+          "invert": 30,
+          "n": 36,
+          "paid": 30,
+          "predicted": 36,
+          "saved": 0,
+          "selected": 22
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 29,
+          "harmed": 29,
+          "hidden": 31,
+          "invert": 14,
+          "n": 60,
+          "paid": 43,
+          "predicted": 60,
+          "saved": 0,
+          "selected": 37
+        },
+        "index": 2,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 31,
+          "invert": 31,
+          "n": 36,
+          "paid": 31,
+          "predicted": 36,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 52,
+          "invert": 52,
+          "n": 60,
+          "paid": 52,
+          "predicted": 60,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 2,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 46,
+          "paid": 42,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 46
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 35,
+          "harmed": 35,
+          "hidden": 24,
+          "invert": 6,
+          "n": 50,
+          "paid": 41,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 50
+        },
+        "index": 3,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 39,
+          "invert": 39,
+          "n": 46,
+          "paid": 39,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 37
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 29,
+          "harmed": 29,
+          "hidden": 27,
+          "invert": 12,
+          "n": 50,
+          "paid": 41,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 40
+        },
+        "index": 3,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 46,
+          "paid": 42,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 39,
+          "invert": 39,
+          "n": 50,
+          "paid": 39,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 3,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 46,
+          "paid": 40,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 41
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 26,
+          "harmed": 26,
+          "hidden": 25,
+          "invert": 10,
+          "n": 50,
+          "paid": 36,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 35
+        },
+        "index": 4,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 46,
+          "paid": 40,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 46
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 37,
+          "harmed": 37,
+          "hidden": 22,
+          "invert": 8,
+          "n": 50,
+          "paid": 45,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 50
+        },
+        "index": 4,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 46,
+          "paid": 40,
+          "predicted": 46,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 41,
+          "invert": 41,
+          "n": 50,
+          "paid": 41,
+          "predicted": 50,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 4,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 47,
+          "invert": 47,
+          "n": 53,
+          "paid": 47,
+          "predicted": 53,
+          "saved": 0,
+          "selected": 53
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 27,
+          "harmed": 27,
+          "hidden": 24,
+          "invert": 10,
+          "n": 43,
+          "paid": 37,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 43
+        },
+        "index": 5,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 12,
+          "harmed": 5,
+          "hidden": 38,
+          "invert": 39,
+          "n": 53,
+          "paid": 37,
+          "predicted": 53,
+          "saved": 7,
+          "selected": 28
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 6,
+          "harmed": 6,
+          "hidden": 21,
+          "invert": 17,
+          "n": 43,
+          "paid": 23,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 19
+        },
+        "index": 5,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 53,
+          "paid": 46,
+          "predicted": 53,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 31,
+          "invert": 31,
+          "n": 43,
+          "paid": 31,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 5,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 48,
+          "paid": 40,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 48
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 36,
+          "harmed": 36,
+          "hidden": 29,
+          "invert": 9,
+          "n": 48,
+          "paid": 45,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 48
+        },
+        "index": 6,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 8,
+          "harmed": 6,
+          "hidden": 40,
+          "invert": 34,
+          "n": 48,
+          "paid": 38,
+          "predicted": 48,
+          "saved": 2,
+          "selected": 48
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 28,
+          "harmed": 27,
+          "hidden": 18,
+          "invert": 7,
+          "n": 48,
+          "paid": 33,
+          "predicted": 48,
+          "saved": 1,
+          "selected": 48
+        },
+        "index": 6,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 48,
+          "paid": 40,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 48,
+          "paid": 45,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 6,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 38,
+          "invert": 38,
+          "n": 43,
+          "paid": 38,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 39
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 31,
+          "harmed": 31,
+          "hidden": 30,
+          "invert": 13,
+          "n": 53,
+          "paid": 44,
+          "predicted": 53,
+          "saved": 0,
+          "selected": 47
+        },
+        "index": 7,
+        "law": "positive",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 38,
+          "invert": 38,
+          "n": 43,
+          "paid": 38,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 13
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 14,
+          "harmed": 14,
+          "hidden": 25,
+          "invert": 20,
+          "n": 53,
+          "paid": 34,
+          "predicted": 53,
+          "saved": 0,
+          "selected": 16
+        },
+        "index": 7,
+        "law": "negative",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 38,
+          "invert": 38,
+          "n": 43,
+          "paid": 38,
+          "predicted": 43,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 53,
+          "paid": 45,
+          "predicted": 53,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 7,
+        "law": "same",
+        "steps": 7680,
+        "study": "encoded"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 47,
+          "paid": 40,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 43
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 33,
+          "harmed": 33,
+          "hidden": 27,
+          "invert": 11,
+          "n": 49,
+          "paid": 44,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 46
+        },
+        "index": 0,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 47,
+          "paid": 40,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 47
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 36,
+          "harmed": 36,
+          "hidden": 19,
+          "invert": 3,
+          "n": 49,
+          "paid": 39,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 49
+        },
+        "index": 0,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 47,
+          "paid": 40,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 39,
+          "invert": 39,
+          "n": 49,
+          "paid": 39,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 0,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 40,
+          "paid": 34,
+          "predicted": 40,
+          "saved": 0,
+          "selected": 40
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 41,
+          "harmed": 41,
+          "hidden": 33,
+          "invert": 8,
+          "n": 56,
+          "paid": 49,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 56
+        },
+        "index": 1,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 2,
+          "harmed": 1,
+          "hidden": 33,
+          "invert": 33,
+          "n": 40,
+          "paid": 33,
+          "predicted": 40,
+          "saved": 1,
+          "selected": 40
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 39,
+          "harmed": 39,
+          "hidden": 23,
+          "invert": 8,
+          "n": 56,
+          "paid": 47,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 56
+        },
+        "index": 1,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 40,
+          "paid": 34,
+          "predicted": 40,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 47,
+          "invert": 47,
+          "n": 56,
+          "paid": 47,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 1,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 3,
+          "harmed": 1,
+          "hidden": 41,
+          "invert": 41,
+          "n": 49,
+          "paid": 40,
+          "predicted": 49,
+          "saved": 2,
+          "selected": 49
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 37,
+          "harmed": 37,
+          "hidden": 24,
+          "invert": 3,
+          "n": 47,
+          "paid": 40,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 47
+        },
+        "index": 2,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 49,
+          "paid": 42,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 42
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 33,
+          "harmed": 33,
+          "hidden": 27,
+          "invert": 7,
+          "n": 47,
+          "paid": 40,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 42
+        },
+        "index": 2,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 49,
+          "paid": 42,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 47,
+          "paid": 42,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 2,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 12,
+          "harmed": 5,
+          "hidden": 31,
+          "invert": 28,
+          "n": 39,
+          "paid": 26,
+          "predicted": 39,
+          "saved": 7,
+          "selected": 32
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 18,
+          "harmed": 18,
+          "hidden": 23,
+          "invert": 17,
+          "n": 57,
+          "paid": 35,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 51
+        },
+        "index": 3,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 39,
+          "paid": 34,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 9
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 7,
+          "harmed": 7,
+          "hidden": 25,
+          "invert": 20,
+          "n": 57,
+          "paid": 27,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 10
+        },
+        "index": 3,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 39,
+          "paid": 34,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 50,
+          "invert": 50,
+          "n": 57,
+          "paid": 50,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 3,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 7,
+          "harmed": 3,
+          "hidden": 36,
+          "invert": 37,
+          "n": 45,
+          "paid": 36,
+          "predicted": 45,
+          "saved": 4,
+          "selected": 11
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 4,
+          "harmed": 4,
+          "hidden": 31,
+          "invert": 27,
+          "n": 51,
+          "paid": 31,
+          "predicted": 51,
+          "saved": 0,
+          "selected": 9
+        },
+        "index": 4,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 2,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 45,
+          "paid": 38,
+          "predicted": 45,
+          "saved": 2,
+          "selected": 45
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 43,
+          "harmed": 43,
+          "hidden": 25,
+          "invert": 4,
+          "n": 51,
+          "paid": 47,
+          "predicted": 51,
+          "saved": 0,
+          "selected": 51
+        },
+        "index": 4,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 45,
+          "paid": 40,
+          "predicted": 45,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 47,
+          "invert": 47,
+          "n": 51,
+          "paid": 47,
+          "predicted": 51,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 4,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 32,
+          "invert": 32,
+          "n": 38,
+          "paid": 32,
+          "predicted": 38,
+          "saved": 0,
+          "selected": 18
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 17,
+          "harmed": 17,
+          "hidden": 29,
+          "invert": 21,
+          "n": 58,
+          "paid": 38,
+          "predicted": 58,
+          "saved": 0,
+          "selected": 20
+        },
+        "index": 5,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 32,
+          "invert": 32,
+          "n": 38,
+          "paid": 32,
+          "predicted": 38,
+          "saved": 0,
+          "selected": 38
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 43,
+          "harmed": 43,
+          "hidden": 27,
+          "invert": 9,
+          "n": 58,
+          "paid": 52,
+          "predicted": 58,
+          "saved": 0,
+          "selected": 58
+        },
+        "index": 5,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 32,
+          "invert": 32,
+          "n": 38,
+          "paid": 32,
+          "predicted": 38,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 51,
+          "invert": 51,
+          "n": 58,
+          "paid": 51,
+          "predicted": 58,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 5,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 52,
+          "paid": 45,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 51
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 36,
+          "harmed": 36,
+          "hidden": 23,
+          "invert": 5,
+          "n": 44,
+          "paid": 41,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 42
+        },
+        "index": 6,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 5,
+          "harmed": 2,
+          "hidden": 45,
+          "invert": 43,
+          "n": 52,
+          "paid": 42,
+          "predicted": 52,
+          "saved": 3,
+          "selected": 20
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 12,
+          "harmed": 12,
+          "hidden": 20,
+          "invert": 16,
+          "n": 44,
+          "paid": 28,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 18
+        },
+        "index": 6,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 52,
+          "paid": 45,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 44,
+          "paid": 42,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 6,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 56,
+          "paid": 46,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 56
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 26,
+          "harmed": 26,
+          "hidden": 21,
+          "invert": 8,
+          "n": 40,
+          "paid": 34,
+          "predicted": 40,
+          "saved": 0,
+          "selected": 40
+        },
+        "index": 7,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 56,
+          "paid": 46,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 56
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 26,
+          "harmed": 26,
+          "hidden": 19,
+          "invert": 6,
+          "n": 40,
+          "paid": 32,
+          "predicted": 40,
+          "saved": 0,
+          "selected": 40
+        },
+        "index": 7,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 56,
+          "paid": 46,
+          "predicted": 56,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "short",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 32,
+          "invert": 32,
+          "n": 40,
+          "paid": 32,
+          "predicted": 40,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 7,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 51,
+          "paid": 46,
+          "predicted": 51,
+          "saved": 0,
+          "selected": 43
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 28,
+          "harmed": 28,
+          "hidden": 26,
+          "invert": 8,
+          "n": 45,
+          "paid": 36,
+          "predicted": 45,
+          "saved": 0,
+          "selected": 34
+        },
+        "index": 0,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 4,
+          "harmed": 2,
+          "hidden": 42,
+          "invert": 40,
+          "n": 51,
+          "paid": 40,
+          "predicted": 51,
+          "saved": 2,
+          "selected": 41
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 24,
+          "harmed": 24,
+          "hidden": 20,
+          "invert": 9,
+          "n": 45,
+          "paid": 33,
+          "predicted": 45,
+          "saved": 0,
+          "selected": 35
+        },
+        "index": 0,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 46,
+          "invert": 46,
+          "n": 51,
+          "paid": 46,
+          "predicted": 51,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 39,
+          "invert": 39,
+          "n": 45,
+          "paid": 39,
+          "predicted": 45,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 0,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 47,
+          "paid": 45,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 47
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 37,
+          "harmed": 37,
+          "hidden": 28,
+          "invert": 3,
+          "n": 49,
+          "paid": 40,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 49
+        },
+        "index": 1,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 47,
+          "paid": 45,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 3
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 2,
+          "harmed": 2,
+          "hidden": 25,
+          "invert": 25,
+          "n": 49,
+          "paid": 27,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 4
+        },
+        "index": 1,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 45,
+          "invert": 45,
+          "n": 47,
+          "paid": 45,
+          "predicted": 47,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 44,
+          "invert": 44,
+          "n": 49,
+          "paid": 44,
+          "predicted": 49,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 1,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 13,
+          "harmed": 6,
+          "hidden": 37,
+          "invert": 35,
+          "n": 52,
+          "paid": 34,
+          "predicted": 52,
+          "saved": 7,
+          "selected": 52
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 25,
+          "harmed": 25,
+          "hidden": 23,
+          "invert": 11,
+          "n": 44,
+          "paid": 36,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 44
+        },
+        "index": 2,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 10,
+          "harmed": 6,
+          "hidden": 33,
+          "invert": 35,
+          "n": 52,
+          "paid": 37,
+          "predicted": 52,
+          "saved": 4,
+          "selected": 52
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 19,
+          "harmed": 19,
+          "hidden": 20,
+          "invert": 11,
+          "n": 44,
+          "paid": 30,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 44
+        },
+        "index": 2,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 41,
+          "invert": 41,
+          "n": 52,
+          "paid": 41,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 40,
+          "invert": 40,
+          "n": 44,
+          "paid": 40,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 2,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 54,
+          "invert": 54,
+          "n": 61,
+          "paid": 54,
+          "predicted": 61,
+          "saved": 0,
+          "selected": 58
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 26,
+          "harmed": 26,
+          "hidden": 17,
+          "invert": 2,
+          "n": 35,
+          "paid": 28,
+          "predicted": 35,
+          "saved": 0,
+          "selected": 32
+        },
+        "index": 3,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 54,
+          "invert": 54,
+          "n": 61,
+          "paid": 54,
+          "predicted": 61,
+          "saved": 0,
+          "selected": 37
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 19,
+          "harmed": 19,
+          "hidden": 17,
+          "invert": 10,
+          "n": 35,
+          "paid": 29,
+          "predicted": 35,
+          "saved": 0,
+          "selected": 23
+        },
+        "index": 3,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 54,
+          "invert": 54,
+          "n": 61,
+          "paid": 54,
+          "predicted": 61,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 35,
+          "paid": 34,
+          "predicted": 35,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 3,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 51,
+          "invert": 51,
+          "n": 57,
+          "paid": 51,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 57
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 32,
+          "harmed": 32,
+          "hidden": 26,
+          "invert": 5,
+          "n": 39,
+          "paid": 37,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 39
+        },
+        "index": 4,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 2,
+          "harmed": 1,
+          "hidden": 49,
+          "invert": 50,
+          "n": 57,
+          "paid": 50,
+          "predicted": 57,
+          "saved": 1,
+          "selected": 57
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 29,
+          "harmed": 29,
+          "hidden": 13,
+          "invert": 3,
+          "n": 39,
+          "paid": 32,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 39
+        },
+        "index": 4,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 51,
+          "invert": 51,
+          "n": 57,
+          "paid": 51,
+          "predicted": 57,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 37,
+          "invert": 37,
+          "n": 39,
+          "paid": 37,
+          "predicted": 39,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 4,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 3,
+          "harmed": 2,
+          "hidden": 43,
+          "invert": 41,
+          "n": 48,
+          "paid": 42,
+          "predicted": 48,
+          "saved": 1,
+          "selected": 48
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 39,
+          "harmed": 39,
+          "hidden": 20,
+          "invert": 3,
+          "n": 48,
+          "paid": 42,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 48
+        },
+        "index": 5,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 5,
+          "harmed": 5,
+          "hidden": 39,
+          "invert": 37,
+          "n": 48,
+          "paid": 42,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 17
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 11,
+          "harmed": 11,
+          "hidden": 29,
+          "invert": 22,
+          "n": 48,
+          "paid": 33,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 16
+        },
+        "index": 5,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 42,
+          "invert": 42,
+          "n": 48,
+          "paid": 42,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 44,
+          "invert": 44,
+          "n": 48,
+          "paid": 44,
+          "predicted": 48,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 5,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 31,
+          "invert": 31,
+          "n": 41,
+          "paid": 31,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 31
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 39,
+          "harmed": 39,
+          "hidden": 24,
+          "invert": 3,
+          "n": 55,
+          "paid": 42,
+          "predicted": 55,
+          "saved": 0,
+          "selected": 48
+        },
+        "index": 6,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 41,
+          "paid": 36,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 39
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 43,
+          "harmed": 43,
+          "hidden": 31,
+          "invert": 10,
+          "n": 55,
+          "paid": 53,
+          "predicted": 55,
+          "saved": 0,
+          "selected": 53
+        },
+        "index": 6,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 36,
+          "invert": 36,
+          "n": 41,
+          "paid": 36,
+          "predicted": 41,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 51,
+          "invert": 51,
+          "n": 55,
+          "paid": 51,
+          "predicted": 55,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 6,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 44,
+          "paid": 34,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 42
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 44,
+          "harmed": 44,
+          "hidden": 19,
+          "invert": 3,
+          "n": 52,
+          "paid": 47,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 51
+        },
+        "index": 7,
+        "law": "positive",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 44,
+          "paid": 34,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 44
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 44,
+          "harmed": 44,
+          "hidden": 33,
+          "invert": 5,
+          "n": 52,
+          "paid": 49,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 52
+        },
+        "index": 7,
+        "law": "negative",
+        "steps": 9472,
+        "study": "passage"
+      },
+      {
+        "agreement": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 34,
+          "invert": 34,
+          "n": 44,
+          "paid": 34,
+          "predicted": 44,
+          "saved": 0,
+          "selected": 0
+        },
+        "area": "long",
+        "conflict": {
+          "changed": 0,
+          "harmed": 0,
+          "hidden": 47,
+          "invert": 47,
+          "n": 52,
+          "paid": 47,
+          "predicted": 52,
+          "saved": 0,
+          "selected": 0
+        },
+        "index": 7,
+        "law": "same",
+        "steps": 9472,
+        "study": "passage"
+      }
+    ]
+  },
+  "stage": "lens-readout@157ad3ed4831ff8c5edb02a2eed09bc10eb1fa78",
+  "wall_s": 127.40640750199964
+}
