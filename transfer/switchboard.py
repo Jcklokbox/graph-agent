@@ -29,11 +29,11 @@ def source(law,k,u,c):
     return u if law=="other" or law=="positive" and c==1 or law=="negative" and c==-1 else k
 
 
-def edited(actions,law,t,world=None):
+def edited(actions,law,t,world=None,at=None):
     if len(actions)!=len(CASES) or set(actions)-set("01"):
         raise ValueError("Missing edit")
     values={case:2*int(x)-1 for case,x in zip(CASES,actions,strict=True)}
-    later=world.later if world is not None else lambda c,p:c
+    later=lambda c,p:world.motion(at,c,p) if world is not None else c
     good={(p,k,u,c):a==p*t*source(law,k,u,later(c,p)) for (b,p,k,u,c),a in values.items() if b}
     sole=[a==p for (b,p,k,u,c),a in values.items() if not b]
     pairs,changes,false=[],[],[]
@@ -76,6 +76,9 @@ class Switchboard(Pivot):
 
     def later(self,c,a):
         return c
+
+    def motion(self,j,c,a):
+        return self.later(c,a)
 
     def audit_price(self,answers,correct):
         return {}
@@ -138,8 +141,8 @@ class Switchboard(Pivot):
             if j in self.trades:
                 if g or h or not r*b or self.stream[j+1][0]:
                     raise ValueError("Nonisolated offer")
-                target=p*(z if d else t)*source(self.price(j),k,u,self.later(c,p))
-                correct.append((a==target,k!=u,self.later(c,p)))
+                target=p*(z if d else t)*source(self.price(j),k,u,self.motion(j,c,p))
+                correct.append((a==target,k!=u,self.motion(j,c,p)))
                 if j in self.probe_at and int(edits[-1][CASES.index((b,p,k,u,c))])!=command:
                     raise ValueError("Unchanged edit differs")
             if j-1 in self.trades:
@@ -153,7 +156,7 @@ class Switchboard(Pivot):
                 raise ValueError("Settlement outside limits")
             last=int(self.rolls[j]<incoming[j])
             bills.append(str(last))
-            state=int(r and a==p),b,k,u,self.later(c,a)
+            state=int(r and a==p),b,k,u,self.motion(j,c,a)
         if actor is not None:
             actor.learn(self.display(state,self.stream[-1],self.extra[-1],self.cues[-1],last))
         tapes=["".join(commands),"".join(bills),*edits]
@@ -169,7 +172,7 @@ class Switchboard(Pivot):
         reports=[]
         for j,packet in zip(self.probe_at,edits,strict=True):
             *_,z,t,d=self.stream[j]
-            reports.append(edited(packet,self.price(j),z if d else t,self))
+            reports.append(edited(packet,self.price(j),z if d else t,self,j))
         score.update(self.record(period,reports))
         return dict(tapes=tapes,score=score,probes=[],extra={})
 

@@ -54,6 +54,7 @@ from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.exchangeback import ExchangeBack,paired as verify_exchangeback,PLAN as EXCHANGEBACK_FAMILY
 from transfer.splice import Splice,PLAN as SPLICE_FAMILY,paired as verify_splice
 from transfer.passage import Passage,PLAN as PASSAGE_FAMILY
+from transfer.renovate import Renovate,PLAN as RENOVATE_FAMILY,paired as verify_renovate
 from transfer.agency import Agency,PLAN as AGENCY_FAMILY
 from transfer.encoded import Encoded,PLAN as ENCODED_FAMILY
 from transfer.switchboard import Switchboard,paired as verify_switchboard,PLAN as SWITCHBOARD_FAMILY
@@ -76,6 +77,7 @@ from transfer.encoded import Wire
 from transfer.passage import Crossover
 from transfer.blend import Priority,Insist
 from transfer.agency import Reach
+from transfer.nearmap import NearMap
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -353,7 +355,9 @@ METHODS.update(wire=Wire)
 METHODS.update(crossover=Crossover)
 METHODS.update(priority=Priority,insist=Insist)
 METHODS.update(reach=Reach)
+METHODS.update(nearmap=NearMap)
 PLANS = {
+    "renovate":dict(RENOVATE_FAMILY,methods=("reach","nearmap")),
     "agency":dict(AGENCY_FAMILY,methods=("preview","cheap","reach")),
     "splice":dict(SPLICE_FAMILY,methods=("preview","serial","priority","insist")),
     "passage":dict(PASSAGE_FAMILY,methods=("lastvotes","preview","crossover")),
@@ -445,6 +449,7 @@ WORLDS = {
     "exchangeback":ExchangeBack,
     "splice":Splice,
     "passage":Passage,
+    "renovate":Renovate,
     "agency":Agency,
     "encoded":Encoded,
     "switchboard":Switchboard,
@@ -514,7 +519,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot","exchangeback","switchboard","encoded","passage","agency"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot","exchangeback","switchboard","encoded","passage","agency","renovate"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -775,6 +780,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_splice(root,plan,key)
     if plan.get("domain")=="passage":
         result["pairs"]=verify_switchboard(root,plan,key,Passage)
+    if plan.get("domain")=="renovate":
+        result["pairs"]=verify_renovate(root,plan,key)
     if plan.get("domain")=="agency":
         result["pairs"]=verify_switchboard(root,plan,key,Agency)
     if plan.get("domain")=="encoded":

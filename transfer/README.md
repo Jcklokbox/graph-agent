@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:19 UTC
+## Where to resume · 15 December, 04:22 UTC
 
-P126: a donor map learned before joint prices changes decisions selectively. A simple parity fit ties it. Last settled 0149; P127 tests the first offer after the same physical change inside one history. Check live jobs and external confirmation before a restart.
+P127: with no relevant new charge a local forecast restored the first decision, in a copy only. P128: use it throughout new lives. Last settled 0150. A planned profile is not a receipt; check the clock, external confirmation and live tip before any restart.
 
 ### Evidence by question
 
@@ -356,3 +356,57 @@ Require ≥15 pp improvement on the changed side if Reach itself misses,
 evidence of successful future adaptation. The continuation is paired
 by its source and random draws, not by its freely chosen commands.
 Diagnostic freewalk; cap 720 s.
+
+### P127 result · a physical failure before the first new bill
+
+[Freewalk](results/freewalk.json). Reproduced 96 paid histories,
+737,280 actions. Added 18,432 gap actions over two branches each,
+3,072 edited invitations. 117.24 s wall / 698.03 CPU. Every command
+during the unpriced gap happened to agree in the twin branches,
+though not forced to do so. Receipts across the seam checked.
+
+At the **first** reopened dispute (passive→controlled positive,
+negative; controlled→passive positive, negative), Reach had
+76.56/75/75/75% on unchanged worlds, 23.44/25/25/25% on changed
+ones; **zero** both correct. The local readout preserved the former
+exactly and restored 76.56/75/75/75% on changed ones too. Both
+correct 53.13/50/50/50%. Changed-side gains +53.13 [27.79,78.46],
++50 [23.27,76.73], +50 [25,75], +50 [23.27,76.73] pp. No effect on
+the irrelevant control (87.5%); ≤2.08% changed when targets agreed.
+16 schedules per contrast; four disputed edits per schedule.
+
+Reach fails. Repricing a copy from a small recent fit passes this
+diagnostic. Power comes from the new physical evidence, not a new
+conditional payout. Whether this survives the cost of deploying it
+from birth and learning from the new choices is a separate question.
+
+## P128 · change the physical effect during a life, without a transplant
+
+[Renovate](renovate.py). New keys: eight fresh calendars per lag
+arrangement. Begin with either passive or controlled physics. Learn
+one of two conditional prices, or an irrelevant control. After offer
+384 withhold joint use for at least 72–120 steps, chosen in advance;
+resume at the next scheduled offer (zero to eight further steps). Continue single payments and all outstanding bills. At the
+start of this gap either keep or **exchange** passive and controlled.
+No other rule changes. Then resume joint offers under exactly the
+previous pricing rule. No supplied regime, boundary or destination.
+
+On the very first return, vary the four readings on a copy. Use
+p negative and k ≠ u as the four primary edits: the paired worlds
+require opposite actions. Require ≥65% on each side of each
+conditional law and direction, ≥40% of pairs correct on both, ≤20%
+changes when the right answer is the same. Follow actual choices
+on the first 64 renewed offers and the next 96. Require ≥65% late
+conflict accuracy before and after and on the first 64, ≥70% for
+irrelevant, pure and cash controls. Check both phases and directions.
+
+Compare unmodified Reach with NearMap: one local affine fit on all
+sensors every eight steps, using the most recent 64 transitions,
+overriding a one-step forecast only with exact support on both
+commands. From birth. No sampling edits returned to the policy. No
+fitting at probe time. Against Reach require ≥15 pp better disputed
+edits after switching, ≤5 pp loss in unchanged counterparts and no
+loss >.2 expected income per 100 on any law and task. The two policies
+may generate different histories even before the changed physics;
+that is the intended cost of using the rule rather than just testing
+a readout. Report computing cost. Renovate checked; cap 1,500 s.

@@ -13,7 +13,7 @@ from itertools import product
 import json
 from random import Random
 
-from transfer.affine import Parity
+from transfer.nearmap import recent,forecasts
 from transfer.agency import Agency,Reach
 from transfer.exhibit import entry
 from transfer.invite import SIGNS
@@ -22,21 +22,6 @@ from transfer.witness import canonical
 
 
 SPAN=96
-
-
-def recent(frames,d):
-    m=Parity(d)
-    for bits,a,y in tuple(frames)[-64:]:
-        m.add(bits,a,y)
-    return m
-
-
-def forecasts(m,x,a,b):
-    pairs=[]
-    for j in range(m.d):
-        hi,lo=(m.predict(x,u,j) for u in (1,-1))
-        pairs.append((a[j],b[j]) if None in (hi,lo) else (hi,lo))
-    return tuple(zip(*pairs,strict=True))
 
 
 def faster(policy,coin,replace=True):
