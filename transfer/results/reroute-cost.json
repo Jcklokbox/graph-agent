@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "reroute": 0.996476292472839,
+      "retarget": 0.9911877443199162,
+      "silence": 0.9918665199832913
+    },
+    "cap_s": 1500,
+    "elapsed_s": 315.1198311320004,
+    "end": "2026-12-15T01:42:54.067769+00:00",
+    "generated_steps": 1769472,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "reroute": 0.996476292472839,
+          "retarget": 0.9911877443199162,
+          "silence": 0.9918665199832913
+        },
+        "elapsed_s": 276.3273704990024,
+        "end": "2026-12-15T01:42:15.263105+00:00",
+        "generated_steps": 1572864,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 43.69753706399984,
+        "repeated": 0,
+        "repriced_steps": 1572864,
+        "revision": "23285add7a9486ee1a582f7fb8d749ba475e4b41",
+        "start": "2026-12-15T01:37:38.935855+00:00",
+        "study": "reroute",
+        "summary_sha256": "295bd66ce3668308fa69b950487aa54a491decec6fd3d04eb5a18c11e411423b"
+      },
+      {
+        "approx_ms_per_step": {
+          "reroute": 0.9755095120849611,
+          "retarget": 0.9866992118225095,
+          "silence": 0.9954684458618163
+        },
+        "elapsed_s": 38.79246063299797,
+        "end": "2026-12-15T01:42:54.067769+00:00",
+        "generated_steps": 196608,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 5.205577251999998,
+        "repeated": 24,
+        "repriced_steps": 1572864,
+        "revision": "23285add7a9486ee1a582f7fb8d749ba475e4b41",
+        "start": "2026-12-15T01:42:15.275329+00:00",
+        "study": "reroute",
+        "summary_sha256": "295bd66ce3668308fa69b950487aa54a491decec6fd3d04eb5a18c11e411423b"
+      }
+    ],
+    "probe_cpu_s": 48.90311431599984,
+    "repeated": 24,
+    "repriced_steps": 1572864,
+    "repricing_passes": 2,
+    "revision": "23285add7a9486ee1a582f7fb8d749ba475e4b41",
+    "stage": "reroute-checked@23285add7a9486ee1a582f7fb8d749ba475e4b41",
+    "start": "2026-12-15T01:37:38.935855+00:00",
+    "study": "reroute",
+    "summary_sha256": "295bd66ce3668308fa69b950487aa54a491decec6fd3d04eb5a18c11e411423b",
+    "watch_cpu_s": 1838.9392460000001,
+    "watch_wall_s": 315.45749765800065
+  }
+]

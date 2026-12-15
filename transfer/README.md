@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 01:36 UTC
+## Where to resume · 15 December, 01:43 UTC
 
-P91 failed: both a paid swap and an unpaid rhythm defeat the current policy. Follow P92 on the silent change first. Keep the distractor control separate.
+P92 corrected some real mistakes but failed on speed and the unpaid rhythm. P93 is a same-history diagnosis; no new live study until a switch has a reason.
 
 ### Evidence by question
 
@@ -335,3 +335,65 @@ and ≤5 pp in each eventual critical category and Deep. Target
 ≤1.5 ms/step. If the causal action test works but live histories
 fail, examine whether the proposals survive their own decisions,
 not more search thresholds. Reroute checked, 1,500 s cap.
+
+### P92 · correction helps but arrives late · 01:43 UTC
+
+[Reroute](results/reroute.json) at 23285ad. All 64 incumbent
+histories and probes matched P91. 1,572,864 actions, 24 repeats,
+315.46 s wall, 1,838.94 child CPU. Approx 1.00 / 0.99 / 0.99
+ms per step for Reroute / Silence / instrumented Retarget.
+
+| Price shift: income / disputed correct % | Retarget | Silence | Reroute |
+|---|---:|---:|---:|
+| Silent | 51.22 / 24 | 55.03 / 40 | 57.00 / 47 |
+| Silent back | 51.63 / 25 | 55.47 / 41 | 57.91 / 53 |
+| With rhythm | 49.50 / 40 | 49.89 / 43 | 49.48 / 43 |
+| With rhythm back | 56.31 / 56 | 58.85 / 67 | 58.17 / 63 |
+
+[Paired](results/reroute-matched.json). **Reject as a whole**.
+The same-history substitution corrected 22.96 and 29.27 pp in
+silent changes (discard: 11.85 and 16.15), no measured opposite
+damage. +5.78 [4.26,7.29] and +6.28 [4.22,8.35] in actual
+income, +1.97 [0.91,3.02] / +2.45 [1.53,3.36] even over
+discarding. But accuracy stayed under 60%; in the first 128
+only 16.85 / 25.19%, despite 66.15 / 74.55% in the last 128.
+With rhythm, only +1.02 / +8.59 pp direct and no convincing
+income gain. At worst −0.16 income on controls and −1.77 pp
+later on critical decisions. The route helps but too late.
+Do not call the free signal solved. Isolate the vote first.
+
+## P93 · which forecast bought the vote?
+
+P91 shows an unpaid alarm clock can reliably destroy a paid skill.
+A projected address can recur many times just because one bit
+oscillates. The short book then becomes active and vetoes all
+delayed prices and access. Alternatively, occupation might change
+the prices themselves, or the physical forecast might be wrong.
+Run [one-action comparisons](rhythm.py) on each exact Retarget
+prefix and coin from Tide (only Carry, both prefixes identical)
+and the first 5,248 commands of Desk. Recreate the actor from
+birth, verify original actions and target scores. No alternate
+rollout yet.
+
+Compare actual, always choose the slow account, use slow only if
+the local bid is active but lacks its old paid support threshold
+(Confirmed), and use slow when the delayed prices have paid for
+themselves recently (Cleared, even if the local bid also has
+support). Otherwise keep the actual choice. [Settlements](settlements.py)
+issues each delayed quote q before the bill. Upon settlement add
+4(a−m)q(bill−½)−2(1−m²)q² with signed action a and conditional
+mean m, summing simultaneous contributions. Over the last 128
+settlements require a gain above log 2. At fixed price with no
+other path from a to the bill, this favors the correct size and
+sign over zero in expectation. Not a formal odds test. No unchosen
+bills, implied opportunities, phase labels or refunds.
+
+Predict ≥80% local activation and ≥15 pp direct rescue by the slow
+account late on pure noise, with <3 pp change in the stable control.
+A worthwhile switch must recover ≥10 pp here, with ≤2 pp harm on
+the pooled short questions, including ≤5 pp on active Resource.
+Show the other tasks. If both pass, prefer the cheaper one unless
+it loses more than 5 pp on another short task. If both fail, locate
+which forecast failed before another live study. An improved
+one-step choice on existing histories is not a learned recovery.
+Readout only, 600 s cap.
