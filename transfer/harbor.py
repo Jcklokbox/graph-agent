@@ -13,6 +13,13 @@ PLAN=dict(FULL,domain="harbor",laws=("carry",),fields=EXTRA)
 
 
 class Harbor(Tide):
+    def units(self,j,signed,g,h):
+        p,q=self.prices(j)
+        return g*self.stream[j][0][0]*p*signed,h*self.targets[j]*q*signed
+
+    def reprice(self,tapes):
+        first(self,*tapes,LIMIT)
+
     def external(self,name,roster,saved=None):
         if not self.off+512+max(self.delays)<=LIMIT<=self.cut or self.law!="carry":
             raise ValueError("Not a complete price prefix")
@@ -31,10 +38,9 @@ class Harbor(Tide):
                 if type(a) is not int or a not in (0,1):
                     raise ValueError("Bad action")
                 signed=2*a-1
-                s,t=self.stream[j][0][0],self.targets[j]
-                for direction,price,lag in zip((g*s,h*t),self.prices(j),self.delays,strict=True):
+                for units,lag in zip(self.units(j,signed,g,h),self.delays,strict=True):
                     if j+lag<LIMIT:
-                        incoming[j+lag]+=signed*direction*price
+                        incoming[j+lag]+=units
                 last=int(self.rolls[j]<incoming[j])
                 actions.append(str(a))
                 bills.append(str(last))
@@ -43,6 +49,6 @@ class Harbor(Tide):
             saved=["".join(actions),"".join(bills)]
         if len(saved)!=2 or any(len(s)!=LIMIT or set(s)-set("01") for s in saved):
             raise ValueError("Wrong tape")
-        first(self,*saved,LIMIT)
+        self.reprice(saved)
         score=dict(turns=LIMIT,probe_moves=0,earned=100*fmean(map(int,saved[1])),**self.windows(saved))
         return dict(tapes=saved,score=score,probes=[],extra={})

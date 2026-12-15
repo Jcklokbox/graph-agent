@@ -39,6 +39,7 @@ class Ballot:
 
 class Debate(Retarget):
     """Current role only. No new vote for an absent payment."""
+    centered=False
     randomized=True
     move=True
 
@@ -88,9 +89,10 @@ class Debate(Retarget):
         return action
 
     def learn(self,y):
+        base=self.book.ordinary.rate(0) if self.centered else .5
         super().learn(y)
         for ballot,values in self.due.popleft():
-            ballot.settle(values,y[self.v])
+            ballot.settle(values,y[self.v]+(.5-base))
         self.due.append([])
 
 
@@ -102,3 +104,12 @@ class Nominal(Debate):
 class Opinion(Debate):
     """It might have changed value but never change address."""
     move=False
+
+
+class Centered(Nominal):
+    """Use the running ordinary price of a bill, not a propensity correction."""
+    centered=True
+
+
+class CenteredDebate(Debate):
+    centered=True

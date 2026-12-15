@@ -9,11 +9,11 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:02 UTC
+## Where to resume · 15 December, 02:05 UTC
 
-P94b failed a retention veto. Keep Retarget. Next: P95, a direct
-contest over disputed prices, **without** that new rhythm policy.
-Open panels only; not a release candidate.
+P95: Nominal passed the balanced comparison, Debate missed the
+return margin. Test a fixed offset before adopting either.
+P96 is open; no rhythm fix, product change or closed test.
 
 ### Evidence by question
 
@@ -276,3 +276,74 @@ the stronger simple rival even if it wins. Predict Nominal
 faster in the first 128 but do not rely on passive associations:
 before considering it for general use test an action-independent
 payment. Target ≤1.5 ms/step. Debate checked, cap 900 s.
+
+### P95 · the statistically dangerous shortcut won · 02:05 UTC
+
+[Debate](results/debate.json), 7753cb3. 128 histories, 450,560
+actions; 16 repeated, 86.71 s wall / 496.34 child CPU,
+0.94–0.95 ms/step. Exact Reroute overlap, including all 32
+bill prefixes and 28 fields each. [Pairs](results/debate-matched.json).
+
+| Silent, change / return | First 128 % | All 512 % | Last 128 % | Income |
+|---|---:|---:|---:|---:|
+| Reroute | 16.85 / 25.19 | 46.89 / 53.22 | 66.15 / 74.55 | 57.00 / 57.91 |
+| Opinion | 21.54 / 20.82 | 41.96 / 43.10 | 52.85 / 67.10 | 51.45 / 51.42 |
+| Debate | 28.85 / 34.90 | 64.27 / 64.14 | 76.96 / 77.09 | 60.32 / 59.56 |
+| Nominal | 51.40 / 44.85 | 73.66 / 71.29 | 81.91 / 79.84 | 62.02 / 61.47 |
+
+Debate misses the return income target vs Reroute: +3.33
+[1.98,4.67] on the first change, **+1.65 [−0.33,3.63]** back.
+Letting the argument itself change, not just the sign, mattered:
++8.88 / +8.15 over Opinion. Nominal passes the stated screen:
++5.02 [3.13,6.91] / +3.56 [1.57,5.55] over Reroute; first
+128 accuracy +22.55 / +9.95 pp over Debate. Largest losses
+on flat or noise controls vs Reroute were 0.24 (Nominal)
+and 0.54 (Debate). **No rhythm fix.** On synchronized change
+Nominal 50.25 / 68.70%, Debate 47.10 / 66.41%. No transfer
+claim from an undiscounted statistic in a balanced world.
+
+P94–94b. Verified private evidence: `graph-agent-transfer-evidence-38.zip`
+(1,615,793 bytes), SHA-256
+`d4e91bf5ed1225eaccf572b493cd8b8945759c7a8484300fe1d7873927125da0`.
+See [recovery](../docs/RECOVERY.md).
+
+## P96 · a price or a windfall?
+
+A correct forecast of income is not necessarily a correct action.
+Suppose the signed habit follows x with mean 0.75x, while the bill
+has mean 0.7 − 0.1ax. The ordinary statistic E[ax(bill−½)] is
++0.05, although a=x is worse. The randomized one is −0.04375,
+if nothing else is downstream of this choice. A moving average
+can also remove the offset in this stationary example. It is
+a necessary rival.
+
+[Stipend](stipend.py), eight new exposed slots and no rhythmic
+distractor. Two independent factors during the middle interval:
+keep the paid signals or exchange both; pay full price, about a
+third, a third plus a fixed tip, or a third minus a fixed fee.
+A 23-cent signed contribution becomes ±8, ±8+15, or ±8−15.
+All three have identical command advantage. The offset is fixed
+by whether the service is open and not by the chosen command.
+Each component arrives on its original clock and contributes
+to the same one stochastic bill. Full before and after. Reconstruct
+each bill from its issue dates and test all 28 paired prefix
+comparisons per actor and slot. One wiring only, 3,520 paid moves
+as in Harbor. No claim about later physical choices.
+
+Compare Reroute, Debate, Nominal, Centered and Adjusted. The fourth uses the
+existing pre-payment ordinary running mean instead of ½ in Nominal.
+Adjusted uses that same control with randomized surprise. No
+access to the offsets. Report accuracy on disputed offers in
+each full 512-interval, first and last 128, and income contrasts
+only *within* a condition. Do not count receipts from the offset
+as a skill.
+
+Prediction: relative to the small no-offset control, the tip
+impedes Nominal on a real swap and the fee hurts it when the
+old address is still correct. Require ≥10 pp loss in each first
+512 and smaller losses from Debate to support both directions.
+To claim a practical answer require ≥60% correct on every small
+condition late, at most 5 pp late loss from either offset in each
+direction and at most 2/100 loss vs the best on the full-price
+windows. Prefer Centered if comparably robust. No tuning on these
+slots. Stipend checked, 1,200 s cap.

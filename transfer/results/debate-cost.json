@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "debate": 0.9485598039151276,
+      "nominal": 0.9498623669122865,
+      "opinion": 0.9438181246537644,
+      "reroute": 0.9468771976473721
+    },
+    "cap_s": 900,
+    "elapsed_s": 86.36346943999524,
+    "end": "2026-12-15T02:05:12.063591+00:00",
+    "generated_steps": 506880,
+    "made": 128,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "debate": 0.9485598039151276,
+          "nominal": 0.9498623669122865,
+          "opinion": 0.9438181246537644,
+          "reroute": 0.9468771976473721
+        },
+        "elapsed_s": 74.32701883399568,
+        "end": "2026-12-15T02:05:00.020489+00:00",
+        "generated_steps": 450560,
+        "made": 128,
+        "mode": "make",
+        "probe_cpu_s": 0.0,
+        "repeated": 0,
+        "repriced_steps": 450560,
+        "revision": "7753cb3be5e1d94acb7aabd6fac07728227034f8",
+        "start": "2026-12-15T02:03:45.693485+00:00",
+        "study": "debate",
+        "summary_sha256": "ee6f638fd4a197379db361ba5aa842ea147c8e911e6b804cc5f934b351d83e1a"
+      },
+      {
+        "approx_ms_per_step": {
+          "debate": 0.9677862517045456,
+          "nominal": 0.9644871801846591,
+          "opinion": 0.962112792471591,
+          "reroute": 0.9728218029119319
+        },
+        "elapsed_s": 12.036450605999562,
+        "end": "2026-12-15T02:05:12.063591+00:00",
+        "generated_steps": 56320,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 0.0,
+        "repeated": 16,
+        "repriced_steps": 450560,
+        "revision": "7753cb3be5e1d94acb7aabd6fac07728227034f8",
+        "start": "2026-12-15T02:05:00.027160+00:00",
+        "study": "debate",
+        "summary_sha256": "ee6f638fd4a197379db361ba5aa842ea147c8e911e6b804cc5f934b351d83e1a"
+      }
+    ],
+    "probe_cpu_s": 0.0,
+    "repeated": 16,
+    "repriced_steps": 450560,
+    "repricing_passes": 2,
+    "revision": "7753cb3be5e1d94acb7aabd6fac07728227034f8",
+    "stage": "debate-checked@7753cb3be5e1d94acb7aabd6fac07728227034f8",
+    "start": "2026-12-15T02:03:45.693485+00:00",
+    "study": "debate",
+    "summary_sha256": "ee6f638fd4a197379db361ba5aa842ea147c8e911e6b804cc5f934b351d83e1a",
+    "watch_cpu_s": 496.340443,
+    "watch_wall_s": 86.70913211099833
+  }
+]

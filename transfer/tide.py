@@ -73,6 +73,9 @@ class Tide(Spread):
         result.update(self.windows(tapes))
         return result
 
+    def issued(self,j,a,g,h,value):
+        return 50+a*value
+
     def windows(self,tapes):
         result={}
         state=reverse=self.start
@@ -85,7 +88,7 @@ class Tide(Spread):
             x,y=self.prices(j)
             value=x*g*self.stream[j][0][0]+y*h*self.targets[j]
             conflict=g!=h and self.wires["same"][j][h]!=self.wires["both"][j][h]
-            rows.append((50+a*value,a*value>0 if conflict else None,h))
+            rows.append((self.issued(j,a,g,h,value),a*value>0 if conflict else None,h))
             state=self.advance(j,a,state)
             reverse=self.advance(j,-a,reverse)
         for label,t in zip(LABELS,(self.on-512,self.on,self.off-512,self.off),strict=True):

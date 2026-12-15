@@ -47,6 +47,8 @@ from transfer.reroute import Reroute,Silence
 from transfer.cleared import Cleared,Persuaded,Uncertain
 from transfer.harbor import Harbor,PLAN as HARBOR_FAMILY
 from transfer.debate import Debate,Opinion,Nominal
+from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FAMILY
+from transfer.debate import Centered,CenteredDebate
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -306,7 +308,9 @@ METHODS.update(teller=Teller,window=Window)
 METHODS.update(reroute=Reroute,silence=Silence)
 METHODS.update(cleared=Cleared,persuaded=Persuaded,uncertain=Uncertain)
 METHODS.update(debate=Debate,opinion=Opinion,nominal=Nominal)
+METHODS.update(centered=Centered,adjusted=CenteredDebate)
 PLANS = {
+    "stipend":dict(STIPEND_FAMILY,methods=("reroute","debate","nominal","centered","adjusted")),
     "debate":dict(HARBOR_FAMILY,methods=("reroute","opinion","debate","nominal")),
     "retention":dict(RECAST_FAMILY,methods=("retarget","cleared","persuaded")),
     "cleared":dict(TIDE_FAMILY,methods=("retarget","uncertain","persuaded","cleared"),monitor=True),
@@ -375,6 +379,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "stipend":Stipend,
     "harbor":Harbor,
     "tide":Tide,
     "recast":Recast,
@@ -420,7 +425,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -675,6 +680,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=check_exchange(root,plan,key)
     if plan.get("domain") in ("tour","arrival","recall","recast"):
         result["pairs"]=verify_tour(root,plan,key)
+    if plan.get("domain")=="stipend":
+        result["pairs"]=verify_stipend(root,plan,key)
     if plan.get("domain") in ("tide","harbor"):
         result["pairs"]=verify_tide(root,plan,key)
     if plan.get("domain")=="spread":
