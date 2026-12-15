@@ -23,7 +23,7 @@ MANIFEST = ROOT / "ops/period.json"
 
 def git(*args):
     # A transport timeout is not evidence that the remote branch is stale.
-    cap = 60 if args[0]=="ls-remote" else 30
+    cap = 60 if args[0] in ("ls-remote","fetch") else 30
     return subprocess.check_output(["git", "-C", ROOT, *args], timeout=cap).decode().strip()
 
 
@@ -135,7 +135,35 @@ def check_commitments(p, head):
         raise ValueError("Review selection commitments changed")
 
 
-def inspect(p, check_remote):
+def follow_publication(branch, parent, published):
+    """A confirmed connector publication, not a supplied assertion of freshness.
+
+    Read one live branch by an ordinary fetch, not the stale tracking ref.
+    Only move the LOCAL branch across the one verified parent-to-child edge.
+    Never touch the index, worktree or remote ref to repair a mismatch.
+    """
+    if not re.fullmatch("[a-f0-9]{40}", published) or not re.fullmatch("research/[a-z0-9-]+", branch):
+        raise ValueError("Expected a full SHA and a research branch")
+    if git("branch","--show-current")!=branch or git("rev-parse","HEAD")!=parent:
+        raise ValueError("Local branch changed")
+    if git("diff","--name-only") or git("ls-files","--others","--exclude-standard"):
+        raise ValueError("Unstaged or untracked files: review instead of adopting")
+    ref=f"refs/heads/{branch}"
+    git("fetch","--no-tags","--no-recurse-submodules",UPSTREAM,ref)
+    if git("rev-parse","--verify","FETCH_HEAD")!=published:
+        raise ValueError("Remote tip does not match the publication")
+    if git("rev-list","--parents","-n1",published).split()!=[published,parent]:
+        raise ValueError("Not a single-owner direct child")
+    if git("write-tree")!=git("rev-parse",published+"^{tree}"):
+        raise ValueError("The entire staged tree must match the remote publication")
+    git("update-ref",ref,published,parent)
+    if git("branch","--show-current")!=branch or git("rev-parse","HEAD")!=published:
+        raise ValueError("Reconcile local state before dispatch")
+    print('Publication verified via fetch:', published, datetime.now(UTC).isoformat())
+    return published
+
+
+def inspect(p, check_remote, published=None):
     state = (ROOT / "STATE.md").read_text()
     record = (ROOT / p["record"]).resolve()
     if (not record.is_relative_to(ROOT) or not record.is_file() or "](ops/period.json)" not in state
@@ -148,12 +176,16 @@ def inspect(p, check_remote):
         if not re.fullmatch("[a-z0-9-]+" if k == "id" else "[a-f0-9]{40}", p[k]):
             raise ValueError(f"Bad {k}")
     validate_reviews(p, time())
+    if published is not None:
+        if not check_remote:
+            raise ValueError("Live check required for adoption")
+        head=follow_publication(p["branch"],head,published)
     print(f"{p['id']} • {p['state']} • {p['exposure']} • due {p['until']} • {p['record']}")
     print("Ordinary reviews:", {b: r["status"] for b, r in p["review"].items()})
     print(f"HEAD {head} • remote unchecked" if not check_remote else f"HEAD {head}")
     if check_remote:
         ref = f"refs/heads/{p['branch']}"
-        if git("ls-remote", "--refs", UPSTREAM, ref).split() != [head, ref]:
+        if published is None and git("ls-remote", "--refs", UPSTREAM, ref).split() != [head, ref]:
             raise ValueError("Stale, absent or divergent remote: reconcile first")
         print("Remote tip matched at check time")
     for k in ("anchor", "product"):
@@ -334,13 +366,17 @@ def main():
     run = sub.add_parser("run")
     run.add_argument("--after", type=int, help="first launch on this machine only; confirm outside this checkout")
     run.add_argument("--until", required=True, help="authoritative deadline from outside the checkout")
+    run.add_argument("--published", help="fetch one confirmed publication; fast-forward an exact staged parent")
     run.add_argument("--stage", required=True)
     run.add_argument("--seconds", type=int, required=True)
     run.add_argument("command", nargs="+")
     a = cli.parse_args()
     try:
         p = json.loads(MANIFEST.read_bytes())
-        head, dirty = inspect(p, a.action in ("run","reconcile") or getattr(a,"remote",False))
+        published=getattr(a,"published",None)
+        if published is not None:
+            budget(p,a.until,time())
+        head, dirty = inspect(p, a.action in ("run","reconcile") or getattr(a,"remote",False),published)
         if a.action == "reconcile":
             if dirty:
                 raise ValueError("Save the intended changes before reconciliation")

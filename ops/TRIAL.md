@@ -200,3 +200,31 @@ require a clean checkout. A rejected lease, changed local index or missing
 observation is not a reason to overwrite. The ordinary launch gate still
 reads the live branch independently. This packet helper does not send,
 authenticate or store credentials.
+
+### One live fetch instead of two live reads
+
+For a connector publication that has **already** been read back
+at its expected SHA, the sole owner may add `--published FULL_SHA`
+to **run**, in the staged checkout on its immediately preceding
+parent. Only after verifying the reviewed files and staged tree
+locally. Same external mandate and deadline required. Use this
+instead of, not after, a manual local fast-forward.
+
+This does a live fetch of the fixed upstream branch. Not an
+assertion supplied by an agent, cached tracking state or a bypass.
+Only a matching tip with exactly that one parent and the **entire**
+matching index can advance the *local* branch, conditionally. No
+merge, checkout, remote write or index replacement. The normal
+launch still requires the clean exact snapshot, provenance,
+budget, review record and resolved attempt history. The verification
+is a point observation: another publication can race it, as with
+the earlier ls-remote. Single publisher and single local fetch at
+a time are still required. FETCH_HEAD changes, the local remote-
+tracking branch need not. Never infer a live tip from either.
+
+A later failure can leave the local head at the already verified
+publication but work not started. Inspect the machine clock, any
+worker and **both** tips before deciding to resume. If already
+synchronized, use ordinary run without this option; that path
+still performs ls-remote. The optional shortcut only removes a
+redundant round trip in this specific handoff.

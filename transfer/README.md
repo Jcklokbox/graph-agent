@@ -9,12 +9,13 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:25 UTC
+## Where to resume · 15 December, 02:28 UTC
 
-P99 did not clear short retention on a new cohort panel.
-Next: a known memory in a future price. P100 registers a new
-joint opportunity and an opposite continuation indistinguishable
-until payment. Neither the product nor a closed test is in play.
+P100: on first additive invitations Prospect passed. Smaller
+Pocket did better, including 12/16 complete sets. No adaptation
+on Cross. First P101, a timing check on previously exposed data
+with exact intermediate-table and action equality required.
+Then ask if a joint price exception can be learned.
 
 ### Evidence by question
 
@@ -192,3 +193,70 @@ the controls. Do not credit the Cross challenge on first transfer;
 require ≥65% on the late 64 in each law to claim adaptation. If a
 narrow result is promising, try a cheaper rival or first failure
 analysis before expanding the claim. Invite checked, cap 1,200 s.
+
+### P100 · the first purchase used its future memory · 02:28 UTC
+
+[Invitation](results/invite.json) at 7ef15a4. 160 lives, 655,360
+paid choices and 20 repeats. 50.06 s wall / 278.16 child CPU.
+80 law pairs matched through 249,365 commands, including all
+3,200 paired edited choices. [Calendar scores](results/invite-matched.json).
+
+| Add % | First actual | 32 edits | All 32⁽¹⁾ | Fresh | Held | Only | Late Add | Late Cross |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Retarget | 43.75 | 50.00 | 0 | 50.00 | 50.00 | 90.62 | 50.59 | 49.51 |
+| Snapshot | 50.00 | 67.19 | 0 | 84.38 | 50.00 | 87.50 | 55.47 | 48.83 |
+| Prospect | 75.00 | 84.38 | 11 | 84.38 | 84.38 | 87.50 | 71.19 | 48.73 |
+| Pocket | 81.25 | 87.50 | 12 | 87.50 | 87.50 | 87.50 | 79.10 | 49.22 |
+| Teller | 31.25 | 50.00 | 0 | 50.00 | 50.00 | 50.00 | 50.29 | 50.29 |
+
+¹ Number of complete schedules out of **16**, not a percentage.
+**Pass on Add, select Pocket for this question**. Prospect +34.38
+[22.10,46.65] pp over Retarget on the edited table; the same
+over Snapshot on held memory. No loss on trained Add or subsequent
+cash commands. Expected total gain over Retarget only +0.19
+[0.12,0.26] per 100: most decisions are elsewhere. Pocket:
++0.74 [0.51,0.97], 0.207 vs 0.364 ms/step and no need for
+the three additional price mechanisms. It still learns physical
+dependencies, keeps event-indexed observations and values
+future alternatives. Not a memoryless action table.
+
+**Fail on adaptation.** Pocket made just 12.50% of initial Cross
+edits correctly and only 49.22% in the last 64 actual purchases,
+even though 84.90% of the following cash choices were right.
+The same sum that was productive **before** the first receipt
+was a bad extrapolation under an incompatible law. Losing on
+the first question there is inevitable conditional on winning
+it here; failing to learn afterward is not. Next scientific
+question: can two separately nominated terms learn a joint
+exception without sacrificing the additive case? First check
+the exact cost-improvement candidate already prepared.
+
+P99. Verified private evidence: `graph-agent-transfer-evidence-41.zip`
+(668,507 bytes), SHA-256
+`40b526af5041ed8934eab1c7553a262210851e732202b2f07f9a21cdaa996928`.
+See [recovery](../docs/RECOVERY.md).
+
+## P101 · can the refit spike be reduced without changing a single table?
+
+[Roller](roller.py) groups bitsets for an entire address size.
+Count candidate support and exceptions in batches with NumPy 2.
+No language-level loop over failing destination rows. For the
+survivors preserve literal order, screening cost, scalar additions
+and the old strict tie rule. A full-width exact score cannot be
+beaten. Fall back for other widths or missing bit-count support.
+This is an experiment, **not** the default estimator.
+
+[Paired timing](clockcost.py): two previously registered P91 lives, Short 0
+Flat Carry and Long 3 Noise Trick, Retarget. Reverse the order
+of the implementations between lives. Match all choices,
+payments, probes and scores to the public digests and the two
+ordered sequences of physical tables to each other. Report serial
+CPU for commands and for fits separately. Fit timers cover every
+called fit, including probes and final payment; command timers
+cover actual choices only, including the preceding real learning
+call and the small cost of hashing fitted tables. Single process,
+one sample per cell. Require ≥1.8× faster mean fit and ≥1.4×
+faster mean action on both. Measure temporary memory and try a
+different width before preferring a faster version. Cap 180 s.
+
+Separate transport check: [single live fetch](../ops/TRIAL.md#one-live-fetch-instead-of-two-live-reads). Keep the independent upstream read; remove a redundant second one only for a confirmed connector child. No change to the ordinary launch gate.
