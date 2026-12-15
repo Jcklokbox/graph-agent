@@ -284,7 +284,9 @@ METHODS.update(freight=Freight,plainfare=PlainFreight,unrated=Unchecked,fullfare
 SKIFF=("freight","plainfare","unrated","fullfare")
 FASTGLASS=dict(GLASS,methods=("serial",*SKIFF),meters=SKIFF)
 FASTLETTER=dict(POSTMARK,methods=("lastmark","serial",*SKIFF),meters=SKIFF)
+FASTLONG=dict(SPREAD,calendars=(0,3,6),methods=("clerk",*SKIFF),meters=SKIFF)
 PLANS = {
+    "fastlong":FASTLONG,
     "fastglass":FASTGLASS,
     "fastletter":FASTLETTER,
     "rekey":REKEY,

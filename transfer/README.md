@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 00:24 UTC
+## Where to resume · 15 December, 00:45 UTC
 
-Freight misses one of its short protections despite better pay.
-Finish the preregistered other half: are messages on a discarded
-sensory channel still recoverable?
+Freight fails the complete short target. Carry the unchanged
+settings through the agreed P79 interference check, not a wider search.
 
 ### Evidence by question
 
@@ -252,3 +251,76 @@ and 76.56% rather than 95.83 and 84.11. FullFare costs
 .362 ms, hardly ever calls a notice on Still (4.35%), and
 only drops Gap by .52 points there. Is there any remaining
 benefit on a message the compressed address cannot keep?
+
+### P81b · a partial message and a real recovery · 00:45 UTC
+
+[Fastletter](results/fastletter.json). 576 lives, 73,728 ticks
+and 144 repeats. 96 older Postmark tapes exact. PlainFare again
+identical on every action to Serial. 144 Stamp/Recent pairs
+identical until a new bill. After the extra step, %, both
+displays, twelve paired calendars:
+
+| Method | Known | Stamp | Recent | Idle | ms/tick |
+|---|---:|---:|---:|---:|---:|
+| LastMark | 89.06 | 86.20 | 88.28 | 49.74 | .476 |
+| Serial | 96.88 | 50.78 | 50.78 | 46.88 | .201 |
+| Freight | 92.71 | 73.96 | 81.51 | 46.35 | .383 |
+| Unrated | 91.93 | 78.65 | 84.90 | 44.79 | .378 |
+| FullFare | 96.61 | 72.66 | 76.30 | 46.88 | .383 |
+
+Stamp [paired](results/fastletter-matched.json): +23.18 pp
+[12.42,33.93] vs PlainFare, **−12.24** [−20.03,−4.45] vs
+LastMark. Before the new delay 73.70%, first choice 58.33%.
+Only 2/24 complete first Stamp tables (vs LastMark 7/24).
+Freight used notices on 29.62% of actual Stamp decisions and
+3.58% on Idle. **Reject the full target** (76% required).
+There is enough signal for the agreed long veto; no fee tuning.
+
+**Fourth interruption.** Job 102 ran on ad5e602; the response
+was lost at about 00:26 UTC. Online status did not mean access.
+The independent coordinator confirmed no second dispatch, not
+the process state. No duplicate issued. Preserved public-only
+calculations and inert drafts on a separate [rescue snapshot](https://github.com/Jcklokbox/graph-agent/tree/041b7b4884b5af97818c5a1a97b277261d3bc53c/transfer/rescue).
+Verified original primary ref unchanged, local checkout readable
+again 00:44:32. The end and receipts had survived, including
+8.489 s wall, 48.198 child CPU seconds; sample had already
+completed at 00:26:25 UTC. Verified the prefix from 101 to 102,
+source and evidence before collecting. Not a fresh-machine test.
+
+### Additional checks from the remote snapshot
+
+During a machine access loss, the public [Fastglass matched
+values](results/fastglass-matched.json) at ad5e602 were sufficient
+to check how widely gains and losses were distributed without
+picking a second learner. Against Serial, Freight improved Cue
+in 10/9/8 of 12 calendars on Still/Blink/Rain, lost none.
+On Gap it improved 0/0/1, lost 6/7/6. On Still, dropping one
+calendar moves the difference from −5.68 to −3.98 pp: which
+side of the threshold is fragile, **not** the direction.
+These are the same twelve underlying calendars across displays.
+
+In contrast all four designated [Spread](results/spread-matched.json)
+comparisons have the same sign on every calendar: 16/16 Narrow
+purchases over Counterdesk and 16/16 Wide refusals over Ranked
+on both laws. The smallest mean over leaving out one calendar
+at a time (keeping the two delay placements equally weighted)
+is +60.55 pp. Shared calendars across the four comparisons;
+not independent qualifications. Nothing about the first
+experience, whole-life income or untested worlds follows.
+
+## P82 · does the earlier message damage delayed offers?
+
+Keep all methods unchanged and rerun P79 indices 0/3/6 in
+both delay placements. All original law and price combinations.
+Clerk plus the four P81 policies. The source code charges all
+actual steps including the first life and uses the same coins.
+Do not use the P79 mean over other calendars as the baseline.
+
+Require on Carry and Trick: at least 65% on Narrow Buy and
+Wide decline, Save at least 65%, Deep at least 70%. Guard the
+same four percentages vs Clerk within five pp and full-life
+expected pay within .5 per 100. Report estimated cost against
+1.5 ms/tick, frequency of independent fast terms and actual
+tape parity. If a noninterfering control simply sleeps, do not
+call this simultaneous competence. A short cheap veto on spent
+examples, six calendars only. fastlong checked, cap 600 s.
