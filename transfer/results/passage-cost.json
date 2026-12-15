@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "crossover": 0.7319751672726194,
+      "lastvotes": 0.7269417948938312,
+      "preview": 0.7268755674702415
+    },
+    "cap_s": 1200,
+    "elapsed_s": 327.1875073870033,
+    "end": "2026-12-15T03:58:11.888592+00:00",
+    "generated_steps": 2045952,
+    "made": 192,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "crossover": 0.7319751672726194,
+          "lastvotes": 0.7269417948938312,
+          "preview": 0.7268755674702415
+        },
+        "elapsed_s": 283.85958804200345,
+        "end": "2026-12-15T03:57:28.545069+00:00",
+        "generated_steps": 1818624,
+        "made": 192,
+        "mode": "make",
+        "probe_cpu_s": 326.59961924200013,
+        "repeated": 0,
+        "repriced_steps": 1818624,
+        "revision": "a62c6170b2c8944d7150bc393a55877f3442164d",
+        "start": "2026-12-15T03:52:44.685598+00:00",
+        "study": "passage",
+        "summary_sha256": "c0c7d256e7f7c4e298c62c688f01680a61c417a93ee5e078a7c01b5d9b5b9473"
+      },
+      {
+        "approx_ms_per_step": {
+          "crossover": 0.705048700604413,
+          "lastvotes": 0.7058635413587415,
+          "preview": 0.7045544689611488
+        },
+        "elapsed_s": 43.32791934499983,
+        "end": "2026-12-15T03:58:11.888592+00:00",
+        "generated_steps": 227328,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 63.013027890000004,
+        "repeated": 24,
+        "repriced_steps": 1818624,
+        "revision": "a62c6170b2c8944d7150bc393a55877f3442164d",
+        "start": "2026-12-15T03:57:28.560735+00:00",
+        "study": "passage",
+        "summary_sha256": "c0c7d256e7f7c4e298c62c688f01680a61c417a93ee5e078a7c01b5d9b5b9473"
+      }
+    ],
+    "probe_cpu_s": 389.6126471320001,
+    "repeated": 24,
+    "repriced_steps": 1818624,
+    "repricing_passes": 2,
+    "revision": "a62c6170b2c8944d7150bc393a55877f3442164d",
+    "stage": "passage-checked@a62c6170b2c8944d7150bc393a55877f3442164d",
+    "start": "2026-12-15T03:52:44.685598+00:00",
+    "study": "passage",
+    "summary_sha256": "c0c7d256e7f7c4e298c62c688f01680a61c417a93ee5e078a7c01b5d9b5b9473",
+    "watch_cpu_s": 1901.420246,
+    "watch_wall_s": 327.6460055209973
+  }
+]

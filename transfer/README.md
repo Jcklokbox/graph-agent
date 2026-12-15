@@ -9,12 +9,12 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:51 UTC
+## Where to resume · 15 December, 03:58 UTC
 
-P121: stream replay and audit matched; no qualification. P122
-Passage: a stable fact becomes necessary, then conditionally
-useful, then irrelevant in one paid stream. Preserve this latest
-ref as the launch boundary. Inspect the journal before resuming.
+P122: two integrated passes, small money and slower reaction on
+return. P123: did the inferred forecast change the current choice?
+No additional paid selections. Confirm the last attempt and exact
+remote before resuming. No promotion.
 
 ### Evidence by question
 
@@ -252,3 +252,51 @@ and single ≥70% throughout. Do not average away one failed phase.
 Report lifetime income, matched uncertainty and cost. This is a
 narrow integration test on 13 anonymous signs, not the earlier
 many-task stream. Passage checked; cap 1,200 s.
+
+### P122 · both fit the whole sequence; keep the narrower change · 03:58 UTC
+
+[Passage](results/passage.json), a62c617. 192 histories, 1,818,624
+paid steps. 24 repeats, 327.65 s / 1,901.42 CPU. 144 pairs, 715,377 through first separation
+or end; 7,680 early probe commands checked. [Matched](results/passage-matched.json).
+
+Both Preview and Crossover met the integration conditions. For
+Preview the global change took 55.99% in offers 1–48, 64.16% in
+49–112, 84.11% in 113–160. This portion is identical across three
+laws; do not count a tripled sample. Under two later conditional
+laws: 81.30 / 77.64% on late conflicts versus LastVotes 48.70 /
+50.73%, or +32.61 [27.37,37.85] / +26.92 [20.91,32.92] pp.
+Opposed pairs both correct 62.50 / 62.50% vs 0. Late
+constant controls on conflicts 89.39 / 89.36%; ≤3.13% false flips.
+After return 86.85 / 87.76%. Slowest recovery: from a constant
+replacement back to k, 52.60 then 64.65 then 84.38%. All conflict
+edits in the constant and returned spans ≥87.5%.
+
+Crossover helped the initial change (+10.25 [5.35,15.16] pp
+in 49–112 vs Preview), both switch conflicts by +1.59 / +2.69 pp.
+But earlier on return LastVotes was faster than both. Only
++.012 / +.013 per 100 life advantage for Crossover over Preview
+in those laws. Keep Preview as the smaller working account, not
+as a new default. Its lifetime deltas vs LastVotes in the same
+order +.019 [−.003,.040] / +.006 [−.013,.025], vs constant
+replacement −.029 [−.048,−.009]. Check whether its forecast was actually used.
+
+## P123 · did a physical forecast actually change the choice?
+
+[Lens](lens.py), privileged diagnostic on all 96 Preview histories
+in P120 and P122 under the two switch laws and the never-change law.
+No new law fitting or paid experiences. Require a full match to each
+published cell via its digest vector, and a no-op replay of the last
+96 middle offers. In one shadow calculation invert **only** the
+forecast of the physical switch port in next-step pricing. In another
+mark it unknown. Same actor, same current input, remembered events,
+map, later forecasts and choice coin. Analyst, not policy, knows
+which port to edit. Counterfactual decisions do not feed back.
+
+A raw-cue shortcut alone would be invariant to this intervention.
+Require a loss ≥20 pp under inversion on each conditional conflict
+mean and ≥10 pp with the sign hidden. Require ≤10% changed actions
+on agreement and in the unchanged control. Also show the number with
+a correct physical forecast on both commands, with the right split,
+and paid decisions rescued or harmed by inversion. A response here
+locates part of a trained computation, not a fresh generalization.
+Diagnostic lens; cap 600 s.
