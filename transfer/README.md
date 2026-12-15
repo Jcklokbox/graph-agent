@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:34 UTC
+## Where to resume · 15 December, 04:37 UTC
 
-P128 first edited query passes, sustained use fails. Last settled 0151. P129 public replay planned, not a receipt: check local jobs and external confirmation before restart.
+P129 callable replay matches; only the edited dispute changed in the example. Last settled 0152; P130 planned, status unknown until checked on runner and with coordinator.
 
 ### Evidence by question
 
@@ -461,3 +461,58 @@ action probability and readable sign forecast. Separate evaluator
 from the policy. Save the unchanged input frames for the two examples
 outside Git, replay both with the reference and batched readers and
 require all command hashes and both decision notes to agree. Diagnostic highlight; cap 480 s.
+
+### P129 result · transfer to a single-call policy
+
+[Replay](results/highlight.json). Frontier accepted all 48 registered
+NearMap cells, plus 2 using batched inference (403,200 actions).
+The two paired histories have 8,064 decisions each. The standalone
+reader replays them without the environment, in reference and
+batched form (another 32,256). Command digests match; so do the
+single-call notes on both the actual input and a fixed edit at the
+first return. No unseen test; the example illustrates a decision,
+not its frequency. [How to try it](WORKER.md).
+
+First short-first schedule, previously passive, positive law, step
+5,829 after a 95-step gap. On the actual input both worlds prescribe
+command 1, both choose it. On the fixed dispute the answers are 1 then 0,
+both correct; the long prediction for sensor 13 remains [1,1] in
+both histories. The recent one is [1,1] in the original history
+and [0,1] after the switch. Current bid zero; future term +0.10187
+then −0.10187. One illustrative pair. Do not generalize the edited
+gain to the real input or to the following 96 decisions.
+
+Verified private evidence: `graph-agent-transfer-evidence-51.zip`
+(1,332,054 bytes), SHA-256
+`5421429bd7ccc296dcd1a7d352c143badc0be32842f3bdfbe06212f1d9df5cf7`.
+See [recovery](../docs/RECOVERY.md).
+
+## P130 · does the long forecast disqualify usable evidence?
+
+With P128 still running, the prediction was that the evidence needed
+for a change is easier to lose in a long physical table than a short
+one. The price may stop using a correct prediction altogether.
+[Pruning](pruning.py): eight new calendars, both lag orders, both
+initial modes, the same six conditions as P128. Record, on disputed
+readings, the last eligibility of the true destination at price fit,
+the presence of that destination as a fitted price split, and whether
+both next readings are correctly predictable. The last check measures
+availability, not actual usage. No measured label reaches a policy.
+
+Compare NearMap to AllNear: the same fit, but keep the search fee of
+the **same** action-aware screen and, when any test is eligible, allow
+all current signals in the conditional search. Compare also AllReach,
+the same expanded search with the long forecast only. In P125 'small
+fee' meant the same **formula**, not necessarily the same value:
+Cheap counted the passive-only screen and Reach included command
+inputs. Here remove that difference in the formula. Different paid
+histories can still affect the fee.
+
+Retain all absolute P128 tests; compare the changed-side gain in the
+edited first choice to AllReach. Predict AllNear gains ≥10 pp over
+NearMap in the first 64 conflicts, selects the true condition ≥15 pp
+more often and predicts both signs correctly ≥90%, in each switched
+conditional case. No >5 pp later conflict or unchanged loss, no >.2
+expected pay loss per 100 vs NearMap. A simple search win is evidence
+against the veto; do not claim that the large table is needed in
+general. Report all exceptions. Pruning checked; cap 1,200 s.

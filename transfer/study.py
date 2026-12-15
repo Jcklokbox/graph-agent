@@ -54,6 +54,7 @@ from transfer.duet import Open,Duet,Ordinary,Balance,Purse
 from transfer.exchangeback import ExchangeBack,paired as verify_exchangeback,PLAN as EXCHANGEBACK_FAMILY
 from transfer.splice import Splice,PLAN as SPLICE_FAMILY,paired as verify_splice
 from transfer.passage import Passage,PLAN as PASSAGE_FAMILY
+from transfer.pruning import PLAN as PRUNING_FAMILY
 from transfer.renovate import Renovate,PLAN as RENOVATE_FAMILY,paired as verify_renovate
 from transfer.agency import Agency,PLAN as AGENCY_FAMILY
 from transfer.encoded import Encoded,PLAN as ENCODED_FAMILY
@@ -78,6 +79,7 @@ from transfer.passage import Crossover
 from transfer.blend import Priority,Insist
 from transfer.agency import Reach
 from transfer.nearmap import NearMap
+from transfer.pruning import AllReach,AllNear
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -356,7 +358,9 @@ METHODS.update(crossover=Crossover)
 METHODS.update(priority=Priority,insist=Insist)
 METHODS.update(reach=Reach)
 METHODS.update(nearmap=NearMap)
+METHODS.update(allreach=AllReach,allnear=AllNear)
 PLANS = {
+    "pruning":dict(PRUNING_FAMILY,methods=("nearmap","allreach","allnear")),
     "renovate":dict(RENOVATE_FAMILY,methods=("reach","nearmap")),
     "agency":dict(AGENCY_FAMILY,methods=("preview","cheap","reach")),
     "splice":dict(SPLICE_FAMILY,methods=("preview","serial","priority","insist")),
@@ -595,6 +599,9 @@ def work(task):
     again = mode == "repeat" or (mode == "sample" and sample)
     cpu = process_time()
     def create():
+        if plan.get("read_maps"):
+            from transfer.pruning import observe
+            return observe(world,method,factories[method])
         if plan.get("monitor"):
             from transfer.checkprice import metered
             return metered(world,method,factories[method])
@@ -782,6 +789,9 @@ def run(study, mode, jobs, destination):
         result["pairs"]=verify_switchboard(root,plan,key,Passage)
     if plan.get("domain")=="renovate":
         result["pairs"]=verify_renovate(root,plan,key)
+        if plan.get("read_maps"):
+            from transfer.pruning import table
+            result["observed_maps"]=table(root,plan,key)
     if plan.get("domain")=="agency":
         result["pairs"]=verify_switchboard(root,plan,key,Agency)
     if plan.get("domain")=="encoded":

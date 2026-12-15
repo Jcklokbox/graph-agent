@@ -1,0 +1,847 @@
+{
+  "cap_s": 480,
+  "cpu_s": 428.923431,
+  "data": {
+    "count": 50,
+    "records": [
+      {
+        "action_digest": "e308254d720f964db973df39bed7971fce86f1ed297e167d69c55373a8cb9136",
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "positive_stay",
+          "nearmap"
+        ],
+        "frame_digest": "38f0b326c8c02b4ad3826527d749f5dd895ab163a3a710c80624c62ab66a3649",
+        "gap": 95,
+        "notes": {
+          "fixed": {
+            "bidder": {
+              "access": 0.10187031508356197,
+              "action": 1,
+              "chance_of_one": 0.875,
+              "current": 0.0,
+              "payment_sensor": 6,
+              "terms": [
+                {
+                  "cases": [
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[3] at now"
+                    },
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[9] at now"
+                    }
+                  ],
+                  "delay": 3,
+                  "next": {
+                    "long": [
+                      1,
+                      1
+                    ],
+                    "used": [
+                      1,
+                      1
+                    ]
+                  },
+                  "offered": 0.0,
+                  "partner": "sensor[2]=1",
+                  "price": -0.22637847796347102,
+                  "reading": "sensor[3] at now",
+                  "switch": 13,
+                  "together": null,
+                  "when": "sensor[1]=1"
+                },
+                {
+                  "delay": 11,
+                  "offered": 0.0,
+                  "partner": null,
+                  "price": 0.284983843155507,
+                  "reading": "sensor[10] at last prior sensor[4]=0 (16 frames)",
+                  "together": null,
+                  "when": "sensor[2]=1"
+                }
+              ],
+              "tick": 5829,
+              "total": 0.10187031508356197
+            },
+            "evaluator": {
+              "best": 1,
+              "door": 0
+            }
+          },
+          "paid": {
+            "bidder": {
+              "access": 0.10187031508356197,
+              "action": 1,
+              "chance_of_one": 0.875,
+              "current": 0.0,
+              "payment_sensor": 6,
+              "terms": [
+                {
+                  "cases": [
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[3] at now"
+                    },
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[9] at now"
+                    }
+                  ],
+                  "delay": 3,
+                  "next": {
+                    "long": [
+                      1,
+                      1
+                    ],
+                    "used": [
+                      1,
+                      1
+                    ]
+                  },
+                  "offered": 0.0,
+                  "partner": "sensor[2]=1",
+                  "price": -0.22637847796347102,
+                  "reading": "sensor[3] at now",
+                  "switch": 13,
+                  "together": null,
+                  "when": "sensor[1]=1"
+                },
+                {
+                  "delay": 11,
+                  "offered": 0.0,
+                  "partner": null,
+                  "price": 0.284983843155507,
+                  "reading": "sensor[10] at last prior sensor[4]=0 (16 frames)",
+                  "together": null,
+                  "when": "sensor[2]=1"
+                }
+              ],
+              "tick": 5829,
+              "total": 0.10187031508356197
+            },
+            "evaluator": {
+              "best": 1,
+              "door": 0
+            }
+          }
+        },
+        "receipt": "e02db5fe06688f027fd1f22c13eaabbc681d0f0e1017c7ab83bf3a108365e7e0",
+        "steps": 8064
+      },
+      {
+        "action_digest": "3b426a2e96899407dffcff43dcddaf5f93428e4cd5caea4ced4fec6dd60993df",
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "positive_turn",
+          "nearmap"
+        ],
+        "frame_digest": "422149e7a9830bb2d1812457940318cd25c9458cfb3f7721141b87b41ccb597f",
+        "gap": 95,
+        "notes": {
+          "fixed": {
+            "bidder": {
+              "access": -0.10187031508356198,
+              "action": 0,
+              "chance_of_one": 0.125,
+              "current": 0.0,
+              "payment_sensor": 6,
+              "terms": [
+                {
+                  "cases": [
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[3] at now"
+                    },
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[9] at now"
+                    }
+                  ],
+                  "delay": 3,
+                  "next": {
+                    "long": [
+                      1,
+                      1
+                    ],
+                    "used": [
+                      0,
+                      1
+                    ]
+                  },
+                  "offered": 0.0,
+                  "partner": "sensor[2]=1",
+                  "price": -0.22637847796347102,
+                  "reading": "sensor[3] at now",
+                  "switch": 13,
+                  "together": null,
+                  "when": "sensor[1]=1"
+                },
+                {
+                  "delay": 11,
+                  "offered": 0.0,
+                  "partner": null,
+                  "price": 0.284983843155507,
+                  "reading": "sensor[10] at last prior sensor[4]=0 (16 frames)",
+                  "together": null,
+                  "when": "sensor[2]=1"
+                }
+              ],
+              "tick": 5829,
+              "total": -0.10187031508356198
+            },
+            "evaluator": {
+              "best": 0,
+              "door": 0
+            }
+          },
+          "paid": {
+            "bidder": {
+              "access": 0.10187031508356197,
+              "action": 1,
+              "chance_of_one": 0.875,
+              "current": 0.0,
+              "payment_sensor": 6,
+              "terms": [
+                {
+                  "cases": [
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[3] at now"
+                    },
+                    {
+                      "coefficient": -0.22637847796347102,
+                      "reading": "sensor[9] at now"
+                    }
+                  ],
+                  "delay": 3,
+                  "next": {
+                    "long": [
+                      1,
+                      1
+                    ],
+                    "used": [
+                      0,
+                      1
+                    ]
+                  },
+                  "offered": 0.0,
+                  "partner": "sensor[2]=1",
+                  "price": -0.22637847796347102,
+                  "reading": "sensor[3] at now",
+                  "switch": 13,
+                  "together": null,
+                  "when": "sensor[1]=1"
+                },
+                {
+                  "delay": 11,
+                  "offered": 0.0,
+                  "partner": null,
+                  "price": 0.284983843155507,
+                  "reading": "sensor[10] at last prior sensor[4]=0 (16 frames)",
+                  "together": null,
+                  "when": "sensor[2]=1"
+                }
+              ],
+              "tick": 5829,
+              "total": 0.10187031508356197
+            },
+            "evaluator": {
+              "best": 1,
+              "door": 0
+            }
+          }
+        },
+        "receipt": "91d1dfae8244d06fedca5df764d8787466dd1ef7e44b3d5430b45c1f93d9b9c9",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "0262ac12531f90f13eb32961d01d17581044f7c94889583639c0918331c48aca",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "50799a3e0c762c5f33b7eedca7368064464fee85b5c99df3013dfae5790c6534",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "cfec70aa9b80ee91537e0cf1412fdd789d0e92d7361498e9b675130aef90946d",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "cc36f38e4add3f31c8b4b1f6de69febfe3a1bff4be1d602184903ece8ae5262a",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "368d5643fde4682418d12d1ed43957b7b0cbad2a8dd1c9e45e25c6091d218246",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "d1a52309837447c60fe318bd2fc2d1a74ed87b048ff474de622b59d23607852e",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "854c8ab45784a948289db6185ab063127d0e1be65f6543de5ad135c650c5ed2d",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "3bd5ee42afc41d29ccd5d7c439dddcd828d4dfb92cfaeb88f15535271cda3674",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "780223519b8b9259565044fa9c4022f5b385e76e413ba278474236cb80b13fd1",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          0,
+          "active",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "9860c74d2883db282946d6b34bb63cd377a37d0525e30be593c3c8425f0b33d5",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "a29899ae661a801e51f59266e7c95eefb0f81d4211fe77dc94ddf6d2b0143e19",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "f856be49789769a2b9815afbdfbfe4caeca1c7e61321cee687c8dbfde08d3a17",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "1f196fd57f10198f0e21e3eea9d52a0b6e7992e5b0d4145d6f5d489c0651d73a",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "5604fe757624512f859a85526cb8dc56f69e5b0cb31d565ee4ef28d8f97ee892",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "9050f746e56695119b703b226da2538c89bbfb357fb23f2f20372374c6500c59",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "passive",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "cebbd838de0f05d02e5309be472e5c7e8fe352c3cc025f81feaf96d8a3daf310",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "1e11a79b3b21e15628a3ba74775d7e7ea8ff08b60b1e86a4c4cf055dc407391d",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "59c7858d71c65d5d5d19746f719608cc73f80081100119a9d678a20894ea09d3",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "5b81546d71e2c7b014bbc3aa688db0460f260f526c551d1c2577b8a4174d725a",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "f75d98166d4b7e8cac203ebceb8b122beebf7f3cae300a48fa66e07d00c39e1c",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "6533e612f91e2407572be9f6c7830db6890cb695f8ae45d012937b1b40a71dd4",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "short",
+          1,
+          "active",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "3bfe903b91c4d4fd21b9eb19be116f14efffdb0aa2997647c60c296e7876bea2",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "2e5c9d317f72514fc918e7a36bef33815879072d0e3587c2993e00bb83e3569c",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "85447fe165f101f00c15ef4d1ee6423ee843d41beb3d2cae17dc7ba6175e43b9",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "62347c462b366191064a88b6134e0d991198eddb402ce64f46a54dfc7f256a56",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "a4087a217b6bb8310f3f0ac230b711511cba140c70ee9ca3e9acae04a00a943c",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "80f0a4448d65df30c8b5deb4338cb7d34919f645e5fded55d319ff64c4c70e72",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "passive",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "2d2096c831872a4e428ac995ced71885744a7454c458eb51769e430a46dc51a8",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "043dc1fd530ca1bbf159d1009505b51f337c0e23d1577bd57617dc2a6e2e9482",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "d0317867fe53220dc7e39748ad57f598ed22fcf0b0813c9869111f93bc8b5530",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "1227788a3b837726b0a2bf9a95f6eaa09fb9b02bce58029b241ca72db6815a17",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "44b89ac8b7a589b4580aebf31c76e6273620e70311b02bdbf2fcce1cf8ed8e00",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "8a6684df8a6428307243f4019b7b0e006e5f18bc069cd4e6535196a6076d79cf",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          0,
+          "active",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "03ad7ebe3b1e4117e5f7c9c456d9a6dd7b528cf3417599e7c8979d29ab4dcd9f",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "da40799a89c6663074d244620119e4934b1198e18bb1e4647b327a5bc45d0562",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "14889f6eba3a469b44691333d3e48c64ecf63a359ce29d84bb4a378e9851b563",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "a62391510ef2dfe987a380cbeae5887c33ea9ab451abd6e43538439312524b28",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "d4b631acbfc9d8a87ebf16e0be2ad66cccbe8bb2dba7df26e6adc9f6dd03cf29",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "e49d80aa12da5e631769b621b85f7a190e2da42b436ce996db634a8db7cd4318",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "passive",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "ab12ebab296a69c214addfec7deac3441c649504ce2229e14578da5613972c7e",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "0bffbf4109bd37961c390655a18125dd58353cee236259abaaaf06aaadb66bae",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "dfd85695e08869e46fd12ff60f9acc1bd3678a9a0344db4589c725323d838e07",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "negative_stay",
+          "nearmap"
+        ],
+        "receipt": "23c67f465da79d59b288bec6d5865e3e981d3256e4ede81c5052e3cdc5b6ec2e",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "negative_turn",
+          "nearmap"
+        ],
+        "receipt": "c2d9a960ddc2588893697dbb0ad22d03e5aa98cce71660130dfb18de8c06ed54",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "same_stay",
+          "nearmap"
+        ],
+        "receipt": "b5196cdf325fbd30a62864739b090b3235bf0726595aef20fe65608b8e3002e6",
+        "steps": 8064
+      },
+      {
+        "batched": false,
+        "case": [
+          "long",
+          1,
+          "active",
+          "same_turn",
+          "nearmap"
+        ],
+        "receipt": "8158f9bd6d10c430af0de58908ce0517bd4a068a29c061c9dac068b6613fd368",
+        "steps": 8064
+      },
+      {
+        "batched": true,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "positive_stay",
+          "nearmap"
+        ],
+        "receipt": "e02db5fe06688f027fd1f22c13eaabbc681d0f0e1017c7ab83bf3a108365e7e0",
+        "steps": 8064
+      },
+      {
+        "batched": true,
+        "case": [
+          "short",
+          0,
+          "passive",
+          "positive_turn",
+          "nearmap"
+        ],
+        "receipt": "91d1dfae8244d06fedca5df764d8787466dd1ef7e44b3d5430b45c1f93d9b9c9",
+        "steps": 8064
+      }
+    ],
+    "standalone": 4,
+    "steps": 403200
+  },
+  "stage": "highlight-readout@7fcfd8b3eb3ce349c1875ad762732e07ee087ee8",
+  "wall_s": 74.5991500529999
+}
