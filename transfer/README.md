@@ -9,11 +9,10 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 02:39 UTC
+## Where to resume · 15 December, 02:42 UTC
 
-P103 found that joint pricing lost its first premise on Cross.
-P104 next: retain at most one ordered menu by measured fit;
-compare retention and splitting separately on already open lives.
+Joint on P104 improved late Cross to 63.96%, not 65%.
+Check actual late nominations and correction activity before changing the model.
 
 ### Evidence by question
 
@@ -401,3 +400,36 @@ cases. An independent criticism applies: forecasting the sum
 of two estimated contributions does not show that the worker
 has learned a law that transfers between joint conditions.
 Jointprice checked, cap 1,200 s.
+
+### P104 · both changes helped; the declared target still failed · 02:41 UTC
+
+[Jointprice](results/jointprice.json), source 0aa528d,
+160 lives and 655,360 paid ticks, 20 repeat lives. 39.97 s
+elapsed, 219.12 child CPU. All 64 overlapping P102 receipts
+matched. [Calendar means](results/jointprice-matched.json).
+
+| % | Initial Add edits | Late Add | Late Cross | Cash Cross |
+|---|---:|---:|---:|---:|
+| Pocket | 87.50 | 79.10 | 49.22 | 84.90 |
+| Keep a menu only | 93.75 | 86.52 | 37.11 | 85.47 |
+| Split prices only | 87.50 | 79.10 | 51.56 | 84.72 |
+| Joint | 93.75 | 86.52 | **63.96** | 85.24 |
+
+Joint late Cross +14.75 [5.91,23.58] pp over Pocket, +26.86
+[11.00,42.71] over JointLinear and +12.40 [3.08,21.73] over
+JointFresh. Expected income increased 0.57 [0.41,0.73] per
+100 over Pocket. Both operations earned their place here, but
+63.96 is not 65. Only seven schedules reached 65 on their own.
+Do not clear the adaptation criterion. Inspect the failures.
+
+## P105 · which part failed at the end?
+
+[Audit](lapse.py) all 32 Joint lives against the P104 receipts.
+On each last-64 invitation classify: wrong or absent structural
+address, unsplit pair, split with the first but not the second
+sign reversed, or another split. Report actual paid choices.
+If the larger group of all Cross errors arises on absent addresses,
+check *which* term was lost before changing thresholds. If the
+pair survives but remains unsplit, check a different restriction
+on the interaction fit. Do not tune to 65. Diagnostic only,
+no data fed back, cap 240 s.

@@ -1,0 +1,72 @@
+[
+  {
+    "approx_ms_per_step": {
+      "directmeet": 0.2065480079345703,
+      "jointfresh": 0.20357434966278085,
+      "jointlinear": 0.20162950703430177,
+      "jointprice": 0.20594042131805415,
+      "pocket": 0.20400089366149896
+    },
+    "cap_s": 1200,
+    "elapsed_s": 39.63600168300036,
+    "end": "2026-12-15T02:41:09.284703+00:00",
+    "generated_steps": 737280,
+    "made": 160,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "directmeet": 0.2065480079345703,
+          "jointfresh": 0.20357434966278085,
+          "jointlinear": 0.20162950703430177,
+          "jointprice": 0.20594042131805415,
+          "pocket": 0.20400089366149896
+        },
+        "elapsed_s": 33.64524592800444,
+        "end": "2026-12-15T02:41:03.286565+00:00",
+        "generated_steps": 655360,
+        "made": 160,
+        "mode": "make",
+        "probe_cpu_s": 54.451942071000005,
+        "repeated": 0,
+        "repriced_steps": 655360,
+        "revision": "0aa528d1081546fc6074a442c0ecacef230b2d49",
+        "start": "2026-12-15T02:40:29.641443+00:00",
+        "study": "jointprice",
+        "summary_sha256": "c7d01759a90fdebb82b8ee35fc87f81dcb9780deaff0d48c4f75db10efaf9481"
+      },
+      {
+        "approx_ms_per_step": {
+          "directmeet": 0.20053734259033204,
+          "jointfresh": 0.19473120428466797,
+          "jointlinear": 0.19620891546630853,
+          "jointprice": 0.19807695947265633,
+          "pocket": 0.19797522424316405
+        },
+        "elapsed_s": 5.9907557549959165,
+        "end": "2026-12-15T02:41:09.284703+00:00",
+        "generated_steps": 81920,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 6.544696890000001,
+        "repeated": 20,
+        "repriced_steps": 655360,
+        "revision": "0aa528d1081546fc6074a442c0ecacef230b2d49",
+        "start": "2026-12-15T02:41:03.294060+00:00",
+        "study": "jointprice",
+        "summary_sha256": "c7d01759a90fdebb82b8ee35fc87f81dcb9780deaff0d48c4f75db10efaf9481"
+      }
+    ],
+    "probe_cpu_s": 60.996638961,
+    "repeated": 20,
+    "repriced_steps": 655360,
+    "repricing_passes": 2,
+    "revision": "0aa528d1081546fc6074a442c0ecacef230b2d49",
+    "stage": "jointprice-checked@0aa528d1081546fc6074a442c0ecacef230b2d49",
+    "start": "2026-12-15T02:40:29.641443+00:00",
+    "study": "jointprice",
+    "summary_sha256": "c7d01759a90fdebb82b8ee35fc87f81dcb9780deaff0d48c4f75db10efaf9481",
+    "watch_cpu_s": 219.11774599999998,
+    "watch_wall_s": 39.972397484001704
+  }
+]
