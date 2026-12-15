@@ -1,0 +1,69 @@
+[
+  {
+    "approx_ms_per_step": {
+      "borrow": 0.21924820356167427,
+      "learnscope": 0.22766798195542742,
+      "localprice": 0.21865230083682669,
+      "peercheck": 0.21904236486915651
+    },
+    "cap_s": 1200,
+    "elapsed_s": 137.31327018499724,
+    "end": "2026-12-15T03:13:12.871651+00:00",
+    "generated_steps": 2141184,
+    "made": 384,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.21924820356167427,
+          "learnscope": 0.22766798195542742,
+          "localprice": 0.21865230083682669,
+          "peercheck": 0.21904236486915651
+        },
+        "elapsed_s": 125.16234884099686,
+        "end": "2026-12-15T03:13:00.708003+00:00",
+        "generated_steps": 2015232,
+        "made": 384,
+        "mode": "make",
+        "probe_cpu_s": 271.09228270099993,
+        "repeated": 0,
+        "repriced_steps": 2015232,
+        "revision": "2a0786df946dc370150779aa11b601ff4124be26",
+        "start": "2026-12-15T03:10:55.545737+00:00",
+        "study": "legacies",
+        "summary_sha256": "55e91ecbdd39817ec665277b6ffe097cad33a594cd0e311912e7e3100316d79e"
+      },
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.22766967301829266,
+          "learnscope": 0.22908303064659555,
+          "localprice": 0.21943769315294717,
+          "peercheck": 0.22310764329268296
+        },
+        "elapsed_s": 12.15092134400038,
+        "end": "2026-12-15T03:13:12.871651+00:00",
+        "generated_steps": 125952,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 16.789450987000006,
+        "repeated": 24,
+        "repriced_steps": 2015232,
+        "revision": "2a0786df946dc370150779aa11b601ff4124be26",
+        "start": "2026-12-15T03:13:00.720965+00:00",
+        "study": "legacies",
+        "summary_sha256": "55e91ecbdd39817ec665277b6ffe097cad33a594cd0e311912e7e3100316d79e"
+      }
+    ],
+    "probe_cpu_s": 287.88173368799994,
+    "repeated": 24,
+    "repriced_steps": 2015232,
+    "repricing_passes": 2,
+    "revision": "2a0786df946dc370150779aa11b601ff4124be26",
+    "stage": "legacies-checked@2a0786df946dc370150779aa11b601ff4124be26",
+    "start": "2026-12-15T03:10:55.545737+00:00",
+    "study": "legacies",
+    "summary_sha256": "55e91ecbdd39817ec665277b6ffe097cad33a594cd0e311912e7e3100316d79e",
+    "watch_cpu_s": 785.0041470000001,
+    "watch_wall_s": 137.66342446000635
+  }
+]

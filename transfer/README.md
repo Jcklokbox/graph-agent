@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:09 UTC
+## Where to resume · 15 December, 03:14 UTC
 
-P111 paid decisions and edits switched to a formerly irrelevant port. P112 check whether Borrow subsumes the narrower conditional law on prior lessons. [Small worker](WORKER.md).
+P112: use Borrow instead of two amendments here, but not without loss. P113 continuous exchange of relevance vs an irrelevant rhythm. [Small worker](WORKER.md).
 
 ### Evidence by question
 
@@ -217,3 +217,66 @@ cash, new Cross edits and late decisions. The familiar Local
 exception intentionally inverts the unseen early answer.
 This is retention, not unseen confirmation. Report computational
 price either way. Legacies checked, cap 1,200 s.
+
+### P112 · one implementation is enough here, at a price · 03:13 UTC
+
+[Legacies](results/legacies.json), 2a0786d: 384 lives, 2,015,232
+paid steps, 24 repeats, 137.66 s elapsed / 785.00 child CPU s.
+[Matched](results/legacies-matched.json). Reproduced all 192
+shared P110 histories. 128 Cross–Local pairs checked through the
+first different bill, including 10,240 counterfactual choices.
+
+| % | New Cross | New Local | Late Add | Late Cross | Late Local |
+|---|---:|---:|---:|---:|---:|
+| Borrow | 84.38 | 15.62 | 87.89 | 85.74 | 77.00 |
+| Scope | 84.38 | 15.62 | 88.33 | 85.21 | 80.62 |
+| PeerCheck | 43.75 | 56.25 | 86.33 | 82.18 | 84.08 |
+| LocalPrice | 15.62 | 84.38 | 88.77 | 85.40 | 49.61 |
+
+**Retention at the chosen point thresholds**, not equivalence.
+New Cross over LocalPrice and its own withheld copy +68.75
+[45.85,91.65] pp; old unchanged. Cash did not regress and simple
+edits remained at 87.50. Local late vs Scope −3.61 [−7.68,.45] pp,
+expected pay −.024 [−.036,−.011] per 100. About .219 vs .228
+ms/step. Use Borrow alone in the next contrast; the uncertainty
+allows a larger loss. PeerCheck charges the same for a reversal and
+a replacement. In the initial lessons these questions can be
+collinear. Investigate whether numerical ties, rather than evidence,
+caused its differing transfer. Do not rely on PeerCheck for a
+claim of necessity.
+
+Verified private evidence: `graph-agent-transfer-evidence-45.zip`
+(1,487,469 bytes), SHA-256
+`fcd288fe85e70b2c0a07b2443deedd5f9713f16683c29a23cb6eb91144b9ef35`.
+See [recovery](../docs/RECOVERY.md).
+
+## P113 · put the two changes in one life
+
+[ExchangeBack](exchangeback.py). Fresh 16 calendars × ordinary or altered
+rhythm × three paid laws. Continuous 7,680-step lives. After the
+initial separation, 160 joint opportunities use k, another 160
+and the rest may use k or u. Matched k-k-k, k-u-u and k-u-k.
+Independently, in one version u starts persisting with probability
+3/4 (otherwise a fresh draw) in the middle and stops on return.
+On k-k-k this change never matters to price. No marker or reset.
+Validate common actual histories and all previous edits until
+the first different money.
+
+Study **unchanged** Borrow vs two short controls. ShortMemory
+reduces the entire physical, screening and pricing window to 320.
+[ShortTrial](brief.py) prices on just the last 320 matched receipts
+but keeps the full nomination and physical evidence. Same time
+between fits (128) and same decisions for exploration probabilities.
+Not just a speed study: a smaller evidence base may bring back
+the old choice sooner or lose the underlying question altogether.
+
+Use the first 48, the next 64, the last 48 (disjoint); in the
+last 48 extract k!=u separately. At each final opportunity edit
+all p,k,u with both or only one service. A successful single
+worker should reach ≥70% late and ≥65% on conflicting late cases,
+≥70% on the edited joint choices with ≤20% changing on irrelevant
+edits, plus ≥70% on one-service edits. Require ≥60% in the
+intermediate 64 after the switch and after return, cash ≥75%;
+evaluate laws and rhythms separately. Show the price, especially
+if a more recent rule looks better on fast change. No balance
+requirement on first 48. ExchangeBack checked, cap 1,200 s.

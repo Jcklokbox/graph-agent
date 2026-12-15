@@ -51,6 +51,7 @@ from transfer.stipend import Stipend,paired as verify_stipend,PLAN as STIPEND_FA
 from transfer.debate import Centered,CenteredDebate
 from transfer.chime import Chime,paired as verify_chime,PLAN as CHIME_FAMILY
 from transfer.duet import Open,Duet,Ordinary,Balance,Purse
+from transfer.exchangeback import ExchangeBack,paired as verify_exchangeback,PLAN as EXCHANGEBACK_FAMILY
 from transfer.pivot import Pivot as PivotWorld,paired as verify_pivot,PLAN as PIVOT_FAMILY
 from transfer.lesson import Lesson,paired as verify_lesson,PLAN as LESSON_FAMILY
 from transfer.invite import Invite,paired as verify_invite,PLAN as INVITE_FAMILY
@@ -61,6 +62,7 @@ from transfer.coherent import Coherent,LongList,FlexibleList
 from transfer.limited import LocalPrice
 from transfer.relative import Scope,PerCase
 from transfer.reassign import Borrow,ExchangeOnly,AtTill
+from transfer.brief import ShortMemory,ShortTrial
 from transfer.tide import Tide,paired as verify_tide,PLAN as TIDE_FAMILY
 from transfer.recast import Recast,PLAN as RECAST_FAMILY
 from transfer.retarget import Retarget,Directory
@@ -329,7 +331,9 @@ METHODS.update(coherent=Coherent,longlist=LongList,flexiblelist=FlexibleList)
 METHODS.update(localprice=LocalPrice)
 METHODS.update(learnscope=Scope,percase=PerCase)
 METHODS.update(borrow=Borrow,peercheck=ExchangeOnly,attill=AtTill)
+METHODS.update(shortmemory=ShortMemory,shorttrial=ShortTrial)
 PLANS = {
+    "exchangeback":dict(EXCHANGEBACK_FAMILY,methods=("borrow","shortmemory","shorttrial")),
     "legacies":dict(LESSON_FAMILY,methods=("borrow","learnscope","peercheck","localprice")),
     "pivoted":dict(PIVOT_FAMILY,methods=("longlist","learnscope","borrow","peercheck","attill")),
     "scope":dict(LESSON_FAMILY,methods=("longlist","localprice","learnscope","percase")),
@@ -409,6 +413,7 @@ PLANS = {
     "orchard":ORCHARD, "yoke":YOKE, "anchor":ANCHOR,
 }
 WORLDS = {
+    "exchangeback":ExchangeBack,
     "pivot":PivotWorld,
     "lesson":Lesson,
     "invite":Invite,
@@ -475,7 +480,7 @@ def environment(plan):
         from importlib.metadata import version
         folders += ("field_panel",)
         files["dependencies"] = {name:version(name) for name in ("numpy","numba","llvmlite")}
-    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot"):
+    if plan.get("domain") in ("mail","exchange","spread","tide","harbor","stipend","chime","invite","lesson","pivot","exchangeback"):
         from importlib.metadata import version
         files["dependencies"]={"numpy":version("numpy")}
     for folder in folders:
@@ -730,6 +735,8 @@ def run(study, mode, jobs, destination):
         result["pairs"]=check_exchange(root,plan,key)
     if plan.get("domain") in ("tour","arrival","recall","recast"):
         result["pairs"]=verify_tour(root,plan,key)
+    if plan.get("domain")=="exchangeback":
+        result["pairs"]=verify_exchangeback(root,plan,key)
     if plan.get("domain")=="pivot":
         result["pairs"]=verify_pivot(root,plan,key)
     if plan.get("domain")=="lesson":
