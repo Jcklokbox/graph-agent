@@ -28,7 +28,7 @@ def evidence(outcomes,current,deltas,log_score):
     return y*np.log(new/old)+(1-y)*np.log((1-new)/(1-old))
 
 
-def consider(data,pair,width,log_score,shortlist=None,budget_only=False):
+def consider(data,pair,width,log_score,shortlist=None,budget_only=False,*,free_tests=False,free_ids=False):
     import numpy as np
     if len(pair)!=2 or any(not isinstance(q,Term) or not q.sign or not q.polarity for q in pair):
         return pair
@@ -47,8 +47,11 @@ def consider(data,pair,width,log_score,shortlist=None,budget_only=False):
             continue
         ids=sorted(charged|{q.column,pair[1-j].column})
         cost=log(8*len(tests)*len(ids))
-        if budget_only:
+        # Optional independent diagnostic readouts, never selected by
+        # the live policy. They keep the old support check and fee.
+        if budget_only or free_tests:
             tests=sorted(set(range(width))-{q.gate,q.partner})
+        if budget_only or free_ids:
             ids=sorted(set(range(width))|{q.column,pair[1-j].column})
         words=u[at]
         gates=words[:,tests]

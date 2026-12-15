@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 04:37 UTC
+## Where to resume · 15 December, 04:46 UTC
 
-P129 callable replay matches; only the edited dispute changed in the example. Last settled 0152; P130 planned, status unknown until checked on runner and with coordinator.
+P130 accurate short predictions were not always used. Broad search recovered late decisions but missed early and stable requirements. Last settled 0153. P131 diagnostic planned; verify runner and coordinator, do not duplicate.
 
 ### Evidence by question
 
@@ -516,3 +516,60 @@ conditional case. No >5 pp later conflict or unchanged loss, no >.2
 expected pay loss per 100 vs NearMap. A simple search win is evidence
 against the veto; do not claim that the large table is needed in
 general. Report all exceptions. Pruning checked; cap 1,200 s.
+
+### P130 result · a perfect short map can be ignored
+
+[Pruning](results/pruning.json) and [paired differences](results/pruning-matched.json).
+288 lives, eight calendars, 36 sampled again. In order: gained control
+positive / negative, lost control positive / negative. NearMap and
+AllNear had the correct two predictions available on 100% of measured
+post-change conflicts in both windows. Not the same as using either one.
+On the later 96 offers NearMap selected the true condition only
+16.69/16.77/24.73/26.00% of the time. AllNear selected it
+64.62/63.82/69.40/79.83%. Paid conflict accuracy rose from
+58.93/54.35/58.16/59.29% to **71.51/72.82/73.71/74.63%**.
+Differences +12.58 [5.06,20.10], +18.47 [6.97,29.97],
++15.56 [11.84,19.27], +15.35 [13.08,17.61] pp (paired two-SE
+descriptions, not simultaneous intervals). AllReach without recent
+correction was only 57.90–65.58% on that window.
+
+**Not accepted.** In the first 64: +/− differences vs NearMap
+−1.73/+12.08/+11.67/+7.23 pp. Only two gains ≥10. The first
+condition-selection gain was +12.63, below +15. Accuracy missed 65%
+on changed rows 1 and 4 (63.40,64.47) and unchanged rows 2 and 3
+(63.32,63.96). Simultaneous first disputed answers on row 2 were
+37.50%, below 40%; individually all ≥68.75%, at least +37.50 pp
+after change vs AllReach, with ≤6.25% changes on agreeing edits.
+Unchanged row 2 lost 5.98 early and 5.44 late vs NearMap; row 3
+lost 5.89 late. Pre-change conflict ≥65.89%, unchanged late ≥66.68%;
+pure, cash and irrelevant controls ≥85.02%. Minimum expected pay
+difference −0.055/100 vs NearMap. CPU ms per step NearMap/AllReach/
+AllNear ≈0.845/0.747/0.850. A later benefit, not a free repair.
+
+## P131 · which list matters, on the **same** paid history?
+
+The P130 comparison admits both more conditions **and** more
+alternative readings under the same rule for the fee. It can also
+change the actual action, and hence the next observation. The
+conditional-vs-replacement question was fixed outside the checkout
+while P130 was running and before reading those outcomes.
+
+[Axes](axes.py) replays every one of the 96 P130 NearMap histories
+with its original payments, incident records, edits and summary
+digest. On each scheduled price fit compare the unchanged branch
+with letting any current reading serve as a test, as an alternative
+reading, or as both. All use the same eligibility list to compute
+the charge and still require at least one eligible test. At each
+actual conflict before, early and late, read each choice with the
+same random coin, physical predictions and remembered input.
+No edited action returns to training. Equal weight per calendar.
+The control copy must reproduce the actual choice and propensity.
+The joint relaxation must recover the existing broad-search fit.
+
+Predict the test-only readout adds at least 10 pp to late accuracy
+in **each** changed conditional direction and price. The replacement
+axis alone should alter that rate by at most 3 pp, with or without
+relaxing tests. Permit at most 5 pp loss in unchanged and irrelevant
+controls across the three windows. Otherwise do not attribute the
+observed difference solely to one restriction. No claim of transfer
+or of earnings over a changed trajectory. Diagnostic axes; 570 s.

@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "allnear": 0.849528511320891,
+      "allreach": 0.7468243507331974,
+      "nearmap": 0.8445327044852118
+    },
+    "cap_s": 1200,
+    "elapsed_s": 435.0390189910031,
+    "end": "2026-12-15T04:45:46.787290+00:00",
+    "generated_steps": 2612736,
+    "made": 288,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "allnear": 0.849528511320891,
+          "allreach": 0.7468243507331974,
+          "nearmap": 0.8445327044852118
+        },
+        "elapsed_s": 377.42159539899876,
+        "end": "2026-12-15T04:44:49.152523+00:00",
+        "generated_steps": 2322432,
+        "made": 288,
+        "mode": "make",
+        "probe_cpu_s": 304.84076261999996,
+        "repeated": 0,
+        "repriced_steps": 2322432,
+        "revision": "c668950cd69111c6ecb00e7be7bb58208dccd8cd",
+        "start": "2026-12-15T04:38:31.731035+00:00",
+        "study": "pruning",
+        "summary_sha256": "9629e2f47aa5b0e246159b8cb64f082e149896350081a7f0c50b2400bc2ab063"
+      },
+      {
+        "approx_ms_per_step": {
+          "allnear": 0.8765675286871695,
+          "allreach": 0.7856043517795139,
+          "nearmap": 0.8768894670758931
+        },
+        "elapsed_s": 57.61742359200434,
+        "end": "2026-12-15T04:45:46.787290+00:00",
+        "generated_steps": 290304,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 39.619413622999986,
+        "repeated": 36,
+        "repriced_steps": 2322432,
+        "revision": "c668950cd69111c6ecb00e7be7bb58208dccd8cd",
+        "start": "2026-12-15T04:44:49.169883+00:00",
+        "study": "pruning",
+        "summary_sha256": "9629e2f47aa5b0e246159b8cb64f082e149896350081a7f0c50b2400bc2ab063"
+      }
+    ],
+    "probe_cpu_s": 344.460176243,
+    "repeated": 36,
+    "repriced_steps": 2322432,
+    "repricing_passes": 2,
+    "revision": "c668950cd69111c6ecb00e7be7bb58208dccd8cd",
+    "stage": "pruning-checked@c668950cd69111c6ecb00e7be7bb58208dccd8cd",
+    "start": "2026-12-15T04:38:31.731035+00:00",
+    "study": "pruning",
+    "summary_sha256": "9629e2f47aa5b0e246159b8cb64f082e149896350081a7f0c50b2400bc2ab063",
+    "watch_cpu_s": 2515.679666,
+    "watch_wall_s": 435.4212096839983
+  }
+]
