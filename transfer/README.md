@@ -9,9 +9,9 @@ spent. The 13/13 result does not isolate a mechanism: removing offers
 actually earned 57.166 instead of 57.139, but missed 13.43 rather than
 6.15 chances in the separate common-winner probe.
 
-## Where to resume · 15 December, 03:27 UTC
+## Where to resume · 15 December, 03:31 UTC
 
-P115 both adaptations passed on the spent shift. P116 use a new per-ticket conditional cue, not a slow phase. Keep the current signal even if its rhythm suggests noise.
+P116 see conditional results below. Distinguish a rare informative bill from a failure to use it before changing the learner.
 
 ### Evidence by question
 
@@ -207,3 +207,46 @@ returned decisions (last 64 of 160 each), single controls, and cash.
 Report cost and weak spots. Don't average across easy and hard cells
 or present a fitted stump as the discovery of a general principle.
 Switchboard checked; cap 1,200 s.
+
+### P116 · almost seventy percent can still mean a coin toss · 03:31 UTC
+
+[Switchboard](results/switchboard.json), 2eef12c. 144 lives,
+1,105,920 paid steps, 18 repeats, 184.14 s / 1,063.04 child CPU s.
+Verified 96 pairs through 414,432 choices including 3,072 edits.
+[Calendar results](results/switchboard-matched.json).
+
+| % | Late | Conflict | Negative cue | Positive cue | Edited conflicts | Both signs right |
+|---|---|---|---|---|---|---|
+| Global | 69.01 / 68.95 | 49.94 / 49.67 | 77.12 / 22.85 | 21.64 / 77.57 | 50 / 50 | 0 / 0 |
+| Fixed stump | 69.47 / 70.38 | 50.80 / 53.64 | 73.71 / 31.64 | 30.69 / 77.26 | 53.12 / 53.12 | 6.25 / 6.25 |
+| Free stump | 69.08 / 68.95 | 50.08 / 49.67 | 77.12 / 22.85 | 22.16 / 77.57 | 50 / 50 | 0 / 0 |
+
+First / second rule in which positive / negative selects u.
+**Clear failure**, including the proposed simple rival. Global accuracy
+when the cue has no role: 88.15%, no false flips in that edit control.
+The fixed stump gains .86 [−2.52,4.25] and 3.97 [−.77,8.71] pp on
+conflicts but no convincing change in income. About .71 ms/step.
+The space includes the correct rule. That does not make it selected,
+affordable or effective. Check what information was actually present.
+
+## P117 · did those same commands earn enough evidence?
+
+[Two readers](privilege.py), explicitly privileged. Both know the
+physical roles and three possible laws, prior 1/3, true dates, lags,
+signs, amounts and onset, **not** the realized law. Before each
+actual conflicting offer, predict the higher-value command using
+only earlier observed payments on the actual trajectory. Use exact
+integer likelihood weights. One subtracts no hidden noise: compute
+the full Bernoulli probability including the companion service.
+The other ignores the second contribution and scores the joint
+24-unit service against 1/2. Use fresh observations of unequal
+arguments only if the extra charge was really opened and the
+corresponding payment has arrived. No actions given back.
+
+My expectation is ≥85% late conflicts from the informed reader,
+even on the actual trajectories of the global model. If so,
+insufficient information in the bills **given these hints** is a
+poor account of the learner's remaining errors; this would neither
+prove the labels are learnable nor bound a different policy. Check
+every factual payment and the late metric against P116. Readout
+only; cap 240 s.

@@ -1,0 +1,66 @@
+[
+  {
+    "approx_ms_per_step": {
+      "borrow": 0.7095534891520181,
+      "forkfree": 0.7128209804307725,
+      "forkprice": 0.712757867629666
+    },
+    "cap_s": 1200,
+    "elapsed_s": 183.7982185649962,
+    "end": "2026-12-15T03:31:09.887025+00:00",
+    "generated_steps": 1244160,
+    "made": 144,
+    "mode": "checked",
+    "phases": [
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.7095534891520181,
+          "forkfree": 0.7128209804307725,
+          "forkprice": 0.712757867629666
+        },
+        "elapsed_s": 160.8919464789942,
+        "end": "2026-12-15T03:30:46.970543+00:00",
+        "generated_steps": 1105920,
+        "made": 144,
+        "mode": "make",
+        "probe_cpu_s": 146.85854689200013,
+        "repeated": 0,
+        "repriced_steps": 1105920,
+        "revision": "2eef12c375f1f0f444699345ac60b265127a4b04",
+        "start": "2026-12-15T03:28:06.078608+00:00",
+        "study": "switchboard",
+        "summary_sha256": "31b6c5abc6916d1da28d2bcd4c1a696ba17f1055a8db6f434e9cf55cc53c7523"
+      },
+      {
+        "approx_ms_per_step": {
+          "borrow": 0.6857106767361111,
+          "forkfree": 0.694206701627604,
+          "forkprice": 0.7003047610243057
+        },
+        "elapsed_s": 22.90627208600199,
+        "end": "2026-12-15T03:31:09.887025+00:00",
+        "generated_steps": 138240,
+        "made": 0,
+        "mode": "sample",
+        "probe_cpu_s": 17.700517782000006,
+        "repeated": 18,
+        "repriced_steps": 1105920,
+        "revision": "2eef12c375f1f0f444699345ac60b265127a4b04",
+        "start": "2026-12-15T03:30:46.980940+00:00",
+        "study": "switchboard",
+        "summary_sha256": "31b6c5abc6916d1da28d2bcd4c1a696ba17f1055a8db6f434e9cf55cc53c7523"
+      }
+    ],
+    "probe_cpu_s": 164.55906467400013,
+    "repeated": 18,
+    "repriced_steps": 1105920,
+    "repricing_passes": 2,
+    "revision": "2eef12c375f1f0f444699345ac60b265127a4b04",
+    "stage": "switchboard-checked@2eef12c375f1f0f444699345ac60b265127a4b04",
+    "start": "2026-12-15T03:28:06.078608+00:00",
+    "study": "switchboard",
+    "summary_sha256": "31b6c5abc6916d1da28d2bcd4c1a696ba17f1055a8db6f434e9cf55cc53c7523",
+    "watch_cpu_s": 1063.0442110000001,
+    "watch_wall_s": 184.13559702299972
+  }
+]
